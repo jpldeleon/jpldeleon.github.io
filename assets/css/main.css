@@ -17,53 +17,60 @@
   --nav-font: "Nunito", sans-serif;
 }
 
-/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+/* Global Colors - Nord Frost and Aurora Theme */
 :root {
-  --background-color: #1f1f1f;
-  /* Background color for the entire website, including individual sections */
-  --default-color: #ffffff;
-  /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #ffffff;
-  /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #ececec;
-  /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --accent-highlight: #178C7A;
-  /* Teal highlight used only for non-text accents: borders, dividers, buttons, backgrounds */
-  --surface-color: #232323;
-  /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff;
-  /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --background-color: #2E3440;
+  /* Nord Polar Night 2 - Dark background for entire website */
+  --default-color: #ECEFF4;
+  /* Nord Frost 1 - Light text throughout website */
+  --heading-color: #ECEFF4;
+  /* Nord Frost 1 - Bright white for headings */
+  --accent-color: #81A1C1;
+  /* Nord Frost 3 - Medium blue for links and accents */
+  --accent-highlight: #A3BE8C;
+  /* Nord Aurora Green - Warm accent for buttons, borders, highlights */
+  --surface-color: #3B4252;
+  /* Nord Polar Night 3 - Slightly lighter background for cards and boxes */
+  --contrast-color: #ECEFF4;
+  /* Nord Frost 1 - High contrast text on accent backgrounds */
 }
 
-/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+/* Nav Menu Colors - Nord Theme */
 :root {
-  --nav-color: rgba(236, 236, 236, 0.59);
-  /* The default color of the main navmenu links */
-  --nav-hover-color: #ffffff;
-  /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #393939;
-  /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #393939;
-  /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #ffffff;
-  /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #ececec;
-  /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #D8DEE9;
+  /* Nord Frost 2 - Default nav links */
+  --nav-hover-color: #A3BE8C;
+  /* Nord Aurora Green - Active/hover state */
+  --nav-mobile-background-color: #2E3440;
+  /* Nord Polar Night 2 - Mobile nav background */
+  --nav-dropdown-background-color: #3B4252;
+  /* Nord Polar Night 3 - Dropdown background */
+  --nav-dropdown-color: #ECEFF4;
+  /* Nord Frost 1 - Dropdown text */
+  --nav-dropdown-hover-color: #A3BE8C;
+  /* Nord Aurora Green - Dropdown hover */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #2c2c2c;
-  --surface-color: #323232;
+  --background-color: #3B4252;
+  /* Nord Polar Night 3 - Slightly lighter than default */
+  --surface-color: #434C5E;
+  /* Nord Polar Night 4 - Even lighter for contrast */
 }
 
 .dark-background {
-  --background-color: #040b14;
-  --default-color: #ffffff;
-  --heading-color: #ffffff;
-  --surface-color: #151f2b;
-  --contrast-color: #ffffff;
+  --background-color: #2E3440;
+  /* Nord Polar Night 2 - Main dark background */
+  --default-color: #ECEFF4;
+  /* Nord Frost 1 - Light text */
+  --heading-color: #ECEFF4;
+  /* Nord Frost 1 - Light headings */
+  --surface-color: #3B4252;
+  /* Nord Polar Night 3 - Slightly lighter */
+  --contrast-color: #ECEFF4;
+  /* Nord Frost 1 - High contrast */
 }
 
 /* Smooth scroll */
@@ -157,8 +164,10 @@ h6 {
 # Global Header
 --------------------------------------------------------------*/
 .header {
-  --background-color: #1b1b1b;
-  --contrast-color: #444444;
+  --background-color: #2E3440;
+  /* Nord Polar Night 2 - Dark header background */
+  --contrast-color: #81A1C1;
+  /* Nord Frost 3 - Subtle text contrast */
   color: var(--default-color);
   position: fixed;
   top: 0;
@@ -561,7 +570,7 @@ section,
   align-items: center;
 }
 
-.hero .background-elements {
+.background-elements {
   position: fixed;
   top: 0;
   left: 0;
@@ -572,35 +581,75 @@ section,
   overflow: hidden;
 }
 
-.hero .background-elements .bg-circle {
-  position: absolute;
-  border-radius: 50%;
-  background: linear-gradient(45deg, color-mix(in srgb, var(--accent-highlight), transparent 90%), color-mix(in srgb, var(--accent-highlight), transparent 95%));
-  animation: float 6s ease-in-out infinite;
+.background-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.hero .background-elements .bg-circle.circle-1 {
+/* Shared Blob Styles */
+
+.blob {
+  position: absolute;
   width: 300px;
   height: 300px;
-  top: 10%;
-  right: 10%;
+  background: radial-gradient(circle, rgba(255,0,128,0.4) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  filter: blur(40px); /* Optional glow effect */
+  z-index: 0; /* Keep behind content */
+}
+
+.background-elements .bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  background: radial-gradient(
+    circle, 
+    color-mix(in srgb, var(--accent-highlight), transparent 40%), 
+    transparent 70%
+  );
+  animation: blob-float 10s ease-in-out infinite alternate;
+}
+
+/* Individual Positioning */
+.background-elements .bg-blob.blob-1 {
+  width: 450px;
+  height: 450px;
+  top: -10%;
+  left: -5%;
   animation-delay: 0s;
 }
 
-.hero .background-elements .bg-circle.circle-2 {
-  width: 200px;
-  height: 200px;
-  bottom: 20%;
-  left: 30%;
-  animation-delay: 2s;
+.background-elements .bg-blob.blob-2 {
+  width: 500px;
+  height: 500px;
+  top: 40%;
+  right: -10%;
+  animation-delay: 3s;
 }
 
-.hero .background-elements .bg-circle.circle-3 {
-  width: 100px;
-  height: 100px;
-  top: 80%;
-  left: 40%;
-  animation-delay: 2s;
+.background-elements .bg-blob.blob-3 {
+  width: 350px;
+  height: 350px;
+  bottom: -5%;
+  left: 25%;
+  animation-delay: 6s;
+}
+
+/* Subtle Floating Movement */
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(30px, -40px) scale(1.08);
+  }
 }
 
 .hero .hero-content {
@@ -857,7 +906,7 @@ section,
     height: 300px;
   }
 
-  .hero .background-elements .bg-circle.circle-1 {
+  .background-elements .bg-circle.circle-1 {
     width: 300px;
     height: 300px;
     top: 10%;
@@ -866,7 +915,7 @@ section,
     z-index: 1;
   }
 
-  .hero .background-elements .bg-circle.circle-2 {
+  .background-elements .bg-circle.circle-2 {
     width: 200px;
     height: 200px;
     bottom: 20%;
@@ -875,7 +924,7 @@ section,
     z-index: 2;
   }
 
-  .hero .background-elements .bg-circle.circle-3 {
+  .background-elements .bg-circle.circle-3 {
     width: 100px;
     height: 100px;
     bottom: 40%;
@@ -2289,27 +2338,6 @@ section,
   font-size: 14px;
 }
 
-.floating-icon {
-  position: fixed;
-  font-size: 48px;
-  color: var(--accent-highlight);
-  opacity: 0.3;
-  pointer-events: none;
-  z-index: 0;
-  animation: drift 20s ease-in-out infinite;
-}
-
-.floating-icon.icon-code {
-  top: 25%;
-  right: 3%;
-  animation-delay: 0s;
-}
-
-.floating-icon.icon-search {
-  bottom: 1%;
-  left: 20%;
-  animation-delay: 5s;
-}
 
 @keyframes drift {
 
@@ -2404,7 +2432,8 @@ section,
 .gallery-swiper .swiper-button-next,
 .gallery-swiper .swiper-button-prev {
   color: var(--accent-highlight);
-  background-color: rgba(24, 140, 122, 0.1);
+  background-color: rgba(163, 190, 140, 0.1);
+  /* Nord Aurora Green with transparency */
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -2416,7 +2445,8 @@ section,
 .gallery-swiper .swiper-button-next:hover,
 .gallery-swiper .swiper-button-prev:hover {
   background-color: var(--accent-highlight);
-  color: white;
+  color: #2E3440;
+  /* Dark text on light green background */
 }
 
 .gallery-swiper .swiper-button-next:after,
@@ -2444,4 +2474,86 @@ section,
     width: 36px;
     height: 36px;
   }
+}
+
+/* Shared Button Base Styles */
+.btn-live,
+.btn-github {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Live Demo Button (Solid to Outlined) - Nord Aurora Green */
+.btn-live {
+  background-color: #A3BE8C;
+  color: #2E3440;
+  border: 2px solid #A3BE8C;
+}
+
+.btn-live:hover {
+  background-color: transparent;
+  color: #A3BE8C;
+}
+
+/* GitHub Button (Outlined to Solid) - Nord Aurora Green */
+.btn-github {
+  background-color: transparent;
+  color: #A3BE8C;
+  border: 2px solid #A3BE8C;
+}
+
+.btn-github:hover {
+  background-color: #A3BE8C;
+  color: #2E3440;
+}
+
+.features .feature-item {
+  background: rgba(163, 190, 140, 0.08); /* Transparent Nord Aurora Green background */
+  border: 1px solid rgba(163, 190, 140, 0.25); /* Subtle Aurora Green border */
+  border-radius: 10px;
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Optional hover effect for card interaction */
+.features .feature-item:hover {
+  background: rgba(163, 190, 140, 0.15);
+  border-color: rgba(163, 190, 140, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(163, 190, 140, 0.15);
+}
+
+/* Accent color for the icons */
+.features .feature-item i {
+  color: #A3BE8C;
+  /* Nord Aurora Green */
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+/* Circular Icon Container */
+.features .feature-item .icon-wrapper {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(163, 190, 140, 0.15); /* Transparent Aurora Green fill */
+  border-radius: 50%; /* Perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+/* Icon Color inside the Circle */
+.features .feature-item .icon-wrapper i {
+  color: #A3BE8C; /* Nord Aurora Green icon */
+  font-size: 1.25rem;
+  margin: 0;
 }
