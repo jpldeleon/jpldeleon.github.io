@@ -153,57 +153,48 @@
 
               <h4>Project Overview</h4>
               <p>
-                JamporuDEX is my Capstone Project for Angela Yu's Complete Full-Stack Web Development
-                Bootcamp, a personal index of the anime and manga I've watched and read, inspired by Derek
-                Sivers' book notes site (the capstone brief actually points to his site as the model to
-                follow). Instead of books, I track anime and manga: you can search for a title, pull in its
-                cover art straight from MyAnimeList, then save it to your own index with a status, your
-                progress, a rating out of 10, and a short review. Everything is sortable by rating, recency,
-                or title, and filterable by status, and it's all backed by a real PostgreSQL database instead
-                of data that resets every time the server restarts.
+                JamporuDEX is my Capstone Project for Angela Yu's Full-Stack Web Development Bootcamp. Inspired by Derek
+                Sivers' book notes site (a key reference in the capstone brief), I built a personal index for tracking
+                anime and manga. Users can search for titles, auto-fetch cover art from MyAnimeList, and save entries to
+                a custom dashboard with status updates, episode progress, ratings, and short reviews. The app features
+                dynamic sorting and filtering, with full persistence powered by a PostgreSQL database so data survives
+                server restarts.
               </p>
               <p>
-                I'm a big anime and manga reader, so instead of building another generic to-do list I wanted
-                something themed around what I actually track in my head already. It's the project I'd
-                genuinely want to use myself, which made it a lot easier to stay motivated through the parts
-                that were hard.
+                As an avid anime fan, I wanted to build something tailored to my own interests rather than another
+                standard to-do app. Creating a tool I would personally use kept me engaged throughout the entire
+                development process.
               </p>
               <p>
-                I want to be upfront that I used Claude (Anthropic's AI assistant) quite a bit while building
-                this, for debugging errors I got stuck on, reviewing my code for issues I couldn't spot
-                myself, and talking through how to structure trickier pieces like the API fallback logic. I'm
-                still early in my dev journey, so I leaned on it the way I'd lean on Stack Overflow or the
-                docs, just more conversational and a lot faster. That said, the route structure, the database
-                schema, and the decisions about how everything fits together are mine, and I made sure I could
-                explain every part of this project before calling it done.
+                To assist with development, I utilized Claude (Anthropic's AI assistant) to debug errors, review code,
+                and refine complex features like the API fallback logic. Working with AI provided quick guidance similar
+                to consulting documentation or developer forums. While leaning on these tools for technical support, I
+                personally designed the database schema, route architecture, and core application logic, ensuring a
+                complete understanding of the entire codebase.
               </p>
 
               <h4>Problem &amp; Objective</h4>
               <p>
-                The goal of this capstone was to build a full-stack CRUD app from scratch that persists data
-                in PostgreSQL and talks to a public API, without starter files to lean on. That meant planning
-                my own database schema, figuring out my own Express routes, and deciding how data should flow
-                from the database, through the server, into the EJS templates, and back out again when a user
-                submits a form. As someone still pretty new to backend development, a lot of this project was
-                just sitting with errors until I actually understood why they were happening, instead of
-                copy-pasting a fix and moving on.
+                The objective of this capstone project was to design and build a full-stack CRUD application from
+                scratch, utilizing PostgreSQL for persistent data storage and integrating an external public API without
+                starter templates. This required designing a relational database schema, implementing RESTful Express
+                routes, and structuring end-to-end data flow between PostgreSQL, the Express server, and EJS template
+                views. As an entry-level developer, the primary focus was developing a deep understanding of core
+                backend principles, request-response lifecycles, and root-cause debugging.
               </p>
 
               <h4>Technical Implementation</h4>
               <p>
-                The backend is an Express.js server connected to a PostgreSQL database through the
-                <code>pg</code> package, with a <code>media_entries</code> table storing each entry's title,
-                MyAnimeList ID, cover URL, status, progress, rating, review, and synopsis. For the API side, I
-                used Axios to call the Jikan API (which wraps MyAnimeList) so users can search for a title and
-                pull in real cover art and synopsis data instead of typing it in by hand. Jikan is a free,
-                community-run API that occasionally times out, so I added a small retry step with backoff
-                before it gives up, and if it's still down after that, the server automatically falls back to
-                the AniList API so search doesn't just break for the user. EJS handles all the server-side
-                rendering, and the frontend uses vanilla JavaScript for the search modal, the edit/delete
-                lightbox, sorting and filtering, and the light/dark theme toggle, no frontend framework, just
-                plain JS.
+                The application is powered by an Express.js backend connected to PostgreSQL via the <code>pg</code>
+                library, utilizing a structured <code>media_entries</code> table to store metadata including MAL IDs,
+                titles, status, progress metrics, ratings, reviews, synopses, and media URLs. External data retrieval
+                uses Axios to interact with the Jikan API (MyAnimeList wrapper) for automated metadata and cover art
+                fetching. To handle API rate limits and potential service degradation, the backend includes exponential
+                backoff retry logic and an automated fallback to the AniList GraphQL API to ensure high availability.
+                The application utilizes EJS for server-side view rendering, alongside vanilla JavaScript on the client
+                side to manage dynamic UI components, search modals, CRUD lightboxes, sorting/filtering operations, and
+                theme toggling without external frontend frameworks.
               </p>
-
               <div class="features mt-4">
                 <h3>Implemented Features</h3>
                 <div class="row gy-3">
@@ -276,11 +267,11 @@
               <h3 class="mt-4">Technologies &amp; Tools Used</h3>
               <ul>
                 <li><strong>Backend:</strong> Node.js, Express.js</li>
-                <li><strong>Database:</strong> PostgreSQL, via the <code>pg</code> package</li>
+                <li><strong>Database:</strong> PostgreSQL (hosted on Neon), via the <code>pg</code> package</li>
                 <li><strong>API Integration:</strong> Axios, Jikan API (MyAnimeList), AniList API (fallback)</li>
                 <li><strong>Templating:</strong> EJS</li>
                 <li><strong>Frontend:</strong> JavaScript, CSS3</li>
-                <li><strong>Version Control &amp; Hosting:</strong> Git, GitHub</li>
+                <li><strong>Version Control &amp; Hosting:</strong> Git, GitHub, Render</li>
                 <li><strong>AI Assistance:</strong> Claude, used for debugging, code review, and talking
                   through project structure during development</li>
               </ul>
