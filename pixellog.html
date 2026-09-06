@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Apply saved theme before first paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('site-theme');
+      if (saved === 'frost') {
+        document.documentElement.setAttribute('data-theme', 'frost');
+      }
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>PixelLog - Node.js, Express.js, EJS Capstone Project</title>
+  <meta name="description"
+    content="A blog web app built with Node.js, Express, and EJS as part of Angela Yu's Complete Full-Stack Web Development Bootcamp. Features post creation, editing, deleting, filtering, sorting, and a light/dark theme toggle.">
+  <meta name="keywords" content="node.js, express, ejs, javascript, css3, full stack, capstone project">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.webp" rel="icon">
+  <link href="assets/img/apple-touch-icon.webp" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+  <div class="background-elements">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="header-container d-flex flex-row align-items-center">
+      <span class="profile-smoke profile-smoke-navpill"
+        aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+
+      <!-- Theme Toggle -->
+      <a href="#" id="theme-toggle" class="theme-toggle active d-flex align-items-center justify-content-center"
+        title="Switch color theme"><i class="bi bi-snow"></i></a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active"><i class="bi bi-house navicon"></i><span
+                class="nav-label">Home</span></a>
+          </li>
+          <li><a href="#portfolio-details"><i class="bi bi-person navicon"></i><span class="nav-label"> Video</span></a>
+          </li>
+          <li><a href="#details"><i class="bi bi-file-earmark-text navicon"></i><span class="nav-label">
+                Details</span></a></li>
+          <li><a href="#project-screenshots"><i class="bi bi-images navicon"></i><span class="nav-label">
+                Gallery</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Scroll Top -->
+      <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+          class="bi bi-arrow-up-short"></i></a>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <div class="page-header">
+          <span class="badge-text text-uppercase fw-semibold mb-2 d-inline-block">
+            Node.js, Express.js &amp; EJS Capstone Project
+          </span>
+          <h1 class="h2 fw-bold mb-3">
+            PixelLog
+          </h1>
+        </div>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">PixelLog</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-video">
+              <div
+                style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+                <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;"
+                  src="https://www.youtube.com/embed/5uy51WCZQSs?si=XTQBf5eekQnIx9Fb" title="YouTube video player"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info" data-aos="fade-left" data-aos-delay="200">
+              <h3>Project Information</h3>
+              <ul>
+                <li><strong>Course:</strong> The Complete Full-Stack Web Development Bootcamp by Angela Yu</li>
+                <li><strong>Type:</strong> Node.js, Express.js &amp; EJS Capstone Project</li>
+                <li><strong>Focus:</strong> Server-Side Rendering, CRUD Operations &amp; Dynamic Theming</li>
+                <li><strong>Tech Stack:</strong> Node.js, Express.js, EJS, JavaScript, CSS3</li>
+                <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                  <div style="display: flex; gap: 12px; margin-top: 15px;">
+                    <a href="https://pixellog-dev.onrender.com/" target="_blank" rel="noopener noreferrer"
+                      class="btn-live">View Site</a>
+                    <a href="https://github.com/jpldeleon/pixellog" target="_blank"
+                      rel="noopener noreferrer" class="btn-github">GitHub Repo</a>
+                  </div>
+                </div>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-12">
+            <div id="details" class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+
+              <h4>Project Overview</h4>
+              <p>
+                PixelLog is a blog web app I built as my Capstone Project for Angela Yu's Complete Full-Stack
+                Web Development Bootcamp. It's a nostalgia-themed blog where you can create, view, edit, and
+                delete posts, filter them by category, and sort them by date or title. It's built with
+                Node.js, Express, and EJS on the backend, with no database — posts live in memory and reset
+                when the server restarts, which was one of the project requirements.
+              </p>
+              <p>
+                Honestly, my love of retro design, pixel aesthetics, and nostalgia is what pushed me to build
+                this in the first place. Instead of another generic to-do list or portfolio clone, I wanted a
+                project that actually felt like mine, something themed around old consoles, childhood games,
+                and the kind of memories I'd want to write about myself.
+              </p>
+              <p>
+                I'll be upfront about this: I used Claude (Anthropic's AI assistant) while building this,
+                mainly to help me debug issues I got stuck on, review my code for bugs I couldn't see myself,
+                and talk through how to structure a few features. The core logic, routes, and design decisions
+                are mine, but I wanted to be transparent that AI was part of my workflow, the same way I'd use
+                Stack Overflow or documentation, just faster and more conversational.
+              </p>
+
+              <h4>Problem &amp; Objective</h4>
+              <p>
+                The goal of this capstone was to build a working full-stack CRUD application from scratch,
+                without starter files or a solution to copy from. That meant figuring out my own route
+                structure, deciding how data should flow between the server and the EJS templates, and
+                actually sitting with bugs until I understood why they were happening instead of just
+                pattern-matching a fix. As someone still early in my dev journey, this project was as much
+                about building confidence in reading my own code as it was about shipping a feature.
+              </p>
+
+              <h4>Technical Implementation</h4>
+              <p>
+                The backend is an Express.js server that handles routing and form submissions, with EJS as the
+                templating engine for rendering dynamic HTML. Posts are stored in a simple in-memory array on
+                the server rather than a database, per the project spec, which meant thinking carefully about
+                how IDs get assigned so new posts don't collide with existing ones. The frontend uses vanilla
+                JavaScript for interactive pieces like the light/dark theme toggle, category filtering, and
+                sorting, all built without any external UI framework.
+              </p>
+
+              <div class="features mt-4">
+                <h3>Implemented Features</h3>
+                <div class="row gy-3">
+                  <div class="col-md-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
+                      <i class="bi bi-pencil-square"></i>
+                      <h4>Full CRUD Functionality</h4>
+                      <p>Create, view, edit, and delete blog posts using Express routes and EJS forms, all
+                        backed by an in-memory data store.</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                      <i class="bi bi-funnel"></i>
+                      <h4>Category Filter &amp; Sort</h4>
+                      <p>Client-side filtering by category and sorting by date or title, so posts can be
+                        browsed however you like without a page reload.</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="600">
+                      <i class="bi bi-brightness-high"></i>
+                      <h4>Light / Dark Theme Toggle</h4>
+                      <p>Client-side theme switching with CSS variables and LocalStorage so your preference
+                        sticks around as you navigate the app.</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="700">
+                      <i class="bi bi-phone"></i>
+                      <h4>Fully Responsive Layout</h4>
+                      <p>Custom CSS media queries keep the feed, forms, and toolbar usable across desktop,
+                        tablet, and mobile screens.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="mt-4">Key Outcome &amp; Takeaways</h4>
+              <p>
+                This was my first time building something with a real backend instead of just static pages,
+                and it forced me to actually understand how data moves between routes, templates, and the
+                browser instead of just copying patterns. I ran into a few bugs I'm a little embarrassed by
+                now, like a post ID collision that made editing a new post accidentally edit an old one, but
+                working through those (with some help debugging alongside Claude) taught me more than getting
+                it right the first time would have. I'm still early in my dev journey, but this project is the
+                first one where I felt like I actually understood every piece of what I shipped.
+              </p>
+
+              <h3 class="mt-4">Video Overview</h3>
+              <p>The video demonstration covers the full project breakdown across key structural elements:</p>
+              <ul>
+                <li><strong>GitHub Repository &amp; Setup:</strong> Reviewing project documentation, file
+                  structure, and repository configuration.</li>
+                <li><strong>Core Features Walkthrough:</strong> Creating, editing, deleting, filtering, and
+                  sorting posts.</li>
+                <li><strong>Responsive Mobile Inspection:</strong> Verifying design adaptability across mobile,
+                  tablet, and desktop viewports using CSS media queries.</li>
+                <li><strong>Code Base Structure:</strong> Reviewing the Express routes and EJS templates in
+                  VS Code.</li>
+              </ul>
+
+              <h3 class="mt-4">Technologies &amp; Tools Used</h3>
+              <ul>
+                <li><strong>Backend:</strong> Node.js, Express.js</li>
+                <li><strong>Templating:</strong> EJS</li>
+                <li><strong>Frontend:</strong> JavaScript, CSS3</li>
+                <li><strong>Version Control &amp; Hosting:</strong> Git, GitHub</li>
+                <li><strong>AI Assistance:</strong> Claude, used for debugging and code review during
+                  development</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Section Title -->
+          <section id="project-screenshots" class="portfolio section">
+
+            <div class="container section-title" data-aos="fade-up">
+              <h2>Gallery</h2>
+              <p>A closer look at the screenshots behind this project.</p>
+            </div>
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+              <div class="swiper screenshots-swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper align-items-center">
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-1-homepage.webp" class="img-fluid"
+                        alt="Home Page" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-1-homepage_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-2-create.webp" class="img-fluid"
+                        alt="Create Post" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-2-create_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-3-edit.webp" class="img-fluid" alt="Edit Post"
+                        loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-3-edit_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-4-delete.webp" class="img-fluid"
+                        alt="Delete Post" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-4-delete_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-5-filter.webp" class="img-fluid"
+                        alt="Filter View" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-5-filter_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-6-themetoggle.webp" class="img-fluid"
+                        alt="Theme Toggle" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-6-themetoggle_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-7-lightbox.webp" class="img-fluid"
+                        alt="Sort Feature" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-7-lightbox_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-8-edit-light.webp" class="img-fluid"
+                        alt="Edit Light Mode" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-8-edit-light_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-9-mobile.webp" class="img-fluid"
+                        alt="Mobile View 1" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-9-mobile_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-10-mobile.webp" class="img-fluid"
+                        alt="Mobile View 2" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-10-mobile_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-11-mobile.webp" class="img-fluid"
+                        alt="Mobile View 3" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-11-mobile_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-12-mobile.webp" class="img-fluid"
+                        alt="Mobile View 4" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-12-mobile_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-13-indexejs.webp" class="img-fluid"
+                        alt="Index EJS Code" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-13-indexejs_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-14-indexjs.webp" class="img-fluid"
+                        alt="Index JS Code Part 1" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-14-indexjs_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-15-indexjs2.webp" class="img-fluid"
+                        alt="Index JS Code Part 2" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-15-indexjs2_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swiper-slide filter-technical">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/pixellog/pixellog-16-edit.webp" class="img-fluid"
+                        alt="Edit Template Code" loading="lazy">
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/pixellog/pixellog-16-edit_f.webp" class="glightbox"
+                              data-gallery="project-screenshots"><i class="bi bi-zoom-in"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Controls -->
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <style>
+            .screenshots-swiper {
+              padding: 10px 10px 50px;
+            }
+
+            .screenshots-swiper .swiper-slide {
+              height: auto;
+            }
+
+            .screenshots-swiper .portfolio-wrap {
+              height: 100%;
+            }
+
+            .screenshots-swiper .swiper-button-prev,
+            .screenshots-swiper .swiper-button-next {
+              top: auto;
+              bottom: 0;
+              margin-top: 0;
+              width: 40px;
+              height: 40px;
+              background: var(--accent-highlight, #178C7A);
+              border-radius: 50%;
+              color: #fff;
+            }
+
+            .screenshots-swiper .swiper-button-prev:after,
+            .screenshots-swiper .swiper-button-next:after {
+              font-size: 16px;
+              font-weight: 700;
+            }
+
+            .screenshots-swiper .swiper-pagination-bullet {
+              background: rgba(255, 255, 255, 0.5);
+              opacity: 1;
+            }
+
+            .screenshots-swiper .swiper-pagination-bullet-active {
+              background: var(--accent-highlight, #178C7A);
+            }
+
+            @media (max-width: 575px) {
+
+              .screenshots-swiper {
+                padding: 10px 10px 80px;
+              }
+
+              .screenshots-swiper .swiper-pagination {
+                bottom: 38px;
+              }
+
+              .screenshots-swiper .swiper-button-prev,
+              .screenshots-swiper .swiper-button-next {
+                top: auto;
+                bottom: 0;
+                left: 50%;
+                right: auto;
+                width: 32px;
+                height: 32px;
+              }
+
+              .screenshots-swiper .swiper-button-prev:after,
+              .screenshots-swiper .swiper-button-next:after {
+                font-size: 13px;
+              }
+
+              .screenshots-swiper .swiper-button-prev {
+                transform: translateX(calc(-100% - 8px));
+              }
+
+              .screenshots-swiper .swiper-button-next {
+                transform: translateX(8px);
+              }
+            }
+          </style>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer position-relative">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">John Paul De Leon</strong> <span>All Rights
+            Reserved</span></p>
+      </div>
+    </div>
+
+  </footer>
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof GLightbox !== 'undefined') {
+        GLightbox({ selector: '.glightbox' });
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let screenshotsSwiper;
+      if (typeof Swiper !== 'undefined') {
+        screenshotsSwiper = new Swiper('.screenshots-swiper', {
+          loop: false,
+          spaceBetween: 20,
+          slidesPerView: 1,
+          speed: 500,
+          autoHeight: false,
+          pagination: {
+            el: '.screenshots-swiper .swiper-pagination',
+            clickable: true
+          },
+          navigation: {
+            nextEl: '.screenshots-swiper .swiper-button-next',
+            prevEl: '.screenshots-swiper .swiper-button-prev'
+          },
+          breakpoints: {
+            576: { slidesPerView: 2, spaceBetween: 20 },
+            768: { slidesPerView: 3, spaceBetween: 20 },
+            1200: { slidesPerView: 4, spaceBetween: 24 }
+          }
+        });
+      }
+
+      const filterButtons = document.querySelectorAll('.portfolio-filters li');
+      const slides = document.querySelectorAll('.screenshots-swiper .swiper-slide');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function () {
+          filterButtons.forEach(btn => btn.classList.remove('filter-active'));
+          this.classList.add('filter-active');
+
+          const filterValue = this.getAttribute('data-filter');
+
+          slides.forEach(slide => {
+            if (filterValue === '*' || slide.matches(filterValue)) {
+              slide.style.display = '';
+            } else {
+              slide.style.display = 'none';
+            }
+          });
+
+          if (screenshotsSwiper) {
+            screenshotsSwiper.update();
+            screenshotsSwiper.slideTo(0);
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>
