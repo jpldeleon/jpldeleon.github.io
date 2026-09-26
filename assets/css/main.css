@@ -79,9 +79,9 @@
 [data-theme="gruvbox"] {
   --background-color: #282828;
   --default-color: #ebdbb2;
-  --heading-color: #d79921;
-  --accent-color: #689d6a;
-  --accent-highlight: #d65d0e;
+  --heading-color: #d65d0e;
+  --accent-color: #98971a;
+  --accent-highlight: #d79921;
   --accent-highlight-rgb: 214, 93, 14;
   --nav-color: #d5c4a1;
   --nav-hover-color: #d65d0e;
@@ -91,7 +91,7 @@
   --nav-dropdown-hover-color: #689d6a;
   --surface-color: #3c3836;
   --contrast-color: #fbf1c7;
-  --quote-color: #98971a;
+  --quote-color: #458588;
   --typed-color: #458588;
 }
 
@@ -102,52 +102,52 @@
 
 /* Dracula Pro Theme — https://draculatheme.com/pro */
 [data-theme="draculapro"] {
-  --background-color: #22212C;
+  --background-color: #131516;
   --default-color: #F8F8F2;
-  --heading-color: #FFFF80;
-  --accent-color: #80FFEA;
-  --accent-highlight: #FF9580;
-  --accent-highlight-rgb: 255, 149, 128;
+  --heading-color: #80FFEA;
+  --accent-color: #f87359;
+  --accent-highlight: #7359f8;
+  --accent-highlight-rgb: 255, 121, 198;
   --nav-color: #F8F8F2;
-  --nav-hover-color: #FF9580;
+  --nav-hover-color: #FF79C6;
   --nav-mobile-background-color: #22212C;
   --nav-dropdown-background-color: #302F3D;
   --nav-dropdown-color: #F8F8F2;
-  --nav-dropdown-hover-color: #8AFF80;
+  --nav-dropdown-hover-color: #50FA7B;
   --surface-color: #2B2A38;
   --contrast-color: #F8F8F2;
-  --quote-color: #8AFF80;
-  --typed-color: #9580FF;
+  --quote-color: #f8f859;
+  --typed-color: #80FFEA;
 }
 
 [data-theme="draculapro"] .light-background {
-  --background-color: #2B2A38;
-  --surface-color: #363548;
+  --background-color: #363548;
+  --surface-color: #131516;
 }
 
 /* Monokai Pro Theme — https://monokai.pro */
 [data-theme="monokai"] {
-  --background-color: #2D2A2E;
-  --default-color: #FCFCFA;
-  --heading-color: #FFD866;
-  --accent-color: #78DCE8;
-  --accent-highlight: #FC9867;
-  --accent-highlight-rgb: 252, 152, 103;
-  --nav-color: #FCFCFA;
-  --nav-hover-color: #FC9867;
-  --nav-mobile-background-color: #2D2A2E;
-  --nav-dropdown-background-color: #403E41;
-  --nav-dropdown-color: #FCFCFA;
-  --nav-dropdown-hover-color: #A9DC76;
-  --surface-color: #403E41;
-  --contrast-color: #FCFCFA;
-  --quote-color: #A9DC76;
-  --typed-color: #AB9DF2;
+  --background-color: #1d2528;
+  --default-color: #f2fffc;
+  --heading-color: #ffed72;
+  --accent-color: #7cd5f1;
+  --accent-highlight: #ff6d7e;
+  --accent-highlight-rgb: 255, 178, 112;
+  --nav-color: #f2fffc;
+  --nav-hover-color: #ffb270;
+  --nav-mobile-background-color: #273136;
+  --nav-dropdown-background-color: #3d4347;
+  --nav-dropdown-color: #f2fffc;
+  --nav-dropdown-hover-color: #a2e57b;
+  --surface-color: #1d2528;
+  --contrast-color: #f2fffc;
+  --quote-color: #a2e57b;
+  --typed-color: #baa0f8;
 }
 
 [data-theme="monokai"] .light-background {
-  --background-color: #403E41;
-  --surface-color: #4C4A4D;
+  --background-color: #273136;
+  --surface-color: #1d2528;
 }
 
 /* Smooth scroll */
