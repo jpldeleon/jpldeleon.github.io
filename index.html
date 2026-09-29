@@ -51,6 +51,8 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet" />
+  <!-- Window manager CSS (must load after main.css) -->
+  <link href="assets/css/app.css" rel="stylesheet" />
 </head>
 
 <body class="index-page">
@@ -729,35 +731,15 @@
                           aria-label="Open portfolio project" class="portfolio-command-btn" href="auditkit/"
                           title="Open portfolio project"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></a>
                       </div>
-                    </div><a aria-label="Open AuditKit project image" class="glightbox portfolio-image-link"
-                      data-glightbox="description: .desc-auditkit"
-                      data-type="video" href="https://www.youtube.com/watch?v=jMfSTSqf5ao"
-                      title="Open AuditKit project image"><span class="visually-hidden"></span></a>
+                    </div><a aria-label="Open AuditKit project" class="portfolio-image-link"
+                      data-app="project:auditkit" href="auditkit/"
+                      title="Open AuditKit project"><span class="visually-hidden"></span></a>
                     <img alt="Portfolio Image" class="img-fluid portfolio-thumb-crop" loading="lazy"
                       src="assets/img/portfolio/auditkit/auditkit-1-homepage.webp" />
                     <div class="portfolio-info">
                       <div class="content">
                         <span class="category">API Capstone Project</span>
                         <h4>AuditKit</h4>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="glightbox-desc desc-auditkit" style="display:none;">
-                    <div class="lightbox-window-panel">
-                      <div class="lightbox-window-titlebar"><span class="lightbox-window-title">jp@portfolio:
-                          ~/AuditKit</span>
-                        <div class="lightbox-window-controls"><button aria-label="Minimize project"
-                            class="win-btn win-btn-minimize" data-glightbox-minimize="" title="Minimize project"
-                            type="button"><i aria-hidden="true" class="fa-solid fa-minus"></i></button><a
-                            aria-label="Open live demo" class="win-btn win-btn-demo"
-                            href="https://auditkit.onrender.com/" rel="noopener noreferrer" target="_blank"
-                            title="Open live demo"><i aria-hidden="true"
-                              class="fa-solid fa-arrow-up-right-from-square"></i></a><a
-                            aria-label="Open portfolio project" class="win-btn win-btn-portfolio" href="auditkit/"
-                            title="Open portfolio project"><i aria-hidden="true"
-                              class="fa-solid fa-folder-open"></i></a><button aria-label="Close project image"
-                            class="win-btn win-btn-close" data-glightbox-close="" title="Close project image"
-                            type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button></div>
                       </div>
                     </div>
                   </div>
@@ -1149,6 +1131,8 @@
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <!-- Window manager JS (must load after main.js) -->
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>
