@@ -320,7 +320,7 @@
 
 /* Tiled windows glide to their new slot (sidebar toggle, a neighbour closing) */
 .wm-window.wm-retile {
-  transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+  transition: left .3s cubic-bezier(.2, 0, 0, 1), top .3s cubic-bezier(.2, 0, 0, 1), width .3s cubic-bezier(.2, 0, 0, 1), height .3s cubic-bezier(.2, 0, 0, 1);
 }
 
 /* Project pages load in an iframe */
@@ -332,7 +332,7 @@
   border: 0;
   background: transparent;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s cubic-bezier(.2, 0, 0, 1);
 }
 
 .wm-frame.is-ready { opacity: 1; }
@@ -344,25 +344,49 @@
 .wm-loading {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--accent-color);
+  transition: opacity .3s cubic-bezier(.3, 0, .8, .15);
 }
+.wm-loading.is-done { opacity: 0; }
+.wm-load-label { opacity: .75; }
 
-.wm-loading::after {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 15px;
-  margin-left: 4px;
+/* wavy progress (like the LineageOS music player): the curve only. No track, no straight line:
+   the wave grows from the left as it loads. */
+.wm-wave { position: relative; width: min(220px, 70%); height: 12px; background: none; border: 0; }
+.wm-wave::before, .wm-wave::after, .wm-wave-clip::before, .wm-wave-clip::after { content: none !important; }
+.wm-wv {
+  position: absolute; left: 0; top: 0;
+  fill: none;
+  stroke: var(--accent-highlight);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: wm-wave-move .9s linear infinite;
+  will-change: transform;
+}
+.wm-wave-clip {
+  position: absolute; left: 0; top: 0;
+  height: 100%;
+  width: calc(var(--p) * 1%);
+  overflow: hidden;
+  transition: width .12s linear;
+}
+.wm-wave-dot {
+  position: absolute; top: 50%;
+  left: calc(var(--p) * 1%);
+  width: 5px; height: 5px;
+  margin: -2.5px 0 0 -2px;
+  border-radius: 50%;
   background: var(--accent-highlight);
-  vertical-align: middle;
-  animation: wm-blink 1s steps(1) infinite;
+  transition: left .12s linear;
 }
-
-@keyframes wm-blink { 50% { opacity: 0; } }
+@keyframes wm-wave-move { to { transform: translateX(-22px); } }
 
 /* Portfolio fallback list (only used if the page has no #portfolio section) */
 .wm-projects {
@@ -380,7 +404,7 @@
   color: var(--default-color);
   border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 70%);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.2s ease;
+  transition: transform .25s cubic-bezier(.2, 0, 0, 1), border-color .2s ease;
 }
 
 .wm-project-card:hover { transform: translateY(-3px); border-color: var(--accent-highlight); }
@@ -479,7 +503,7 @@
 
 /* main.css pins `transform: none !important` on dock items, which would beat a
    transform keyframe. The individual `scale` property is unaffected. */
-.linux-dock .dock-item.wm-new { animation: wm-dock-pop 0.32s cubic-bezier(.2, .8, .2, 1); }
+.linux-dock .dock-item.wm-new { animation: wm-dock-pop .36s cubic-bezier(.05, .7, .1, 1); }
 
 @keyframes wm-dock-pop {
   from { scale: 0.3; opacity: 0; }
@@ -492,6 +516,8 @@
 @media (prefers-reduced-motion: reduce) {
   .linux-dock .dock-item.wm-new { animation: none; }
   .wm-frame { transition: none; }
+  .wm-wv { animation: none; }
+  .wm-loading { transition: none; }
 }
 
 /*--------------------------------------------------------------

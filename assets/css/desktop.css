@@ -502,7 +502,7 @@
     0 0 0 0 var(--band-2),
     0 0 0 0 var(--band-3),
     var(--shadow-extra);
-  transition: box-shadow 0.35s cubic-bezier(.2, .8, .2, 1);
+  transition: box-shadow 0.35s var(--lx-ease);
 }
 
 .about .profile-header .profile-image {
@@ -904,7 +904,7 @@ html body .lightbox-window-panel .win-btn:focus-visible {
   /* ----- Windows ----- */
   .wm-window {
     border-radius: 12px;
-    transition: left 0.2s ease, width 0.2s ease;
+    transition: left .3s var(--lx-ease), width .3s var(--lx-ease);
   }
 
   .wm-titlebar {
@@ -954,7 +954,7 @@ html body .lightbox-window-panel .win-btn:focus-visible {
   --notif-w: 340px;
   --sidebar-w: 358px;
   /* room the open panel takes on the right: windows centre around it */
-  --lx-ease: cubic-bezier(.2, .8, .2, 1);
+  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */
 }
 
 body.sidebar-collapsed {
@@ -1008,7 +1008,7 @@ body.sidebar-collapsed {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s linear 0.26s;
+    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
   }
 
   .sidebar-noanim .hero-sidebar {
@@ -1356,7 +1356,7 @@ body.sidebar-collapsed {
 }
 
 .exp-widget .cky-bar>i {
-  animation: cky-grow 1.3s cubic-bezier(.2, .8, .2, 1) both;
+  animation: cky-grow 1.3s var(--lx-ease) both;
   transition: none;
 }
 
@@ -1571,7 +1571,7 @@ body.sidebar-collapsed {
 }
 
 .ab-toggle i {
-  transition: transform .2s ease;
+  transition: transform .2s var(--lx-ease);
 }
 
 .ab-term.is-collapsed .ab-toggle i {
@@ -2842,12 +2842,12 @@ button.panel-clock {
   height: 1.15em;
   margin-left: 4px;
   background: var(--accent-highlight);
-  animation: cp-blink 1.1s steps(1) infinite;
+  animation: cp-blink 1.2s cubic-bezier(.4, 0, .6, 1) infinite;
 }
 
 @keyframes cp-blink {
   50% {
-    opacity: 0;
+    opacity: .15;
   }
 }
 
@@ -3101,20 +3101,20 @@ button.panel-clock {
 # desk-pre after the pause and adds desk-reveal for a couple of seconds.
 --------------------------------------------------------------*/
 @media (min-width: 769px) {
-  html.desk-pre .hero-sidebar {
+  html.desk-pre.desk-restart .hero-sidebar {
     /* identical to body.sidebar-collapsed .hero-sidebar */
     transform: translateY(calc(-100% - var(--panel-h) - 16px));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s linear 0.26s;
+    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
   }
 }
 
 @media (max-width: 768px) {
 
   /* phones: the hero is page content, so it fades in */
-  html.desk-pre .hero-sidebar {
+  html.desk-pre.desk-restart .hero-sidebar {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -3125,9 +3125,9 @@ button.panel-clock {
   }
 }
 
-html.desk-pre .conky,
-html.desk-pre .desk-right,
-html.desk-pre #wm-layer {
+html.desk-pre.desk-restart .conky,
+html.desk-pre.desk-restart .desk-right,
+html.desk-pre.desk-restart #wm-layer {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -3190,7 +3190,7 @@ html.desk-reveal .desk-right .cky-bar>i {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s linear 0.26s;
+  transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3206,16 +3206,8 @@ html.desk-reveal .desk-right .cky-bar>i {
 # While html.boot-on is set only the wallpaper (and ambient scene) is visible: no panel, dock, widgets or windows.
 # (#boot selectors beat boot.css's .boot rules even though boot.css loads later.)
 --------------------------------------------------------------*/
-html.boot-on #top-panel,
-html.boot-on .linux-dock,
-html.boot-on .hero-sidebar,
-html.boot-on .conky,
-html.boot-on .desk-right,
-html.boot-on #wm-layer {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
+/* first-load boot removed (speed / LCP): the old #boot overlay never shows and nothing is hidden for it */
+#boot { display: none !important; }
 
 #boot {
   background: color-mix(in srgb, var(--surface-sunken-color, #080a0e) 42%, transparent) !important;
@@ -3283,7 +3275,7 @@ html.boot-on #wm-layer {
 
 html.boot-ui-in #top-panel,
 html.boot-ui-in .linux-dock {
-  animation: bt-ui-in .6s ease backwards;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3807,7 +3799,7 @@ textarea {
 # card now lives in the Mint start menu (centre). Smaller desktops keep the old
 # single scaled column on the right.
 --------------------------------------------------------------*/
-@media (min-width: 1700px) and (min-height: 880px) {
+@media (min-width: 1700px) {
   .desk-right {
     display: contents;
   }
@@ -4027,7 +4019,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
 }
 
 /* the wide layout (>=1700x880) has its own placement: do not cap or fade it */
-@media (min-width: 1700px) and (min-height: 880px) {
+@media (min-width: 1700px) {
   .desk-right { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 }
 
@@ -4122,11 +4114,33 @@ html body .panel-popover .theme-dots .theme-dot.active {
   }
 }
 
-@media (min-width: 1700px) and (min-height: 880px) {
+@media (min-width: 1700px) {
   .desk-right > .cky-widget.exp-widget { width: 330px; }
   .desk-right > .cky-widget.skl-widget { width: 380px; }
 }
 
 @media (min-width: 769px) and (prefers-reduced-motion: reduce) {
   html.desk-reveal .desk-right > .cky-widget { animation: none; }
+}
+
+/*--------------------------------------------------------------
+# Experience + Skills: ONE format for every theme (the Everforest look).
+# Pinned with !important so theme files (theme-palette.css, main.css ...) loaded after this one cannot change
+# the size, spacing, width or description style per theme. Desktop only.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  html .desk-right,
+  html .desk-right .cky-widget { font-size: 11px !important; line-height: 1.25 !important; letter-spacing: normal; }
+  html .desk-right > .cky-widget.exp-widget { width: clamp(260px, 26vw, 330px) !important; }
+  html .desk-right > .cky-widget.skl-widget { width: clamp(240px, 25vw, 380px) !important; }
+  html .desk-right .cky-head { margin-bottom: 8px !important; }
+  html .desk-right .cky-block { margin-bottom: 5px !important; }
+  html .desk-right .cky-row { margin-bottom: 3px !important; }
+  html .desk-right .skl-list li { margin-bottom: 2px !important; }
+  html .desk-right .skl-name { font-size: 11px !important; font-weight: 600 !important; }
+  html .desk-right .skl-desc { font-size: 10px !important; line-height: 1.25 !important; color: var(--muted-color, var(--default-color)) !important; opacity: .85 !important; }   /* same dimness in every theme */
+}
+@media (min-width: 1700px) {
+  html .desk-right > .cky-widget.exp-widget { width: 330px !important; }
+  html .desk-right > .cky-widget.skl-widget { width: 380px !important; }
 }

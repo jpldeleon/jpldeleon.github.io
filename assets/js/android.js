@@ -142,13 +142,14 @@
   };
   const social = k => { const [host, url, name, fb] = SOCIALS[k]; return `<a href="${url}" target="_blank" rel="noopener"><i class="${esc(siteIcon(host, fb))}"></i>${name}</a>`; };
 
+  let lastHomeHtml = '', homeShown = false;
   function renderHome() {
     const keep = scroller.scrollTop;
     const photo = $('#hero .photo-original');
     const items = (($('#hero .typed') || {}).dataset || {}).typedItems;
     const aboutBody = $('#about-body');
     const about = aboutBody ? aboutBody.innerHTML.replace(/\sid="[^"]*"/g, '') : '';
-    scroller.innerHTML = `
+    const html = `
       <section class="adr-hero adr-glass" aria-label="Profile">
         ${clone('#hero .sidebar-avatar')}
         <h1>John Paul <span>De Leon</span></h1>
@@ -175,8 +176,17 @@
         <div class="adr-about-body" id="adr-about-body">${about}</div>
       </section>
       <div class="adr-conky">${clone('#exp-widget')}${clone('#skills')}</div>`;
+    if (html === lastHomeHtml) return;                 // nothing changed (init runs 3x): do not rebuild, so the widgets never re-pop
+    lastHomeHtml = html;
+    scroller.innerHTML = html;
     typer($('.adr-typed', scroller), items ? items.split(',').filter(Boolean) : ['seoSpecialist']);
     scroller.scrollTop = keep;
+    if (!homeShown) {                                  // first render: wait for the images (astronaut) to decode, then fade everything in together
+      homeShown = true;
+      const imgs = Array.from(scroller.querySelectorAll('img')).map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+      Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 1200))])
+        .then(() => requestAnimationFrame(() => scroller.classList.add('adr-in')));
+    }
   }
 
   scroller.addEventListener('click', ev => {
@@ -726,7 +736,7 @@
     if (instant || still()) return fin();
     el.style.transformOrigin = (rec.tx + rec.ts / 2 - r.left) + 'px ' + (rec.ty + rec.ts / 2 - r.top) + 'px';
     const a = el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.06)', opacity: 0 }],
-      { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      { duration: 260, easing: 'cubic-bezier(.3,0,.8,.15)', fill: 'forwards' });
     a.onfinish = () => fin(a); a.oncancel = () => fin(null);
   };
 
@@ -742,7 +752,7 @@
     const r = el.getBoundingClientRect();
     el.style.transformOrigin = (rec.tx + rec.ts / 2 - r.left) + 'px ' + (rec.ty + rec.ts / 2 - r.top) + 'px';
     const a = el.animate([{ transform: 'scale(.06)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
-      { duration: 300, easing: 'cubic-bezier(.2,.9,.3,1.1)' });
+      { duration: 360, easing: 'cubic-bezier(.05,.7,.1,1)' });
     a.onfinish = a.oncancel = () => { el.style.transformOrigin = ''; };
   };
 

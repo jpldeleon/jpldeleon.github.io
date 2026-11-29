@@ -250,7 +250,7 @@ html body .pi-content { padding-bottom: 0; }
 .pi-view:not(:has(> .pi-stage)) { max-width: 70em; margin-inline: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pi-view:not([hidden]) { animation: pi-in .16s ease-out; }
+  .pi-view:not([hidden]) { animation: pi-in .25s cubic-bezier(.05,.7,.1,1); }
 }
 @keyframes pi-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -319,7 +319,7 @@ a.pi-thumb {
   background: var(--pi-card);
   color: var(--pi-text);
   cursor: zoom-in;
-  transition: box-shadow .15s ease, transform .15s ease;
+  transition: box-shadow .2s cubic-bezier(.2,0,0,1), transform .25s cubic-bezier(.2,0,0,1);
 }
 a.pi-thumb:hover,
 a.pi-thumb:focus-visible { box-shadow: var(--pi-shadow); transform: translateY(-2px); color: var(--pi-text); }

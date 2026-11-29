@@ -83,8 +83,10 @@
   /* =====================================================================
    * 2. HELPERS
    * ===================================================================== */
-  const EASE = 'cubic-bezier(.4, 0, .2, 1)';
-  const POP = 'cubic-bezier(.2, .8, .2, 1)';
+  /* Motion: Material 3 / LineageOS curves. EASE = emphasized, POP = emphasized decelerate (enter), EXIT = emphasized accelerate (leave) */
+  const EASE = 'cubic-bezier(.2, 0, 0, 1)';
+  const POP = 'cubic-bezier(.05, .7, .1, 1)';
+  const EXIT = 'cubic-bezier(.3, 0, .8, .15)';
   /* ANDROID MODE: must stay identical to the query at the top of android.css.
      Phones, phones in landscape and touch-only tablets in portrait. Everything else (laptops, touch laptops, tablets in landscape) is desktop. */
   const ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
@@ -259,10 +261,14 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   /* Wallpaper first: hero, right column and the Portfolio window are hidden (html.desk-pre) until the
      wallpaper has been on screen for a moment; then they fade in one after another. */
   const WALLPAPER_MS = 1400, PORTFOLIO_AFTER_MS = 900;
-  function revealDesktop() {
+  function revealDesktop(instant) {
+    if (instant) {                                          // first load: no wallpaper pause, no staggered fade (speed / LCP)
+      document.documentElement.classList.remove('desk-pre', 'desk-restart', 'desk-reveal');
+      return Promise.resolve();
+    }
     return new Promise(res => setTimeout(() => {
       const de = document.documentElement;
-      de.classList.remove('desk-pre');
+      de.classList.remove('desk-pre', 'desk-restart');
       de.classList.add('desk-reveal');                       // CSS animations (staggered)
       /* replay the Experience bars' own grow animation so it plays now, as the column appears */
       document.querySelectorAll('.desk-right .cky-bar > i').forEach(i => { i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; });
@@ -315,7 +321,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     restarting = true;
     const boot = bootSequence();
     await boot.covered;
-    document.documentElement.classList.add('desk-pre');      // hide the desktop until it is revealed again
+    document.documentElement.classList.add('desk-pre', 'desk-restart');      // hide the desktop until it is revealed again
     await Promise.all(Array.from(wins.values()).map(w => closeWindow(w, true)));
     cascade = 0;
     window.scrollTo(0, 0);
@@ -380,10 +386,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     if (reduceMotion()) return Promise.resolve();
     const { dx, dy } = taskbarDelta(w);
     const a = w.el.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(.05)`, opacity: 0 },
-      { transform: `translate(${dx * 0.25}px, ${dy * 0.25}px) scale(.7)`, opacity: 0.9, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: 0 },
       { transform: 'translate(0, 0) scale(1)', opacity: 1 }
-    ], { duration: 380, easing: POP });
+    ], { duration: 400, easing: POP });
     return a.finished.catch(() => {});
   }
 
@@ -393,11 +398,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     if (reduceMotion()) return Promise.resolve(null);
     const { dx, dy } = taskbarDelta(w);
     const a = w.el.animate([
-      { transform: 'translate(0, 0) scale(1)', opacity: 1, offset: 0 },
-      { transform: `translate(${dx * 0.18}px, ${dy * 0.14}px) scale(.86, .9)`, opacity: 1, offset: 0.3 },
-      { transform: `translate(${dx * 0.8}px, ${dy * 0.82}px) scale(.22, .16)`, opacity: 0.9, offset: 0.78 },
-      { transform: `translate(${dx}px, ${dy}px) scale(.04)`, opacity: 0, offset: 1 }
-    ], { duration: 420, easing: EASE, fill: 'forwards' });
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: 0 }
+    ], { duration: 300, easing: EXIT, fill: 'forwards' });
     return a.finished.then(() => a).catch(() => a);
   }
 
@@ -405,8 +408,8 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     if (reduceMotion()) return Promise.resolve(null);
     const a = w.el.animate([
       { opacity: 1, transform: 'scale(1)' },
-      { opacity: 0, transform: 'scale(.96)' }
-    ], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+      { opacity: 0, transform: 'scale(.92)' }
+    ], { duration: 180, easing: EXIT, fill: 'forwards' });
     return a.finished.then(() => a).catch(() => a);
   }
 
@@ -568,7 +571,19 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
 
   function mountFrame(w, url) {
     w.body.classList.add('is-frame');
-    const loader = el('div', { class: 'wm-loading' }, 'loading ' + w.def.title.toLowerCase());
+    /* LineageOS-style wavy progress bar: the filled part is a moving wave, the rest a flat track.
+       The frame reports no real progress, so it eases toward 90% and snaps to 100% when the page is ready. */
+    const loader = el('div', { class: 'wm-loading', role: 'progressbar', 'aria-label': 'Loading ' + w.def.title });
+    /* inline SVG (no CSS masks, so it renders the same in every browser): 16 sine periods, scrolled by CSS */
+    let wd = 'M0 6Q5.5 -1 11 6';
+    for (let k = 1; k < 32; k++) wd += 'T' + (11 * (k + 1)) + ' 6';
+    const wv = cls => '<svg class="wm-wv ' + cls + '" width="352" height="12" viewBox="0 0 352 12" aria-hidden="true"><path d="' + wd + '"/></svg>';
+    loader.innerHTML = '<div class="wm-wave" style="--p:4">' +
+      '<div class="wm-wave-clip">' + wv('') + '</div><b class="wm-wave-dot"></b></div><span class="wm-load-label"></span>';
+    loader.querySelector('.wm-load-label').textContent = w.def.title;
+    const wave = loader.querySelector('.wm-wave');
+    let prog = 4;
+    const tickP = setInterval(() => { prog += (90 - prog) * 0.07; wave.style.setProperty('--p', prog.toFixed(1)); }, 120);
     const f = el('iframe', { class: 'wm-frame', title: w.def.title });
     w.body.append(f, loader);
     frames.add(f);
@@ -579,7 +594,10 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       if (revealed) return;
       revealed = true;
       f.classList.add('is-ready');
-      loader.remove();
+      clearInterval(tickP);
+      wave.style.setProperty('--p', 100);
+      loader.classList.add('is-done');
+      setTimeout(() => loader.remove(), reduceMotion() ? 0 : 320);
     };
 
     /* Same-origin: inject the embed CSS as soon as the frame's <head> exists,
@@ -749,7 +767,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight, marginRight: '0px', offset: 0.22 },
       { opacity: 0, transform: 'scale(.3)', width: '0px', minWidth: '0px',
         paddingLeft: '0px', paddingRight: '0px', marginRight: (-gap) + 'px', offset: 1 }
-    ], { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+    ], { duration: 280, easing: EASE, fill: 'forwards' });
     const done = () => btn.remove();
     a.finished.then(done).catch(done);
     return true;
@@ -778,7 +796,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   /* Small press pulse on the taskbar button (after a minimize) */
   function pulse(btn) {
     if (!btn || reduceMotion()) return;
-    btn.animate([{ scale: '1' }, { scale: '.88' }, { scale: '1' }], { duration: 260, easing: 'ease-out' });
+    btn.animate([{ scale: '1' }, { scale: '.88' }, { scale: '1' }], { duration: 260, easing: EASE });
   }
 
   function syncMaxUI(w) {
@@ -800,7 +818,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     if (reduceMotion()) return;
     const last = w.el.getBoundingClientRect();
     const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    w.el.animate([box(first), box(last)], { duration: 300, easing: POP });
+    w.el.animate([box(first), box(last)], { duration: 360, easing: EASE });
   }
 
   /* =====================================================================
@@ -1452,6 +1470,20 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     window.addEventListener('load', fit);
     document.addEventListener('desktop:booted', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    /* Re-fit whenever the content height can change without a resize: a theme switch (fonts / wrapping differ per
+       theme, so the old scale left Skills cut off in some themes and tiny in others), a late web-font, late layout. */
+    let raf = 0, timers = [];
+    const refit = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(fit);
+      timers.forEach(clearTimeout);
+      timers = [120, 600, 2200].map(ms => setTimeout(() => requestAnimationFrame(fit), ms));   // after the ink transition and font swaps
+    };
+    new MutationObserver(refit).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+    document.addEventListener('theme:changed', refit);
+    [400, 1500].forEach(ms => setTimeout(() => requestAnimationFrame(fit), ms));
   }
 
   /* =====================================================================
@@ -1482,14 +1514,12 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
 
     /* First load: wallpaper alone for a moment, then hero + widgets fade in (no window opens by itself).
        A deep-linked window keeps the focus. */
-    (async () => {
-      const bootScr = bootSequence('Starting', true);    // same boot animation as Restart: LineageOS on phones, Linux Mint on desktop
-      const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => window.addEventListener('load', r, { once: true }));
-      await bootScr.done(loaded);
-      document.dispatchEvent(new CustomEvent('desktop:welcome'));   // first load: the welcome sound plays the moment the boot screen lifts, so it is not held back by the wallpaper pause
-      await revealDesktop();                       // nothing opens on its own; the visitor launches windows from the Menu
-      document.dispatchEvent(new CustomEvent('desktop:booted'));
-    })();
+    /* First load: no boot screen and no wallpaper pause. The desktop shows at once (best LCP).
+       The boot sequence still plays on Restart. A deep-linked window keeps the focus. */
+    document.documentElement.classList.remove('boot-on', 'boot-ui-in');
+    revealDesktop(true);
+    document.dispatchEvent(new CustomEvent('desktop:welcome'));
+    document.dispatchEvent(new CustomEvent('desktop:booted'));
   }
 
   /* Embed a project page inside any element (used by the Zen-style Portfolio tabs).

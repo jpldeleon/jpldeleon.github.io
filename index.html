@@ -234,7 +234,7 @@
       /* closed (and the first paint before the desktop reveal): tucked below the screen, behind the bar.
      Removing it makes the card rise out of the bar; adding it sinks it back down. */
       body.sidebar-collapsed .hero-sidebar.hero-applet,
-      html.desk-pre .hero-sidebar.hero-applet {
+      html.desk-pre.desk-restart .hero-sidebar.hero-applet {
         transform: translateY(calc(100% + var(--hero-bottom) + 16px));
         opacity: 0;
         visibility: hidden;
@@ -584,12 +584,12 @@
 
       .hero-sidebar.hero-applet,
       body.sidebar-collapsed .hero-sidebar.hero-applet,
-      html.desk-pre .hero-sidebar.hero-applet {
+      html.desk-pre.desk-restart .hero-sidebar.hero-applet {
         transition: opacity .15s ease, visibility 0s linear .15s;
       }
 
       body.sidebar-collapsed .hero-sidebar.hero-applet,
-      html.desk-pre .hero-sidebar.hero-applet {
+      html.desk-pre.desk-restart .hero-sidebar.hero-applet {
         transform: none;
       }
     }
