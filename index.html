@@ -2031,7 +2031,8 @@
     })();
   </script>
 
-  document.addEventListener('click', (event) => {
+  <script>
+document.addEventListener('click', (event) => {
   const button = event.target.closest('.js-copy-trigger');
 
   if (!button) return;
@@ -2040,6 +2041,7 @@
     contact_type: button.dataset.copyType || 'unknown'
   });
 });
+</script>
 
 
 </body>
