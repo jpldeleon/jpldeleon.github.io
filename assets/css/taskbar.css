@@ -234,7 +234,7 @@ html body .top-panel.taskbar .panel-popover[hidden] {
 
 /* Active indicator: a small round dot under the icon (was a 2px bar),
    same tint as the icon. !important on position because index.html's inline
-   <style> sets left/right for the old bar and loads after this file. */
+   \3c style> sets left/right for the old bar and loads after this file. */
 .top-panel.taskbar .taskbar-item.is-active::after {
   left: 50% !important;
   right: auto !important;
@@ -363,18 +363,6 @@ html body .top-panel.taskbar .panel-popover[hidden] {
 }
 
 /* thin countdown line along the bottom edge; hovering the pill pauses it */
-.taskbar-pill-timer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent-highlight);
-  opacity: .85;
-  transform-origin: left center;
-  animation: taskbar-pill-timer linear both;
-}
-.taskbar-pill.is-paused .taskbar-pill-timer { animation-play-state: paused; }
 
 @keyframes taskbar-pill-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -382,10 +370,6 @@ html body .top-panel.taskbar .panel-popover[hidden] {
 }
 @keyframes taskbar-pill-out {
   to { opacity: 0; transform: translateY(6px); }
-}
-@keyframes taskbar-pill-timer {
-  from { transform: scaleX(1); }
-  to   { transform: scaleX(0); }
 }
 
 /* phones use the Android shade + heads-up banner instead */
@@ -396,5 +380,4 @@ html body .top-panel.taskbar .panel-popover[hidden] {
 @media (prefers-reduced-motion: reduce) {
   .taskbar-pill,
   .taskbar-pill.is-leaving { animation: none; }
-  .taskbar-pill-timer { animation: none; display: none; }
 }

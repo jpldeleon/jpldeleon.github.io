@@ -24,8 +24,6 @@
   --rv-s: 13px;                                              /* fallback */
   --rv-s: clamp(12px, min(1.25cqw, 1.9vh), 14.5px);          /* follows the window, never tiny */
   --rv-main-scale: 1.1;
-
-  --rv-line: color-mix(in srgb, var(--default-color), transparent 88%);
   --rv-line-strong: color-mix(in srgb, var(--default-color), transparent 76%);
   --rv-dim: color-mix(in srgb, var(--default-color), transparent 34%);
   --rv-hl: var(--accent-highlight);

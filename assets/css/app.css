@@ -230,24 +230,6 @@
 .wm-body .row > [class*="col-lg-"] { flex: 0 0 auto; width: 100%; max-width: 100%; }
 
 /* Resume */
-.wm-body .resume .row > .col-lg-8 { padding-left: calc(var(--bs-gutter-x, 1.5rem) * .5) !important; }
-.wm-body .resume .resume-side { height: auto; padding: clamp(1rem, 2.6cqw, 2rem); }
-.wm-body .resume .resume-side .contact-info li { overflow-wrap: anywhere; }
-.wm-body .resume .resume-section h3 { font-size: clamp(1.25rem, 3cqw, 1.75rem); }
-.wm-body .resume .resume-section .resume-item h4 { font-size: clamp(1.05rem, 2.4cqw, 1.2rem); overflow-wrap: break-word; }
-.wm-body .resume .resume-item { min-width: 0; }
-
-@container wm (max-width: 879.98px) {
-  .wm-body .resume .resume-side .profile-img img { max-width: 220px; }
-}
-
-@container wm (min-width: 880px) {
-  .wm-body .resume .row > .col-lg-4 { width: 33.33333333%; }
-  .wm-body .resume .row > .col-lg-8 {
-    width: 66.66666667%;
-    padding-left: clamp(1.25rem, 3cqw, 2.5rem) !important;
-  }
-}
 
 /* Portfolio: filters + cards */
 .wm-body .portfolio .portfolio-terminal-title { min-width: 0; flex: 1 1 auto; max-width: none; }
@@ -255,8 +237,6 @@
 
 /* Stacked: filters become a wrapping row above the cards */
 @container wm (max-width: 959.98px) {
-  :where(.wm-body) .portfolio .filter-sidebar { position: relative; top: auto; margin-bottom: 24px; }
-  :where(.wm-body) .portfolio .filters-wrapper { padding: 14px; }
   :where(.wm-body) .portfolio .portfolio-filters {
     flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px;
   }
@@ -269,10 +249,6 @@
 
 /* Side-by-side: sticky filter column + card grid */
 @container wm (min-width: 960px) {
-  .wm-body .portfolio .row > .col-lg-3 { width: 25%; }
-  .wm-body .portfolio .row > .col-lg-9 { width: 75%; }
-  :where(.wm-body) .portfolio .filter-sidebar { position: sticky; top: 20px; margin-bottom: 0; }
-  :where(.wm-body) .portfolio .filters-wrapper { padding: clamp(14px, 2.2cqw, 30px); }
   :where(.wm-body) .portfolio .portfolio-filters {
     flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 10px;
   }
@@ -292,36 +268,8 @@
 /* Narrow window: badge, then the profile card, then the headline and text.
    The wrappers around the badge/headline/text dissolve (display: contents) so
    each piece can be ordered on its own. */
-@container wm (max-width: 879.98px) {
-  .wm-body .about .row > .col-lg-7,
-  .wm-body .about .about-content,
-  .wm-body .about .about-content .section-header { display: contents; }
-
-  .wm-body .about .about-content .section-header .badge-text {
-    order: 0;
-    margin: 0 calc(var(--bs-gutter-x, 1.5rem) * .5) 1.25rem;
-  }
-  .wm-body .about .row > .col-lg-5 { order: 1; margin-bottom: 2rem; }
-
-  .wm-body .about .about-content .section-header h2,
-  .wm-body .about .about-content .description {
-    order: 2;
-    flex: 0 0 100%;
-    max-width: 100%;
-    padding-inline: calc(var(--bs-gutter-x, 1.5rem) * .5);
-  }
-  .wm-body .about .about-content .section-header h2 { margin-bottom: 1.5rem; }
-}
-
-@container wm (min-width: 880px) {
-  .wm-body .about .row > .col-lg-5 { width: 41.66666667%; }
-  .wm-body .about .row > .col-lg-7 { width: 58.33333333%; }
-}
 
 /* Tiled windows glide to their new slot (sidebar toggle, a neighbour closing) */
-.wm-window.wm-retile {
-  transition: left .3s cubic-bezier(.2, 0, 0, 1), top .3s cubic-bezier(.2, 0, 0, 1), width .3s cubic-bezier(.2, 0, 0, 1), height .3s cubic-bezier(.2, 0, 0, 1);
-}
 
 /* Project pages load in an iframe */
 .wm-frame {
@@ -423,14 +371,10 @@
 .wm-titlebar,
 .ab-term-bar,
 .hero-bar,
-.cp-bar,
-.portfolio-terminal-bar,
 .portfolio-wrap,
 .portfolio-info,
-.filters-wrapper,
 .wm-project-card,
 .rv-card,
-.rv-head,
 .cky-widget {
   background-image: none !important;
 }
@@ -439,19 +383,13 @@
 .wm-titlebar,
 .ab-term-bar,
 .hero-applet .hero-bar,
-.cp-bar,
 .rv-bar {
   border-bottom: 0 !important;
 }
 
 /* No terminal prompt text: "$ cat about_me.md", "$ ls ~/portfolio", "jp@portfolio", "$ cat why-hire-me.txt", ... */
 .ab-cmd,
-.cp-cmd,
-.pt-line,
-.pt-who,
-.pt-dashes,
-.hero-bar-title,
-.pt-status .sb-r > span:first-child {
+.hero-bar-title {
   display: none !important;
 }
 
@@ -467,54 +405,18 @@
   color: var(--heading-color);
 }
 
-.wm-dock-divider {
-  align-self: stretch;
-  flex: 0 0 1px;
-  width: 1px;
-  margin: 6px 4px;
-  background: color-mix(in srgb, var(--default-color), transparent 78%);
-}
-
-.wm-dock-divider[hidden] { display: none; }
-
-.wm-dock-apps { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
-
 /* main.css draws this dot at opacity 0 / scale(0) and only shows it for .active,
    so the "open" state has to switch it on explicitly. */
-.linux-dock .dock-item.wm-open::after {
-  bottom: -6px;
-  width: 5px;
-  height: 5px;
-  background: var(--accent-highlight);
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-}
 
 /* Minimized: hollow dot + slightly dimmed, so it reads as "still here" */
-.linux-dock .dock-item.wm-minimized::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent-highlight); }
-.linux-dock .dock-item.wm-minimized i { opacity: 0.6; }
 
 /* main.css forces `background: transparent !important` on dock items */
-.linux-dock .dock-item.wm-focused {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 82%) !important;
-  border-radius: 10px;
-  color: var(--accent-highlight);
-}
 
 /* main.css pins `transform: none !important` on dock items, which would beat a
    transform keyframe. The individual `scale` property is unaffected. */
-.linux-dock .dock-item.wm-new { animation: wm-dock-pop .36s cubic-bezier(.05, .7, .1, 1); }
-
-@keyframes wm-dock-pop {
-  from { scale: 0.3; opacity: 0; }
-  to   { scale: 1; opacity: 1; }
-}
-
-.linux-dock .dock-item.dock-app i { color: var(--accent-highlight); }
 
 /* Keep some room under the last block of content for the dock */
 @media (prefers-reduced-motion: reduce) {
-  .linux-dock .dock-item.wm-new { animation: none; }
   .wm-frame { transition: none; }
   .wm-wv { animation: none; }
   .wm-loading { transition: none; }
@@ -533,16 +435,6 @@
   .wm-max { display: none; }          /* already full-screen */
   .wm-resize { display: none; }
   .wm-title { font-size: 12.5px; }
-
-  .wm-dock-apps {
-    overflow-x: auto;
-    padding: 8px 2px 6px;
-    margin: -8px 0 -6px;
-    scrollbar-width: none;
-  }
-  .wm-dock-apps::-webkit-scrollbar { display: none; }
-  .wm-dock-apps .dock-item { flex: 0 0 auto; }
-  .linux-dock .dock-tooltip { display: none; }
 
   /* Windows cover the page, so hide the theme dots + stop background scroll */
   body.wm-has-window .theme-dots { display: none; }

@@ -19,21 +19,18 @@
   /* the bar's left / right inset from the screen (.top-panel left/right) */
   --panel-pop-gap: 8px;
   /* space between the bar and the applet under it */
-  --panel-btn-h: 26px;
   /* height of the buttons inside the bar (.panel-btn) */
   --panel-pop-shadow: 0 14px 40px rgba(0, 0, 0, .4);
 }
 
 /* 1) bell, hobbies, clock: anchored to the bar */
 .panel-notif-menu,
-.panel-clock-menu,
-.panel-dotfiles-menu {
+.panel-clock-menu {
   position: static;
 }
 
 .top-panel .notif-popover.panel-popover,
-.top-panel .clock-popover.panel-popover,
-.top-panel .df-popover.panel-popover {
+.top-panel .clock-popover.panel-popover {
   top: calc(100% + var(--panel-pop-gap));
   right: 0;
   left: auto;
@@ -63,8 +60,7 @@
 @media (max-width: 640px) {
 
   .top-panel .notif-popover.panel-popover,
-  .top-panel .clock-popover.panel-popover,
-  .top-panel .df-popover.panel-popover {
+  .top-panel .clock-popover.panel-popover {
     left: 0;
     right: 0;
     width: auto;
@@ -128,10 +124,6 @@
     padding: 0;
     justify-content: center;
   }
-
-  .top-panel .panel-sep {
-    margin: 0;
-  }
 }
 
 @media (min-width: 992px) and (max-height: 820px) {
@@ -169,7 +161,6 @@
 
 .top-panel .panel-popover.notif-popover,
 .top-panel .panel-popover.clock-popover,
-.top-panel .panel-popover.df-popover,
 .top-panel #panel-theme-pop.panel-popover {
   background: var(--applet-bg) !important;
   background-color: var(--applet-bg) !important;
@@ -185,8 +176,6 @@
 }
 
 /* inner wrappers must not add their own see-through layer on top of the glass */
-.top-panel .clock-popover .wh,
-.top-panel .clock-popover .wh-list,
 .dotfiles,
 .df-wrap {
   background: transparent;

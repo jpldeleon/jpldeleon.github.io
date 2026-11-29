@@ -14,7 +14,6 @@
   /* UI text: panel, menus, popovers */
   --fs-read: 15px;
   /* reading text (windows use base x 1.15) */
-  --fs-title: 17px;
   /* panel / window titles */
 }
 
@@ -114,11 +113,6 @@
 .panel-btn[aria-expanded="true"] {
   background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
   color: var(--accent-highlight);
-}
-
-.panel-btn .panel-caret {
-  font-size: 9px;
-  opacity: 0.7;
 }
 
 .panel-btn-icon {
@@ -237,13 +231,6 @@
   color: var(--accent-highlight);
 }
 
-.panel-sep {
-  width: 1px;
-  height: 16px;
-  margin: 0 4px;
-  background: color-mix(in srgb, var(--default-color), transparent 80%);
-}
-
 .panel-clock {
   padding: 0 8px;
   white-space: nowrap;
@@ -328,9 +315,6 @@
 /*--------------------------------------------------------------
 # Skills launcher colour in the dock
 --------------------------------------------------------------*/
-.linux-dock .dock-skills i {
-  color: var(--accent-color);
-}
 
 /*--------------------------------------------------------------
 # Locked home page (desktop): no page scroll, content is windows
@@ -383,11 +367,6 @@
 
 @media (max-width: 640px) {
   .panel-center {
-    display: none;
-  }
-
-  .panel-btn-label,
-  .panel-caret {
     display: none;
   }
 
@@ -446,17 +425,8 @@
 /*--------------------------------------------------------------
 # No smoke, no glow
 --------------------------------------------------------------*/
-.profile-smoke,
-.contact-smoke {
-  display: none !important;
-}
 
-.hero-sidebar .sidebar-contact-item:hover,
-.about .profile-cta .btn-primary:hover,
-.about .profile-cta .btn-github:hover,
-.about .cta-section .btn.btn-primary:hover,
-.hero .hero-actions .btn.btn-primary:hover,
-.hero .social-links a:hover {
+.hero-sidebar .sidebar-contact-item:hover {
   box-shadow: none;
 }
 
@@ -472,30 +442,12 @@
 }
 
 /* Photo 2 (About): bands are box-shadows on the host, so it must not clip */
-.about .profile-header .profile-image {
-  overflow: visible;
-}
-
-.about .profile-header .profile-image a {
-  position: relative;
-  border-radius: 50%;
-  overflow: hidden;
-}
 
 /* Photo 3 (Resume): the image keeps its own rounding */
-.resume .resume-side .profile-img a {
-  overflow: visible;
-}
-
-.resume .resume-side .profile-img a img {
-  border-radius: 5px;
-}
 
 /* Resting state: four zero-size bands (needed so the hover animates smoothly).
    About keeps its soft drop shadow as a fifth layer. */
-.sidebar-avatar,
-.about .profile-header .profile-image,
-.resume .resume-side .profile-img a {
+.sidebar-avatar {
   --shadow-extra: 0 0 0 0 transparent;
   box-shadow:
     0 0 0 0 var(--band-1),
@@ -505,15 +457,9 @@
   transition: box-shadow 0.35s var(--lx-ease);
 }
 
-.about .profile-header .profile-image {
-  --shadow-extra: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
 /* Hover / keyboard focus: concentric rings on the round photos */
 .sidebar-avatar:hover,
-.sidebar-avatar:focus-within,
-.about .profile-header .profile-image:hover,
-.about .profile-header .profile-image:focus-within {
+.sidebar-avatar:focus-within {
   box-shadow:
     0 0 0 calc(var(--band-size) * 1) var(--band-1),
     0 0 0 calc(var(--band-size) * 2) var(--band-2),
@@ -523,21 +469,10 @@
 }
 
 /* Hover / keyboard focus: flat stripes stacked under the rectangular photo */
-.resume .resume-side .profile-img a:hover,
-.resume .resume-side .profile-img a:focus-visible {
-  box-shadow:
-    0 calc(var(--band-size) * 1) 0 0 var(--band-1),
-    0 calc(var(--band-size) * 2) 0 0 var(--band-2),
-    0 calc(var(--band-size) * 3) 0 0 var(--band-3),
-    0 calc(var(--band-size) * 4) 0 0 var(--band-4),
-    var(--shadow-extra);
-}
 
 @media (prefers-reduced-motion: reduce) {
 
-  .sidebar-avatar,
-  .about .profile-header .profile-image,
-  .resume .resume-side .profile-img a {
+  .sidebar-avatar {
     transition: none;
   }
 }
@@ -552,18 +487,12 @@
 }
 
 .hero-sidebar .sidebar-contact-item,
-.about .profile-cta .btn,
-.about .cta-section .btn,
 .portfolio .portfolio-filters li,
 .wm-project-card {
   transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
 .hero-sidebar .sidebar-contact-item:hover,
-.about .profile-cta .btn:hover,
-.about .cta-section .btn:hover,
-.about .cta-section .btn.btn-primary:hover,
-.about .cta-section .btn.btn-outline:hover,
 .wm-project-card:hover {
   transform: none;
   box-shadow: none;
@@ -572,28 +501,16 @@
   color: var(--accent-highlight);
 }
 
-.about .profile-cta .btn-primary:hover {
-  background: var(--lx-hover);
-  color: var(--accent-highlight);
-  border: 1.5px solid color-mix(in srgb, var(--accent-highlight), transparent 45%);
-}
-
-.hero-sidebar .sidebar-contact-item:hover i,
-.about .profile-cta .btn:hover i,
-.about .cta-section .btn:hover i {
+.hero-sidebar .sidebar-contact-item:hover i {
   color: var(--accent-highlight);
 }
 
 .hero-sidebar .sidebar-contact-item:active,
-.about .profile-cta .btn:active,
-.about .cta-section .btn:active,
 .wm-project-card:active {
   background: var(--lx-active);
 }
 
 .hero-sidebar .sidebar-contact-item:focus-visible,
-.about .profile-cta .btn:focus-visible,
-.about .cta-section .btn:focus-visible,
 .portfolio .portfolio-filters li:focus-visible {
   outline: 2px solid var(--accent-highlight);
   outline-offset: 2px;
@@ -613,8 +530,6 @@
    keep their colours, drop the lift / zoom / ring */
 html body .terminal-command-btn:hover,
 html body .terminal-command-btn:focus-visible,
-html body .portfolio-command-btn:hover,
-html body .portfolio-command-btn:focus-visible,
 html body .lightbox-window-panel .win-btn:hover,
 html body .lightbox-window-panel .win-btn:focus-visible {
   transform: none !important;
@@ -623,13 +538,11 @@ html body .lightbox-window-panel .win-btn:focus-visible {
 }
 
 html body .terminal-command-btn:active,
-html body .portfolio-command-btn:active,
 html body .lightbox-window-panel .win-btn:active {
   filter: brightness(0.92);
 }
 
 html body .terminal-command-btn:focus-visible,
-html body .portfolio-command-btn:focus-visible,
 html body .lightbox-window-panel .win-btn:focus-visible {
   outline: 2px solid var(--accent-highlight) !important;
   outline-offset: 2px;
@@ -641,9 +554,6 @@ html body .lightbox-window-panel .win-btn:focus-visible {
 }
 
 /* Actions: primary Resume button, then Email / Phone / GitHub as an even row */
-.sidebar-quick {
-  width: 100%;
-}
 
 /* Resume: a quiet secondary action. Same size, surface and weight as the
    Email / Phone / GitHub buttons, so it never outranks them. */
@@ -713,13 +623,6 @@ html body .lightbox-window-panel .win-btn:focus-visible {
 .sidebar-link-label,
 .sidebar-quick-label {
   white-space: nowrap;
-}
-
-.sidebar-quick .sidebar-contact-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
 }
 
 .app-menu-sep {
@@ -798,8 +701,7 @@ html body .lightbox-window-panel .win-btn:focus-visible {
     margin-bottom: 4px;
   }
 
-  .hero-sidebar .sidebar-contact,
-  .sidebar-quick {
+  .hero-sidebar .sidebar-contact {
     width: 100%;
   }
 
@@ -854,52 +756,11 @@ html body .lightbox-window-panel .win-btn:focus-visible {
     bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
 
-  .linux-dock>.dock-item {
-    flex: 0 0 auto;
-  }
-
   /* static icons: fixed */
-  .linux-dock .dock-item {
-    width: 42px;
-    height: 42px;
-    font-size: 19px;
-  }
-
-  .linux-dock .dock-item::after {
-    bottom: -6px;
-  }
-
-  .linux-dock .wm-dock-divider {
-    flex: 0 0 1px;
-    margin: 6px 2px;
-  }
 
   /* Active apps live IN the dock and are the only swipeable part */
-  .linux-dock .wm-dock-apps {
-    flex: 0 1 auto;
-    min-width: 0;
-    /* lets it shrink + scroll */
-    gap: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
-    scrollbar-width: none;
-  }
-
-  .linux-dock .wm-dock-apps::-webkit-scrollbar {
-    display: none;
-  }
-
-  .linux-dock .wm-dock-apps:empty {
-    display: none;
-  }
 
   /* dock hugs the 3 static icons */
-  .linux-dock .wm-dock-apps .dock-item {
-    flex: 0 0 auto;
-  }
 
   /* ----- Windows ----- */
   .wm-window {
@@ -930,11 +791,6 @@ html body .lightbox-window-panel .win-btn:focus-visible {
   .hero-sidebar .sidebar-cta {
     font-size: var(--fs-sm);
     gap: 6px;
-  }
-
-  .linux-dock .dock-item {
-    width: 40px;
-    height: 40px;
   }
 }
 
@@ -1085,25 +941,6 @@ body.sidebar-collapsed {
 # Dock: only the FOCUSED app shows the indicator dot
 # (open-but-unfocused and minimized apps show none; minimized stays dimmed)
 --------------------------------------------------------------*/
-.linux-dock .dock-item.wm-open::after,
-.linux-dock .dock-item.wm-minimized::after {
-  bottom: -6px;
-  width: 5px;
-  height: 5px;
-  background: var(--accent-highlight);
-  box-shadow: none;
-  transform: translateX(-50%) scale(0);
-  opacity: 0;
-}
-
-.linux-dock .dock-item.wm-focused::after {
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-}
-
-.linux-dock .dock-item.dock-app.dock-cert i {
-  color: var(--pal-red);
-}
 
 /*--------------------------------------------------------------
 # Certificate window (same chrome as project windows, no overlay/dim)
@@ -1151,23 +988,8 @@ body.sidebar-collapsed {
     max-width: 50%;
   }
 
-  .wm-body .portfolio .portfolio-fixed-height {
-    height: 190px !important;
-  }
-
-  .wm-body .portfolio .portfolio-terminal-bar {
-    min-height: 34px;
-    padding: 4px 6px 4px 9px;
-  }
-
   .wm-body .portfolio .portfolio-image-link {
     inset: 34px 0 0;
-  }
-
-  .wm-body .portfolio .portfolio-command-btn {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
   }
 
   .wm-body .portfolio .portfolio-info .content h4 {
@@ -1258,14 +1080,6 @@ body.sidebar-collapsed {
   font-variant-numeric: tabular-nums;
 }
 
-.cky-down {
-  color: var(--accent-highlight);
-}
-
-.cky-up {
-  color: var(--quote-color, var(--accent-color));
-}
-
 /* Bars: thin track + fill that glides to each new value */
 .cky-bar {
   --p: 0;
@@ -1286,21 +1100,6 @@ body.sidebar-collapsed {
   transition: transform 0.95s linear;
 }
 
-.cky-cores {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 7px;
-}
-
-.cky-cores .cky-bar {
-  height: 3px;
-}
-
-.cky-cores .cky-bar>i {
-  opacity: 0.75;
-}
-
 .conky .cky-block:nth-of-type(3) .cky-bar {
   --bar: var(--typed-color, var(--accent-highlight));
 }
@@ -1314,32 +1113,6 @@ body.sidebar-collapsed {
 }
 
 /* Line graphs (SVG, drawn and scrolled by app.js) */
-.cky-graph {
-  display: block;
-  width: 100%;
-  height: 34px;
-  overflow: hidden;
-}
-
-.cky-graph .ln {
-  fill: none;
-  stroke: var(--accent-highlight);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.cky-graph .ln.s2 {
-  stroke: var(--quote-color, var(--accent-color));
-  opacity: 0.9;
-}
-
-.cky-graph .ar {
-  fill: var(--accent-highlight);
-  opacity: 0.1;
-  stroke: none;
-}
 
 /* Experience: each job is a monitor row. The bar is its duration (63 mos = full). */
 .desk-right .cky-widget+.cky-widget {
@@ -1459,17 +1232,6 @@ body.sidebar-collapsed {
 }
 
 /* Mint menu: sub-heading between Apps and Summary */
-.app-menu .app-menu-label {
-  margin: 6px 0 2px;
-  padding: 6px 12px 4px;
-  font-family: var(--nav-font);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-color);
-  opacity: 0.85;
-}
 
 /* Conky system monitor: desktop only */
 @media (max-width: 768px) {
@@ -1687,182 +1449,6 @@ button.panel-clock {
   display: none;
 }
 
-.cp-why {
-  min-width: 0;
-}
-
-.cp-head {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: 700;
-  color: var(--heading-color);
-}
-
-.cp-sub {
-  margin: 4px 0 12px;
-  font-size: var(--fs-sm);
-  color: color-mix(in srgb, var(--default-color), transparent 25%);
-}
-
-.cp-list {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.cp-list li {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--accent-highlight) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 82%);
-}
-
-.cp-list i {
-  color: var(--accent-highlight);
-  text-align: center;
-  padding-top: 2px;
-}
-
-.cp-list b {
-  display: block;
-  font-size: var(--fs-base);
-  color: var(--heading-color);
-}
-
-.cp-list span {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--default-color), transparent 12%);
-}
-
-.cp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.cp-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 7px;
-  border: 1px solid var(--accent-highlight);
-  background: transparent;
-  color: var(--accent-highlight);
-  font: 600 var(--fs-sm)/1 inherit;
-  cursor: pointer;
-}
-
-.cp-btn.is-primary {
-  background: var(--accent-highlight);
-  color: var(--contrast-color);
-}
-
-.cp-btn:hover {
-  background: var(--lx-hover, color-mix(in srgb, var(--accent-highlight), transparent 84%));
-}
-
-.cp-btn.is-primary:hover {
-  background: var(--accent-highlight);
-  filter: brightness(1.1);
-}
-
-.cp-btn:focus-visible,
-.cp-nav:focus-visible,
-.cp-month:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-.cp-cal {
-  padding-left: 18px;
-  border-left: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
-}
-
-.cp-date {
-  margin: 0 0 10px;
-  font-size: var(--fs-read);
-  font-weight: 600;
-  color: var(--heading-color);
-}
-
-.cp-cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.cp-month,
-.cp-nav {
-  height: 30px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--heading-color);
-  cursor: pointer;
-}
-
-.cp-month {
-  flex: 1;
-  font: 600 var(--fs-base)/1 inherit;
-}
-
-.cp-nav {
-  width: 30px;
-  color: var(--accent-highlight);
-}
-
-.cp-month:hover,
-.cp-nav:hover {
-  background: var(--lx-hover, color-mix(in srgb, var(--accent-highlight), transparent 84%));
-}
-
-.cp-dow,
-.cp-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-}
-
-.cp-dow span {
-  padding: 4px 0;
-  font: 600 10px/1 'JetBrains Mono', monospace;
-  color: var(--accent-highlight);
-}
-
-.cp-day {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  margin: 1px;
-  border-radius: 50%;
-  font-size: var(--fs-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--default-color);
-}
-
-.cp-day.is-out {
-  opacity: .38;
-}
-
-.cp-day.is-today {
-  background: var(--accent-highlight);
-  color: var(--contrast-color);
-  font-weight: 700;
-  opacity: 1;
-}
-
 /* Phones: popover spans the screen under the panel, panes stack */
 @media (max-width: 640px) {
   .panel-clock-menu {
@@ -1877,17 +1463,6 @@ button.panel-clock {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 14px;
-  }
-
-  .cp-cal {
-    order: -1;
-    padding: 0 0 14px;
-    border-left: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
-  }
-
-  .cp-day {
-    margin: 0;
   }
 }
 
@@ -1945,182 +1520,6 @@ button.panel-clock {
   display: none;
 }
 
-.cp-why {
-  min-width: 0;
-}
-
-.cp-head {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: 700;
-  color: var(--heading-color);
-}
-
-.cp-sub {
-  margin: 4px 0 12px;
-  font-size: var(--fs-sm);
-  color: color-mix(in srgb, var(--default-color), transparent 25%);
-}
-
-.cp-list {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.cp-list li {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--accent-highlight) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 82%);
-}
-
-.cp-list i {
-  color: var(--accent-highlight);
-  text-align: center;
-  padding-top: 2px;
-}
-
-.cp-list b {
-  display: block;
-  font-size: var(--fs-base);
-  color: var(--heading-color);
-}
-
-.cp-list span {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--default-color), transparent 12%);
-}
-
-.cp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.cp-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 7px;
-  border: 1px solid var(--accent-highlight);
-  background: transparent;
-  color: var(--accent-highlight);
-  font: 600 var(--fs-sm)/1 inherit;
-  cursor: pointer;
-}
-
-.cp-btn.is-primary {
-  background: var(--accent-highlight);
-  color: var(--contrast-color);
-}
-
-.cp-btn:hover {
-  background: var(--lx-hover, color-mix(in srgb, var(--accent-highlight), transparent 84%));
-}
-
-.cp-btn.is-primary:hover {
-  background: var(--accent-highlight);
-  filter: brightness(1.1);
-}
-
-.cp-btn:focus-visible,
-.cp-nav:focus-visible,
-.cp-month:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-.cp-cal {
-  padding-left: 18px;
-  border-left: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
-}
-
-.cp-date {
-  margin: 0 0 10px;
-  font-size: var(--fs-read);
-  font-weight: 600;
-  color: var(--heading-color);
-}
-
-.cp-cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.cp-month,
-.cp-nav {
-  height: 30px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--heading-color);
-  cursor: pointer;
-}
-
-.cp-month {
-  flex: 1;
-  font: 600 var(--fs-base)/1 inherit;
-}
-
-.cp-nav {
-  width: 30px;
-  color: var(--accent-highlight);
-}
-
-.cp-month:hover,
-.cp-nav:hover {
-  background: var(--lx-hover, color-mix(in srgb, var(--accent-highlight), transparent 84%));
-}
-
-.cp-dow,
-.cp-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-}
-
-.cp-dow span {
-  padding: 4px 0;
-  font: 600 10px/1 'JetBrains Mono', monospace;
-  color: var(--accent-highlight);
-}
-
-.cp-day {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  margin: 1px;
-  border-radius: 50%;
-  font-size: var(--fs-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--default-color);
-}
-
-.cp-day.is-out {
-  opacity: .38;
-}
-
-.cp-day.is-today {
-  background: var(--accent-highlight);
-  color: var(--contrast-color);
-  font-weight: 700;
-  opacity: 1;
-}
-
 /* Phones: popover spans the screen under the panel, panes stack */
 @media (max-width: 640px) {
   .panel-clock-menu {
@@ -2135,17 +1534,6 @@ button.panel-clock {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 14px;
-  }
-
-  .cp-cal {
-    order: -1;
-    padding: 0 0 14px;
-    border-left: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
-  }
-
-  .cp-day {
-    margin: 0;
   }
 }
 
@@ -2338,30 +1726,10 @@ button.panel-clock {
   }
 }
 
-.cp-clock {
-  display: grid;
-  gap: 2px;
-  margin: 0 0 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
-}
-
 .cp-time {
   font: 700 clamp(1.7rem, 4vw, 2.15rem)/1.1 var(--nav-font, inherit);
   font-variant-numeric: tabular-nums;
   color: var(--heading-color);
-}
-
-.cp-clock .cp-date {
-  margin: 4px 0 0;
-  font-size: var(--fs-base);
-  font-weight: 500;
-  color: var(--accent-highlight);
-}
-
-.cp-tz {
-  font: 500 11px/1.4 'JetBrains Mono', monospace;
-  color: color-mix(in srgb, var(--default-color), transparent 35%);
 }
 
 /* Phones: the time stays in the panel (it used to disappear), the popover spans the screen */
@@ -2385,22 +1753,6 @@ button.panel-clock {
   }
 
   /* order: clock + date, calendar, then the rest of the left pane */
-  .cp-why {
-    display: contents;
-  }
-
-  .cp-why>* {
-    order: 2;
-  }
-
-  .cp-why>.cp-clock {
-    order: 0;
-    margin: 0;
-  }
-
-  .cp-cal {
-    order: 1;
-  }
 }
 
 /*--------------------------------------------------------------
@@ -2454,8 +1806,6 @@ button.panel-clock {
 # (replaces the look of the earlier cp-* rules; later in the file, so it wins)
 --------------------------------------------------------------*/
 .clock-popover {
-  --cp-line: color-mix(in srgb, var(--accent-highlight), transparent 76%);
-  --cp-card: color-mix(in srgb, var(--accent-highlight) 6%, var(--surface-color));
   gap: 14px;
   padding: 14px;
   align-items: stretch;
@@ -2470,26 +1820,6 @@ button.panel-clock {
 }
 
 /* left pane: a column that pins the buttons to the bottom, level with the calendar */
-.cp-why {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-@media (max-width: 640px) {
-  .cp-why {
-    display: contents;
-  }
-}
-
-.cp-clock {
-  gap: 4px;
-  margin: 0 0 12px;
-  padding: 14px 16px;
-  border: 1px solid var(--cp-line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent-highlight) 10%, var(--surface-color));
-}
 
 .cp-time {
   display: flex;
@@ -2505,213 +1835,17 @@ button.panel-clock {
   color: var(--heading-color);
 }
 
-.cp-time .t-sec {
-  font: 500 var(--fs-read)/1 'JetBrains Mono', monospace;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-highlight);
-}
-
-.cp-time .t-sec::before {
-  content: ":";
-}
-
 .cp-time .t-ap {
   margin-left: 2px;
   font: 600 var(--fs-sm)/1 var(--nav-font, inherit);
   color: color-mix(in srgb, var(--default-color), transparent 30%);
 }
 
-.cp-clock .cp-date {
-  margin: 6px 0 0;
-  font-size: var(--fs-read);
-  font-weight: 600;
-  color: var(--heading-color);
-}
-
-.cp-tz {
-  font: 500 10.5px/1.4 'JetBrains Mono', monospace;
-  color: color-mix(in srgb, var(--default-color), transparent 40%);
-}
-
-.cp-head {
-  font-size: var(--fs-read);
-}
-
-.cp-sub {
-  margin: 2px 0 10px;
-  font-size: var(--fs-sm);
-}
-
-.cp-list {
-  gap: 6px;
-  margin: 0 0 12px;
-}
-
-.cp-list li {
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--cp-card);
-  border-color: var(--cp-line);
-}
-
-.cp-list b {
-  font-size: var(--fs-base);
-}
-
-.cp-list span {
-  font-size: var(--fs-sm);
-}
-
 /* right pane: calendar card, rows spread evenly to match the left column's height */
-.cp-cal {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  border: 1px solid var(--cp-line);
-  border-radius: 12px;
-  background: var(--cp-card);
-}
-
-.cp-cal .cp-date {
-  display: none;
-}
 
 /* the date now lives in the clock card */
-.cp-cal-nav {
-  margin-bottom: 8px;
-}
-
-.cp-dow {
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--cp-line);
-  margin-bottom: 4px;
-}
-
-.cp-grid {
-  flex: 1 1 auto;
-  align-content: space-evenly;
-}
-
-.cp-day {
-  margin: 1px;
-  transition: background-color .15s ease;
-}
-
-.cp-day:not(.is-today):hover {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 84%);
-}
-
-.cp-day:nth-child(7n+1):not(.is-today),
-.cp-day:nth-child(7n):not(.is-today) {
-  color: color-mix(in srgb, var(--default-color), var(--accent-highlight) 35%);
-}
-
-.cp-day.is-today {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-highlight), transparent 80%);
-}
 
 /* one button language for the whole applet */
-.cp-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: 8px;
-  margin-top: auto;
-}
-
-.cp-btn,
-#cal-today,
-.cp-nav,
-.cp-month {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: 34px;
-  border-radius: 9px;
-  font-family: inherit;
-  /* the old `font: ... inherit` shorthand was invalid and dropped */
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease, filter .15s ease;
-}
-
-.cp-btn,
-#cal-today {
-  padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 45%);
-  background: transparent;
-  color: var(--accent-highlight);
-}
-
-.cp-btn:hover,
-#cal-today:hover {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 84%);
-  border-color: var(--accent-highlight);
-}
-
-.cp-btn.is-primary {
-  background: var(--accent-highlight);
-  border-color: var(--accent-highlight);
-  color: var(--contrast-color);
-}
-
-.cp-btn.is-primary:hover {
-  background: var(--accent-highlight);
-  filter: brightness(1.1);
-}
-
-.cp-btn:active,
-#cal-today:active,
-.cp-nav:active,
-.cp-month:active {
-  transform: translateY(1px);
-}
-
-.cp-nav {
-  width: 34px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent-highlight);
-}
-
-.cp-month {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  color: var(--heading-color);
-  font-size: var(--fs-base);
-}
-
-.cp-nav:hover,
-.cp-month:hover {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 84%);
-}
-
-.cp-btn:focus-visible,
-#cal-today:focus-visible,
-.cp-nav:focus-visible,
-.cp-month:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-@media (max-width: 640px) {
-  .cp-cal {
-    padding: 12px;
-  }
-
-  .cp-clock {
-    margin: 0;
-  }
-
-  .cp-actions {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
 /*--------------------------------------------------------------
 # Conky: static, bottom-left corner. The hero panel stops above it
@@ -2773,65 +1907,15 @@ button.panel-clock {
 }
 
 /* window bar */
-.cp-bar {
-  grid-column: 1 / -1;
-  order: -1;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 32px;
-  padding: 0 12px;
-  background: color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
-  user-select: none;
-}
-
-.cp-bar-title {
-  font: 600 11px/1 'JetBrains Mono', monospace;
-  color: var(--heading-color);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cp-cmd {
-  margin: 0 0 8px;
-}
 
 /* panes */
-.cp-why {
-  padding: 14px 16px 16px;
-}
-
-.cp-cal {
-  padding: 14px 14px 16px;
-  border: 0;
-  border-left: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
-  border-radius: 0;
-  background: color-mix(in srgb, var(--accent-highlight) 4%, transparent);
-}
 
 /* $ date */
-.cp-clock {
-  margin: 0 0 14px;
-  padding: 0 0 14px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  border-bottom: 1px dashed color-mix(in srgb, var(--accent-highlight), transparent 70%);
-}
 
 .cp-time .t-main {
   font-family: 'JetBrains Mono', monospace;
   font-size: clamp(1.9rem, 6vw, 2.4rem);
   letter-spacing: -.04em;
-}
-
-.cp-time .t-sec {
-  font-size: var(--fs-read);
 }
 
 .cp-time::after {
@@ -2851,152 +1935,11 @@ button.panel-clock {
   }
 }
 
-.cp-clock .cp-date {
-  margin-top: 8px;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--accent-highlight);
-}
-
-.cp-tz {
-  font-size: var(--fs-xs);
-}
-
-.cp-tz::before {
-  content: "tz: ";
-}
-
 /* $ cat why-hire-me.txt */
-.cp-head {
-  margin: 0;
-  font: 700 13px/1.35 'JetBrains Mono', monospace;
-  color: var(--heading-color);
-}
-
-.cp-head::before {
-  content: "# ";
-  color: var(--accent-highlight);
-}
-
-.cp-sub {
-  margin: 2px 0 10px;
-  font-size: var(--fs-xs);
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
-}
-
-.cp-list {
-  gap: 2px;
-  margin: 0 0 14px;
-}
-
-.cp-list li {
-  padding: 5px 0 5px 10px;
-  border: 0;
-  border-left: 2px solid color-mix(in srgb, var(--accent-highlight), transparent 55%);
-  border-radius: 0;
-  background: none;
-  transition: border-color .15s ease, background-color .15s ease;
-}
-
-.cp-list li:hover {
-  border-left-color: var(--accent-highlight);
-  background: color-mix(in srgb, var(--accent-highlight), transparent 92%);
-}
-
-.cp-list b {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--heading-color);
-}
-
-.cp-list span {
-  font-size: var(--fs-xs);
-}
 
 /* $ cal: looks like `cal` output */
-.cp-cal .cp-cal-nav {
-  margin-bottom: 6px;
-}
-
-.cp-month {
-  font: 700 12px/1 'JetBrains Mono', monospace;
-  text-transform: lowercase;
-  letter-spacing: .02em;
-}
-
-.cp-dow {
-  margin: 0 0 4px;
-  padding: 0 0 4px;
-  border-bottom: 1px dashed color-mix(in srgb, var(--accent-highlight), transparent 70%);
-}
-
-.cp-dow span,
-.cp-dow>* {
-  font: 600 10px/1 'JetBrains Mono', monospace;
-  text-transform: lowercase;
-  color: var(--accent-highlight);
-}
-
-.cp-grid {
-  gap: 2px;
-}
-
-.cp-day {
-  margin: 0;
-  border-radius: 4px;
-  font: 500 12px/1 'JetBrains Mono', monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.cp-day.is-out {
-  opacity: .3;
-}
-
-.cp-day:not(.is-today):hover {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--accent-highlight);
-}
-
-.cp-day.is-today {
-  background: var(--accent-highlight);
-  color: var(--contrast-color);
-  font-weight: 800;
-  box-shadow: none;
-}
 
 /* buttons: same terminal language everywhere in the applet */
-.cp-actions {
-  gap: 6px;
-}
-
-.cp-btn,
-#cal-today,
-.cp-nav,
-.cp-month {
-  height: 30px;
-  border-radius: 5px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
-.cp-btn,
-#cal-today {
-  border-color: color-mix(in srgb, var(--accent-highlight), transparent 55%);
-}
-
-.cp-btn.is-primary {
-  box-shadow: none;
-}
-
-.cp-nav {
-  width: 30px;
-}
-
-#cal-today {
-  width: 100%;
-  margin-top: 10px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .cp-time::after {
@@ -3009,36 +1952,13 @@ button.panel-clock {
     padding: 0 0 14px;
   }
 
-  .cp-why {
-    padding: 0;
-  }
-
   /* the pane dissolves on phones (display: contents) */
-  .cp-why>*,
-  .cp-cal {
-    margin-inline: 14px;
-  }
-
-  .cp-why>.cp-clock {
-    margin-top: 14px;
-  }
-
-  .cp-cal {
-    padding: 14px 0 0;
-    margin: 0 14px;
-    border-left: 0;
-    border-top: 1px dashed color-mix(in srgb, var(--accent-highlight), transparent 70%);
-    background: none;
-  }
 }
 
 /*--------------------------------------------------------------
 # Phones / small tablets (<= 768px): the panel button opens ONLY "Why hire me".
 # No clock, date or calendar there.
 --------------------------------------------------------------*/
-.cp-bar-mob {
-  display: none;
-}
 
 @media (max-width: 768px) {
   .panel-clock {
@@ -3065,30 +1985,6 @@ button.panel-clock {
     right: 0;
     width: min(420px, 100%);
     padding: 0;
-  }
-
-  .clock-popover .cp-clock,
-  .clock-popover .cp-cal {
-    display: none;
-  }
-
-  .cp-bar-desk {
-    display: none;
-  }
-
-  .cp-bar-mob {
-    display: inline;
-  }
-
-  .cp-why {
-    display: flex;
-    flex-direction: column;
-    padding: 14px 16px 16px;
-  }
-
-  .cp-why>* {
-    order: 0;
-    margin-inline: 0;
   }
 }
 
@@ -3216,62 +2112,9 @@ html.desk-reveal .desk-right .cky-bar>i {
   backdrop-filter: blur(10px);
 }
 
-#boot #bt-screen {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  box-sizing: border-box;
-  padding: 0 max(6vw, calc((100% - 520px) / 2)) !important;
-  /* a centred column, text left-aligned inside */
-  background: transparent !important;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
-}
-
 /* GRUB: two entries, centred, nothing else */
-#boot #bt-screen.is-grub {
-  align-items: center;
-  padding: 0 !important;
-}
-
-#boot .bt-grub.bt-min {
-  all: unset;
-  display: block;
-  width: max-content;
-}
-
-#boot .bt-min .bt-grub-box {
-  all: unset;
-  display: block;
-}
-
-#boot .bt-min .bt-grub-box li {
-  all: unset;
-  display: block;
-  white-space: pre;
-  padding: 4px 0;
-  opacity: .4;
-  letter-spacing: .02em;
-}
-
-#boot .bt-min .bt-grub-box li::before {
-  content: "  ";
-}
-
-#boot .bt-min .bt-grub-box li.is-sel {
-  opacity: 1;
-}
-
-#boot .bt-min .bt-grub-box li.is-sel::before {
-  content: "> ";
-}
 
 /* panel + dock appear after the boot, over the wallpaper */
-@keyframes bt-ui-in {
-  from {
-    opacity: 0;
-  }
-}
 
 html.boot-ui-in #top-panel,
 html.boot-ui-in .linux-dock {
@@ -3339,10 +2182,6 @@ html.boot-ui-in .linux-dock {
 
 .hero-sidebar .sidebar-contact .sidebar-contact-item:active {
   background: color-mix(in srgb, var(--accent-highlight), transparent 68%);
-}
-
-.hero-sidebar .sidebar-quick {
-  width: 100%;
 }
 
 /* Resume: the fourth tile in the row, same size, filled with the accent colour */

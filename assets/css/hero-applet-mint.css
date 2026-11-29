@@ -304,8 +304,7 @@
     padding: 0;
   }
 
-  html body .app-menu > ul li > button,
-  html body .app-menu > ul li > .app-menu-dl {
+  html body .app-menu > ul li > button {
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
@@ -331,8 +330,7 @@
     transition: background .18s ease, color .18s ease;
   }
 
-  html body .app-menu > ul li > button i,
-  html body .app-menu > ul li > .app-menu-dl i {
+  html body .app-menu > ul li > button i {
     flex: none;
     width: auto;
     margin: 0;
@@ -342,15 +340,12 @@
   }
 
   html body .app-menu > ul li > button:hover,
-  html body .app-menu > ul li > button:focus-visible,
-  html body .app-menu > ul li > .app-menu-dl:hover,
-  html body .app-menu > ul li > .app-menu-dl:focus-visible {
+  html body .app-menu > ul li > button:focus-visible {
     background: var(--fill-hover);
     color: var(--ink);
   }
 
-  html body .app-menu > ul li > button:focus-visible,
-  html body .app-menu > ul li > .app-menu-dl:focus-visible {
+  html body .app-menu > ul li > button:focus-visible {
     outline: 2px solid var(--mint);
     outline-offset: 2px;
   }

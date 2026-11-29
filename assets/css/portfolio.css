@@ -31,20 +31,6 @@
 .pj-title { margin: 0 0 .25em; font-family: inherit; font-size: 1.8em; font-weight: 700; line-height: 1.2; color: var(--heading-color); }
 .pj-lead { margin: 0; max-width: 40em; color: var(--default-color); }
 
-.pj-btn {
-  flex: none;
-  padding: .55em 1.15em;
-  border: 1px solid var(--pj-line);
-  border-radius: .6em;
-  background: var(--surface-color);
-  color: var(--default-color);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color .15s ease;
-}
-.pj-btn:hover { background: var(--pj-hover); }
-
 /* ---------- Filters ---------- */
 .pj-filters { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 1.4em; }
 
@@ -107,7 +93,6 @@
   .pj-head { flex-direction: column; align-items: flex-start; gap: .8em; margin-bottom: 1em; }
   .pj-title { font-size: 1.45em; }
   .pj-lead { font-size: .95em; }
-  .pj-btn { width: 100%; padding: .65em 1em; text-align: center; }
 
   /* filters: one row you can swipe, not a wrapping pile */
   .pj-filters {
@@ -192,7 +177,6 @@
   }
   .pj-title { margin: 0 0 .35em; font-size: 1.45em; }
   .pj-lead { max-width: none; font-size: .9em; line-height: 1.55; }
-  .pj-btn { width: 100%; padding: .55em .9em; border-radius: var(--pj-r); text-align: center; }
 
   /* ---------- Sidebar: category list ---------- */
   .pj-filters {

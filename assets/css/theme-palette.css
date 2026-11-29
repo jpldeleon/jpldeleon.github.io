@@ -27,10 +27,6 @@ a:hover {
   border-color: color-mix(in srgb, var(--accent-highlight) 30%, var(--border-strong-color));
 }
 
-.clock-popover {
-  --cp-line: color-mix(in srgb, var(--accent-highlight) 22%, var(--border-color));
-}
-
 /* ---------- 3. Notifications: meaning, not decoration ---------- */
 .notif-badge {
   background: var(--danger-color);
@@ -52,14 +48,6 @@ a:hover {
 }
 
 /* ---------- 4. Calendar: weekends read as "off", today stays the accent ---------- */
-.cp-day:nth-child(7n+1):not(.is-today),
-.cp-day:nth-child(7n):not(.is-today) {
-  color: var(--pal-red);
-}
-
-.cp-day.is-today {
-  color: var(--on-accent-color);
-}
 
 /* ---------- 5. Hero card: code-style role line + availability ---------- */
 html body .role-code .role-string .brace,
@@ -77,8 +65,6 @@ html body .role-code .role-comment .typed-cursor {
 }
 
 .open-dot,
-.wh-dot,
-.top-panel .clock-popover .wh-dot,
 html body .hero-sidebar.hero-applet .sidebar-open .open-dot,
 html body .sidebar-open .open-dot {
   background: var(--success-color);
@@ -169,7 +155,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 
 /* ---------- 8. Content windows: Resume, Projects, Socials ---------- */
 .rv {
-  --rv-line: var(--border-color);
   --rv-line-strong: var(--border-strong-color);
   --rv-dim: var(--muted-color);
   --rv-on-hl: var(--on-accent-color);
@@ -295,33 +280,7 @@ html body .hero-sidebar.hero-applet .ab-tags li {
   outline-color: var(--wh, var(--accent-highlight));
 }
 
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n+1) { --dk: var(--series-1); }
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n+2) { --dk: var(--series-2); }
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n+3) { --dk: var(--series-3); }
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n+4) { --dk: var(--series-4); }
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n+5) { --dk: var(--series-5); }
-.linux-dock .wm-dock-apps .dock-item:nth-child(6n)   { --dk: var(--series-6); }
-
-.linux-dock .dock-item.dock-app i {
-  color: var(--dk, var(--accent-highlight));
-}
-
-.linux-dock .dock-item.dock-app.dock-cert i {
-  color: var(--pal-red);
-}
-
-.linux-dock .dock-item.wm-focused {
-  background: color-mix(in srgb, var(--dk, var(--accent-highlight)), transparent 82%) !important;
-  color: var(--dk, var(--accent-highlight));
-}
-
-.linux-dock .dock-item.wm-open::after,
-.linux-dock .dock-item.wm-minimized::after {
-  background: var(--dk, var(--accent-highlight));
-}
-
 .panel-notif-menu { --pb: var(--pal-yellow); }
-.panel-dotfiles-menu { --pb: var(--series-5); }
 .panel-clock-menu { --pb: var(--series-2); }
 .panel-menu:has(> #panel-theme-pop) { --pb: var(--series-3); }
 
@@ -430,10 +389,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
   color: var(--pk, var(--accent-highlight));
 }
 
-.taskbar-pill-timer {
-  background: var(--pk, var(--accent-highlight));
-}
-
 .taskbar-pill {
   border-color: color-mix(in srgb, var(--pk, var(--default-color)) 28%, transparent);
 }
@@ -473,88 +428,8 @@ html body .hero-sidebar.hero-applet .ab-tags li {
   color: var(--ht, var(--default-color));
 }
 
-.hub-popover .wh-item:nth-child(4n+1) > i { color: var(--series-1); }
-.hub-popover .wh-item:nth-child(4n+2) > i { color: var(--series-2); }
-.hub-popover .wh-item:nth-child(4n+3) > i { color: var(--series-3); }
-.hub-popover .wh-item:nth-child(4n)   > i { color: var(--series-4); }
-
-.clock-popover .cp-time .t-sec,
-.clock-popover .cp-clock .cp-date {
-  color: var(--pal-orange);
-}
-
 .clock-popover .cp-time::after {
   background: var(--pal-yellow);
-}
-
-.clock-popover .cp-dow > *,
-.clock-popover .cp-dow span {
-  color: var(--pal-cyan);
-}
-
-.clock-popover .cp-nav {
-  color: var(--pal-blue);
-}
-
-.clock-popover .cp-nav:hover,
-.clock-popover .cp-month:hover {
-  background: color-mix(in srgb, var(--pal-blue), transparent 84%);
-}
-
-.clock-popover .cp-month:focus-visible {
-  outline-color: var(--pal-blue);
-}
-
-.clock-popover .cp-btn:not(.is-primary) {
-  border-color: var(--pal-green);
-  color: var(--pal-green);
-}
-
-.clock-popover .cp-btn:not(.is-primary):hover {
-  background: color-mix(in srgb, var(--pal-green), transparent 84%);
-}
-
-.clock-popover .cp-head::before {
-  color: var(--pal-purple);
-}
-
-.clock-popover #cal-today {
-  border-color: color-mix(in srgb, var(--pal-yellow), transparent 45%);
-  color: var(--pal-yellow);
-}
-
-.clock-popover #cal-today:hover {
-  background: color-mix(in srgb, var(--pal-yellow), transparent 84%);
-  border-color: var(--pal-yellow);
-}
-
-.clock-popover .cp-day:not(.is-today):hover {
-  background: color-mix(in srgb, var(--pal-cyan), transparent 84%);
-  box-shadow: inset 0 0 0 1px var(--pal-cyan);
-}
-
-.clock-popover .cp-bar {
-  background: color-mix(in srgb, var(--pal-purple) 14%, var(--surface-color));
-}
-
-.clock-popover .cp-list li:nth-child(4n+1) { --cl: var(--series-1); }
-.clock-popover .cp-list li:nth-child(4n+2) { --cl: var(--series-2); }
-.clock-popover .cp-list li:nth-child(4n+3) { --cl: var(--series-3); }
-.clock-popover .cp-list li:nth-child(4n)   { --cl: var(--series-4); }
-
-.clock-popover .cp-list li {
-  background: color-mix(in srgb, var(--cl, var(--accent-highlight)) 8%, transparent);
-  border-color: color-mix(in srgb, var(--cl, var(--accent-highlight)), transparent 78%);
-  border-left-color: color-mix(in srgb, var(--cl, var(--accent-highlight)), transparent 45%);
-}
-
-.clock-popover .cp-list li:hover {
-  background: color-mix(in srgb, var(--cl, var(--accent-highlight)), transparent 90%);
-  border-left-color: var(--cl, var(--accent-highlight));
-}
-
-.clock-popover .cp-list i {
-  color: var(--cl, var(--accent-highlight));
 }
 
 .hero-sidebar .sidebar-contact .sidebar-contact-item:nth-child(odd) { --ct: var(--series-1); }
@@ -600,18 +475,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 
 .hero-sidebar .sidebar-contact .sidebar-contact-item:active {
   background: color-mix(in srgb, var(--ct, var(--accent-highlight)), transparent 68%);
-}
-
-.cky-down {
-  color: var(--series-2);
-}
-
-.cky-graph .ln {
-  stroke: var(--series-2);
-}
-
-.cky-graph .ar {
-  fill: var(--series-2);
 }
 
 .conky .cky-block:nth-of-type(7) .cky-bar {
@@ -689,10 +552,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .terminal-close-btn:hover {
   background: var(--pal-red);
   color: var(--on-accent-color);
-}
-
-.theme-notice {
-  color: var(--pal-yellow);
 }
 
 .theme-dot.active .tname {
@@ -997,22 +856,10 @@ html.dev .rv-h::before {
   box-shadow: inset 2px 0 0 var(--cat, var(--accent-highlight));
 }
 
-.adr-hire li:nth-child(4n+1) { --a: var(--series-1); }
-.adr-hire li:nth-child(4n+2) { --a: var(--series-2); }
-.adr-hire li:nth-child(4n+3) { --a: var(--series-3); }
-.adr-hire li:nth-child(4n)   { --a: var(--series-4); }
-
 .adr-hob li:nth-child(4n+1) { --a: var(--series-1); }
 .adr-hob li:nth-child(4n+2) { --a: var(--series-2); }
 .adr-hob li:nth-child(4n+3) { --a: var(--series-3); }
 .adr-hob li:nth-child(4n)   { --a: var(--series-4); }
-
-.adr-hobtabs button:nth-child(6n+1) { --a: var(--series-1); }
-.adr-hobtabs button:nth-child(6n+2) { --a: var(--series-2); }
-.adr-hobtabs button:nth-child(6n+3) { --a: var(--series-3); }
-.adr-hobtabs button:nth-child(6n+4) { --a: var(--series-4); }
-.adr-hobtabs button:nth-child(6n+5) { --a: var(--series-5); }
-.adr-hobtabs button:nth-child(6n)   { --a: var(--series-6); }
 
 .adr-dock > :nth-child(6n+1) { --a: var(--series-1); }
 .adr-dock > :nth-child(6n+2) { --a: var(--series-2); }
@@ -1037,15 +884,6 @@ html.dev .rv-h::before {
 .adr-hero h1 span {
   color: var(--pal-orange);
 }
-
-.stats .stats-item:nth-child(1) .icon-wrapper { background-color: color-mix(in srgb, var(--series-1), transparent 85%); }
-.stats .stats-item:nth-child(1) .icon-wrapper i { color: var(--series-1); }
-.stats .stats-item:nth-child(2) .icon-wrapper { background-color: color-mix(in srgb, var(--series-2), transparent 85%); }
-.stats .stats-item:nth-child(2) .icon-wrapper i { color: var(--series-2); }
-.stats .stats-item:nth-child(3) .icon-wrapper { background-color: color-mix(in srgb, var(--series-3), transparent 85%); }
-.stats .stats-item:nth-child(3) .icon-wrapper i { color: var(--series-3); }
-.stats .stats-item:nth-child(4) .icon-wrapper { background-color: color-mix(in srgb, var(--series-4), transparent 85%); }
-.stats .stats-item:nth-child(4) .icon-wrapper i { color: var(--series-4); }
 
 .orbit-sys .tw:nth-child(6)  { --c: var(--pal-blue); }
 .orbit-sys .tw:nth-child(9)  { --c: var(--pal-purple); }
@@ -1102,8 +940,7 @@ html.dev .rv-h::before {
     padding: 4px 12px 8px;
   }
 
-  html body .app-menu > ul button,
-  html body .app-menu > ul .app-menu-dl {
+  html body .app-menu > ul button {
     gap: 3px;
     min-width: 0;
     padding: 6px 2px;
@@ -1116,8 +953,7 @@ html.dev .rv-h::before {
     color: color-mix(in srgb, var(--default-color), transparent 38%);
   }
 
-  html body .app-menu > ul button i,
-  html body .app-menu > ul .app-menu-dl i {
+  html body .app-menu > ul button i {
     font-size: 14px;
     opacity: .6;
     transition: opacity .15s ease;
@@ -1139,17 +975,13 @@ html.dev .rv-h::before {
 
   /* hover / keyboard focus: a faint tint, brighter label and icon */
   html body .app-menu > ul button:hover,
-  html body .app-menu > ul button:focus-visible,
-  html body .app-menu > ul .app-menu-dl:hover,
-  html body .app-menu > ul .app-menu-dl:focus-visible {
+  html body .app-menu > ul button:focus-visible {
     background: color-mix(in srgb, var(--default-color), transparent 93%);
     color: var(--default-color);
   }
 
   html body .app-menu > ul button:hover i,
-  html body .app-menu > ul button:focus-visible i,
-  html body .app-menu > ul .app-menu-dl:hover i,
-  html body .app-menu > ul .app-menu-dl:focus-visible i {
+  html body .app-menu > ul button:focus-visible i {
     opacity: 1;
   }
 
@@ -1161,8 +993,7 @@ html.dev .rv-h::before {
     color: var(--accent-highlight);
   }
 
-  html body .app-menu > ul button:focus-visible,
-  html body .app-menu > ul .app-menu-dl:focus-visible {
+  html body .app-menu > ul button:focus-visible {
     outline: 2px solid var(--focus-ring-color, var(--accent-highlight));
     outline-offset: -2px;
   }
@@ -1193,14 +1024,6 @@ html body .app-menu .app-menu-header {
 
 :is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]) :is(.top-panel, .panel-popover, .panel-dropdown, .clock-popover, .hero-sidebar, .hero-applet .hero-inspector, .ab-term, .app-menu, .wm-window, .wm-window.is-focused, .wm-cert-img, .portfolio-window, .portfolio .portfolio-wrap, .portfolio .portfolio-wrap:hover, .theme-controls .theme-notice) {
   box-shadow: none;
-}
-
-:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]) .about .profile-header .profile-image {
-  --shadow-extra: 0 0 0 0 transparent;
-}
-
-:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]) :is(.theme-notice, #boot #bt-screen) {
-  text-shadow: none;
 }
 
 :is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]) .boot-logo {
@@ -1246,10 +1069,6 @@ html[data-theme="matte"] {
   --applet-hairline: transparent;
   --hero-hairline: transparent;
   --panel-pop-shadow: none;
-}
-
-html[data-theme="matte"] .clock-popover {
-  --cp-line: var(--surface-raised-color);
 }
 
 html[data-theme="matte"] body :is(.top-panel, .panel-popover, .panel-dropdown, .clock-popover, .hero-sidebar, .hero-sidebar.hero-applet, .hero-applet .hero-inspector, .ab-term, .app-menu, .wm-window, .wm-window.is-focused, .wm-cert-img, .portfolio-window, .portfolio .portfolio-wrap, .portfolio .portfolio-wrap:hover, .theme-controls .theme-notice, .terminal-window, .ginlined-content, .sidebar-avatar .profile-image, .about .profile-card, .about .stats-grid, .about .profile-details .detail-card:hover, .stats .stats-item, .stats .stats-item:hover, .skills .skills-category, .skills-specialization, .skills-specialization:hover, .skills .skill-box, .resume .resume-side, .portfolio .filters-wrapper, .contact .contact-form, .portfolio-details .portfolio-details-slider, .portfolio-details .portfolio-info, .portfolio-details .portfolio-description .features .feature-item, .service-details .content .features .feature-box, .service-details .service-info, .service-details .related-services, .features .feature-item:hover, .hero-sidebar .project-links a:hover, .hero-sidebar .sidebar-contact-item:hover, .hero .hero-actions .btn.btn-primary:hover, .hero .social-links a:hover, .about .profile-cta .btn-primary:hover, .about .profile-cta .btn-github:hover, .about .cta-section .btn.btn-primary:hover, .hero-sidebar .sidebar-open .open-dot, .clock-popover .cp-day:not(.is-today):hover) {
@@ -1395,6 +1214,3 @@ html:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]
 }
 
 /* Notification pill: no timer / progress line (also removed in notifications.js) */
-.taskbar-pill-timer {
-  display: none !important;
-}

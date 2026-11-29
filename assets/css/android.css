@@ -33,7 +33,6 @@ html,body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavio
 
 /* hero applet: same card as the desktop */
 .adr-hero{overflow:visible;border-radius:18px;padding:34px 20px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.28)}
-.adr-avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 0;border:4px solid var(--a);flex:none;display:block}
 .adr-hero .sidebar-avatar{flex:none;margin:0 auto 4px}
 .adr-hero .sidebar-avatar img{object-fit:cover;object-position:50% 0}
 /* orbiting orbs + twinkles: main.css sizes the orbits for a 250px photo, so pull them in for the smaller phone avatar */
@@ -226,7 +225,7 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .adr-sheet .rv{--rv-s:14px;--rv-main-scale:1;--rv-r:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;background:none}
 .adr-sheet .rv::before,.adr-sheet .rv::after{display:none!important}
 .adr-sheet .rv .rv-side,.adr-sheet .rv .rv-content,.adr-sheet .rv .rv-bar{display:contents}
-.adr-sheet .rv .rv-head,.adr-sheet .rv .rv-crumb,.adr-sheet .rv .rv-bar-meta,.adr-sheet .rv .rv-group{display:none!important}   /* the name moves into the Profile section */
+.adr-sheet .rv .rv-crumb,.adr-sheet .rv .rv-bar-meta,.adr-sheet .rv .rv-group{display:none!important}   /* the name moves into the Profile section */
 .adr-sheet .rv-tree{grid-row:1;grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 16px 8px;overflow-x:auto;overflow-y:hidden;border:0;background:none;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
 .adr-sheet .rv-tree::-webkit-scrollbar{display:none}
 .adr-sheet .rv-items{display:contents}
@@ -400,8 +399,6 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .adr-home{bottom:calc(var(--adr-dock-b) + var(--adr-dock-h) + 8px)}
 
 .adr-sheet .pj-card{padding:var(--adr-pj-pad)}
-.adr-sheet .pj-icon,.adr-sheet .pj-ico,.adr-sheet .pj-ic,.adr-sheet .pj-logo{width:var(--adr-pj-ico);height:var(--adr-pj-ico);flex:none;font-size:var(--adr-pj-ico-fs)}
-.adr-sheet .pj-icon img,.adr-sheet .pj-ico img,.adr-sheet .pj-ic img,.adr-sheet .pj-logo img,.adr-sheet .pj-icon svg,.adr-sheet .pj-ico svg{width:100%;height:100%;object-fit:contain}
 
 .adr-bub{width:var(--adr-bub);height:var(--adr-bub);font-size:var(--adr-bub-fs)}
 .adr-bub.inrow{width:var(--adr-bub-row);height:var(--adr-bub-row);font-size:var(--adr-bub-row-fs)}

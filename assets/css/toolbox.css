@@ -109,7 +109,6 @@
   background: var(--um-soft); border-top: 1px solid var(--um-line);
 }
 .um-detail p { margin: 0; font-size: 12px; line-height: 1.45; }
-.um-hint { opacity: .65; }
 .um-dhead .um-chip { margin-left: auto; }
 
 /* ----- shared: level chip + Font Awesome tool logo ----- */
