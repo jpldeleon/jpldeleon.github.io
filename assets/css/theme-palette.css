@@ -1284,7 +1284,7 @@ html[data-theme="matte"] body :is(.pj-card, .pj-chip, .pi-filter, .hero-sidebar 
 }
 
 /* 1. Soft backing: page colour, mostly opaque, padded, rounded, no border or shadow */
-html[data-theme] body :is(.exp-widget, .skl-widget) {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) {
   background: color-mix(in srgb, var(--background-color) 90%, transparent);
   border: 0;
   border-radius: 12px;
@@ -1295,40 +1295,40 @@ html[data-theme] body :is(.exp-widget, .skl-widget) {
 }
 
 /* 2. Text: full strength body, slightly softer secondary, never faded */
-html[data-theme] body :is(.exp-widget, .skl-widget) :is(.cky-row, .cky-line, .cky-value, p, li) {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) :is(.cky-row, .cky-line, .cky-value, p, li) {
   color: var(--cky-text);
   opacity: 1;
 }
 
-html[data-theme] body :is(.exp-widget, .skl-widget) :is(.skl-desc, .cky-sub-row, .cky-sub-row *) {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) :is(.skl-desc, .cky-sub-row, .cky-sub-row *) {
   color: var(--cky-text-soft);
   opacity: 1;
   line-height: 1.5;
 }
 
-html[data-theme] body :is(.exp-widget, .skl-widget) .skl-desc {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) .skl-desc {
   font-size: 12px;
 }
 
 /* 3. Labels: darker than the raw series hue */
-html[data-theme] body :is(.skl-widget, .exp-widget) .cky-block .cky-label {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.skl-widget, .exp-widget) .cky-block .cky-label {
   color: color-mix(in srgb, var(--grp, var(--heading-color)) 70%, var(--heading-color));
   opacity: 1;
 }
 
 /* 4. Bars: quiet track, fill in the entry colour (no outlines) */
-html[data-theme] body :is(.exp-widget, .skl-widget) .cky-bar {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) .cky-bar {
   background: var(--cky-track);
   box-shadow: none;
 }
 
-html[data-theme] body :is(.exp-widget, .skl-widget) .cky-bar > i {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body :is(.exp-widget, .skl-widget) .cky-bar > i {
   background: color-mix(in srgb, var(--bar, var(--accent-highlight)) 85%, var(--default-color));
   opacity: 1;
 }
 
 /* 5. Dots: solid, no rings */
-html[data-theme] body .skl-widget .cky-block .skl-dot {
+html:is([data-theme="colorpaper"], [data-theme="inkpaper"]) body .skl-widget .cky-block .skl-dot {
   background: color-mix(in srgb, var(--grp, var(--accent-highlight)) 85%, var(--default-color));
   box-shadow: none;
   opacity: 1;
