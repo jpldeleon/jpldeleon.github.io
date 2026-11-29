@@ -51,6 +51,14 @@
     document.documentElement.classList.add('desk-pre');
     window.__deskFailsafe = setTimeout(function () { document.documentElement.classList.remove('desk-pre'); }, 5000);
   </script>
+  <!-- First paint: #hero is a raw fixed left sidebar (main.css) until app.js turns it into the hero applet card.
+       Keep it invisible until then (desk-pre is removed right after initHeroApplet runs, or by the 5s failsafe). -->
+  <style id="hero-first-paint">
+    html.desk-pre:not(.desk-restart) #hero {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>John Paul De Leon | SEO Specialist &amp; WordPress Developer</title>
