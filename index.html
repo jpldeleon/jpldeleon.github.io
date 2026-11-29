@@ -2030,6 +2030,18 @@
       });
     })();
   </script>
+
+  document.addEventListener('click', (event) => {
+  const button = event.target.closest('.js-copy-trigger');
+
+  if (!button) return;
+
+  gtag('event', 'copy_contact_click', {
+    contact_type: button.dataset.copyType || 'unknown'
+  });
+});
+
+
 </body>
 
 </html>
