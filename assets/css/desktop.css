@@ -13,7 +13,6 @@
   --fs-base: 13px;
   /* UI text: panel, menus, popovers */
   --fs-read: 15px;
-  /* reading text (windows use base x 1.15) */
   /* panel / window titles */
 }
 
@@ -313,10 +312,6 @@
 }
 
 /*--------------------------------------------------------------
-# Skills launcher colour in the dock
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
 # Locked home page (desktop): no page scroll, content is windows
 --------------------------------------------------------------*/
 @media (min-width: 769px) {
@@ -441,10 +436,6 @@
   border-radius: 50%;
 }
 
-/* Photo 2 (About): bands are box-shadows on the host, so it must not clip */
-
-/* Photo 3 (Resume): the image keeps its own rounding */
-
 /* Resting state: four zero-size bands (needed so the hover animates smoothly).
    About keeps its soft drop shadow as a fifth layer. */
 .sidebar-avatar {
@@ -552,8 +543,6 @@ html body .lightbox-window-panel .win-btn:focus-visible {
 .portfolio .portfolio-wrap:hover {
   transform: none;
 }
-
-/* Actions: primary Resume button, then Email / Phone / GitHub as an even row */
 
 /* Resume: a quiet secondary action. Same size, surface and weight as the
    Email / Phone / GitHub buttons, so it never outranks them. */
@@ -756,12 +745,6 @@ html body .lightbox-window-panel .win-btn:focus-visible {
     bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* static icons: fixed */
-
-  /* Active apps live IN the dock and are the only swipeable part */
-
-  /* dock hugs the 3 static icons */
-
   /* ----- Windows ----- */
   .wm-window {
     border-radius: 12px;
@@ -938,11 +921,6 @@ body.sidebar-collapsed {
 }
 
 /*--------------------------------------------------------------
-# Dock: only the FOCUSED app shows the indicator dot
-# (open-but-unfocused and minimized apps show none; minimized stays dimmed)
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
 # Certificate window (same chrome as project windows, no overlay/dim)
 --------------------------------------------------------------*/
 .wm-body.is-cert {
@@ -1112,8 +1090,6 @@ body.sidebar-collapsed {
   --bar: var(--accent-color, var(--accent-highlight));
 }
 
-/* Line graphs (SVG, drawn and scrolled by app.js) */
-
 /* Experience: each job is a monitor row. The bar is its duration (63 mos = full). */
 .desk-right .cky-widget+.cky-widget {
   margin-top: 20px;
@@ -1230,8 +1206,6 @@ body.sidebar-collapsed {
     animation: none;
   }
 }
-
-/* Mint menu: sub-heading between Apps and Summary */
 
 /* Conky system monitor: desktop only */
 @media (max-width: 768px) {
@@ -1751,8 +1725,6 @@ button.panel-clock {
     max-height: calc(100dvh - var(--panel-h) - var(--dock-space, 0px) - 24px);
     padding: 14px;
   }
-
-  /* order: clock + date, calendar, then the rest of the left pane */
 }
 
 /*--------------------------------------------------------------
@@ -1841,12 +1813,6 @@ button.panel-clock {
   color: color-mix(in srgb, var(--default-color), transparent 30%);
 }
 
-/* right pane: calendar card, rows spread evenly to match the left column's height */
-
-/* the date now lives in the clock card */
-
-/* one button language for the whole applet */
-
 /*--------------------------------------------------------------
 # Conky: static, bottom-left corner. The hero panel stops above it
 # (--hero-reserve is measured by initConkyStatic in app.js).
@@ -1906,10 +1872,6 @@ button.panel-clock {
   font-family: inherit;
 }
 
-/* window bar */
-
-/* panes */
-
 /* $ date */
 
 .cp-time .t-main {
@@ -1935,10 +1897,6 @@ button.panel-clock {
   }
 }
 
-/* $ cat why-hire-me.txt */
-
-/* $ cal: looks like `cal` output */
-
 /* buttons: same terminal language everywhere in the applet */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1951,8 +1909,6 @@ button.panel-clock {
   .clock-popover {
     padding: 0 0 14px;
   }
-
-  /* the pane dissolves on phones (display: contents) */
 }
 
 /*--------------------------------------------------------------
@@ -2111,8 +2067,6 @@ html.desk-reveal .desk-right .cky-bar>i {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-
-/* GRUB: two entries, centred, nothing else */
 
 /* panel + dock appear after the boot, over the wallpaper */
 
@@ -2678,7 +2632,6 @@ textarea {
     margin-bottom: 2px;
   }
 }
-
 
 /*--------------------------------------------------------------
 # Theme applet: 3x3 grid of swatch tiles (Cinnamon "style" picker look)

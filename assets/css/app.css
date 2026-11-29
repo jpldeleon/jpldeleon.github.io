@@ -229,8 +229,6 @@
 /* Default = stacked, one column. Wider windows opt in to columns below. */
 .wm-body .row > [class*="col-lg-"] { flex: 0 0 auto; width: 100%; max-width: 100%; }
 
-/* Resume */
-
 /* Portfolio: filters + cards */
 .wm-body .portfolio .portfolio-terminal-title { min-width: 0; flex: 1 1 auto; max-width: none; }
 .wm-body .portfolio .isotope-container > .portfolio-item { flex: 0 0 auto; width: 100%; max-width: 100%; }
@@ -264,12 +262,6 @@
 
 /* About: two columns when the WINDOW is wide, text first when it is narrow */
 .wm-body .about .row { align-items: flex-start; }
-
-/* Narrow window: badge, then the profile card, then the headline and text.
-   The wrappers around the badge/headline/text dissolve (display: contents) so
-   each piece can be ordered on its own. */
-
-/* Tiled windows glide to their new slot (sidebar toggle, a neighbour closing) */
 
 /* Project pages load in an iframe */
 .wm-frame {
@@ -404,16 +396,6 @@
   letter-spacing: .02em;
   color: var(--heading-color);
 }
-
-/* main.css draws this dot at opacity 0 / scale(0) and only shows it for .active,
-   so the "open" state has to switch it on explicitly. */
-
-/* Minimized: hollow dot + slightly dimmed, so it reads as "still here" */
-
-/* main.css forces `background: transparent !important` on dock items */
-
-/* main.css pins `transform: none !important` on dock items, which would beat a
-   transform keyframe. The individual `scale` property is unaffected. */
 
 /* Keep some room under the last block of content for the dock */
 @media (prefers-reduced-motion: reduce) {

@@ -47,8 +47,6 @@ a:hover {
   opacity: 1;
 }
 
-/* ---------- 4. Calendar: weekends read as "off", today stays the accent ---------- */
-
 /* ---------- 5. Hero card: code-style role line + availability ---------- */
 html body .role-code .role-string .brace,
 html body .role-code .role-string .quote {
@@ -1212,5 +1210,3 @@ html:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]
 html:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]) body .app-menu .hero-applet .hero-inspector {
   box-shadow: none !important;
 }
-
-/* Notification pill: no timer / progress line (also removed in notifications.js) */

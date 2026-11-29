@@ -131,7 +131,6 @@
   padding: 9px 8px 9px 22px;
 }
 
-
 .notif-item.is-unread { cursor: pointer; }
 
 /* unread = small dot on the left edge + heavier text */

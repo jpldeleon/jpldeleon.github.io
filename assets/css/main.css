@@ -901,10 +901,6 @@ main,
 }
 
 /*--------------------------------------------------------------
-# Navigation Menu
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
 #footer,
@@ -1811,18 +1807,6 @@ section,
   }
 }
 
-/*--------------------------------------------------------------
-# About Section
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-# Stats Section
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-# Skills Section
---------------------------------------------------------------*/
-
 /* Skills Grid Layout - Option 2 */
 
 @keyframes fadeIn {
@@ -1834,14 +1818,6 @@ section,
     opacity: 1;
   }
 }
-
-/*--------------------------------------------------------------
-# Resume Section
---------------------------------------------------------------*/
-
-/* Hover: border removed, rounded mask kept; tint + orbit come from the shared block above */
-
-/* Image 3 keeps its rounded mask; the orbit is centred on the 200px box and hugs it closely */
 
 /*--------------------------------------------------------------
 # Portfolio Section
@@ -1970,10 +1946,6 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Contact Section
---------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
 # Portfolio Details Section
 --------------------------------------------------------------*/
 
@@ -2043,14 +2015,6 @@ section,
     transform: translateY(-25px);
   }
 }
-
-/*--------------------------------------------------------------
-# Starter Section Section
---------------------------------------------------------------*/
-
-/* Gallery Carousel Section */
-
-/* Swiper Navigation */
 
 /* Shared Button Base Styles */
 .btn-live,
@@ -2371,13 +2335,6 @@ Map to active/hover color .typed,
   }
 }
 
-/* ==============================================================
-   Portfolio desktop/terminal interaction refinement
-   ==============================================================
-*/
-
-/* Theme notification: occupies no layout space and sits above dots. */
-
 /* Main CV terminals */
 .terminal-window {
   width: min(100%, 560px);
@@ -2524,8 +2481,6 @@ Map to active/hover color .typed,
   pointer-events: none;
 }
 
-/* Maximized project thumbnail window created by JS. */
-
 /* GLightbox: contained terminal window rather than full-screen image. */
 .goverlay {
   background: rgba(10, 10, 14, .60) !important;
@@ -2653,8 +2608,6 @@ Map to active/hover color .typed,
   border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 50%);
 }
 
-/* Command color correction: portfolio thumbnail actions should remain visually distinct. */
-
 /* GLightbox command bar must sit above the image and use high-contrast command colors. */
 .glightbox-clean .gslide-description.description-bottom {
   z-index: 100 !important;
@@ -2677,20 +2630,6 @@ Map to active/hover color .typed,
   color: #ffffff !important;
   border-color: #ff8a8a !important;
 }
-
-/* =========================================================
-   Terminal window refinement - project/certificate windows
-   ========================================================= */
-
-/* Close must fade only. Minimize keeps the shrink-to-taskbar motion. */
-
-/* Let the project window size itself to the full image instead of
-   forcing a fixed 80vh canvas that creates top/bottom letterbox bars. */
-
-/* Normal thumbnail command colors: distinct actions, with explicit
-   foregrounds chosen for contrast rather than relying on the theme. */
-
-/* Maximized project window uses the same command palette as GLightbox. */
 
 /* GLightbox: make the image itself the terminal body. The title bar is
    part of the same window, so there is no detached top bar or bottom bar. */
@@ -2923,8 +2862,6 @@ Map to active/hover color .typed,
   object-fit: contain !important;
   border-radius: 0 !important;
 }
-
-/* Close = fade only. Minimize = shrink toward the taskbar. */
 
 /* No accidental second modal/window from the old custom maximize system. */
 
@@ -3747,8 +3684,6 @@ html body .terminal-command-btn.terminal-maximize {
   --_c: var(--cmd-maximize);
 }
 
-/* Disabled (no live demo): neutral, theme-tinted, clearly inactive */
-
 /* --- Lightbox overlay + frame ------------------------------------------- */
 .goverlay {
   background: color-mix(in srgb, var(--background-color), #000 55%) !important;
@@ -3967,18 +3902,6 @@ html body .glightbox-container .gslide.current .gslide-image img {
 }
 
 /* =========================================================================
-   FOLLOW-UP FIX - thumbnail command buttons + theme notice background
-   ========================================================================= */
-
-/* The older thumbnail rules (.portfolio-terminal-controls .portfolio-command-btn
-   [href]:not(...) etc.) carry !important and higher specificity than the
-   shared rule above, so they kept the hard-coded blue/green/yellow. Raise
-   specificity here so the theme tokens win on the thumbnails. */
-
-/* Theme toggle text ("Theme: Gruvbox") gets a themed pill background.
-   The pill fades out while the text is empty, so no blank box is left. */
-
-/* =========================================================================
    WINDOW MOTION - shrink / grow / fade are driven by main.js.
    ========================================================================= */
 /* Old class-based minimize/close motion is replaced by JS; make sure a stray
@@ -3987,10 +3910,6 @@ html body .glightbox-container .gslide.current .gslide-image img {
 .terminal-overlay.is-minimizing {
   transition: opacity .2s ease;
 }
-
-/* Theme notice ("Theme: Gruvbox") now matches the hero sidebar's typed-text
-   box (.code-container): same dark code background, rounded-rect corners,
-   mono font, no border, no shadow, no blur. Hidden while empty. */
 
 /* =========================================================================
    VIDEO SLIDES - extend the window frame + title bar to .gslide-video
@@ -4060,8 +3979,6 @@ html body .glightbox-container .gslide.current .gslide-video .gvideo-wrapper {
   opacity: 0 !important;
   visibility: hidden !important;
 }
-
-/* 2a) Mobile theme notice clearance */
 
 /* 2b) Lightbox title bar + command buttons */
 @media (max-width: 900px),
@@ -4219,11 +4136,6 @@ html body .glightbox-container .gslide.current .gslide-video {
     max-height: calc(100vh - 24px - 44px) !important;
   }
 }
-
-/* =========================================================================
-   MOBILE FIX (keep LAST) - gallery carousel follows each screenshot's own size
-   (no fixed height, no cropping).
-   ========================================================================= */
 /* =========================================================
    NO WINDOW BORDERS, NO TITLE BAR DIVIDERS (all screen sizes)
    Screenshot lightbox, CV terminal and project window: no outline,
@@ -4450,7 +4362,6 @@ html body .terminal-titlebar .terminal-command-btn:focus-visible {
 [data-theme="miasma"] { --cmd-red: #99572f; --cmd-yellow: #80631d; --cmd-green: #496b4b; --cmd-on: #f1f0e9; }
 [data-theme="kanagawadragon"] { --cmd-red: #a34f4b; --cmd-yellow: #80652e; --cmd-green: #58775f; --cmd-on: #f1eee6; }
 [data-theme="flexoki"] { --cmd-red: #af3029; --cmd-yellow: #8b6b08; --cmd-green: #66800b; --cmd-on: #fffcf0; }
-
 
 /* Desktop theme picker: separate dark and light palettes into clear sections.
    Android builds its own alternating picker from android.js and is intentionally unaffected. */

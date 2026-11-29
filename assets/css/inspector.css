@@ -105,7 +105,6 @@ html.wm-embedded .pi-titlebar { display: none; }
 }
 .pi-head-top { display: contents; }
 
-
 .pi-title {
   grid-area: title;
   margin: 0;
@@ -821,7 +820,6 @@ html.wm-embedded .pi.pi { --pi-s: clamp(11px, 1.15vw, 15px); }
 --------------------------------------------------------------*/
 @media (max-width: 760px) {
 
-
   /* 2. PALETTE: one series hue per button (same order as theme-palette.css) */
   .pi { --pi-accent: var(--series-1, var(--accent-highlight)); }
 
@@ -865,7 +863,6 @@ html.wm-embedded .pi.pi { --pi-s: clamp(11px, 1.15vw, 15px); }
   .pi-feature { border-color: color-mix(in srgb, var(--ih, var(--pi-line)) 28%, var(--pi-line)); }
   .pi-feature i { background: var(--ih, var(--pi-accent)); color: var(--on-accent-color, var(--pi-on-accent)); }
 }
-
 
 @media (max-width: 760px) {
   .pi-actions {

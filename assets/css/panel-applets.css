@@ -18,7 +18,6 @@
   --panel-edge: 12px;
   /* the bar's left / right inset from the screen (.top-panel left/right) */
   --panel-pop-gap: 8px;
-  /* space between the bar and the applet under it */
   /* height of the buttons inside the bar (.panel-btn) */
   --panel-pop-shadow: 0 14px 40px rgba(0, 0, 0, .4);
 }
