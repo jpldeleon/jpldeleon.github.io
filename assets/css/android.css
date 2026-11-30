@@ -93,7 +93,11 @@ html,body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavio
 .adr-dock a,.adr-dock button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;color:var(--a);text-decoration:none;cursor:pointer;background:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6));-webkit-tap-highlight-color:transparent}
 .adr-dock a:active,.adr-dock button:active{background:color-mix(in srgb,var(--a),transparent 80%)}
 .adr-dock .adr-sep{flex:0 0 1px;width:1px;height:22px;background:var(--line)}
-.adr-search{pointer-events:auto;position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 64px);max-width:340px;box-sizing:border-box;bottom:8px;height:46px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;background:none;border:1px solid var(--line)}
+.adr-bar{position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 56px);max-width:340px;bottom:8px;height:var(--adr-search-h,46px);display:flex;align-items:center;gap:6px;pointer-events:auto}
+.adr-app{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-width:46px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--f);font:600 10px/1 var(--mono);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.adr-app i{font-size:17px;color:var(--a)}
+.adr-app:active{opacity:.6}
+.adr-search{pointer-events:auto;position:relative;flex:1 1 0;min-width:0;margin:0;box-sizing:border-box;height:100%;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px;background:none;border:1px solid var(--line)}
 .adr-search i{opacity:.7}
 .adr-send{flex:none;width:34px;height:34px;margin-right:-10px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--a);color:var(--on-accent-color,var(--bg));font-size:14px;cursor:pointer;opacity:.45;transition:opacity .15s;-webkit-tap-highlight-color:transparent}
 .adr-search.has-text .adr-send{opacity:1}
@@ -394,7 +398,6 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 /* ---- apply the variables ---- */
 .adr-dock{bottom:var(--adr-dock-b);height:var(--adr-dock-h)}
 .adr-dock a,.adr-dock button{width:var(--adr-ico);height:var(--adr-ico);font-size:var(--adr-ico-fs)}
-.adr-search{height:var(--adr-search-h)}
 .adr-home{bottom:calc(var(--adr-dock-b) + var(--adr-dock-h) + 8px)}
 
 .adr-sheet .pj-card{padding:var(--adr-pj-pad)}

@@ -29,17 +29,18 @@
   home.innerHTML = `
     <div class="adr-home" id="adr-home"></div>
     <nav class="adr-dock" aria-label="Apps and projects">
-      <button type="button" data-app="resume" aria-label="Resume" title="Resume"><i class="fa-solid fa-timeline"></i></button>
-      <button type="button" data-app="portfolio" aria-label="Projects" title="Projects"><i class="fa-solid fa-flask"></i></button>
-      <span class="adr-sep" aria-hidden="true"></span>
       ${PROJECTS.map(p => `<a href="${p[0]}/" data-app="project:${p[0]}" aria-label="${esc(p[1])}" title="${esc(p[1])}"><i class="${p[2]}"></i></a>`).join('')}
     </nav>
     <div class="adr-dockbar" aria-hidden="true"><i></i></div>
-    <form class="adr-search" data-ask role="search" action="#" autocomplete="off">
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="text" placeholder="Ask Jampol or type help" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
-      <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-    </form>`;
+    <div class="adr-bar">
+      <button type="button" class="adr-app" data-app="resume" aria-label="Resume"><i class="fa-solid fa-timeline" aria-hidden="true"></i><span>Resume</span></button>
+      <button type="button" class="adr-app" data-app="portfolio" aria-label="Projects"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Projects</span></button>
+      <form class="adr-search" data-ask role="search" action="#" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
+        <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </form>
+    </div>`;
 
   const top = document.createElement('div');
   top.id = 'adr-top'; top.className = 'adr-layer';
