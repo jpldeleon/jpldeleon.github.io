@@ -40,6 +40,8 @@
         <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
         <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
+      <button type="button" class="adr-app" data-copy="email" aria-label="Copy email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></button>
+      <button type="button" class="adr-app" data-copy="phone" aria-label="Copy phone number"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Phone</span></button>
     </div>`;
 
   const top = document.createElement('div');
@@ -581,6 +583,14 @@
   ['touchstart', 'touchmove'].forEach(t => csBox.addEventListener(t, ev => ev.stopPropagation(), { passive: true }));
   phoneMQ.addEventListener ? phoneMQ.addEventListener('change', applyContrast) : phoneMQ.addListener(applyContrast);
   paintContrast(); applyContrast();
+
+  /* Email / Phone beside the chat box: reuse the page's own copy buttons, same as the hero actions */
+  $('.adr-bar', home).addEventListener('click', ev => {
+    const c = ev.target.closest('[data-copy]');
+    if (!c) return;
+    const b = $(`#hero .js-copy-trigger[data-copy-type="${c.dataset.copy}"]`);
+    if (b) b.click();
+  });
 
   /* send button: lit up only when there is text */
   const askForm = $('.adr-search', home), askInput = $('input', askForm);

@@ -2936,3 +2936,134 @@ html body .panel-popover .theme-dots .theme-dot.active {
   html .desk-right > .cky-widget.exp-widget { width: 330px !important; }
   html .desk-right > .cky-widget.skl-widget { width: 380px !important; }
 }
+/*--------------------------------------------------------------
+# Projects conky widget (desktop): under Professional Experience, with clickable links.
+# The widgets are click-through by default; only the links take the pointer.
+# app.js (initRightColumn) sets its top, scales it to the free height and hides it when there is no room.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  .desk-right > .cky-widget.prj-widget {
+    position: fixed;
+    top: var(--prj-top, 360px);
+    left: 28px;
+    right: auto;
+    width: clamp(260px, 26vw, 330px);
+    margin: 0;
+    max-height: none;
+    box-sizing: border-box;
+    z-index: 12;
+    transform-origin: top left;
+  }
+
+  .desk-right > .cky-widget.prj-widget.is-hidden { display: none; }
+}
+
+@media (min-width: 1700px) {
+  .desk-right > .cky-widget.prj-widget { width: 330px; }
+}
+
+.prj-widget .prj-link {
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--accent-highlight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .12s ease;
+}
+
+.prj-widget .prj-link:hover,
+.prj-widget .prj-link:focus-visible {
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+.prj-widget .cky-block { margin-bottom: 6px; }
+.prj-widget .skl-list li { margin-bottom: 8px; }
+
+/* name on the left, category tags on the right */
+.prj-widget .prj-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.prj-widget .prj-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* category chip: soft filled pill with a colour dot, no border */
+.prj-widget .prj-tag {
+  --tag: var(--accent-highlight);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag), transparent 86%);
+  color: color-mix(in srgb, var(--tag), var(--heading-color) 35%);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.prj-widget .prj-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tag);
+}
+
+.prj-widget .prj-tag[data-cat="wp"]  { --tag: var(--quote-color, var(--accent-color)); }
+.prj-widget .prj-tag[data-cat="dev"] { --tag: var(--typed-color, var(--accent-color)); }
+
+/* description + live / GitHub links under each project */
+.prj-widget .skl-desc { margin-top: 1px; }
+
+.prj-widget .prj-meta {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 10px;
+  margin-top: 1px;
+  font-size: var(--fs-xs);
+}
+
+.prj-widget .prj-ext {
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--accent-color, var(--accent-highlight));
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .12s ease;
+}
+
+.prj-widget .prj-ext i { font-size: 10px; }
+
+.prj-widget .prj-ext:hover,
+.prj-widget .prj-ext:focus-visible {
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+/* very short screens: names, categories and links only (descriptions are in the Projects window) */
+@media (min-width: 769px) and (max-height: 760px) {
+  .prj-widget .skl-desc { display: none; }
+  .prj-widget .skl-list li { margin-bottom: 5px; }
+}

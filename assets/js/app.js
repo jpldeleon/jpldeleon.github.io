@@ -1427,13 +1427,14 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
        the right of Experience instead (--conky-left). */
     const exp = col.querySelector('.exp-widget');
     const skl = col.querySelector('.skl-widget');
+    const prj = col.querySelector('.prj-widget');   // Projects: stacked under Experience
     const conky = document.querySelector('.conky');
     const root = document.documentElement;
     const reset = el => {
       if (!el) return;
       el.style.transform = '';
       el.style.maxHeight = '';
-      el.classList.remove('is-fit-clipped');
+      el.classList.remove('is-fit-clipped', 'is-hidden');
     };
     const scaleTo = (el, avail) => {
       const h = el.scrollHeight;
@@ -1447,7 +1448,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       return k;
     };
     const fit = () => {
-      reset(exp); reset(skl);
+      reset(exp); reset(skl); reset(prj);
       root.style.removeProperty('--conky-left');
       if (!isDesk()) return;
       const tb = taskbarSpace();
@@ -1463,6 +1464,27 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         root.style.setProperty('--conky-left', Math.round(exp.getBoundingClientRect().left + exp.offsetWidth * k + 24) + 'px');
       } else {
         scaleTo(exp, stacked);
+      }
+      fitPrj();
+    };
+    /* Projects sits directly under Experience, scaled to the space left. It shares the left column with the Conky:
+       when the gap above the Conky is too small it parks the Conky beside the column (like Experience does);
+       when even the full height under Experience is too short, the widget is hidden instead of overlapping. */
+    const fitPrj = () => {
+      if (!prj || !exp) return;
+      const tb = taskbarSpace(), free = window.innerHeight - tb;
+      const eb = exp.getBoundingClientRect().bottom + 14;
+      const parked = !!root.style.getPropertyValue('--conky-left');
+      const cr = (!parked && conky && !conky.classList.contains('is-clipped')) ? conky.getBoundingClientRect() : null;
+      const h = prj.scrollHeight;
+      let limit = (cr && cr.height) ? cr.top - 12 : free, park = false;
+      if (cr && cr.height && limit - eb < h * 0.8 && free - eb > limit - eb) { limit = free; park = true; }
+      if (!h || limit - eb < 90 || limit - eb < h * 0.45) { prj.classList.add('is-hidden'); return; }
+      prj.style.top = Math.round(eb) + 'px';
+      scaleTo(prj, limit - eb);
+      if (park) {
+        const r = Math.max(exp.getBoundingClientRect().right, prj.getBoundingClientRect().right);
+        root.style.setProperty('--conky-left', Math.round(r + 24) + 'px');
       }
     };
     fit();

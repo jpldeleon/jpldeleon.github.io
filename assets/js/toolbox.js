@@ -179,10 +179,10 @@
     paintDetail(ui.detail);
   }
 
-  function place() {           // open upward from the taskbar button, kept on screen
-    const a = $('.um-btn'), b = a ? a.getBoundingClientRect() : null, w = pop.offsetWidth;
-    pop.style.left = Math.max(8, Math.min(b ? b.left : 8, innerWidth - w - 8)) + 'px';
-    pop.style.bottom = (b ? Math.max(8, innerHeight - b.top + 8) : 64) + 'px';
+  function place() {           // open upward from the taskbar, flush with its left end, same 8px gap as the theme applet
+    const bar = document.getElementById('top-panel'), r = bar ? bar.getBoundingClientRect() : null, w = pop.offsetWidth;
+    pop.style.left = Math.max(8, Math.min(r ? r.left : 8, innerWidth - w - 8)) + 'px';
+    pop.style.bottom = (r ? Math.max(8, innerHeight - r.top + 8) : 64) + 'px';
   }
 
   function setExpanded(on) {

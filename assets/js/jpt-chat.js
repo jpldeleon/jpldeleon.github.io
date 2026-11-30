@@ -1453,8 +1453,8 @@
     const social = bar.querySelector('.panel-connect');
     const mb = bar.querySelector('.taskbar-menu, #taskbar-menu-btn');
     const left = bar.querySelector('.panel-left');
-    /* far left of the taskbar: before the social links, so the chat box (which lines up with this bar) opens at the left edge */
-    if (left) left.prepend(f);
+    /* left group: after the theme and toolbox buttons */
+    if (left) left.append(f);
     else if (social) social.before(f);
     else if (mb) mb.before(f);
     else bar.insertBefore(f, bar.firstChild);
