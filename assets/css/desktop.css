@@ -2939,8 +2939,12 @@ html body .panel-popover .theme-dots .theme-dot.active {
   html .desk-right > .cky-widget.skl-widget { width: 380px !important; }
 }
 /*--------------------------------------------------------------
-# Projects conky widget (desktop): under Professional Experience, with clickable links.
-# The widgets are click-through by default; only the links take the pointer.
+# Projects conky widget (desktop): under Professional Experience.
+# Two groups (SEO & WordPress, Web Dev), each a vertical "rail" with one node per project:
+#   name ............ #tags  (SEO group)  |  Live  Repo  (Web Dev group)
+#   one-line description
+# The whole row is the click target for the project window; Live / Repo are their own links.
+# The widget is click-through by default; only the links take the pointer.
 # app.js (initRightColumn) sets its top, scales it to the free height and hides it when there is no room.
 --------------------------------------------------------------*/
 @media (min-width: 769px) {
@@ -2964,13 +2968,99 @@ html body .panel-popover .theme-dots .theme-dot.active {
   .desk-right > .cky-widget.prj-widget { width: 330px; }
 }
 
+/* group colour: one variable drives the heading, rail, dots and names */
+.prj-widget .prj-group {
+  --grp-base: var(--accent-highlight);
+  --grp: var(--grp-base);
+}
+
+.prj-widget .prj-group[data-group="dev"] {
+  --grp-base: var(--typed-color, var(--accent-color));
+}
+
+html .desk-right .prj-widget .prj-group { margin-bottom: 10px !important; }
+html .desk-right .prj-widget .prj-group:last-child { margin-bottom: 0 !important; }
+
+/* group heading: LABEL ───────── 03 (a conky "hr" with a counter) */
+.prj-widget .prj-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grp);
+}
+
+.prj-widget .prj-group-head::after {
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--grp) 55%, transparent), transparent);
+}
+
+.prj-widget .prj-group-n {
+  order: 2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  opacity: .6;
+}
+
+/* rail: a thin line from each status dot down to the next one (none below the last) */
+.prj-widget .prj-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .72em;
+  bottom: calc(-7px - .72em);
+  width: 1px;
+  background: color-mix(in srgb, var(--grp) 38%, transparent);
+}
+
+html .desk-right .prj-widget .skl-list li {
+  position: relative;
+  margin-bottom: 7px !important;
+}
+
+html .desk-right .prj-widget .skl-list li:last-child { margin-bottom: 0 !important; }
+
+.prj-widget .skl-dot {
+  position: relative;               /* above the rail */
+  background: var(--grp);
+  box-shadow: 0 0 0 3px var(--cky-rail-gap, transparent);
+  transition: transform .15s ease;
+}
+
+/* name on the left, tags or Live / Repo links on the right */
+.prj-widget .prj-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  min-width: 0;
+  transition: transform .15s ease;
+}
+
 .prj-widget .prj-link {
   pointer-events: auto;
   cursor: pointer;
-  color: var(--accent-highlight);
+  color: var(--grp);
   text-decoration: none;
   white-space: nowrap;
   transition: color .12s ease;
+}
+
+/* stretched hit area: the whole row (dot, name, description) opens the project */
+.prj-widget .prj-link::after {
+  content: "";
+  position: absolute;
+  inset: -3px -4px -3px -2px;
+  border-radius: 4px;
 }
 
 .prj-widget .prj-link:hover,
@@ -2981,19 +3071,31 @@ html body .panel-popover .theme-dots .theme-dot.active {
   outline: none;
 }
 
-.prj-widget .cky-block { margin-bottom: 6px; }
-.prj-widget .skl-list li { margin-bottom: 6px; }
-
-/* name on the left, category tags on the right */
-.prj-widget .prj-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2px 10px;
-  min-width: 0;
+.prj-widget .prj-link:focus-visible::after {
+  outline: 1px dashed var(--grp);
+  outline-offset: 0;
 }
 
+.prj-widget li:has(.prj-link:hover) .skl-dot,
+.prj-widget li:has(.prj-link:focus-visible) .skl-dot {
+  animation: none;
+  opacity: 1;
+  transform: scale(1.7);
+}
+
+.prj-widget li:has(.prj-link:hover) .prj-top,
+.prj-widget li:has(.prj-link:hover) .skl-desc,
+.prj-widget li:has(.prj-link:focus-visible) .prj-top,
+.prj-widget li:has(.prj-link:focus-visible) .skl-desc {
+  transform: translateX(2px);
+}
+
+.prj-widget .skl-desc {
+  margin-top: 1px;
+  transition: transform .15s ease;
+}
+
+/* tags: plain "#hashtag" text, labels not buttons */
 .prj-widget .prj-tags {
   display: inline-flex;
   flex-wrap: wrap;
@@ -3001,7 +3103,6 @@ html body .panel-popover .theme-dots .theme-dot.active {
   margin-left: auto;
 }
 
-/* category tags: plain "#hashtag" text (no box, no fill, no border) so they read as labels, not buttons */
 .prj-widget .prj-tag {
   --tag: var(--accent-highlight);
   display: inline;
@@ -3029,26 +3130,25 @@ html body .panel-popover .theme-dots .theme-dot.active {
 .prj-widget .prj-tag[data-cat="wp"]  { --tag: var(--quote-color, var(--accent-color)); }
 .prj-widget .prj-tag[data-cat="dev"] { --tag: var(--typed-color, var(--accent-color)); }
 
-/* description + live / GitHub links under each project */
-.prj-widget .skl-desc { margin-top: 1px; }
-
+/* Live / Repo: small quiet links on the name row, above the stretched row link */
 .prj-widget .prj-meta {
-  grid-column: 2;
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 1px 10px;
-  margin-top: 1px;
+  gap: 0 9px;
+  margin-left: auto;
   font-size: var(--fs-xs);
 }
 
 .prj-widget .prj-ext {
+  position: relative;
+  z-index: 1;
   pointer-events: auto;
   cursor: pointer;
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  color: var(--accent-color, var(--accent-highlight));
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));
   text-decoration: none;
   font-weight: 600;
   transition: color .12s ease;
@@ -3058,16 +3158,17 @@ html body .panel-popover .theme-dots .theme-dot.active {
 
 .prj-widget .prj-ext:hover,
 .prj-widget .prj-ext:focus-visible {
-  color: var(--heading-color);
+  color: var(--grp);
   text-decoration: underline;
   text-underline-offset: 3px;
   outline: none;
 }
 
-/* very short screens: names, categories and links only (descriptions are in the Projects window) */
+/* very short screens: names, tags and links only (descriptions are in the Projects window) */
 @media (min-width: 769px) and (max-height: 760px) {
   .prj-widget .skl-desc { display: none; }
-  .prj-widget .skl-list li { margin-bottom: 5px; }
+  html .desk-right .prj-widget .skl-list li { margin-bottom: 5px !important; }
+  html .desk-right .prj-widget .prj-group { margin-bottom: 7px !important; }
 }
 
 /*--------------------------------------------------------------
@@ -3090,8 +3191,12 @@ html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-des
   opacity: 1;
 }
 
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .prj-group {
+  --grp: color-mix(in srgb, var(--grp-base) 85%, var(--default-color));   /* darker on paper for contrast */
+  --cky-rail-gap: color-mix(in srgb, var(--background-color) 90%, transparent);
+}
+
 html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot {
-  background: color-mix(in srgb, var(--accent-highlight) 85%, var(--default-color));
   box-shadow: none;
   opacity: 1;
 }
