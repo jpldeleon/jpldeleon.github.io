@@ -36,7 +36,7 @@
       <button type="button" class="adr-app" data-app="resume" aria-label="Resume"><i class="fa-solid fa-timeline" aria-hidden="true"></i><span>Resume</span></button>
       <button type="button" class="adr-app" data-app="portfolio" aria-label="Projects"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Projects</span></button>
       <form class="adr-search" data-ask role="search" action="#" autocomplete="off">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i><span class="adr-ask-lab">Ask</span>
         <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
         <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
@@ -134,9 +134,7 @@
      (top-bar connect icons / desktop hero), so they always match; the Font Awesome class below is only the fallback. */
   const SOCIALS = {
     linkedin: ['linkedin.com', 'https://www.linkedin.com/in/jpldl/', 'LinkedIn', 'fa-brands fa-linkedin-in'],
-    github: ['github.com/jpldeleon', 'https://github.com/jpldeleon', 'GitHub', 'fa-brands fa-github'],
-    upwork: ['upwork.com', 'https://www.upwork.com/freelancers/~01562764cad5d47331', 'Upwork', 'fa-brands fa-upwork'],
-    golance: ['golance.com', 'https://golance.com/freelancer/john.paul.leonard.de.leon', 'GoLance', 'fa-solid fa-circle-nodes']
+    github: ['github.com/jpldeleon', 'https://github.com/jpldeleon', 'GitHub', 'fa-brands fa-github']
   };
   const siteIcon = (host, fallback) => {
     const links = $$(`.panel-connect a[href*="${host}"], #hero a[href*="${host}"]`).filter(a => !a.closest('.adr-layer'));
@@ -167,8 +165,6 @@
           <button type="button" data-copy="phone"><i class="fa-solid fa-phone"></i>Phone</button>
           ${social('linkedin')}
           ${social('github')}
-          ${social('upwork')}
-          ${social('golance')}
           <a href="assets/johnpauldeleon_resume.pdf" download><i class="fa-solid fa-download"></i>Resume</a>
         </div>
       </section>
@@ -596,9 +592,19 @@
   const askForm = $('.adr-search', home), askInput = $('input', askForm);
   askInput.addEventListener('input', () => askForm.classList.toggle('has-text', !!askInput.value.trim()));
 
+  /* idle: a compact search pill (icon only). Tap it and it grows across the whole bar, the other buttons fold away.
+     It folds back when it loses focus with nothing typed. */
+  const bar = askForm.parentElement;
+  const syncAsk = () => bar.classList.toggle('is-ask', askForm.contains(document.activeElement) || !!askInput.value.trim());
+  askInput.addEventListener('input', syncAsk);
+  askForm.addEventListener('focusin', syncAsk);
+  askForm.addEventListener('focusout', () => setTimeout(syncAsk, 0));
+  askForm.addEventListener('click', ev => { if (!bar.classList.contains('is-ask') || ev.target === askForm) askInput.focus(); });
+  askForm.addEventListener('submit', () => setTimeout(syncAsk, 0));
+
   /* ───────── clock + start-up ───────── */
   const tick = () => {
-    const n = new Date(), t = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const n = new Date(), t = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
     $('.adr-time', top).textContent = t;
     $('.adr-date', top).textContent = n.toLocaleDateString([], { month: 'short', day: 'numeric' });   // month + day only, shown while the shade is open
   };

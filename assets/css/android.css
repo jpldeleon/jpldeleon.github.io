@@ -52,8 +52,8 @@ html,body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavio
 .adr-cursor{font-style:normal;animation:adr-blink 1.2s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes adr-blink{50%{opacity:.15}}
 .adr-sum{margin:0;font-size:12px;line-height:1.65;text-align:left;color:color-mix(in srgb,var(--f),transparent 15%)}
-.adr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%;margin-top:2px;padding-top:12px}
-.adr-actions a,.adr-actions button{flex:0 0 calc(25% - 3px);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:52px;padding:0 4px;border:0;border-radius:10px;background:transparent;color:color-mix(in srgb,var(--f),transparent 22%);font:500 11px/1 var(--mono);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.adr-actions{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px;width:100%;margin-top:2px;padding-top:12px}
+.adr-actions a,.adr-actions button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:52px;padding:0;border:0;border-radius:10px;background:transparent;color:color-mix(in srgb,var(--f),transparent 22%);font:500 10px/1 var(--mono);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .adr-actions i{font-size:16px;color:var(--a)}
 .adr-actions a:active,.adr-actions button:active{background:color-mix(in srgb,var(--a),transparent 82%)}
 
@@ -87,13 +87,13 @@ html,body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavio
 .adr-conky .skl-desc{font-size:11px;line-height:1.4;opacity:.7;display:block}
 
 /* floating icon dock above the search bar: stays put while the home scrolls */
-.adr-dock{position:absolute;left:12px;right:12px;bottom:62px;height:52px;background:none;border:0;display:flex;align-items:center;gap:6px;padding:7px 10px;overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.adr-dock{position:absolute;left:12px;right:12px;bottom:8px;height:52px;background:none;border:0;display:flex;align-items:center;gap:6px;padding:7px 10px;overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 .adr-dock::-webkit-scrollbar{display:none}
 .adr-dock::before,.adr-dock::after{content:"";flex:1 0 0}
-.adr-dock a,.adr-dock button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;color:var(--a);text-decoration:none;cursor:pointer;background:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6));-webkit-tap-highlight-color:transparent}
+.adr-dock a,.adr-dock button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;color:var(--a);text-decoration:none;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
 .adr-dock a:active,.adr-dock button:active{background:color-mix(in srgb,var(--a),transparent 80%)}
 .adr-dock .adr-sep{flex:0 0 1px;width:1px;height:22px;background:var(--line)}
-.adr-bar{position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 20px);max-width:420px;bottom:8px;height:var(--adr-search-h,46px);display:flex;align-items:center;gap:4px;pointer-events:auto}
+.adr-bar{position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 20px);max-width:420px;bottom:var(--adr-dock-b,62px);height:var(--adr-search-h,46px);display:flex;align-items:center;gap:4px;pointer-events:auto}
 .adr-app{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-width:40px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--f);font:600 10px/1 var(--mono);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .adr-app i{font-size:17px;color:var(--a)}
 .adr-app:active{opacity:.6}
@@ -396,7 +396,7 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 }
 
 /* ---- apply the variables ---- */
-.adr-dock{bottom:var(--adr-dock-b);height:var(--adr-dock-h)}
+.adr-dock{bottom:8px;height:var(--adr-dock-h)}
 .adr-dock a,.adr-dock button{width:var(--adr-ico);height:var(--adr-ico);font-size:var(--adr-ico-fs)}
 .adr-home{bottom:calc(var(--adr-dock-b) + var(--adr-dock-h) + 8px)}
 
@@ -420,7 +420,7 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 
 /* ---- "there is more" guide ---- */
 /* dock: a compact scroll bar under the icons, only shown while they overflow (android.js .adr-dockbar) */
-.adr-dockbar{display:none;position:absolute;left:50%;bottom:calc(var(--adr-dock-b) - 5px);width:44px;height:3px;margin-left:-22px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--f) 18%,transparent);pointer-events:none;opacity:.9}
+.adr-dockbar{display:none;position:absolute;left:50%;bottom:3px;width:44px;height:3px;margin-left:-22px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--f) 18%,transparent);pointer-events:none;opacity:.9}
 .adr-dockbar.on{display:block}
 .adr-dockbar i{display:block;height:100%;width:40%;border-radius:2px;background:var(--a);transition:transform .08s linear}
 /* bubble row with many projects: bubbles overlap like a stack, a ring keeps each one readable */
@@ -480,3 +480,21 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce){#adr-home,#adr-home.adr-in,#adr-home.adr-in>*,#adr-top,.adr-dock,.adr-dockbar,.adr-search{animation:none;transition:none}}
 @media (prefers-reduced-motion:reduce){#adr-home{opacity:1!important}}
+
+/* ---- Ask Jampol: compact search pill while idle, grows across the bar when tapped ---- */
+.adr-bar{justify-content:center;gap:6px}   /* same 6px gap as the icon dock above, centred like it */
+.adr-search{flex:0 0 auto;min-width:40px;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 1px;cursor:pointer;background:transparent;border-color:transparent;-webkit-tap-highlight-color:transparent;transition:flex .28s var(--lx-ease,ease),padding .28s var(--lx-ease,ease),gap .28s var(--lx-ease,ease),border-color .28s var(--lx-ease,ease)}
+.adr-search>i{font-size:16px;opacity:.85}
+.adr-bar:not(.is-ask) .adr-search>i{font-size:17px;color:var(--a);opacity:1}
+.adr-ask-lab{font:600 10px/1 var(--mono);color:var(--f);white-space:nowrap}
+.adr-bar:not(.is-ask) .adr-search input{position:absolute;width:0;height:0;min-height:0;padding:0}   /* out of the flow while idle, so it adds no gap under the label */
+.adr-bar:not(.is-ask) .adr-search:active{opacity:.6}
+.adr-search input{flex:0 0 0;width:0;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.adr-search .adr-send{display:none}
+.adr-app{max-width:64px;overflow:hidden;transition:max-width .28s var(--lx-ease,ease),opacity .18s ease,margin .28s var(--lx-ease,ease)}
+.adr-bar.is-ask .adr-search{flex:1 1 0;flex-direction:row;justify-content:flex-start;gap:8px;padding:0 14px;cursor:text;border-color:var(--line)}
+.adr-bar.is-ask .adr-ask-lab{display:none}
+.adr-bar.is-ask .adr-search input{flex:1;width:auto;opacity:1;pointer-events:auto}
+.adr-bar.is-ask .adr-search .adr-send{display:grid}
+.adr-bar.is-ask .adr-app{max-width:0;min-width:0;padding:0;margin-right:-6px;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.adr-search,.adr-app{transition:none}}
