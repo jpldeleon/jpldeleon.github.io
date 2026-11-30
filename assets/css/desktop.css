@@ -2931,6 +2931,8 @@ html body .panel-popover .theme-dots .theme-dot.active {
   html .desk-right .skl-list li { margin-bottom: 2px !important; }
   html .desk-right .skl-name { font-size: 11px !important; font-weight: 600 !important; }
   html .desk-right .skl-desc { font-size: 10px !important; line-height: 1.25 !important; color: var(--muted-color, var(--default-color)) !important; opacity: .85 !important; }   /* same dimness in every theme */
+  html .desk-right .cky-sub-row,
+  html .desk-right .cky-sub-row * { line-height: 1.25 !important; }   /* paper themes used 1.5 here: taller widgets, smaller Projects */
 }
 @media (min-width: 1700px) {
   html .desk-right > .cky-widget.exp-widget { width: 330px !important; }
@@ -2980,7 +2982,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
 }
 
 .prj-widget .cky-block { margin-bottom: 6px; }
-.prj-widget .skl-list li { margin-bottom: 8px; }
+.prj-widget .skl-list li { margin-bottom: 6px; }
 
 /* name on the left, category tags on the right */
 .prj-widget .prj-top {
@@ -2995,33 +2997,33 @@ html body .panel-popover .theme-dots .theme-dot.active {
 .prj-widget .prj-tags {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 0 8px;
   margin-left: auto;
 }
 
-/* category chip: soft filled pill with a colour dot, no border */
+/* category tags: plain "#hashtag" text (no box, no fill, no border) so they read as labels, not buttons */
 .prj-widget .prj-tag {
   --tag: var(--accent-highlight);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 1px 8px 1px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tag), transparent 86%);
-  color: color-mix(in srgb, var(--tag), var(--heading-color) 35%);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: .02em;
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: lowercase;
   white-space: nowrap;
+  cursor: default;
 }
 
 .prj-widget .prj-tag::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--tag);
+  content: "#";
+  margin-right: 1px;
+  font-weight: 700;
+  color: var(--tag);
 }
 
 .prj-widget .prj-tag[data-cat="wp"]  { --tag: var(--quote-color, var(--accent-color)); }
@@ -3066,4 +3068,52 @@ html body .panel-popover .theme-dots .theme-dot.active {
 @media (min-width: 769px) and (max-height: 760px) {
   .prj-widget .skl-desc { display: none; }
   .prj-widget .skl-list li { margin-bottom: 5px; }
+}
+
+/*--------------------------------------------------------------
+# Colour Paper + Ink Paper: Experience and Skills are cards (theme-palette.css). Projects was left out, so it sat
+# 14px further left than the other two, ran past their edge and came out tiny. It gets the same card here, and the
+# three cards are widened and shifted by their padding, so the text column is identical in every theme.
+--------------------------------------------------------------*/
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget {
+  background: color-mix(in srgb, var(--background-color) 90%, transparent);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--cky-text);
+}
+
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-desc {
+  color: var(--cky-text-soft);
+  opacity: 1;
+}
+
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot {
+  background: color-mix(in srgb, var(--accent-highlight) 85%, var(--default-color));
+  box-shadow: none;
+  opacity: 1;
+}
+
+@media (min-width: 769px) {
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget {
+    left: 14px !important;
+    width: calc(clamp(260px, 26vw, 330px) + 28px) !important;
+  }
+
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { top: 2px !important; }   /* 14px minus the 12px card padding: headings sit at the same height as the other themes */
+
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget {
+    right: 14px !important;
+    width: calc(clamp(240px, 25vw, 380px) + 28px) !important;
+  }
+}
+
+@media (min-width: 1700px) {
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget { width: 358px !important; }
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { width: 408px !important; }
 }

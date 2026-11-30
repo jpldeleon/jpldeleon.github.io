@@ -1473,7 +1473,11 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     const fitPrj = () => {
       if (!prj || !exp) return;
       const tb = taskbarSpace(), free = window.innerHeight - tb;
-      const eb = exp.getBoundingClientRect().bottom + 14;
+      /* paper themes: Experience and Projects are padded cards, so take their padding out of the gap and the text gap stays 14px in every theme */
+      const ek = exp.offsetHeight ? exp.getBoundingClientRect().height / exp.offsetHeight : 1;
+      const padB = (parseFloat(getComputedStyle(exp).paddingBottom) || 0) * ek;
+      const padT = (parseFloat(getComputedStyle(prj).paddingTop) || 0) * ek;
+      const eb = exp.getBoundingClientRect().bottom - padB + 14 - padT;
       const parked = !!root.style.getPropertyValue('--conky-left');
       const cr = (!parked && conky && !conky.classList.contains('is-clipped')) ? conky.getBoundingClientRect() : null;
       const h = prj.scrollHeight;
@@ -1497,6 +1501,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
        theme, so the old scale left Skills cut off in some themes and tiny in others), a late web-font, late layout. */
     let raf = 0, timers = [];
     const refit = () => {
+      fit();   // now, before the next paint (and before the ink transition snapshots the new theme), so the widgets never show the old theme's scale
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(fit);
       timers.forEach(clearTimeout);
