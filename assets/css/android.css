@@ -24,6 +24,22 @@ html,body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavio
 .adr-status.shade-open .adr-date{max-width:90px;opacity:1}
 .adr-nicons{display:flex;gap:7px;font-size:11px;opacity:.9}
 .adr-sys{margin-left:auto;display:flex;gap:7px;font-size:11px;align-items:center}
+/* CAVA bars, centre of the status bar. The bar tint lives on #adr-top::before (z -1) so the bars are not dimmed by it,
+   and the bars sit at z 0: below the heads-up pill (z 1) and the shade (z 2). They are hidden while the shade is down or being dragged. */
+.adr-status{background:none}
+#adr-top::before{content:"";position:absolute;top:0;left:0;right:0;height:32px;background:color-mix(in srgb,var(--bg) 72%,transparent);z-index:-1;pointer-events:none}
+body:has(.adr-shade.open,.adr-shade.drag,.adr-status.shade-open) #adr-top::before{z-index:3}
+.adr-viz{position:absolute;top:0;left:50%;height:32px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:2px;z-index:0;pointer-events:none;transition:opacity .2s ease}
+.adr-viz i{display:block;width:3px;height:14px;border-radius:1px;background-color:var(--c,var(--a,currentColor));transform:scaleY(var(--h0,.5));transform-origin:50% 50%;animation:adr-eq 2.2s ease-in-out var(--o,0s) infinite;will-change:transform}
+.adr-viz i:is(:nth-child(1),:nth-child(10)){--c:var(--pal-red,var(--series-1,var(--a)));--h0:.25;--h1:.55;--h2:.35;--h3:.60;--o:-.72s}
+.adr-viz i:is(:nth-child(2),:nth-child(9)){--c:var(--pal-yellow,var(--series-3,var(--a)));--h0:.35;--h1:.70;--h2:.45;--h3:.80;--o:-.84s}
+.adr-viz i:is(:nth-child(3),:nth-child(8)){--c:var(--pal-green,var(--series-2,var(--a)));--h0:.50;--h1:.90;--h2:.40;--h3:.75;--o:-.96s}
+.adr-viz i:is(:nth-child(4),:nth-child(7)){--c:var(--pal-cyan,var(--series-6,var(--a)));--h0:.65;--h1:.45;--h2:1;--h3:.60;--o:-1.08s}
+.adr-viz i:is(:nth-child(5),:nth-child(6)){--c:var(--a);--h0:.80;--h1:1;--h2:.55;--h3:.90;--o:-1.20s}
+@keyframes adr-eq{0%,100%{transform:scaleY(var(--h0))}25%{transform:scaleY(var(--h1))}52%{transform:scaleY(var(--h2))}78%{transform:scaleY(var(--h3))}}
+body:has(.adr-shade.open,.adr-shade.drag,.adr-status.shade-open) .adr-viz{opacity:0}
+body:has(.adr-shade.open,.adr-shade.drag,.adr-status.shade-open) .adr-viz i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.adr-viz i{animation:none;transition:none}}
 
 /* ---- home: a vertical scroller that starts BELOW the status bar ---- */
 .adr-layer#adr{position:fixed;inset:0;z-index:20;pointer-events:none}
@@ -535,7 +551,6 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .qm-mobile-bar{justify-content:space-between;gap:12px}
 .qm-mobile-bar>span{display:flex;align-items:center;gap:10px;min-width:0}
 .qm-mobile-bar>span i{color:var(--accent-highlight)}
-.qm-mobile-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--default-color) 10%,transparent);color:var(--default-color);font-size:15px;cursor:pointer}
 .qm-mobile-body{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 .qm-mobile-body .qm-content{flex:1 1 auto;display:flex;flex-direction:column;padding:0;min-height:0}
 .qm-mobile-body .qm-form{flex:1 1 auto;gap:13px}
@@ -545,4 +560,4 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .qm-mobile-body .qm-form input,.qm-mobile-body .qm-form textarea{font-size:16px}
 .qm-mobile-body .qm-loading{position:absolute;inset:0;min-height:0}
 .qm-mobile-body .qm-form.is-visible{opacity:1;visibility:visible}
-.qm-sheet.adr-bubbled{visibility:hidden!important;pointer-events:none!important}
+.qm-sheet.adr-bubbled,.qm-sheet.adr-bubbled *{visibility:hidden!important;pointer-events:none!important} /* children too: .qm-form.is-visible sets visibility:visible, which beats a hidden parent and left the form on screen while parked */

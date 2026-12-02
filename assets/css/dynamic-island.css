@@ -23,6 +23,7 @@
   --di-fg: var(--default-color);
   --di-muted: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 35%));
   --di-accent: var(--accent-highlight);
+  --di-cta: var(--pal-orange, var(--warning-color, var(--di-accent)));   /* call-to-action accent (Message), distinct from the theme accent */
   --di-tone: color-mix(in srgb, var(--di-fg) 8%, var(--di-bg));
   --di-ghost-hover: color-mix(in srgb, var(--di-accent) 18%, transparent);
   --di-online: var(--pal-green, #3fb950);
@@ -759,6 +760,13 @@ html.desk-reveal .di {
   }
 }
 
+/* ---------- Message CTA accent (collapsed icon: icon colour only) ---------- */
+.di-mini .qm-notch-mini,
+.di-mini .qm-notch-mini:hover,
+.di-mini .qm-notch-mini:focus-visible {
+  color: var(--di-cta);
+}
+
 /* ---------- mobile: no Notch at all ----------
    This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim.
    Keep it identical, and keep this block LAST in the file. */
@@ -768,4 +776,146 @@ html.desk-reveal .di {
   html body .di {
     display: none !important;
   }
+}
+
+/*--------------------------------------------------------------
+# Notch redesign v2 (appended last so it wins over the rules above)
+# Collapsed: avatar, visualizer, then ONLY phone, email and Message.
+# Expanded:  stacked card. Row 1: big photo + identity.
+#            Row 2: 3 x 3 grid of tonal pill buttons, Message first and
+#            filled with the accent as the primary action.
+# Still flat and theme-driven: no gradients, borders or shadows.
+--------------------------------------------------------------*/
+.di {
+  --di-pad-t: 18px;
+  --di-pad-b: 18px;
+  --di-pad-x: 18px;
+  --di-gap: 16px;
+  --di-av-open: 88px;
+  --di-row: 32px;
+  --di-row-gap: 6px;
+  --di-col-gap: 6px;
+  --di-w-open: clamp(400px, var(--di-avail), 460px);
+  --di-grid-w: calc(var(--di-w-open) - 2 * var(--di-pad-x));
+  --di-grid-h: calc(3 * var(--di-row) + 2 * var(--di-row-gap));
+  --di-id-w: calc(var(--di-w-open) - 2 * var(--di-pad-x) - var(--di-av-open) - var(--di-gap));
+  --di-h-open: calc(var(--di-pad-t) + var(--di-av-open) + 16px + var(--di-grid-h) + var(--di-pad-b));
+  --di-r-open: 28px;
+  --di-w: 236px;               /* collapsed: sized for 3 shortcuts instead of 4 + chevron */
+}
+
+/* the header toggles the notch; the chevron stays hidden */
+#dyn-island .di-toggle { display: none !important; }
+#dyn-island .di-head { cursor: pointer; }
+
+/* ---------- collapsed: phone, email, Message only ---------- */
+.di-mini {
+  max-width: 92px;
+  margin-right: 6px;
+}
+
+.di-mini .di-mini-btn:not([data-copy-type="phone"]):not([data-copy-type="email"]):not([href^="mailto:"]):not(.qm-notch-mini) {
+  display: none;
+}
+
+/* ---------- expanded: row 1 (photo + identity) ---------- */
+.di[data-state="expanded"] .di-head {
+  align-items: flex-start;
+}
+
+.di[data-state="expanded"] .di-avatar,
+.di[data-state="expanded"] .di-photo::after {
+  border-radius: 22px;
+}
+
+.di[data-state="expanded"] .di-id {
+  height: var(--di-av-open);
+  justify-content: center;
+}
+
+.di[data-state="expanded"] .di-name {
+  font-size: 18px;
+}
+
+.di[data-state="expanded"] .di-role {
+  max-height: 1.6em;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.di[data-state="expanded"] .di-avail {
+  max-height: 3em;
+  margin-top: 8px;
+}
+
+.di[data-state="expanded"] .di-loc {
+  max-height: 1.6em;
+  margin-top: 2px;
+}
+
+/* ---------- expanded: row 2 (3 x 3 pill buttons) ---------- */
+.di-body {
+  top: calc(var(--di-pad-t) + var(--di-av-open) + 16px);
+  left: var(--di-pad-x);
+  right: auto;
+}
+
+.di-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.di-chip {
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--di-tone);
+  font-size: 10px;
+}
+
+.di-chip i {
+  color: var(--di-accent);
+}
+
+.di[data-state="expanded"] .di-chip {
+  transition:
+    opacity .24s ease calc(90ms + var(--i, 0) * 24ms),
+    transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms),
+    color .15s ease,
+    background-color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip:hover,
+.di[data-state="expanded"] .di-chip:focus-visible {
+  background: color-mix(in srgb, var(--di-accent) 20%, var(--di-tone));
+}
+
+/* Message: primary action, first cell; same chip as the others, only the icon carries the CTA accent */
+.di .qm-notch-expanded {
+  order: -1;
+  font-weight: 700;
+}
+
+.di .qm-notch-expanded i,
+.di[data-state="expanded"] .qm-notch-expanded:hover i,
+.di[data-state="expanded"] .qm-notch-expanded:focus-visible i {
+  color: var(--di-cta);
+}
+/*--------------------------------------------------------------
+# Collapsed notch: tighter spacing (appended last)
+# The identity slot was 58px wide for a 48px visualizer and the shortcuts were pushed to the far
+# right with margin-left:auto, so a wide empty gap sat between the bars and the buttons.
+# Now the slot is exactly as wide as the bars, the shortcuts sit one even gap after them, and the
+# notch is narrowed to fit that content. Expanded layout is untouched.
+--------------------------------------------------------------*/
+.di {
+  --di-w: 216px;
+}
+
+.di:not([data-state="expanded"]) .di-id {
+  width: 48px;               /* 10 bars x 3px + 9 gaps x 2px */
+  margin-left: 12px;
+}
+
+.di:not([data-state="expanded"]) .di-mini {
+  margin-left: 12px;         /* same distance as avatar -> bars */
 }

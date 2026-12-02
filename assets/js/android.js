@@ -48,6 +48,7 @@
   top.id = 'adr-top'; top.className = 'adr-layer';
   top.innerHTML = `
     <div class="adr-scrim" id="adr-scrim"></div>
+    <span class="adr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <div class="adr-heads adr-glass adr-n" id="adr-heads" role="status"></div>
     <section class="adr-shade" id="adr-shade" inert aria-label="Notifications and quick settings">
       <div class="adr-tiles">

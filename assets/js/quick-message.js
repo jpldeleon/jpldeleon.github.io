@@ -59,7 +59,7 @@
     b.className = cls;
     b.setAttribute('aria-label', label);
     b.title = label;
-    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini|qm-hero-launch/.test(cls) ? '' : '<span>Message</span>');
+    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini/.test(cls) ? '' : /qm-hero-launch/.test(cls) ? '<span class="sidebar-link-label">Message</span>' : '<span>Message</span>');
     b.addEventListener('click', open);
     return b;
   }
@@ -68,24 +68,16 @@
     parent.appendChild(launcher('Send me a message', cls));
   }
   function after(ref, el) { ref.insertAdjacentElement('afterend', el); }
-  // the collapsed notch caps .di-mini at a fixed max-width; size the cap to the real content so no shortcut is clipped
-  function fitMini(mini) {
-    if (mini.style.getPropertyValue('--qm-mini-w')) return;
-    const w = mini.scrollWidth;
-    if (w > 0) mini.style.setProperty('--qm-mini-w', (w + 2) + 'px');
-  }
   function installLaunchers() {
     const hero = document.querySelector('#hero .sidebar-contact');
-    if (hero) add(hero, null, 'qm-launch qm-hero-launch');
+    if (hero) add(hero, null, 'sidebar-contact-item qm-launch qm-hero-launch');
 
-    // collapsed notch: icon sits right after the phone button
+    // collapsed notch: phone, email, then this Message icon (CSS hides the other shortcuts)
     const mini = document.querySelector('.di-mini');
     if (mini && !mini.querySelector('.qm-notch-mini')) {
       const b = launcher('Send me a message', 'di-mini-btn qm-launch qm-notch-mini');
-      const phone = mini.querySelector('[data-copy-type="phone"]');
-      if (phone) after(phone, b); else mini.appendChild(b);
+      mini.appendChild(b);
     }
-    if (mini) fitMini(mini);
 
     // expanded notch: chip joins the grid (9 chips = 3 x 3)
     const grid = document.querySelector('.di-body-in .di-grid');
@@ -155,7 +147,7 @@
     }
     const isMobile = mobileMQ.matches;
     if (isMobile) { openMobileBubble(); return; }
-    const root = document.createElement('section');
+    const root = document.createElement('div');   // not <section>: main.css gives every section an opaque background + 60px padding, which hid the space scene
     root.className = isMobile ? 'qm-overlay qm-mobile' : 'qm-overlay qm-desktop';
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', 'Quick Message');
@@ -163,7 +155,11 @@
       '<header class="wm-titlebar qm-titlebar"><span class="wm-title"><i class="fa-regular fa-paper-plane"></i><span>Quick Message</span></span>' +
       '<div class="wm-controls"><button class="wm-btn wm-min qm-min" type="button" aria-label="Minimize" title="Minimize"></button><button class="wm-btn wm-close qm-close" type="button" aria-label="Close" title="Close"></button></div></header>' +
       '<div class="qm-content">' + loaderMarkup() + formMarkup() + '</div></div>';
-    document.body.appendChild(root);
+    /* Mount inside #wm-layer (z-index 900), next to the other windows. focusOrder() derives this root's z-index
+       from the .wm-window z-indexes (2, 3, 4...), which are only comparable inside that layer. On <body> the root
+       got z-index 1 (or "top + 1" / "z - 1"), below the Conky widgets (12) and the notch (899), so the widgets
+       drew on top of the window. */
+    (document.getElementById('wm-layer') || document.body).appendChild(root);
     active = root;
     focusOrder(root);
     addTaskbarBtn(root);

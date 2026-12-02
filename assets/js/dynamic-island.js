@@ -63,9 +63,13 @@
     if (body) body.inert = !next;
   }
 
-  /* Click on the island: shortcuts handle themselves, everything else toggles */
+  /* Click on the island: shortcuts handle themselves, everything else toggles.
+     The quick Message buttons (.qm-notch-mini collapsed, .qm-notch-expanded open) belong to the
+     quick-message module and carry no .di-act, so they are listed here too; without this the click
+     bubbled up and also expanded / collapsed the notch. */
+  const SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded';
   island.addEventListener('click', function (e) {
-    if (e.target.closest('.di-act')) return;
+    if (e.target.closest(SHORTCUT)) return;
     setOpen(!open);
   });
 
