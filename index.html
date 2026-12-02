@@ -905,6 +905,8 @@
   <link href="assets/css/conky-expand.css" rel="stylesheet" />
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
   <link href="assets/css/dynamic-island.css" rel="stylesheet" />
+  <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
+  <link href="assets/css/desktop-frame.css" rel="stylesheet" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1017,16 +1019,6 @@
       <div aria-label="Open applications" class="taskbar-apps" id="taskbar-apps" role="toolbar"></div>
     </div>
     <div class="panel-right">
-      <button aria-label="Copy email" class="panel-btn panel-btn-icon js-copy-trigger" data-copy-type="email"
-        data-copy-value="jpleonard.deleon@gmail.com" title="Copy email" type="button"><i aria-hidden="true"
-          class="fa-solid fa-envelope"></i></button>
-      <button aria-label="Copy phone number" class="panel-btn panel-btn-icon js-copy-trigger" data-copy-type="phone"
-        data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
-          class="fa-solid fa-phone"></i></button>
-      <a aria-label="LinkedIn profile" class="panel-btn panel-btn-icon" href="https://www.linkedin.com/in/jpldl/"
-        rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true" class="fa-brands fa-linkedin-in"></i></a>
-      <a aria-label="GitHub profile" class="panel-btn panel-btn-icon" href="https://github.com/jpldeleon"
-        rel="noopener" target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i></a>
       <button aria-label="Restart desktop" class="panel-btn panel-btn-icon" data-power="restart" id="panel-restart-btn"
         title="Restart" type="button"><i aria-hidden="true" class="fa-solid fa-rotate-right"></i></button>
       <div class="panel-menu panel-notif-menu">
@@ -1243,19 +1235,24 @@
       </li>
     </ul>
   </div>
-  <!-- Dynamic Island (desktop only): top-centre, expands and collapses in place.
+  <!-- Hyprland Notch (desktop only): attached to the top edge, expands downward in place.
        Holds every contact detail and URL of the former contact window.
-       Email / Phone copy through the shared .js-copy-trigger system (main.js), Portfolio opens the Projects window
+       Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
        (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/dynamic-island.css,
-       behaviour: assets/js/dynamic-island.js -->
+       behaviour: assets/js/dynamic-island.js (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
-      <img alt="John Paul De Leon" class="di-avatar" decoding="async" draggable="false" height="42"
-        src="assets/img/profile/jp-profile-2.webp" width="42" />
+      <span class="di-photo">
+        <img alt="John Paul De Leon" class="di-avatar" decoding="async" draggable="false" height="96"
+          src="assets/img/profile/jp-profile-2.webp" width="96" />
+        <span aria-hidden="true" class="di-online"></span>
+      </span>
       <div class="di-id">
         <span class="di-name"><span class="di-name-short">Jampol</span><span aria-hidden="true"
             class="di-name-full">John Paul De Leon</span></span>
         <span class="di-role">Technical SEO &amp; WordPress</span>
+        <span class="di-avail"><span aria-hidden="true" class="di-dot"></span><span>Open to Agency &amp; Remote Work</span></span>
+        <span class="di-loc">Philippines &middot; UTC+8</span>
       </div>
       <div class="di-mini">
         <button aria-label="Copy email" class="di-mini-btn di-act js-copy-trigger" data-copy-type="email"
@@ -1278,22 +1275,22 @@
           <button aria-label="Copy email" class="di-chip di-act js-copy-trigger" data-copy-type="email"
             data-copy-value="jpleonard.deleon@gmail.com" title="Copy email" type="button"><i aria-hidden="true"
               class="fa-solid fa-envelope"></i><span>Email</span></button>
+          <button aria-label="Copy phone number" class="di-chip di-act js-copy-trigger" data-copy-type="phone"
+            data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
+              class="fa-solid fa-phone"></i><span>Phone</span></button>
           <a aria-label="LinkedIn profile" class="di-chip di-act" href="https://www.linkedin.com/in/jpldl/"
             rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true"
               class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
           <a aria-label="GitHub profile" class="di-chip di-act" href="https://github.com/jpldeleon" rel="noopener"
             target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i><span>GitHub</span></a>
-          <button aria-label="Copy phone number" class="di-chip di-act js-copy-trigger" data-copy-type="phone"
-            data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
-              class="fa-solid fa-phone"></i><span>Phone</span></button>
           <a aria-label="Upwork profile" class="di-chip di-act"
             href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener" target="_blank"
             title="Upwork"><i aria-hidden="true" class="fa-brands fa-upwork"></i><span>Upwork</span></a>
           <a aria-label="GoLance profile" class="di-chip di-act"
             href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener" target="_blank"
             title="GoLance"><i aria-hidden="true" class="fa-solid fa-circle-nodes"></i><span>GoLance</span></a>
-          <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio" title="Portfolio"
-            type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span>Portfolio</span></button>
+          <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio" title="Projects"
+            type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span>Projects</span></button>
           <a aria-label="Download CV" class="di-chip di-act" download="" href="assets/johnpauldeleon_resume.pdf"
             title="Download CV"><i aria-hidden="true" class="fa-solid fa-download"></i><span>Download CV</span></a>
         </div>

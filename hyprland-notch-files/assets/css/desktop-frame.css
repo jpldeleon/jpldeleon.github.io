@@ -1,0 +1,65 @@
+/*--------------------------------------------------------------
+# Desktop perimeter frame (desktop only)
+# A thin, muted accent line a few pixels inside the viewport, all four sides,
+# with softly rounded corners. Matte and flat: no glow, gradient or shadow.
+#
+# It is a fixed pseudo-element on <body>, so no wrapper is added to the page.
+# z-index 1 keeps it above the space background (-1) and below every desktop
+# component (widgets 12, windows 900, Notch 4990, taskbar 5000). It takes no
+# pointer events, so scrolling, clicks and hover behave exactly as before.
+# Colour is mixed from the active theme's accent and background, so every
+# theme (dark and light) follows it without overrides.
+--------------------------------------------------------------*/
+
+:root {
+  --frame-inset: 4px;
+  --frame-line: 1.5px;
+  --frame-radius: 16px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: var(--frame-inset);
+  z-index: 1;
+  box-sizing: border-box;
+  border: var(--frame-line) solid color-mix(in srgb, var(--accent-color) 40%, var(--background-color));
+  border-radius: var(--frame-radius);
+  pointer-events: none;
+  transition: border-color .3s ease;
+}
+
+/* boot / restart: appears with the rest of the desktop */
+html.desk-pre body::after {
+  opacity: 0;
+}
+
+@keyframes frame-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html.desk-reveal body::after {
+  animation: frame-in .7s var(--lx-ease, ease) .1s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    transition: none;
+  }
+
+  html.desk-reveal body::after {
+    animation: none;
+  }
+}
+
+/* ---------- mobile: no frame ----------
+   This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim. */
+@media (max-width: 768px),
+(hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+(hover: none) and (pointer: coarse) and (max-height: 500px) {
+  html body::after {
+    display: none !important;
+  }
+}

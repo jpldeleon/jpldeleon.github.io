@@ -1,0 +1,627 @@
+/*--------------------------------------------------------------
+# Hyprland Notch (desktop only)
+# Attached to the top edge of the screen, centred and symmetrical. Two concave
+# "ear" flares (::before / ::after) blend its top corners into the edge, the
+# bottom corners are rounded.
+# Collapsed: small avatar, "Jampol", four shortcuts, expand chevron.
+# Expanded:  three zones in one row, grown downward in place:
+#            photo (+ online dot) | identity | 2 x 4 contact grid.
+# The same element grows and shrinks (Hyprland-style spring on expand,
+# soft ease-out on collapse).
+#
+# Flat and matte on purpose: one solid theme surface, tonal layering only.
+# No gradients, borders, dividers, shadows or backdrop blur. Colours come
+# from the existing theme variables, so every theme works without overrides.
+# Behaviour: assets/js/dynamic-island.js (element id and .di-* hooks unchanged)
+--------------------------------------------------------------*/
+
+.di {
+  /* theme-driven tokens */
+  --di-bg: var(--surface-raised-color, var(--surface-color));
+  --di-fg: var(--default-color);
+  --di-muted: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 35%));
+  --di-accent: var(--accent-highlight);
+  --di-tone: color-mix(in srgb, var(--di-fg) 8%, var(--di-bg));
+  --di-ghost-hover: color-mix(in srgb, var(--di-accent) 18%, transparent);
+  --di-online: var(--pal-green, #3fb950);
+
+  /* motion: Hyprland's default "myBezier" for expansion, a calm ease-out for collapse */
+  --di-spring: cubic-bezier(.05, .9, .1, 1.05);
+  --di-out: cubic-bezier(.2, .8, .2, 1);
+
+  /* type: system UI sans for name and title (the desktop theme's own font is mono everywhere), small mono for labels */
+  --di-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --di-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* expanded geometry. The photo is exactly as tall as the contact grid. */
+  --di-pad-t: 16px;
+  --di-pad-b: 24px;           /* room for the collapse handle */
+  --di-pad-x: 18px;
+  --di-gap: 16px;
+  --di-row: 21px;
+  --di-row-gap: 4px;
+  --di-col-gap: 14px;
+  --di-grid-w: 198px;
+  --di-grid-h: calc(4 * var(--di-row) + 3 * var(--di-row-gap));
+  --di-av-open: var(--di-grid-h);
+  --di-h-open: calc(var(--di-pad-t) + var(--di-grid-h) + var(--di-pad-b));
+  --di-r-open: 26px;
+
+  /* Width the two Conky columns leave free at the top (same widths as desktop.css) */
+  --di-side: max(clamp(260px, 26vw, 330px), clamp(240px, 25vw, 380px));
+  --di-avail: calc(100vw - 2 * (var(--di-side) + var(--desk-pad, 28px) + 12px));
+  --di-w-open: min(548px, var(--di-avail));
+  --di-id-w: calc(var(--di-w-open) - 2 * var(--di-pad-x) - var(--di-av-open) - 2 * var(--di-gap) - var(--di-grid-w));
+
+  /* current state (collapsed) */
+  --di-w: 272px;
+  --di-h: 46px;
+  --di-av: 30px;
+  --di-r: 20px;
+  --di-ear: 14px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4990;
+  box-sizing: border-box;
+  width: min(var(--di-w), calc(100vw - 24px));
+  height: var(--di-h);
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0 0 var(--di-r) var(--di-r);
+  background-color: var(--di-bg);
+  color: var(--di-fg);
+  font: 500 12px/1.2 var(--di-sans);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: width .36s var(--di-out), height .36s var(--di-out), border-radius .36s var(--di-out), background-color .2s ease;
+}
+
+.di *,
+.di *::before,
+.di *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- ears: concave flares that blend the top corners into the screen edge ---------- */
+.di::before,
+.di::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--di-ear);
+  height: var(--di-ear);
+  background-color: inherit;
+  pointer-events: none;
+}
+
+.di::before {
+  right: 100%;
+  clip-path: path('M0 0H14V14A14 14 0 0 0 0 0Z');
+}
+
+.di::after {
+  left: 100%;
+  clip-path: path('M0 0H14A14 14 0 0 0 0 14Z');
+}
+
+.di[data-state="collapsed"]:hover {
+  background-color: color-mix(in srgb, var(--di-accent) 7%, var(--di-bg));
+}
+
+.di[data-state="expanded"] {
+  --di-w: var(--di-w-open);
+  --di-h: var(--di-h-open);
+  --di-av: var(--di-av-open);
+  --di-r: var(--di-r-open);
+  cursor: default;
+  transition: width .52s var(--di-spring), height .52s var(--di-spring), border-radius .52s var(--di-spring), background-color .2s ease;
+}
+
+/* ---------- row: photo | identity | (collapsed shortcuts) ---------- */
+.di-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 8px 10px;
+  transition: padding .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-head {
+  padding: var(--di-pad-t) var(--di-pad-x) var(--di-pad-b);
+  transition: padding .52s var(--di-spring);
+}
+
+/* ---------- photo + online dot ---------- */
+.di-photo {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--di-av);
+  height: var(--di-av);
+  transition: width .36s var(--di-out), height .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-photo {
+  transition: width .52s var(--di-spring), height .52s var(--di-spring);
+}
+
+.di-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--di-tone);
+  transition: border-radius .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-avatar {
+  border-radius: 16px;
+  transition: border-radius .52s var(--di-spring);
+}
+
+.di-online {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--di-online);
+  box-shadow: 0 0 0 2px var(--di-bg);
+  transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-online {
+  right: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
+  transition: width .52s var(--di-spring), height .52s var(--di-spring), right .52s var(--di-spring), bottom .52s var(--di-spring);
+}
+
+/* ---------- identity ---------- */
+.di-id {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  width: 58px;
+  min-width: 0;
+  margin-left: 10px;
+  transition: width .36s var(--di-out), margin-left .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-id {
+  width: var(--di-id-w);
+  margin-left: var(--di-gap);
+  transition: width .52s var(--di-spring), margin-left .52s var(--di-spring);
+}
+
+/* name: one slot, two names, never visible together */
+.di-name {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1.3em;
+  overflow: hidden;
+  color: var(--di-fg);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.di-name-short,
+.di-name-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* collapsed: "Jampol" is in; "John Paul De Leon" leaves first, then "Jampol" arrives */
+.di-name-short {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s ease .14s, transform .34s var(--di-out) .14s, visibility 0s linear .14s;
+}
+
+.di-name-full {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
+}
+
+/* expanded: "Jampol" leaves first, then "John Paul De Leon" arrives */
+.di[data-state="expanded"] .di-name-short {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
+}
+
+.di[data-state="expanded"] .di-name-full {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s ease .14s, transform .38s var(--di-out) .14s, visibility 0s linear .14s;
+}
+
+/* title, availability, location: expanded only */
+.di-role,
+.di-avail,
+.di-loc {
+  display: block;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .3s var(--di-out), margin-top .3s var(--di-out), opacity .12s ease;
+}
+
+.di-role {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--di-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.di-avail {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--di-fg);
+  font: 500 10px/1.35 var(--di-mono);
+}
+
+.di-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-top: .3em;
+  border-radius: 50%;
+  background: var(--di-online);
+}
+
+.di-loc {
+  color: var(--di-muted);
+  font: 500 10px/1.35 var(--di-mono);
+  white-space: nowrap;
+}
+
+.di[data-state="expanded"] .di-role,
+.di[data-state="expanded"] .di-avail,
+.di[data-state="expanded"] .di-loc {
+  opacity: 1;
+  transition: max-height .52s var(--di-spring), margin-top .52s var(--di-spring), opacity .2s ease .16s;
+}
+
+.di[data-state="expanded"] .di-role {
+  max-height: 1.6em;
+  margin-top: 2px;
+}
+
+.di[data-state="expanded"] .di-avail {
+  max-height: 3em;
+  margin-top: 8px;
+}
+
+.di[data-state="expanded"] .di-loc {
+  max-height: 1.6em;
+  margin-top: 3px;
+}
+
+/* ---------- collapsed shortcuts ---------- */
+.di-mini {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 124px;
+  margin-left: auto;
+  margin-right: 30px;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: max-width .36s var(--di-out), margin-right .36s var(--di-out), opacity .2s ease .12s, visibility 0s;
+}
+
+.di[data-state="expanded"] .di-mini {
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: max-width .3s var(--di-out), margin-right .3s var(--di-out), opacity .12s ease, visibility 0s linear .12s;
+}
+
+.di-mini-btn {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: color-mix(in srgb, var(--di-fg) 82%, transparent);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.di-mini-btn i {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.di-mini-btn:hover,
+.di-mini-btn:focus-visible {
+  background: var(--di-ghost-hover);
+  color: var(--di-accent);
+  outline: none;
+}
+
+/* ---------- expand indicator / collapse handle ----------
+   Collapsed: chevron at the right end of the bar.
+   Expanded:  a small handle centred on the bottom edge. */
+.di-toggle {
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--di-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: top .36s var(--di-out), right .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;
+}
+
+.di[data-state="expanded"] .di-toggle {
+  top: calc(var(--di-h-open) - 22px);
+  right: calc(50% - 14px);
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  transition: top .52s var(--di-spring), right .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;
+}
+
+.di-toggle i {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-toggle i {
+  transform: rotate(180deg);
+  transition: transform .52s var(--di-spring);
+}
+
+.di-toggle:hover,
+.di-toggle:focus-visible {
+  background: var(--di-ghost-hover);
+  color: var(--di-accent);
+  outline: none;
+}
+
+/* ---------- contact grid (right zone): 2 columns x 4 rows, plain inline icon + label ---------- */
+.di-body {
+  position: absolute;
+  top: var(--di-pad-t);
+  right: var(--di-pad-x);
+  width: var(--di-grid-w);
+  height: var(--di-grid-h);
+  visibility: hidden;
+  transition: visibility 0s linear .3s;
+}
+
+.di[data-state="expanded"] .di-body {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.di-body-in {
+  height: 100%;
+}
+
+.di-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: var(--di-row);
+  gap: var(--di-row-gap) var(--di-col-gap);
+  height: 100%;
+}
+
+.di-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: var(--di-row);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--di-fg);
+  font: 500 10.5px/1 var(--di-mono);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .12s ease, transform .12s ease, color .15s ease;
+}
+
+.di-chip i {
+  flex: 0 0 14px;
+  width: 14px;
+  color: var(--di-muted);
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  transition: color .15s ease;
+}
+
+.di-chip span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.di[data-state="expanded"] .di-chip {
+  opacity: 1;
+  transform: none;
+  transition: opacity .24s ease calc(90ms + var(--i, 0) * 24ms), transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms), color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip:hover,
+.di[data-state="expanded"] .di-chip:focus-visible {
+  color: var(--di-accent);
+  transition-delay: 0s;
+}
+
+.di .di-chip:hover i,
+.di .di-chip:focus-visible i {
+  color: var(--di-accent);
+}
+
+.di-chip:focus-visible {
+  outline: 1.5px solid var(--di-accent);
+  outline-offset: 3px;
+}
+
+.di-grid> :nth-child(1) { --i: 0; }
+.di-grid> :nth-child(2) { --i: 1; }
+.di-grid> :nth-child(3) { --i: 2; }
+.di-grid> :nth-child(4) { --i: 3; }
+.di-grid> :nth-child(5) { --i: 4; }
+.di-grid> :nth-child(6) { --i: 5; }
+.di-grid> :nth-child(7) { --i: 6; }
+.di-grid> :nth-child(8) { --i: 7; }
+
+/* ---------- narrower desktops: the Conky columns leave less room, so the zones tighten ---------- */
+@media (max-width: 1279px) {
+  .di {
+    --di-pad-x: 14px;
+    --di-gap: 12px;
+    --di-row: 19px;
+    --di-row-gap: 3px;
+    --di-col-gap: 10px;
+    --di-grid-w: 180px;
+    --di-w-open: clamp(440px, var(--di-avail), 480px);
+  }
+
+  .di-name {
+    font-size: 13px;
+  }
+
+  .di-role {
+    font-size: 11px;
+  }
+
+  .di-chip {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .di-chip i {
+    flex-basis: 12px;
+    width: 12px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- boot / restart: appears with the rest of the desktop ---------- */
+html.desk-pre .di {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes di-in {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+html.desk-reveal .di {
+  animation: di-in .7s var(--lx-ease, ease) .2s backwards;
+}
+
+/* ---------- reduced motion: instant size changes, content still fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  .di,
+  .di[data-state="expanded"],
+  .di-head,
+  .di[data-state="expanded"] .di-head,
+  .di-photo,
+  .di[data-state="expanded"] .di-photo,
+  .di-avatar,
+  .di[data-state="expanded"] .di-avatar,
+  .di-online,
+  .di[data-state="expanded"] .di-online,
+  .di-id,
+  .di[data-state="expanded"] .di-id,
+  .di-role,
+  .di-avail,
+  .di-loc,
+  .di[data-state="expanded"] .di-role,
+  .di[data-state="expanded"] .di-avail,
+  .di[data-state="expanded"] .di-loc,
+  .di-mini,
+  .di[data-state="expanded"] .di-mini,
+  .di-toggle,
+  .di[data-state="expanded"] .di-toggle,
+  .di-toggle i,
+  .di[data-state="expanded"] .di-toggle i,
+  .di-body,
+  .di[data-state="expanded"] .di-body {
+    transition-duration: .01s;
+    transition-delay: 0s;
+  }
+
+  .di-name-short,
+  .di-name-full,
+  .di[data-state="expanded"] .di-name-short,
+  .di[data-state="expanded"] .di-name-full,
+  .di-chip,
+  .di[data-state="expanded"] .di-chip {
+    transform: none;
+    transition: opacity .15s ease;
+  }
+
+  html.desk-reveal .di {
+    animation: none;
+  }
+}
+
+/* ---------- mobile: no Notch at all ----------
+   This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim.
+   Keep it identical, and keep this block LAST in the file. */
+@media (max-width: 768px),
+(hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+(hover: none) and (pointer: coarse) and (max-height: 500px) {
+  html body .di {
+    display: none !important;
+  }
+}

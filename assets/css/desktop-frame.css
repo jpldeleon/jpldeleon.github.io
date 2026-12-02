@@ -1,0 +1,87 @@
+/*--------------------------------------------------------------
+# Desktop perimeter frame (desktop only)
+# A thin line a few pixels inside the viewport, all four sides, with softly
+# rounded corners. Matte and flat: no glow, gradient or shadow.
+#
+# It is the Hyprland Notch's surface continued around the desktop: the line is
+# painted with --shell-surface, the same token the Notch fills itself with
+# (dynamic-island.css), so one theme or light/dark switch updates both and
+# there is no accent or contrasting colour on the frame.
+#
+# It is a fixed pseudo-element on <body>, so no wrapper is added to the page.
+# z-index 1 keeps it above the space background (-1) and below every desktop
+# component (widgets 12, windows 900, Notch 4990, taskbar 5000). It takes no
+# pointer events, so scrolling, clicks and hover behave exactly as before.
+#
+# The space outside the line, between it and the screen edge, is filled with the same
+# surface, so the Notch, the line and that outer strip are one continuous surface.
+#
+# The Notch reads --frame-inset and --frame-line to flare its ears into this
+# line (the line's top edge, drawn behind the Notch, is the horizontal boundary
+# the ears blend into), so keep those two variables as the single source.
+--------------------------------------------------------------*/
+
+:root,
+body {
+  /* The Notch's surface, defined once and shared by the Notch and this frame.
+     Declared on body as well as :root so it resolves against whichever element
+     carries the active theme's variables. */
+  --shell-surface: var(--surface-raised-color, var(--surface-color));
+}
+
+:root {
+  --frame-inset: 4px;
+  --frame-line: 1.5px;
+  --frame-radius: 16px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: var(--frame-inset);
+  z-index: 1;
+  box-sizing: border-box;
+  border: var(--frame-line) solid var(--shell-surface);
+  border-radius: var(--frame-radius);
+  /* Everything outside the line (the strip between the line and the screen edge, corners included) is the
+     same surface: a flat, unblurred shadow with a huge spread paints outside the frame's outer edge and
+     follows its rounded corners. It adds no element and nothing inside the line. */
+  box-shadow: 0 0 0 100vmax var(--shell-surface);
+  pointer-events: none;
+  transition: border-color .2s ease, box-shadow .2s ease; /* same timing as the Notch's background-color */
+}
+
+/* boot / restart: appears with the rest of the desktop */
+html.desk-pre body::after {
+  opacity: 0;
+}
+
+@keyframes frame-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html.desk-reveal body::after {
+  animation: frame-in .7s var(--lx-ease, ease) .1s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    transition: none;
+  }
+
+  html.desk-reveal body::after {
+    animation: none;
+  }
+}
+
+/* ---------- mobile: no frame ----------
+   This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim. */
+@media (max-width: 768px),
+(hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+(hover: none) and (pointer: coarse) and (max-height: 500px) {
+  html body::after {
+    display: none !important;
+  }
+}

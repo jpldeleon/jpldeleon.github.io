@@ -23,6 +23,10 @@
   /* the visible pill */
   --panel-h: calc(var(--panel-gap) + var(--panel-bar-h));
   /* space reserved at the top */
+  --desk-pad: 28px;
+  /* Conky / Experience / Skills / Projects: one distance from the left, right and top of the screen
+     (the perimeter frame sits just outside it, see desktop-frame.css) */
+  --desk-top: var(--desk-pad);
 }
 
 /*--------------------------------------------------------------
@@ -2864,7 +2868,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
   .desk-right > .cky-widget.exp-widget,
   .desk-right > .cky-widget.skl-widget {
     position: fixed;
-    top: 14px;
+    top: var(--desk-top, 28px);
     margin: 0;
     max-height: none;
     box-sizing: border-box;
@@ -2872,14 +2876,14 @@ html body .panel-popover .theme-dots .theme-dot.active {
   }
 
   .desk-right > .cky-widget.exp-widget {
-    left: 28px;
+    left: var(--desk-pad, 28px);
     right: auto;
     width: clamp(260px, 26vw, 330px);
     transform-origin: top left;
   }
 
   .desk-right > .cky-widget.skl-widget {
-    right: 28px;
+    right: var(--desk-pad, 28px);
     left: auto;
     width: clamp(240px, 25vw, 360px);
     transform-origin: top right;
@@ -2892,7 +2896,14 @@ html body .panel-popover .theme-dots .theme-dot.active {
   }
 
   .conky {
-    left: var(--conky-left, 30px);
+    left: var(--conky-left, var(--desk-pad, 28px));
+  }
+
+  /* narrow desktops: the Notch is wider than the gap between the two top columns, so they start below it */
+  @media (max-width: 899px) {
+    :root {
+      --desk-top: calc(var(--desk-pad) + 52px);
+    }
   }
 
   /* the column wrapper no longer exists as a box: animate the widgets themselves */
@@ -2950,7 +2961,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
   .desk-right > .cky-widget.prj-widget {
     position: fixed;
     top: var(--prj-top, 360px);
-    left: 28px;
+    left: var(--desk-pad, 28px);
     right: auto;
     width: clamp(260px, 26vw, 330px);
     margin: 0;
@@ -3220,4 +3231,58 @@ html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget { width: 358px !important; }
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { width: 408px !important; }
+}
+
+/*--------------------------------------------------------------
+# Profile photo tint (theme-aware)
+# Every profile photo (sidebar, hero, About, Resume, and the Notch avatar in
+# dynamic-island.css) gets the same tint: the active theme's accent mixed into
+# its surface, laid over the photo with the "color" blend mode. The photo keeps
+# its light and dark detail and takes on the theme's hue, so a theme or
+# light/dark switch retints every photo. No colours are hardcoded.
+# Sidebar and Resume already had a tint layer (::after) that only showed on
+# hover; it is now always on and gets a little stronger on hover / focus.
+# --photo-tint-amount: 0 turns the tint off, 1 is full strength.
+--------------------------------------------------------------*/
+:root,
+body {
+  --photo-tint: color-mix(in srgb, var(--accent-highlight) 70%, var(--surface-raised-color, var(--surface-color)));
+  --photo-tint-amount: .5;
+}
+
+/* Sidebar + Resume: existing tint layer, now resting at the shared amount */
+html body .sidebar-avatar .profile-image::after,
+html body .resume .resume-side .profile-img a::after {
+  background-color: var(--photo-tint);
+  opacity: var(--photo-tint-amount);
+}
+
+html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after,
+html body .resume .resume-side .profile-img a:is(:hover, :focus-visible)::after {
+  opacity: calc(var(--photo-tint-amount) + .2);
+}
+
+/* About: round photo (the wrapper clips to the circle) */
+html body .about .profile-header .profile-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--photo-tint);
+  mix-blend-mode: color;
+  opacity: var(--photo-tint-amount);
+  pointer-events: none;
+}
+
+/* Hero: the photo is a bare <img>, so the tint sits on its container with the same radius */
+html body .hero .hero-visual .profile-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 30px;
+  background-color: var(--photo-tint);
+  mix-blend-mode: color;
+  opacity: var(--photo-tint-amount);
+  pointer-events: none;
 }
