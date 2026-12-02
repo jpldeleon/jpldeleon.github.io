@@ -71,7 +71,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 4990;
+  z-index: 899;              /* above the widgets (12) and the perimeter frame (1), below every window (#wm-layer, 900) and the taskbar (5000) */
   box-sizing: border-box;
   width: min(var(--di-w), calc(100vw - 24px));
   height: var(--di-h);
@@ -165,10 +165,6 @@
     0 calc(var(--di-rail-i) + var(--di-rail-l) - 1px),
     0 0,
     0 var(--di-rail-i);
-}
-
-.di[data-state="collapsed"]:hover {
-  background-color: color-mix(in srgb, var(--di-accent) 7%, var(--di-bg));
 }
 
 .di[data-state="expanded"] {

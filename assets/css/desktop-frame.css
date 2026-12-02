@@ -10,7 +10,8 @@
 #
 # It is a fixed pseudo-element on <body>, so no wrapper is added to the page.
 # z-index 1 keeps it above the space background (-1) and below every desktop
-# component (widgets 12, windows 900, Notch 4990, taskbar 5000). It takes no
+# component (widgets 12, Notch 899, windows 900, taskbar 5000), so an open
+# window always covers the frame and the Notch. It takes no
 # pointer events, so scrolling, clicks and hover behave exactly as before.
 #
 # The space outside the line, between it and the screen edge, is filled with the same
