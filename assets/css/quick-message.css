@@ -18,9 +18,11 @@
 .qm-success{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 0}.qm-success>i{font-size:28px;color:var(--accent-highlight)}
 .qm-success .qm-done{margin-top:8px}
 .qm-launch{border:0;background:transparent;color:var(--accent-highlight);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hero-sidebar .qm-hero-launch{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 8px;font:500 10px 'JetBrains Mono',monospace}
-.qm-notch-mini{display:grid!important}.qm-notch-expanded{justify-content:flex-start!important;width:100%;margin-top:8px}
+.hero-sidebar .qm-hero-launch{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;font-size:16px}
+.qm-notch-mini{display:grid!important}.qm-notch-expanded{display:flex!important;align-items:center;justify-content:center!important;justify-self:center;width:44px;min-height:38px;margin:8px auto 0;padding:0!important}
 .qm-overlay.is-minimized{display:none}
+.qm-window{outline:0}
+.qm-titlebar .wm-title{user-select:none}
 @media(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){.qm-desktop{display:none}.qm-mobile{z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:0;pointer-events:auto;background:rgba(0,0,0,.28)}.qm-mobile .qm-window{width:100%;max-width:560px;max-height:min(86dvh,760px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);animation:qm-sheet-in .28s cubic-bezier(.2,.8,.2,1) both}.qm-mobile .qm-titlebar{min-height:46px;padding-left:18px}.qm-mobile .qm-titlebar .wm-controls{padding-right:8px}.qm-mobile .qm-content{padding:22px 20px 28px;min-height:380px}.qm-mobile .qm-form{gap:13px}.qm-mobile .qm-form input,.qm-mobile .qm-form textarea{font-size:16px}}
 @keyframes qm-sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.qm-window,.qm-mobile .qm-window{animation:none}.qm-form{transition:none}}
