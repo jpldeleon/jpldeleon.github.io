@@ -528,23 +528,21 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .adr-conky .cx-more .cky-label i{margin-right:6px}
 @media (prefers-reduced-motion:reduce){.adr-conky .cx-more,.adr-conky .cx>.cky-head::before,.adr-conky .cx-btn i{transition:none!important}}
 
-/* Quick Message launchers — Android home and floating dock */
-.qm-android-hero{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:52px;color:var(--a)!important;font:500 10px/1 var(--mono)}
-.qm-android-hero i{font-size:16px}
-.qm-android-dock{display:grid;place-items:center;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%;font-size:17px}
-
-/* Quick Message: inline Android hero action and bubble-backed sheet */
-.qm-android-hero{display:flex;flex:0 0 40px!important;align-items:center;justify-content:center;width:40px;height:52px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--a)!important;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.qm-android-hero:active{background:color-mix(in srgb,var(--a),transparent 82%)}
-.qm-sheet{position:fixed;left:10px;right:10px;top:var(--adr-top,106px);height:var(--adr-h,calc(100dvh - 232px));width:auto;z-index:2147480000;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:28px;background:var(--background-color,var(--bg));color:var(--default-color);box-shadow:0 14px 36px rgba(0,0,0,.5)}
+/* Quick Message launchers: the hero action and the bar button reuse .adr-actions / .adr-app rules, so they match their neighbours */
+.adr-actions .qm-android-hero span{white-space:nowrap}
+.adr-bar .qm-android-bar{color:var(--f)}
+.qm-sheet{position:fixed;left:10px;right:10px;top:var(--adr-top,106px);height:var(--adr-h,calc(100dvh - 232px));width:auto;margin:0;padding:0;z-index:2147480000;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:28px;background:var(--background-color,var(--bg));color:var(--default-color);box-shadow:0 14px 36px rgba(0,0,0,.5)}
 .qm-mobile-bar{justify-content:space-between;gap:12px}
 .qm-mobile-bar>span{display:flex;align-items:center;gap:10px;min-width:0}
 .qm-mobile-bar>span i{color:var(--accent-highlight)}
 .qm-mobile-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--default-color) 10%,transparent);color:var(--default-color);font-size:15px;cursor:pointer}
-.qm-mobile-body{min-height:0;overflow:auto;padding:16px 18px 22px}
-.qm-mobile-body .qm-content{padding:0;min-height:0}
-.qm-mobile-body .qm-form{gap:13px}
+.qm-mobile-body{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.qm-mobile-body .qm-content{flex:1 1 auto;display:flex;flex-direction:column;padding:0;min-height:0}
+.qm-mobile-body .qm-form{flex:1 1 auto;gap:13px}
+.qm-mobile-body .qm-form>label:has(textarea){flex:1 1 auto}
+.qm-mobile-body .qm-form textarea{flex:1 1 auto;min-height:96px;resize:none}
+.qm-mobile-body .qm-submit{flex:none;margin-top:auto}
 .qm-mobile-body .qm-form input,.qm-mobile-body .qm-form textarea{font-size:16px}
-.qm-mobile-body .qm-loading{position:relative;min-height:80px}
+.qm-mobile-body .qm-loading{position:absolute;inset:0;min-height:0}
 .qm-mobile-body .qm-form.is-visible{opacity:1;visibility:visible}
 .qm-sheet.adr-bubbled{visibility:hidden!important;pointer-events:none!important}

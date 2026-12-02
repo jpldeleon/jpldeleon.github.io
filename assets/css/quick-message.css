@@ -1,4 +1,4 @@
-.qm-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;pointer-events:none}
+.qm-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;pointer-events:none}
 .qm-window{position:relative;display:flex;flex-direction:column;width:min(440px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 48px));overflow:hidden;pointer-events:auto;border-radius:12px;background:color-mix(in srgb,var(--background-color),transparent var(--glass-transparency));-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);color:var(--default-color);box-shadow:0 22px 64px rgba(0,0,0,.42);animation:qm-in .22s cubic-bezier(.2,.8,.2,1) both}
 @keyframes qm-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .qm-titlebar{cursor:grab;touch-action:none}.qm-titlebar:active{cursor:grabbing}.qm-titlebar .wm-title i{color:var(--accent-highlight)}
@@ -19,7 +19,17 @@
 .qm-success .qm-done{margin-top:8px}
 .qm-launch{border:0;background:transparent;color:var(--accent-highlight);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero-sidebar .qm-hero-launch{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;font-size:16px}
-.qm-notch-mini{display:grid!important}.qm-notch-expanded{display:flex!important;align-items:center;justify-content:center!important;justify-self:center;align-self:center;width:44px;min-height:38px;margin:8px auto 0;padding:0!important}
+.qm-notch-mini{display:grid!important;place-items:center}
+/* notch: no expand button (the header toggles it), 9 chips laid out 3 x 3 */
+#dyn-island .di-toggle{display:none!important}
+#dyn-island .di-head{cursor:pointer}
+#dyn-island .di-mini{gap:6px;flex-wrap:nowrap!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-columns:max-content}
+#dyn-island .di-mini .di-mini-btn{flex:0 0 auto}
+/* collapsed cap sized to the real content (set from JS), so GitHub is not clipped behind the Message button; expanded keeps its max-width:0 */
+#dyn-island:not([data-state="expanded"]) .di-mini{max-width:var(--qm-mini-w,200px)}
+#dyn-island .di-body-in .di-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%}
+#dyn-island .di-grid .di-chip{min-width:0;width:100%;justify-content:center}
+#dyn-island .di-grid .di-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qm-overlay.is-minimized{display:none}
 .qm-window{outline:0}
 .qm-titlebar .wm-title{user-select:none}
