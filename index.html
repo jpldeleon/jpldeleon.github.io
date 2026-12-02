@@ -117,11 +117,8 @@
   <link href="assets/css/notifications.css" rel="stylesheet" />
   <link href="assets/css/dotfiles.css" rel="stylesheet" />
   <link href="assets/css/resume-viewer.css" rel="stylesheet" />
-  <!-- Terminal-style Socials window -->
   <!-- Projects window -->
   <link href="assets/css/portfolio.css" rel="stylesheet" />
-  <!-- Contact & Socials window -->
-  <link href="assets/css/socials.css" rel="stylesheet" />
   <!-- Ambient space scene (astronaut, orbs, stars) -->
   <link href="assets/css/space-scene.css" rel="stylesheet" />
   <!-- Shared position for every top-panel applet (load last) -->
@@ -904,6 +901,10 @@
   <link href="assets/css/theme-palette.css" rel="stylesheet" />
   <!-- Hero applet Mint redesign (must load after theme-palette.css) -->
   <link href="assets/css/hero-applet-mint.css" rel="stylesheet" />
+  <!-- Expandable Conky widgets (desktop only; must load after theme-palette.css and hero-applet-mint.css) -->
+  <link href="assets/css/conky-expand.css" rel="stylesheet" />
+  <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
+  <link href="assets/css/dynamic-island.css" rel="stylesheet" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1026,8 +1027,6 @@
         rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true" class="fa-brands fa-linkedin-in"></i></a>
       <a aria-label="GitHub profile" class="panel-btn panel-btn-icon" href="https://github.com/jpldeleon"
         rel="noopener" target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i></a>
-      <button aria-label="Contact" class="panel-btn panel-btn-icon" data-app="socials" id="panel-contact-btn"
-        title="Contact" type="button"><i aria-hidden="true" class="fa-solid fa-share-nodes"></i></button>
       <button aria-label="Restart desktop" class="panel-btn panel-btn-icon" data-power="restart" id="panel-restart-btn"
         title="Restart" type="button"><i aria-hidden="true" class="fa-solid fa-rotate-right"></i></button>
       <div class="panel-menu panel-notif-menu">
@@ -1234,7 +1233,7 @@
       </div>
     </div>
   </header>
-  <!-- App Menu (opened from the taskbar Menu button: apps, projects, socials) -->
+  <!-- App Menu (opened from the taskbar Menu button: apps, projects) -->
   <div aria-hidden="true" class="app-menu" id="app-menu" role="menu">
     <div class="app-menu-header">Apps</div>
     <ul>
@@ -1244,6 +1243,63 @@
       </li>
     </ul>
   </div>
+  <!-- Dynamic Island (desktop only): top-centre, expands and collapses in place.
+       Holds every contact detail and URL of the former contact window.
+       Email / Phone copy through the shared .js-copy-trigger system (main.js), Portfolio opens the Projects window
+       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/dynamic-island.css,
+       behaviour: assets/js/dynamic-island.js -->
+  <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
+    <div class="di-head">
+      <img alt="John Paul De Leon" class="di-avatar" decoding="async" draggable="false" height="42"
+        src="assets/img/profile/jp-profile-2.webp" width="42" />
+      <div class="di-id">
+        <span class="di-name"><span class="di-name-short">Jampol</span><span aria-hidden="true"
+            class="di-name-full">John Paul De Leon</span></span>
+        <span class="di-role">Technical SEO &amp; WordPress</span>
+      </div>
+      <div class="di-mini">
+        <button aria-label="Copy email" class="di-mini-btn di-act js-copy-trigger" data-copy-type="email"
+          data-copy-value="jpleonard.deleon@gmail.com" title="Copy email" type="button"><i aria-hidden="true"
+            class="fa-solid fa-envelope"></i></button>
+        <a aria-label="LinkedIn profile" class="di-mini-btn di-act" href="https://www.linkedin.com/in/jpldl/"
+          rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true" class="fa-brands fa-linkedin-in"></i></a>
+        <a aria-label="GitHub profile" class="di-mini-btn di-act" href="https://github.com/jpldeleon" rel="noopener"
+          target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i></a>
+        <button aria-label="Copy phone number" class="di-mini-btn di-act js-copy-trigger" data-copy-type="phone"
+          data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
+            class="fa-solid fa-phone"></i></button>
+      </div>
+      <button aria-controls="di-body" aria-expanded="false" aria-label="Expand contact island" class="di-toggle"
+        title="Expand contact island" type="button"><i aria-hidden="true" class="fa-solid fa-chevron-down"></i></button>
+    </div>
+    <div class="di-body" id="di-body">
+      <div class="di-body-in">
+        <div class="di-grid">
+          <button aria-label="Copy email" class="di-chip di-act js-copy-trigger" data-copy-type="email"
+            data-copy-value="jpleonard.deleon@gmail.com" title="Copy email" type="button"><i aria-hidden="true"
+              class="fa-solid fa-envelope"></i><span>Email</span></button>
+          <a aria-label="LinkedIn profile" class="di-chip di-act" href="https://www.linkedin.com/in/jpldl/"
+            rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true"
+              class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
+          <a aria-label="GitHub profile" class="di-chip di-act" href="https://github.com/jpldeleon" rel="noopener"
+            target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i><span>GitHub</span></a>
+          <button aria-label="Copy phone number" class="di-chip di-act js-copy-trigger" data-copy-type="phone"
+            data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
+              class="fa-solid fa-phone"></i><span>Phone</span></button>
+          <a aria-label="Upwork profile" class="di-chip di-act"
+            href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener" target="_blank"
+            title="Upwork"><i aria-hidden="true" class="fa-brands fa-upwork"></i><span>Upwork</span></a>
+          <a aria-label="GoLance profile" class="di-chip di-act"
+            href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener" target="_blank"
+            title="GoLance"><i aria-hidden="true" class="fa-solid fa-circle-nodes"></i><span>GoLance</span></a>
+          <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio" title="Portfolio"
+            type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span>Portfolio</span></button>
+          <a aria-label="Download CV" class="di-chip di-act" download="" href="assets/johnpauldeleon_resume.pdf"
+            title="Download CV"><i aria-hidden="true" class="fa-solid fa-download"></i><span>Download CV</span></a>
+        </div>
+      </div>
+    </div>
+  </div><!-- /Dynamic Island -->
   <!-- Hero Sidebar (notification panel, right side) -->
   <aside class="hero-sidebar" id="hero">
     <div class="hero-sidebar-inner">
@@ -1388,19 +1444,19 @@
         <div class="cky-block prj-group" data-group="seo">
           <div class="prj-group-head"><span class="prj-group-name">SEO &amp; WordPress</span><span class="prj-group-n">03</span></div>
           <ul class="skl-list prj-list">
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:nothingtechblob" href="nothingtechblob/">NothingTechBlob</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span><span class="prj-tag" data-cat="wp">WordPress</span></span></span><span class="skl-desc">Tech blog I optimized and built on WordPress</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:badlands-ink" href="badlands-ink/">Badlands Ink</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span><span class="prj-tag" data-cat="wp">WordPress</span></span></span><span class="skl-desc">WordPress shop with local and e-commerce SEO</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:superbdan" href="superbdan/">SuperbDan Audit</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span></span></span><span class="skl-desc">Technical SEO audit with a prioritized roadmap</span></li>
+            <li data-details="Case study covering schema, crawl and index management, and performance checks." data-tech="Elementor, Rank Math, JSON-LD, Screaming Frog, Lighthouse"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:nothingtechblob" href="nothingtechblob/">NothingTechBlob</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span><span class="prj-tag" data-cat="wp">WordPress</span></span></span><span class="skl-desc">Tech blog I optimized and built on WordPress</span></li>
+            <li data-details="Covers LocalBusiness and Product schema, NAP consistency, and crawl and index control." data-tech="WooCommerce, Rank Math, Screaming Frog, Lighthouse"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:badlands-ink" href="badlands-ink/">Badlands Ink</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span><span class="prj-tag" data-cat="wp">WordPress</span></span></span><span class="skl-desc">WordPress shop with local and e-commerce SEO</span></li>
+            <li data-details="Reviews crawlability, indexation, site architecture and on-page metadata, then separates what went well from what needs work." data-tech="Screaming Frog, PageSpeed Insights, Rich Results Test, Schema Validator"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:superbdan" href="superbdan/">SuperbDan Audit</a><span class="prj-tags"><span class="prj-tag" data-cat="seo">SEO</span></span></span><span class="skl-desc">Technical SEO audit with a prioritized roadmap</span></li>
           </ul>
         </div>
         <div class="cky-block prj-group" data-group="dev">
           <div class="prj-group-head"><span class="prj-group-name">Web Dev</span><span class="prj-group-n">05</span></div>
           <ul class="skl-list prj-list">
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:auditkit" href="auditkit/">AuditKit</a><span class="prj-meta"><a class="prj-ext" href="https://auditkit.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/auditKit" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">A simple tool that checks a site’s technical SEO</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:johnoffthewall" href="johnoffthewall/">John Off the Wall</a><span class="prj-meta"><a class="prj-ext" href="https://johnoffthewall.github.io/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/johnoffthewall/johnoffthewall.github.io" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">HTML and CSS capstone site</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:pixellog" href="pixellog/">PixelLog</a><span class="prj-meta"><a class="prj-ext" href="https://pixellog-dev.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/pixellog" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Node.js, Express and EJS capstone app</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:jamporudex" href="jamporudex/">JamporuDEX</a><span class="prj-meta"><a class="prj-ext" href="https://jamporudex.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/jamporudex" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Node.js, Express and PostgreSQL capstone app</span></li>
-            <li><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:route196" href="route196/">Route 196</a><span class="prj-meta"><a class="prj-ext" href="https://route196.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/route196" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Node.js, Express and EJS capstone app</span></li>
+            <li data-details="Pulls a page’s metadata and Core Web Vitals into a single dashboard." data-tech="Node.js, Express, PageSpeed Insights"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:auditkit" href="auditkit/">AuditKit</a><span class="prj-meta"><a class="prj-ext" href="https://auditkit.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/auditKit" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">A simple tool that checks a site’s technical SEO</span></li>
+            <li data-details="Light and dark mode, lightbox dialogs, a responsive layout and a contact form." data-tech="HTML5, CSS3, JavaScript"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:johnoffthewall" href="johnoffthewall/">John Off the Wall</a><span class="prj-meta"><a class="prj-ext" href="https://johnoffthewall.github.io/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/johnoffthewall/johnoffthewall.github.io" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Personal site, bootcamp capstone</span></li>
+            <li data-details="Create, edit and delete posts, filter by category, sort, and switch between light and dark themes." data-tech="Node.js, Express, EJS"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:pixellog" href="pixellog/">PixelLog</a><span class="prj-meta"><a class="prj-ext" href="https://pixellog-dev.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/pixellog" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Blog app, bootcamp capstone</span></li>
+            <li data-details="Full CRUD, Jikan search with AniList fallback, sorting, status filters and a dark theme." data-tech="Node.js, Express, PostgreSQL, EJS"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:jamporudex" href="jamporudex/">JamporuDEX</a><span class="prj-meta"><a class="prj-ext" href="https://jamporudex.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/jamporudex" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Anime and manga tracker, capstone</span></li>
+            <li data-details="Enter a URL to check robots.txt, sitemap, redirect chain and Wayback Machine history." data-tech="Node.js, Express, EJS, Axios"><span class="skl-dot"></span><span class="prj-top"><a class="skl-name prj-link" data-app="project:route196" href="route196/">Route 196</a><span class="prj-meta"><a class="prj-ext" href="https://route196.onrender.com/" rel="noopener" target="_blank" title="Live site"><i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>Live</a><a class="prj-ext" href="https://github.com/jpldeleon/route196" rel="noopener" target="_blank" title="GitHub repository"><i aria-hidden="true" class="fa-brands fa-github"></i>Repo</a></span></span><span class="skl-desc">Website inspector, capstone</span></li>
           </ul>
         </div>
       </aside><!-- /Projects -->
@@ -1887,91 +1943,6 @@
         -->
       </div>
     </section><!-- /Projects window -->
-    <!-- Contact & Socials: GNOME Contacts style. Rendered inside the Contact & Socials window by app.js.
-         Styles: assets/css/socials.css. Copy: the existing .js-copy-trigger system in main.js (announced as a taskbar pill).
-         Only platform names and usernames are shown; full URLs live in href / data-copy-value. -->
-    <section aria-label="Contact &amp; Socials" class="sc contact-block" id="socials">
-      <header class="sc-head">
-        <img alt="" class="sc-avatar" height="56" src="assets/img/profile/jp-profile-3.webp" width="56" />
-        <div class="sc-id">
-          <h2 class="sc-name">John Paul De Leon</h2>
-          <p class="sc-role">SEO Specialist</p>
-        </div>
-      </header>
-
-      <div class="sc-scroll">
-        <div class="sc-wrap">
-          <h3 class="sc-group" id="sc-g-contact">Direct Contact</h3>
-          <ul aria-labelledby="sc-g-contact" class="sc-list">
-            <li class="sc-row">
-              <button aria-label="Copy email address" class="sc-main sc-main-copy js-copy-trigger"
-                data-copy-type="email" data-copy-value="jpleonard.deleon@gmail.com" title="Copy email address"
-                type="button">
-                <span aria-hidden="true" class="sc-ico"><i class="fa-solid fa-envelope"></i></span>
-                <span class="sc-txt"><span class="sc-label">Email</span><span
-                    class="sc-value">••••••deleon@gmail.com</span></span>
-                <span aria-hidden="true" class="sc-copy-ico"><i class="fa-regular fa-copy"></i></span>
-              </button>
-            </li>
-            <li class="sc-row">
-              <button aria-label="Copy phone number" class="sc-main sc-main-copy js-copy-trigger" data-copy-type="phone"
-                data-copy-value="+639760109942" title="Copy phone number" type="button">
-                <span aria-hidden="true" class="sc-ico"><i class="fa-solid fa-phone"></i></span>
-                <span class="sc-txt"><span class="sc-label">Phone</span><span class="sc-value">+63 9•• •••
-                    ••2</span></span>
-                <span aria-hidden="true" class="sc-copy-ico"><i class="fa-regular fa-copy"></i></span>
-              </button>
-            </li>
-          </ul>
-
-          <h3 class="sc-group" id="sc-g-social">Social Profiles</h3>
-          <ul aria-labelledby="sc-g-social" class="sc-list">
-            <li class="sc-row">
-              <a class="sc-main" href="https://github.com/jpldeleon" rel="noopener" target="_blank">
-                <span aria-hidden="true" class="sc-ico sc-ico-github"><i class="fa-brands fa-github"></i></span>
-                <span class="sc-txt"><span class="sc-label">GitHub</span></span>
-              </a>
-              <button aria-label="Copy GitHub profile link" class="sc-copy js-copy-trigger"
-                data-copy-label="GitHub link" data-copy-type="link" data-copy-value="https://github.com/jpldeleon"
-                title="Copy profile link" type="button"><i aria-hidden="true" class="fa-regular fa-copy"></i></button>
-            </li>
-            <li class="sc-row">
-              <a class="sc-main" href="https://www.linkedin.com/in/jpldl/" rel="noopener" target="_blank">
-                <span aria-hidden="true" class="sc-ico sc-ico-linkedin"><i class="fa-brands fa-linkedin"></i></span>
-                <span class="sc-txt"><span class="sc-label">LinkedIn</span></span>
-              </a>
-              <button aria-label="Copy LinkedIn profile link" class="sc-copy js-copy-trigger"
-                data-copy-label="LinkedIn link" data-copy-type="link"
-                data-copy-value="https://www.linkedin.com/in/jpldl/" title="Copy profile link" type="button"><i
-                  aria-hidden="true" class="fa-regular fa-copy"></i></button>
-            </li>
-            <li class="sc-row">
-              <a class="sc-main" href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener"
-                target="_blank">
-                <span aria-hidden="true" class="sc-ico sc-ico-upwork"><i class="fa-brands fa-upwork"></i></span>
-                <span class="sc-txt"><span class="sc-label">Upwork</span></span>
-              </a>
-              <button aria-label="Copy Upwork profile link" class="sc-copy js-copy-trigger"
-                data-copy-label="Upwork link" data-copy-type="link"
-                data-copy-value="https://www.upwork.com/freelancers/~01562764cad5d47331" title="Copy profile link"
-                type="button"><i aria-hidden="true" class="fa-regular fa-copy"></i></button>
-            </li>
-            <li class="sc-row">
-              <a class="sc-main" href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener"
-                target="_blank">
-                <span class="sc-ico sc-ico-golance"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></span>
-                <span class="sc-txt"><span class="sc-label">GoLance</span></span>
-              </a>
-              <button aria-label="Copy GoLance profile link" class="sc-copy js-copy-trigger"
-                data-copy-label="GoLance link" data-copy-type="link"
-                data-copy-value="https://golance.com/freelancer/john.paul.leonard.de.leon" title="Copy profile link"
-                type="button"><i aria-hidden="true" class="fa-regular fa-copy"></i></button>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-    </section><!-- /Contact & Socials -->
   </main>
   <footer class="footer position-relative" id="footer">
 
@@ -1993,10 +1964,12 @@
   <script src="assets/js/resume-viewer.js"></script>
   <!-- Projects window filters -->
   <script src="assets/js/portfolio.js"></script>
-  <!-- Contact & Socials: copy buttons, window rename -->
-  <script src="assets/js/socials.js"></script>
   <!-- Ambient space scene -->
   <script src="assets/js/space-scene.js"></script>
+  <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
+  <script src="assets/js/conky-expand.js"></script>
+  <!-- Dynamic Island (desktop only) -->
+  <script src="assets/js/dynamic-island.js"></script>
   <!-- Notification panel (bell) + Restart -->
   <script>
     (function () {

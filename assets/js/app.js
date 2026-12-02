@@ -10,7 +10,7 @@
    * 1. CONFIG: the only part you normally need to edit
    * ===================================================================== */
 
-  /* Apps (Resume, Portfolio, Socials). Hobbies & Interests is no longer a window:
+  /* Apps (Resume, Portfolio). Hobbies & Interests is no longer a window:
      it is a tab of the clock applet (#clock-popover, assets/js/dotfiles.js).
      `adopt` = an existing <section> on the page that is moved
      into the window (so your current Resume/Portfolio markup is reused as-is).
@@ -23,10 +23,6 @@
     portfolio: {
       title: 'Projects', icon: 'fa-solid fa-flask',
       adopt: '#portfolio', size: [1000, 640], center: true
-    },
-    socials: {
-      title: 'Socials', icon: 'fa-solid fa-share-nodes',
-      adopt: '#socials', size: [540, 360], center: true, static: true
     }
   };
 
@@ -699,7 +695,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     applyRect(w);
     if (def.id === 'portfolio' && !rect) fitPortfolioWidth(w);
     focusWindow(w);
-    if (def.adopt && !def.static) { refreshLayout(w); watchLayout(w); }
+    if (def.adopt) { refreshLayout(w); watchLayout(w); }
     if (def.lite) { fitLite(w); popIn(w, origin); } else flyIn(w);
     return w;
   }
@@ -1448,6 +1444,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       return k;
     };
     const fit = () => {
+      /* An expanded Conky widget (conky-expand.js) keeps its own size and scrolls itself. Measuring now would see the
+         tall expanded content and shrink everything; conky-expand.js fires a resize after it collapses to re-fit. */
+      if (col.querySelector('.cky-widget.is-expanded')) return;
       reset(exp); reset(skl); reset(prj);
       root.style.removeProperty('--conky-left');
       if (!isDesk()) return;

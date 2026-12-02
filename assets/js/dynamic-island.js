@@ -1,0 +1,90 @@
+/**
+ * Dynamic Island (desktop only)
+ * Expands and collapses the #dyn-island element in place. Markup is in index.html,
+ * styles are in assets/css/dynamic-island.css.
+ *
+ * - Clicking the island (anywhere that is not a shortcut) or its chevron toggles it.
+ * - Every shortcut (.di-act) does its own job and never toggles the island:
+ *   Email / Phone use the site's existing copy system (.js-copy-trigger in main.js),
+ *   Portfolio opens the existing Projects window (data-app, handled by app.js),
+ *   the rest are plain links.
+ * - Outside click, Escape, clicking into a project iframe, a desktop restart,
+ *   or switching to the phone layout all collapse it.
+ * Vanilla JS, no dependencies. Load after main.js and app.js.
+ */
+(function () {
+  'use strict';
+
+  const island = document.getElementById('dyn-island');
+  if (!island) return;
+
+  const toggle = island.querySelector('.di-toggle');
+  const mini = island.querySelector('.di-mini');
+  const body = island.querySelector('.di-body');
+  const nameShort = island.querySelector('.di-name-short');
+  const nameFull = island.querySelector('.di-name-full');
+
+  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js and the query at the top of android.css
+     (and the last block of dynamic-island.css). The island never exists on that layout. */
+  const ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
+  const phoneLayout = window.matchMedia(ANDROID_MQ);
+
+  let open = false;
+
+  function setOpen(next) {
+    next = !!next;
+    open = next;
+    island.setAttribute('data-state', next ? 'expanded' : 'collapsed');
+
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(next));
+      const label = next ? 'Collapse contact island' : 'Expand contact island';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    }
+
+    /* only the visible name is exposed to assistive tech */
+    if (nameShort) nameShort.setAttribute('aria-hidden', String(next));
+    if (nameFull) nameFull.setAttribute('aria-hidden', String(!next));
+
+    /* the hidden shortcut set is not focusable or clickable (CSS visibility covers browsers without inert) */
+    if (mini) mini.inert = next;
+    if (body) body.inert = !next;
+  }
+
+  /* Click on the island: shortcuts handle themselves, everything else toggles */
+  island.addEventListener('click', function (e) {
+    if (e.target.closest('.di-act')) return;
+    setOpen(!open);
+  });
+
+  /* Outside click collapses */
+  document.addEventListener('pointerdown', function (e) {
+    if (open && !island.contains(e.target)) setOpen(false);
+  }, true);
+
+  /* Escape collapses; if focus was inside, hand it back to the chevron */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !open) return;
+    const hadFocus = island.contains(document.activeElement);
+    setOpen(false);
+    if (hadFocus && toggle) toggle.focus();
+  });
+
+  /* Clicks inside a project iframe never reach this document, but they move focus to the iframe */
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (open && document.activeElement && document.activeElement.tagName === 'IFRAME') setOpen(false);
+    }, 0);
+  });
+
+  /* Restart: collapse before the desktop reboots */
+  document.addEventListener('desktop:restart', function () { setOpen(false); });
+
+  /* Switching to the phone layout: collapse, the CSS hides the island */
+  const onLayoutChange = function () { if (phoneLayout.matches) setOpen(false); };
+  if (phoneLayout.addEventListener) phoneLayout.addEventListener('change', onLayoutChange);
+  else if (phoneLayout.addListener) phoneLayout.addListener(onLayoutChange);
+
+  setOpen(false);
+})();

@@ -1,0 +1,444 @@
+/*--------------------------------------------------------------
+# Dynamic Island (desktop only)
+# A compact top-centre island that takes over the contact shortcuts.
+# Collapsed: avatar, "Jampol", four shortcuts, expand chevron.
+# Expanded:  avatar, "John Paul De Leon", role, eight shortcuts.
+# The same element grows and shrinks in place (Hyprland-style spring on
+# expand, soft ease-out on collapse).
+#
+# Flat and matte on purpose: one solid theme surface, no gradients,
+# borders, outlines, dividers or backdrop blur. Colours come only from the
+# existing theme variables, so every theme works without overrides.
+# Behaviour: assets/js/dynamic-island.js
+--------------------------------------------------------------*/
+
+.di {
+  /* theme-driven tokens */
+  --di-bg: var(--surface-raised-color, var(--surface-color));
+  --di-fg: var(--default-color);
+  --di-muted: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 35%));
+  --di-accent: var(--accent-highlight);
+  --di-chip: color-mix(in srgb, var(--di-fg) 8%, var(--di-bg));
+  --di-chip-hover: color-mix(in srgb, var(--di-accent) 20%, var(--di-bg));
+  --di-ghost-hover: color-mix(in srgb, var(--di-accent) 18%, transparent);
+
+  /* motion: Hyprland's default "myBezier" for expansion, a calm ease-out for collapse */
+  --di-spring: cubic-bezier(.05, .9, .1, 1.05);
+  --di-out: cubic-bezier(.2, .8, .2, 1);
+
+  /* geometry (animated through width / height of real elements) */
+  --di-w: 272px;
+  --di-av: 30px;
+
+  position: fixed;
+  top: var(--panel-gap, 10px);
+  left: 0;
+  right: 0;
+  z-index: 4990;
+  box-sizing: border-box;
+  width: min(var(--di-w), calc(100vw - 24px));
+  margin-inline: auto;
+  border: 0;
+  border-radius: 22px;
+  background: var(--di-bg);
+  color: var(--di-fg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2), 0 1px 3px rgba(0, 0, 0, .16);
+  font: 500 12px/1.2 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: width .36s var(--di-out), box-shadow .36s var(--di-out), background-color .2s ease;
+}
+
+.di *,
+.di *::before,
+.di *::after {
+  box-sizing: border-box;
+}
+
+.di[data-state="collapsed"]:hover {
+  background: color-mix(in srgb, var(--di-accent) 7%, var(--di-bg));
+}
+
+.di[data-state="expanded"] {
+  --di-w: 480px;
+  --di-av: 42px;
+  cursor: default;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .26), 0 2px 5px rgba(0, 0, 0, .16);
+  transition: width .52s var(--di-spring), box-shadow .52s var(--di-out), background-color .2s ease;
+}
+
+/* ---------- header row ---------- */
+.di-head {
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  transition: padding .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-head {
+  padding: 10px 10px 8px;
+  transition: padding .52s var(--di-spring);
+}
+
+.di-avatar {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--di-av);
+  height: var(--di-av);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--di-chip);
+  transition: width .36s var(--di-out), height .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-avatar {
+  transition: width .52s var(--di-spring), height .52s var(--di-spring);
+}
+
+.di-id {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin-left: 10px;
+}
+
+/* ---------- name: one slot, two names, never visible together ---------- */
+.di-name {
+  position: relative;
+  display: block;
+  width: 6.6ch;
+  height: 1.3em;
+  overflow: hidden;
+  color: var(--di-fg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: width .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-name {
+  width: 17.6ch;
+  transition: width .52s var(--di-spring);
+}
+
+.di-name-short,
+.di-name-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* collapsed: "Jampol" is in; "John Paul De Leon" leaves first, then "Jampol" arrives */
+.di-name-short {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s ease .14s, transform .34s var(--di-out) .14s, visibility 0s linear .14s;
+}
+
+.di-name-full {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
+}
+
+/* expanded: "Jampol" leaves first, then "John Paul De Leon" arrives */
+.di[data-state="expanded"] .di-name-short {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
+}
+
+.di[data-state="expanded"] .di-name-full {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s ease .14s, transform .38s var(--di-out) .14s, visibility 0s linear .14s;
+}
+
+/* ---------- role (expanded only) ---------- */
+.di-role {
+  display: block;
+  width: 0;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  color: var(--di-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: width .3s var(--di-out), max-height .3s var(--di-out), margin-top .3s var(--di-out), opacity .12s ease;
+}
+
+.di[data-state="expanded"] .di-role {
+  width: 26ch;
+  max-height: 1.6em;
+  margin-top: 2px;
+  opacity: 1;
+  transition: width .52s var(--di-spring), max-height .52s var(--di-spring), margin-top .52s var(--di-spring), opacity .2s ease .16s;
+}
+
+/* ---------- collapsed shortcuts ---------- */
+.di-mini {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 124px;
+  margin-left: auto;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: max-width .36s var(--di-out), opacity .2s ease .12s, visibility 0s;
+}
+
+.di[data-state="expanded"] .di-mini {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: max-width .3s var(--di-out), opacity .12s ease, visibility 0s linear .12s;
+}
+
+.di-mini-btn {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: color-mix(in srgb, var(--di-fg) 82%, transparent);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.di-mini-btn i {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.di-mini-btn:hover,
+.di-mini-btn:focus-visible {
+  background: var(--di-ghost-hover);
+  color: var(--di-accent);
+  outline: none;
+}
+
+/* ---------- expand indicator / toggle ---------- */
+.di-toggle {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--di-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.di-toggle i {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform .36s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-toggle i {
+  transform: rotate(180deg);
+  transition: transform .52s var(--di-spring);
+}
+
+.di-toggle:hover,
+.di-toggle:focus-visible {
+  background: var(--di-ghost-hover);
+  color: var(--di-accent);
+  outline: none;
+}
+
+/* ---------- expanded body: grows from 0fr to 1fr, so the island height animates ---------- */
+.di-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .34s var(--di-out), visibility 0s linear .34s;
+}
+
+.di[data-state="expanded"] .di-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .52s var(--di-spring), visibility 0s;
+}
+
+.di-body-in {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.di-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+
+.di-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--di-chip);
+  color: var(--di-fg);
+  font: 500 11px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .12s ease, transform .12s ease, background-color .15s ease, color .15s ease;
+}
+
+.di-chip i {
+  flex: 0 0 auto;
+  color: var(--di-accent);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.di-chip span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.di[data-state="expanded"] .di-chip {
+  opacity: 1;
+  transform: none;
+  transition: opacity .24s ease calc(90ms + var(--i, 0) * 24ms), transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms), background-color .15s ease, color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip:hover,
+.di[data-state="expanded"] .di-chip:focus-visible {
+  background: var(--di-chip-hover);
+  outline: none;
+  transition-delay: 0s;
+}
+
+.di-grid> :nth-child(1) {
+  --i: 0;
+}
+
+.di-grid> :nth-child(2) {
+  --i: 1;
+}
+
+.di-grid> :nth-child(3) {
+  --i: 2;
+}
+
+.di-grid> :nth-child(4) {
+  --i: 3;
+}
+
+.di-grid> :nth-child(5) {
+  --i: 4;
+}
+
+.di-grid> :nth-child(6) {
+  --i: 5;
+}
+
+.di-grid> :nth-child(7) {
+  --i: 6;
+}
+
+.di-grid> :nth-child(8) {
+  --i: 7;
+}
+
+/* ---------- boot / restart: appears with the rest of the desktop ---------- */
+html.desk-pre .di {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes di-in {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+html.desk-reveal .di {
+  animation: di-in .7s var(--lx-ease, ease) .2s backwards;
+}
+
+/* ---------- reduced motion: instant size changes, content still fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  .di,
+  .di[data-state="expanded"],
+  .di-head,
+  .di[data-state="expanded"] .di-head,
+  .di-avatar,
+  .di[data-state="expanded"] .di-avatar,
+  .di-name,
+  .di[data-state="expanded"] .di-name,
+  .di-role,
+  .di[data-state="expanded"] .di-role,
+  .di-mini,
+  .di[data-state="expanded"] .di-mini,
+  .di-toggle i,
+  .di[data-state="expanded"] .di-toggle i,
+  .di-body,
+  .di[data-state="expanded"] .di-body {
+    transition-duration: .01s;
+    transition-delay: 0s;
+  }
+
+  .di-name-short,
+  .di-name-full,
+  .di[data-state="expanded"] .di-name-short,
+  .di[data-state="expanded"] .di-name-full,
+  .di-chip,
+  .di[data-state="expanded"] .di-chip {
+    transform: none;
+    transition: opacity .15s ease;
+  }
+
+  html.desk-reveal .di {
+    animation: none;
+  }
+}
+
+/* ---------- mobile: no Island at all ----------
+   This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim.
+   Keep it identical, and keep this block LAST in the file. */
+@media (max-width: 768px),
+(hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+(hover: none) and (pointer: coarse) and (max-height: 500px) {
+  html body .di {
+    display: none !important;
+  }
+}
