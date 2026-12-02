@@ -691,6 +691,74 @@ html.desk-reveal .di {
   }
 }
 
+/* ---------- collapsed visualizer: mirrored Fastfetch x CAVA bars in place of the short name ----------
+   Only the collapsed name slot changes; the notch size, shape, position and the expanded layout are untouched.
+   10 bars, mirrored around the centre: bar n and bar 11-n share colour, heights and timing, so the pattern is
+   symmetric. Every bar grows and shrinks from the centre line (up and down equally), the centre bars reach
+   the full height and the outer ones stay lower, and the motion lags slightly toward the edges so the energy
+   reads as spreading outward from the middle. Colours are the theme palette in Fastfetch colour-block order
+   (red, yellow, green, cyan, accent), so every theme and light/dark variant follows. Flat fills only: no
+   gradients, no glow. The name text stays for assistive tech (font-size 0, transparent); the bars sit inside
+   .di-name-short, so they fade with the same transitions the name used. */
+.di-name-short {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+.di-viz {
+  display: flex;
+  align-items: center;                                     /* bars share one centre line */
+  justify-content: center;
+  gap: 2px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.di-viz i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: var(--c, var(--di-accent));
+  transform-origin: 50% 50%;                               /* grow and shrink from the centre outward */
+  transform: scaleY(var(--h0, .5));
+  animation: di-eq 2.2s ease-in-out var(--o, 0s) infinite;
+  transition: background-color .4s ease;                   /* smooth colour change when the theme switches */
+  will-change: transform;
+}
+
+/* pairs, outermost to centre: (1,10) (2,9) (3,8) (4,7) (5,6). --o lags toward the edges (ripple outward) */
+.di-viz i:is(:nth-child(1), :nth-child(10)) { --c: var(--pal-red, var(--series-1, var(--di-accent)));    --h0: .25; --h1: .55; --h2: .35; --h3: .60; --o: -.72s; }
+.di-viz i:is(:nth-child(2), :nth-child(9))  { --c: var(--pal-yellow, var(--series-3, var(--di-accent))); --h0: .35; --h1: .70; --h2: .45; --h3: .80; --o: -.84s; }
+.di-viz i:is(:nth-child(3), :nth-child(8))  { --c: var(--pal-green, var(--series-2, var(--di-accent)));  --h0: .50; --h1: .90; --h2: .40; --h3: .75; --o: -.96s; }
+.di-viz i:is(:nth-child(4), :nth-child(7))  { --c: var(--pal-cyan, var(--series-6, var(--di-accent)));   --h0: .65; --h1: .45; --h2: 1;   --h3: .60; --o: -1.08s; }
+.di-viz i:is(:nth-child(5), :nth-child(6))  { --c: var(--di-accent);                                      --h0: .80; --h1: 1;   --h2: .55; --h3: .90; --o: -1.20s; }
+
+@keyframes di-eq {
+  0%, 100% { transform: scaleY(var(--h0)); }
+  25%      { transform: scaleY(var(--h1)); }
+  52%      { transform: scaleY(var(--h2)); }
+  78%      { transform: scaleY(var(--h3)); }
+}
+
+/* expanded: the bars are hidden with the name, so stop animating them */
+.di[data-state="expanded"] .di-viz i {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .di-viz i {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* ---------- mobile: no Notch at all ----------
    This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim.
    Keep it identical, and keep this block LAST in the file. */

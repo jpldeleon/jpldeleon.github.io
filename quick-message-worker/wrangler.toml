@@ -1,0 +1,9 @@
+
+name = "quick-message"
+main = "src/index.mjs"
+compatibility_date = "2025-01-01"
+
+[vars]
+TO_EMAIL = "jpleonard.deleon@gmail.com"
+FROM_EMAIL = "Portfolio <onboarding@resend.dev>"
+ALLOWED_ORIGINS = "https://jpldeleon.github.io"

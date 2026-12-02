@@ -43,3 +43,25 @@
     grid-area: 2 / 1;
   }
 }
+/* ---------- remove the long dash before the typed line ---------- */
+.rv .rv-doc .rv-typed::before { content: none; display: none; }
+
+/* ---------- Android / narrow windows: reliable resume photo tint ----------
+   mix-blend-mode on an overlay renders unreliably in Android browsers/WebViews (muddy grey-beige wash),
+   so below 760px the tint is a plain, normal-blend accent wash instead. Still theme-aware: it follows
+   --accent-highlight. Strength is --rv-photo-wash (raise for stronger, lower for subtler). */
+@container wm (max-width:760px) {
+  .rv .rv-profile::after {
+    z-index: 1;
+    mix-blend-mode: normal;
+    background-color: var(--accent-highlight);
+    opacity: var(--rv-photo-wash, .2);
+  }
+}
+
+/* ---------- Android sheet: photo is an 84px circle (android.css), so the tint must match it ---------- */
+.adr-sheet .rv .rv-profile::after {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+}

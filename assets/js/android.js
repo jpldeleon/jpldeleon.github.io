@@ -178,6 +178,7 @@
     if (html === lastHomeHtml) return;                 // nothing changed (init runs 3x): do not rebuild, so the widgets never re-pop
     lastHomeHtml = html;
     scroller.innerHTML = html;
+    setupConky();
     typer($('.adr-typed', scroller), items ? items.split(',').filter(Boolean) : ['seoSpecialist']);
     scroller.scrollTop = keep;
     if (!homeShown) {                                  // first render: wait for the images (astronaut) to decode, then fade everything in together
@@ -188,8 +189,84 @@
     }
   }
 
+  /* ───────── conky cards (Experience, Skills): tap the title row to expand / collapse ─────────
+     Same details as the desktop widgets (conky-expand.js), read from the Resume window's own DOM, nothing duplicated.
+     The cloned widgets are rebuilt with the home, so this runs after every renderHome(). */
+  const flat = n => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
+  const cxMore = inner => `<div class="cx-more"><div class="cx-more-inner">${inner}</div></div>`;
+  const cxChips = items => `<ul class="cx-chips">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+
+  function conkyDetails(card) {
+    if (card.classList.contains('exp-widget')) {
+      const jobs = $$('#rv-view-experience .rv-job');
+      $$(':scope > .cky-block', card).forEach((b, i) => {
+        const job = jobs[i]; if (!job) return;
+        const place = $$('.rv-meta span', job).map(flat).filter(Boolean).join(' · ');
+        const items = $$('ul > li', job).map(l => `<li>${esc(flat(l))}</li>`).join('');
+        if (place || items) b.insertAdjacentHTML('beforeend', cxMore((place ? `<p class="cx-note">${esc(place)}</p>` : '') + (items ? `<ul class="cx-list">${items}</ul>` : '')));
+      });
+    } else if (card.classList.contains('skl-widget')) {
+      const blocks = $$('#rv-view-skills .rv-card').map(c => {
+        const items = $$('.rv-chips li', c).map(flat).filter(Boolean);
+        if (!items.length) return '';
+        const ic = $('h3 i', c), n = items.length;
+        return `<div class="cky-block"><div class="cky-row"><span class="cky-label">${ic ? `<i class="${esc(ic.className)}" aria-hidden="true"></i>` : ''}${esc(flat($('h3', c)))}</span><span class="cky-val">${n < 10 ? '0' : ''}${n}</span></div>${cxChips(items)}</div>`;
+      }).join('');
+      if (blocks) card.insertAdjacentHTML('beforeend', cxMore(blocks));
+    }
+  }
+
+  const conkyOff = new Set();                                          // collapsed cards ('exp' / 'skl'), kept across home rebuilds like About me
+  const conkyKey = card => card.classList.contains('exp-widget') ? 'exp' : 'skl';
+
+  function setupConky() {
+    $$('.adr-conky .cky-widget', scroller).forEach(card => {
+      card.classList.remove('cx', 'is-expanded', 'is-collapsed');      // drop anything copied from the desktop widgets
+      $$('.cx-more, .cx-btn', card).forEach(n => n.remove());
+      conkyDetails(card);
+      const head = $('.cky-head', card);
+      if (!head) return;
+      card.classList.add('cx');
+      const off = conkyOff.has(conkyKey(card));
+      card.classList.toggle('is-collapsed', off);
+      head.setAttribute('data-cx-toggle', '');
+      head.setAttribute('role', 'button');
+      head.setAttribute('tabindex', '0');
+      head.setAttribute('aria-expanded', String(!off));
+      if ($('.cx-more', card)) {                                       // details toggle sits at the bottom of the card
+        card.insertAdjacentHTML('beforeend', '<button type="button" class="cx-btn" aria-expanded="false"><span>Show details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>');
+      }
+    });
+  }
+
+  /* title row: collapse the whole card to just its title (same as About me) */
+  function collapseConky(card) {
+    const off = !card.classList.contains('is-collapsed');
+    card.classList.toggle('is-collapsed', off);
+    off ? conkyOff.add(conkyKey(card)) : conkyOff.delete(conkyKey(card));
+    const head = $('.cky-head', card); if (head) head.setAttribute('aria-expanded', String(!off));
+  }
+
+  /* bottom button: show / hide the extra details */
+  function toggleConky(card) {
+    const on = !card.classList.contains('is-expanded');
+    card.classList.toggle('is-expanded', on);
+    const btn = $('.cx-btn', card);
+    if (btn) { btn.setAttribute('aria-expanded', String(on)); const t = $('span', btn); if (t) t.textContent = on ? 'Show less' : 'Show details'; }
+  }
+
+  scroller.addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    const head = ev.target.closest && ev.target.closest('.adr-conky .cx > .cky-head');
+    if (head) { ev.preventDefault(); collapseConky(head.parentElement); }
+  });
+
   scroller.addEventListener('click', ev => {
     if (ev.target.closest('.sidebar-avatar a')) { ev.preventDefault(); return; }
+    const ck = ev.target.closest('.adr-conky .cx > .cky-head');
+    if (ck) { collapseConky(ck.parentElement); return; }
+    const cb = ev.target.closest('.adr-conky .cx-btn');
+    if (cb) { toggleConky(cb.parentElement); return; }
     const c = ev.target.closest('[data-copy]');          // reuses the page's own copy buttons, so the notification flow is unchanged
     if (c) { const b = $(`#hero .js-copy-trigger[data-copy-type="${c.dataset.copy}"]`); if (b) b.click(); return; }
     const t = ev.target.closest('[data-about-toggle]');

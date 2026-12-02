@@ -24,6 +24,17 @@
   const nameShort = island.querySelector('.di-name-short');
   const nameFull = island.querySelector('.di-name-full');
 
+  /* Collapsed notch: the short name is replaced by a compact Fastfetch x CAVA bar visualizer (purely visual): 10 bars, mirrored around the centre.
+     The bars live inside .di-name-short, so they follow the same show / hide transition as the name did, and the
+     name text stays in the DOM for assistive tech (CSS hides it visually). Styles: dynamic-island.css, "collapsed visualizer". */
+  if (nameShort && !nameShort.querySelector('.di-viz')) {
+    const viz = document.createElement('span');
+    viz.className = 'di-viz';
+    viz.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i++) viz.appendChild(document.createElement('i'));
+    nameShort.appendChild(viz);
+  }
+
   /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js and the query at the top of android.css
      (and the last block of dynamic-island.css). The island never exists on that layout. */
   const ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
