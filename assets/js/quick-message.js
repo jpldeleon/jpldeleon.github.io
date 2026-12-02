@@ -10,7 +10,7 @@
     b.className = cls;
     b.setAttribute('aria-label', label);
     b.title = label;
-    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini|qm-android-dock/.test(cls) ? '' : '<span>Message</span>');
+    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini|qm-hero-launch|qm-android-hero/.test(cls) ? '' : '<span>Message</span>');
     b.addEventListener('click', open);
     return b;
   }
@@ -21,17 +21,24 @@
   function installLaunchers() {
     const hero = document.querySelector('#hero .sidebar-contact');
     if (hero) add(hero, null, 'qm-launch qm-hero-launch');
+
     const mini = document.querySelector('.di-mini');
     if (mini) add(mini, null, 'di-mini-btn qm-launch qm-notch-mini');
+
     const body = document.querySelector('.di-body-in');
-    if (body && !body.querySelector('.qm-notch-expanded')) {
+    const grid = body && body.querySelector('.di-grid');
+    if (body && grid && !body.querySelector('.qm-notch-expanded')) {
       const b = launcher('Send me a message', 'di-chip di-act qm-launch qm-notch-expanded');
-      body.appendChild(b);
+      grid.insertAdjacentElement('afterend', b);
     }
+
     const actions = document.querySelector('#adr-home .adr-actions');
-    if (actions) add(actions, null, 'qm-launch qm-android-hero');
-    const dock = document.querySelector('#adr .adr-dock');
-    if (dock) add(dock, null, 'qm-launch qm-android-dock');
+    if (actions && !actions.querySelector('.qm-android-hero')) {
+      const phone = actions.querySelector('[data-copy="phone"]');
+      const b = launcher('Send me a message', 'qm-launch qm-android-hero');
+      if (phone) phone.insertAdjacentElement('afterend', b);
+      else actions.appendChild(b);
+    }
   }
   function observe() {
     installLaunchers();
@@ -57,10 +64,10 @@
   function open() {
     if (active) { active.classList.remove('is-minimized'); active.classList.add('is-open'); return; }
     const isMobile = mobileMQ.matches;
+    if (isMobile) { openMobileBubble(); return; }
     const root = document.createElement('section');
     root.className = isMobile ? 'qm-overlay qm-mobile' : 'qm-overlay qm-desktop';
     root.setAttribute('role', 'dialog');
-    root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Quick Message');
     root.innerHTML = '<div class="qm-window">' +
       '<header class="wm-titlebar qm-titlebar"><span class="wm-title"><i class="fa-regular fa-paper-plane"></i><span>Quick Message</span></span>' +
@@ -85,16 +92,66 @@
       clearInterval(timer);
       wave.style.setProperty('--p', 100);
       loader.classList.add('is-done');
-      setTimeout(() => { loader.remove(); form.classList.add('is-visible'); form.querySelector('input[name="name"]').focus({ preventScroll: true }); }, 280);
+      setTimeout(() => { loader.remove(); form.classList.add('is-visible'); }, 280);
     }, 520);
-    if (!isMobile) drag(win, root.querySelector('.qm-titlebar'));
+    drag(win, root.querySelector('.qm-titlebar'));
     document.addEventListener('keydown', escClose);
     function escClose(e) { if (e.key === 'Escape' && active === root) close(); }
     root._escClose = escClose;
   }
+  function openMobileBubble() {
+    const bubbles = window.adrBubbles;
+    if (!bubbles || typeof bubbles.add !== 'function') {
+      // If the bubble manager has not initialized yet, retry after its normal boot.
+      setTimeout(openMobileBubble, 250);
+      return;
+    }
+    if (bubbles.has && bubbles.has('quick-message')) {
+      if (bubbles.isCollapsed && bubbles.isCollapsed('quick-message')) bubbles.open('quick-message');
+      return;
+    }
+    const root = document.createElement('section');
+    root.className = 'qm-sheet adr-layer';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-label', 'Quick Message');
+    root.innerHTML = '<header class="um-m-bar qm-mobile-bar"><span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Quick Message</span><button type="button" class="qm-mobile-close wm-close" aria-label="Close Quick Message"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>' +
+      '<div class="um-m-body qm-mobile-body">' + loaderMarkup() + formMarkup() + '</div>';
+    document.body.appendChild(root);
+    active = root;
+    const header = root.querySelector('.qm-mobile-bar');
+    const form = root.querySelector('.qm-form');
+    form.addEventListener('submit', send);
+    root.querySelector('.qm-mobile-close').addEventListener('click', close);
+    const loader = root.querySelector('.qm-loading');
+    const wave = root.querySelector('.wm-wave');
+    let progress = 4;
+    const timer = setInterval(() => {
+      progress += (90 - progress) * .12;
+      wave.style.setProperty('--p', progress.toFixed(1));
+    }, 100);
+    setTimeout(() => {
+      clearInterval(timer);
+      wave.style.setProperty('--p', 100);
+      loader.classList.add('is-done');
+      setTimeout(() => { loader.remove(); form.classList.add('is-visible'); }, 280);
+    }, 520);
+    bubbles.add({
+      id: 'quick-message',
+      el: root,
+      kind: 'message',
+      icon: 'fa-solid fa-paper-plane',
+      title: 'Quick Message',
+      bar: header,
+      close: () => {
+        if (root.isConnected) root.remove();
+        if (active === root) active = null;
+      }
+    });
+  }
   function close() {
     if (!active) return;
     if (active._escClose) document.removeEventListener('keydown', active._escClose);
+    if (active.classList.contains('qm-sheet') && window.adrBubbles) window.adrBubbles.remove('quick-message');
     active.remove();
     active = null;
   }
