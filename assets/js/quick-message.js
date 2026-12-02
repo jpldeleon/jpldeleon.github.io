@@ -10,12 +10,12 @@
     b.className = cls;
     b.setAttribute('aria-label', label);
     b.title = label;
-    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Message</span>';
+    b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini|qm-android-dock/.test(cls) ? '' : '<span>Message</span>');
     b.addEventListener('click', open);
     return b;
   }
   function add(parent, selector, cls) {
-    if (!parent || parent.querySelector(':scope > .' + cls)) return;
+    if (!parent || parent.querySelector(':scope > .' + cls.trim().split(/\s+/).join('.'))) return;
     parent.appendChild(launcher('Send me a message', cls));
   }
   function installLaunchers() {
