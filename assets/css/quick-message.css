@@ -19,7 +19,7 @@
 .qm-success .qm-done{margin-top:8px}
 .qm-launch{border:0;background:transparent;color:var(--accent-highlight);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero-sidebar .qm-hero-launch{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;font-size:16px}
-.qm-notch-mini{display:grid!important}.qm-notch-expanded{display:flex!important;align-items:center;justify-content:center!important;justify-self:center;width:44px;min-height:38px;margin:8px auto 0;padding:0!important}
+.qm-notch-mini{display:grid!important}.qm-notch-expanded{display:flex!important;align-items:center;justify-content:center!important;justify-self:center;align-self:center;width:44px;min-height:38px;margin:8px auto 0;padding:0!important}
 .qm-overlay.is-minimized{display:none}
 .qm-window{outline:0}
 .qm-titlebar .wm-title{user-select:none}
