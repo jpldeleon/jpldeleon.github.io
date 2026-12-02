@@ -527,3 +527,8 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .adr-conky .cx-more .cky-row{margin-top:8px}
 .adr-conky .cx-more .cky-label i{margin-right:6px}
 @media (prefers-reduced-motion:reduce){.adr-conky .cx-more,.adr-conky .cx>.cky-head::before,.adr-conky .cx-btn i{transition:none!important}}
+
+/* Quick Message launchers — Android home and floating dock */
+.qm-android-hero{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:52px;color:var(--a)!important;font:500 10px/1 var(--mono)}
+.qm-android-hero i{font-size:16px}
+.qm-android-dock{display:grid;place-items:center;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%;font-size:17px}
