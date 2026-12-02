@@ -117,13 +117,37 @@
   backdrop-filter: var(--glass-filter, blur(14px));
   box-shadow: var(--panel-pop-shadow, 0 14px 40px rgba(0, 0, 0, .4));
   transform: none !important;                                    /* ignore app.js's fit scale */
-  max-height: calc(var(--cx-maxh, 70vh) - 26px) !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
   z-index: 30;
 }
+/* breathing room: an open card always keeps its anchor, so it never hugs or crosses the screen edge.
+   The text stays exactly where the collapsed text is (--desk-top / --desk-pad from the screen edge); the card's
+   own padding (12px top/bottom, 14px sides, see above) is the margin around it, so the card sits 12px above the
+   title and 14px outside the text. Position is pinned here, so whatever the open/close script writes inline
+   (top, left, translate) cannot push the card against the top or left edge. The height is capped so the
+   bottom also clears the taskbar by the same distance the Conky uses (--conky-bottom). */
+@media (min-width: 769px) {
+  .desk-right > .cky-widget.cx.is-expanded {
+    top: var(--desk-top, 28px) !important;
+    translate: none !important;
+    max-height: min(
+      calc(var(--cx-maxh, 70vh) - 26px),
+      calc(100dvh - var(--conky-bottom, 72px) - var(--desk-top, 28px) - 12px)
+    ) !important;
+  }
+  .desk-right > .cky-widget.exp-widget.cx.is-expanded {
+    left: var(--desk-pad, 28px) !important;
+    right: auto !important;
+  }
+  .desk-right > .cky-widget.skl-widget.cx.is-expanded {
+    right: var(--desk-pad, 28px) !important;
+    left: auto !important;
+  }
+}
+
 /* zoom in: the card grows from its own corner (uses the separate `scale` property, so it never fights the transform rules) */
 .desk-right > .cky-widget.cx.cx-animating.is-expanded { animation: cx-pop .34s var(--lx-ease, ease) both; }
 @keyframes cx-pop {
