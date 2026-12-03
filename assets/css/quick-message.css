@@ -141,3 +141,7 @@
 .qm-sheet .qm-submit > * {
   pointer-events: none !important;
 }
+
+/* stacking fix: the quick message always wins over the space scene, and the send button's hit area is never shared */
+.qm-overlay,.qm-sheet{isolation:isolate}
+.qm-window .qm-content,.qm-sheet .qm-content{position:relative;z-index:1}

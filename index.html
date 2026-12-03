@@ -723,6 +723,17 @@
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search (load last) -->
   <link href="assets/css/android.css" rel="stylesheet" />
   <style id="start-panel-css">
+    /* Closed start menu: the hero inside it is forced visible/clickable by the rule below, so an invisible card
+       kept sitting above the windows (z-index 998 vs the window layer) and swallowed clicks on parts of the
+       Quick Message send button. While the menu is closed the hero must not take clicks. */
+    @media (min-width: 992px) {
+      html body .app-menu:not(.open) .hero-sidebar.hero-applet {
+        pointer-events: none !important;
+        visibility: hidden !important;
+        transition: visibility 0s linear .38s !important;
+      }
+      html body .app-menu:not(.open) { pointer-events: none; }
+    }
     /*--------------------------------------------------------------
 # Start panel (desktop): the hero card (profile + About) lives inside the Mint
 # start menu, above the search bar and the app launchers. app.js moves #hero in.
