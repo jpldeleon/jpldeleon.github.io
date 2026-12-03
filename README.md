@@ -1,6 +1,6 @@
 # John Paul De Leon | Portfolio & Resume
 
-A personal portfolio and interactive resume for a **Technical SEO specialist who builds in WordPress**. It shows my experience, skills, certifications and projects, and links out to the work behind each one.
+A personal portfolio and interactive resume for an **SEO & Web Specialist** (Technical SEO, WordPress and web technologies). It shows my experience, skills, certifications and projects, and links out to the work behind each one.
 
 **🔗 Live site:** [jpldeleon.github.io](https://jpldeleon.github.io/)
 **📄 Resume:** [Download PDF](https://jpldeleon.github.io/assets/johnpauldeleon_resume.pdf)

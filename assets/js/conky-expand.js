@@ -120,7 +120,7 @@
       });
     },
 
-    /* Skills: the four categories with their tools (descriptions already live in the collapsed rows) */
+    /* Skills: the six categories with their tools (descriptions already live in the collapsed rows) */
     skills: function (el) {
       var blocks = skillCards().map(function (c) {
         var b = h('div', 'cky-block');
@@ -153,9 +153,9 @@
         blocks.push(s);
       }
       skillCards().forEach(function (c) {
-        if (!/wordpress|tools/i.test(c.title)) return;
+        if (!/wordpress|seo/i.test(c.title)) return;
         var b = h('div', 'cky-block');
-        b.appendChild(labelRow(/tools/i.test(c.title) ? 'SEO tools' : 'WordPress', pad2(c.items.length)));
+        b.appendChild(labelRow(c.title, pad2(c.items.length)));
         b.appendChild(chips(c.items));
         blocks.push(b);
       });

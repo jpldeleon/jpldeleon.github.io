@@ -55,11 +55,11 @@
 
   add('about', ['about', 'yourself', 'whoami', 'intro', 'introduce', 'summary', 'profile', 'who'],
     [
-      `I'm **John Paul De Leon**, but call me **Jampol**. I'm a Technical SEO Specialist based in Metro Manila, PH.`,
+      `I'm **John Paul De Leon**, but call me **Jampol**. I'm an SEO & Web Specialist based in Metro Manila, PH, focused on technical SEO and WordPress.`,
       ``,
-      `• **Experience:** about 5 years of link prospecting, backlink research and outreach at Intelligent.com LLC and Awisee`,
+      `• **Experience:** 5+ years of Off-Page SEO work at Intelligent.com LLC and Awisee, now building on it with Technical and On-Page SEO`,
       `• **Training:** a full-stack web development bootcamp and a Technical SEO certification`,
-      `• **Style:** I'm curious, adaptable, detail-focused and research-driven, with a long-term commitment to SEO`,
+      `• **Style:** I'm curious, adaptable and detail-focused, with a long-term commitment to SEO`,
       ``,
       `Explore my {{experience}}, {{skills}} and {{projects}}, or my off-duty side in {{hobbies}}.`
     ],
@@ -313,7 +313,7 @@
     [
       `My dream careers all point toward search, development, data and AI.`,
       ``,
-      `• SEO Specialist and Web Developer`,
+      `• SEO & Web Specialist`,
       `• Software Developer, Data Scientist and AI Engineer`,
       ``,
       `Where I'm headed: {{future goals}}. What I've built so far: {{projects}}.`
@@ -689,9 +689,9 @@
 
   add('q-self', ['tell me about yourself', 'walk me through your resume', 'introduce yourself', 'describe yourself', 'professional background', 'your background', 'his background', 'background', 'introduction', 'tell me about him', 'tell me about jampol', 'overview', 'bio', 'about him', 'elevator pitch'],
     [
-      `In short, I'm a curious, adaptable professional who moved from research into technical SEO.`,
+      `In short, I'm a curious, adaptable SEO & Web Specialist who grew from Off-Page SEO into technical SEO and web development.`,
       ``,
-      `• **Where I started:** research analysis, SEO link prospecting and outreach, with workflow improvement and project piloting along the way`,
+      `• **Where I started:** 5+ years of Off-Page SEO, with workflow improvement and project piloting along the way`,
       `• **What I added:** a full-stack bootcamp and a Technical SEO certification`,
       `• **What drives me:** solving problems, learning independently and improving processes`,
       ``,
@@ -899,10 +899,10 @@
     [
       `Where I want to go:`,
       ``,
-      `• Become a well-rounded SEO specialist and deepen my expertise`,
+      `• Grow as an SEO & Web Specialist and deepen my expertise`,
       `• Take on more responsibility and build useful tools`,
       `• Find practical ways to bring AI into workflows`,
-      `• Pair my research and SEO background with stronger technical skills`,
+      `• Pair my SEO background with stronger technical skills`,
       ``,
       `I see web development and AI as complementary to SEO.`
     ],
@@ -1001,7 +1001,7 @@
   add('sudo', [], `Nice try! 😄 guest isn't in the sudoers file, and this incident will be reported.`, { cmd: ['sudo', 'sudo su', 'sudo hire jp'] });
   add('rm', [], `Whoa there! Permission denied: removing '/' isn't allowed, which is lucky, because that is the entire portfolio.`, { cmd: ['rm -rf /', 'rm -rf', 'rm -rf /*'] });
   add('neofetch', [],
-    `**guest@jp-portfolio** is running Arch Linux x86_64 with zsh 5.9 and the Everforest theme, and it belongs to me, a Technical SEO Specialist who works in HTML, CSS, JS, Node and PostgreSQL and has 7 projects and 2 certifications to my name.`,
+    `**guest@jp-portfolio** is running Arch Linux x86_64 with zsh 5.9 and the Everforest theme, and it belongs to me, an SEO & Web Specialist who works in HTML, CSS, JS, Node and PostgreSQL and has 7 projects and 2 certifications to my name.`,
     { cmd: ['neofetch', 'fastfetch'] });
 
   /* ───────────────────────── MATCHING ───────────────────────── */

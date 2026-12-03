@@ -156,10 +156,10 @@
         ${clone('#hero .sidebar-avatar')}
         <h1>John Paul <span>De Leon</span></h1>
         <div class="code-container role-code" aria-hidden="true">
-          <span class="role-string"><span class="brace">{</span><span class="quote">"</span>technicalSeoSpecialist<span class="quote">"</span><span class="brace">}</span></span>
+          <span class="role-string"><span class="brace">{</span><span class="quote">"</span>SEO &amp; Web Specialist<span class="quote">"</span><span class="brace">}</span></span>
           <span class="role-comment">// <span class="typed adr-typed"></span><span class="adr-cursor">|</span></span>
         </div>
-        <p class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Technical SEO Specialist</p>
+        <p class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">SEO &amp; Web Specialist</p>
         <p class="adr-sum">${esc(txt($('#hero .sidebar-summary')))}</p>
         <div class="adr-actions">
           <button type="button" data-copy="email"><i class="fa-solid fa-envelope"></i>Email</button>
@@ -180,7 +180,7 @@
     lastHomeHtml = html;
     scroller.innerHTML = html;
     setupConky();
-    typer($('.adr-typed', scroller), items ? items.split(',').filter(Boolean) : ['seoSpecialist']);
+    typer($('.adr-typed', scroller), items ? items.split(',').filter(Boolean) : ['On-Page SEO']);
     scroller.scrollTop = keep;
     if (!homeShown) {                                  // first render: wait for the images (astronaut) to decode, then fade everything in together
       homeShown = true;
