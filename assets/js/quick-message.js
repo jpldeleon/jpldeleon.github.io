@@ -33,7 +33,7 @@
     b.setAttribute('aria-label', 'Quick Message');
     b.setAttribute('aria-pressed', 'true');
     b.title = 'Quick Message';
-    b.innerHTML = '<i aria-hidden="true" class="fa-regular fa-paper-plane"></i><span class="taskbar-label">Quick Message</span>';
+    b.innerHTML = '<i aria-hidden="true" class="fa-solid fa-paper-plane"></i><span class="taskbar-label">Quick Message</span>';
     b.addEventListener('click', () => {
       if (root.classList.contains('is-minimized')) restoreWin(root);
       else if (root._active) minimizeWin(root);
@@ -60,8 +60,28 @@
     b.setAttribute('aria-label', label);
     b.title = label;
     b.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>' + (/qm-notch-mini/.test(cls) ? '' : /qm-hero-launch/.test(cls) ? '<span class="sidebar-link-label">Message</span>' : '<span>Message</span>');
-    b.addEventListener('click', open);
+    b.addEventListener('click', () => { closeAppMenu(b); open(); });
     return b;
+  }
+  /* Desktop: the hero applet is the .app-menu panel. Launching from inside it should dismiss it, otherwise it sits over the window.
+     Best effort, since the menu's own open/close code lives elsewhere: use its toggle if it exposes one (aria-controls), then Escape, then an outside click. */
+  let ignoreEsc = false;
+  function menuShown(m) {
+    const r = m.getBoundingClientRect(), cs = getComputedStyle(m);
+    return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.01;
+  }
+  function closeAppMenu(from) {
+    const menu = from.closest && from.closest('.app-menu');
+    if (!menu || !menuShown(menu)) return;
+    const toggle = menu.id && document.querySelector('[aria-controls="' + menu.id + '"][aria-expanded="true"]');
+    if (toggle) { toggle.click(); return; }
+    ignoreEsc = true;   // our own Escape handler must not close an already-open Quick Message
+    try { menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true })); } finally { ignoreEsc = false; }
+    if (!menuShown(menu)) return;
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(t => {
+      const Ev = t.startsWith('pointer') && window.PointerEvent ? PointerEvent : MouseEvent;
+      document.body.dispatchEvent(new Ev(t, { bubbles: true, cancelable: true, view: window }));
+    });
   }
   function add(parent, selector, cls) {
     if (!parent || parent.querySelector(':scope > .' + cls.trim().split(/\s+/).join('.'))) return;
@@ -129,18 +149,100 @@
     for (let k = 1; k < 32; k++) path += 'T' + (11 * (k + 1)) + ' 6';
     return '<div class="wm-loading qm-loading" role="status"><div class="wm-wave" style="--p:4"><div class="wm-wave-clip"><svg class="wm-wv" width="352" height="12" viewBox="0 0 352 12" aria-hidden="true"><path d="' + path + '"/></svg></div><b class="wm-wave-dot"></b></div><span class="wm-load-label">Quick Message</span></div>';
   }
+  /* ---- form copy + helpers (validation rules are unchanged: name required, email matches EMAIL_RE, message required) ---- */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const FIELDS = {
+    name:    { num: '01', label: 'Name',    hint: 'What should I call you?',  ok: 'Nice to meet you.', missing: 'Even a nickname works. Who’s writing?' },
+    email:   { num: '02', label: 'Email',   hint: 'So I know where to reply.', ok: 'Looks good.',       missing: 'I need somewhere to send my reply.', invalid: 'That email looks a little off. Try name@site.com' },
+    message: { num: '03', label: 'Message', hint: 'The floor is yours.',       ok: 'Looks good.',       missing: 'An empty note is a bit mysterious. Say something!' }
+  };
+  let uid = 0;
+  function fieldMarkup(key, control, n) {
+    const f = FIELDS[key];
+    return '<label class="qm-field" data-field="' + key + '" data-state="ready">' +
+      '<span class="qm-field-head"><span class="qm-num">' + f.num + '</span><span class="qm-name">' + f.label + '</span><span class="qm-lead" aria-hidden="true"></span><span class="qm-tag" data-state="ready" aria-hidden="true">READY</span></span>' +
+      control +
+      '<span class="qm-note" id="' + n + key + '"><span class="qm-note-text">' + f.hint + '</span>' + (key === 'message' ? '<span class="qm-count" aria-hidden="true">0/4000</span>' : '') + '</span></label>';
+  }
   function formMarkup() {
+    const n = 'qm' + (++uid) + '-';
     return '<form class="qm-form" novalidate>' +
-      '<div class="qm-intro"><h2>Let’s talk.</h2><p>Have a question or an opportunity? Drop me a message.</p></div>' +
-      '<label>Name<input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your name"></label>' +
-      '<label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>' +
-      '<label>Message<textarea name="message" rows="4" maxlength="4000" required placeholder="Write your message…"></textarea></label>' +
+      '<div class="qm-intro"><div class="qm-eyebrow"><span>New note</span><span class="qm-tag qm-state" data-state="ready" aria-hidden="true">READY</span></div><h2>Send a ping</h2><p>Curious about me, have a question, or have an opportunity in mind? Feel free to drop a message.</p></div>' +
+      fieldMarkup('name', '<input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your name" aria-label="Name" aria-describedby="' + n + 'name">', n) +
+      fieldMarkup('email', '<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-label="Email" aria-describedby="' + n + 'email">', n) +
+      fieldMarkup('message', '<textarea name="message" rows="4" maxlength="4000" required placeholder="Write your message…" aria-label="Message" aria-describedby="' + n + 'message"></textarea>', n) +
       '<div class="qm-honey" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="qm-status" role="status" aria-live="polite"></p>' +
       '<button class="qm-submit" type="submit"><span>Send Message</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
       '</form>';
   }
+  function checkField(key, value) {
+    const v = String(value || '').trim();
+    if (!v) return 'missing';
+    if (key === 'email' && !EMAIL_RE.test(v)) return 'invalid';
+    return 'ready';
+  }
+  function setField(form, key, state, ok) {
+    const label = form.querySelector('.qm-field[data-field="' + key + '"]');
+    if (!label) return;
+    const f = FIELDS[key];
+    label.dataset.state = state;
+    const tag = label.querySelector('.qm-tag');
+    tag.dataset.state = state;
+    tag.textContent = state.toUpperCase();
+    label.querySelector('.qm-note-text').textContent = state === 'ready' ? (ok ? f.ok : f.hint) : f[state];
+    const input = label.querySelector('input,textarea');
+    if (input) input.setAttribute('aria-invalid', state === 'ready' ? 'false' : 'true');
+  }
+  /* form-level status: state is ready | sending | invalid | error */
+  function setStatus(form, state, text) {
+    const status = form.querySelector('.qm-status');
+    const chip = form.querySelector('.qm-state');
+    if (status) { status.dataset.state = state; status.textContent = text || ''; }
+    if (chip) { chip.dataset.state = state; chip.textContent = state.toUpperCase(); }
+  }
+  function setBusy(button, on, label) {
+    if (on) button.setAttribute('data-busy', ''); else button.removeAttribute('data-busy');
+    button.querySelector('span').textContent = label;
+  }
+  /* maps a response to friendly copy; raw backend error text is never shown */
+  function failureFor(status, retryAfter) {
+    if (status === 429) {
+      const s = parseInt(retryAfter, 10);
+      const wait = s > 0 ? ' Try again in about ' + (s < 90 ? s + ' seconds' : Math.ceil(s / 60) + ' minutes') + '.' : ' Give it a few minutes, then try again.';
+      return { state: 'error', text: 'That’s a lot of paper planes!' + wait };
+    }
+    if (status === 400 || status === 413 || status === 422) return { state: 'invalid', text: 'That note didn’t pass inspection. Give each field a quick look and try again.' };
+    if (status === 502 || status === 503 || status === 504) return { state: 'error', text: 'The message service is catching its breath. Your words are safe here, so try again in a moment.' };
+    return { state: 'error', text: 'That one didn’t land. Your message is still here, so try again in a moment.' };
+  }
+  const OFFLINE = { state: 'error', text: 'Looks like you’re offline. Reconnect and your message is ready to go.' };
+  const UNAVAILABLE = { state: 'error', text: 'The message service is out of reach right now. Your words are safe here, so try again shortly.' };
+  /* live feedback: validate on blur once a field has been touched, and re-check flagged fields as they are fixed */
+  function bindForm(form) {
+    form.addEventListener('submit', send);
+    form.addEventListener('input', e => {
+      const el = e.target, key = el.name;
+      if (!FIELDS[key]) return;
+      el.dataset.dirty = '1';
+      if (key === 'message') { const c = form.querySelector('.qm-count'); if (c) c.textContent = el.value.length + '/4000'; }
+      const label = el.closest('.qm-field');
+      if (label && label.dataset.state !== 'ready') {
+        const s = checkField(key, el.value);
+        setField(form, key, s, s === 'ready');
+      }
+      const status = form.querySelector('.qm-status');
+      if (status && status.dataset.state === 'invalid' && !form.querySelector('.qm-field:not([data-state="ready"])')) setStatus(form, 'ready', '');
+    });
+    form.addEventListener('focusout', e => {
+      const el = e.target, key = el.name;
+      if (!FIELDS[key] || !el.dataset.dirty) return;
+      const s = checkField(key, el.value);
+      setField(form, key, s, s === 'ready');
+    });
+  }
   function open() {
+    if (active && !active.isConnected) active = null;
     if (active) {
       if (active.classList.contains('qm-sheet')) { const b = window.adrBubbles; if (b && b.isCollapsed && b.isCollapsed('quick-message') && b.open) b.open('quick-message'); return; }
       restoreWin(active); return;
@@ -168,7 +270,7 @@
     root.querySelector('.qm-min').addEventListener('click', () => minimizeWin(root));
     root.addEventListener('click', e => { if (e.target === root && isMobile) close(); });
     const form = root.querySelector('.qm-form');
-    form.addEventListener('submit', send);
+    bindForm(form);
     const loader = root.querySelector('.qm-loading');
     const wave = root.querySelector('.wm-wave');
     let progress = 4;
@@ -184,7 +286,7 @@
     }, 520);
     drag(win, root.querySelector('.qm-titlebar'));
     document.addEventListener('keydown', escClose);
-    function escClose(e) { if (e.key === 'Escape' && active === root) close(); }
+    function escClose(e) { if (e.key === 'Escape' && active === root && !ignoreEsc) close(); }
     root._escClose = escClose;
   }
   function openMobileBubble() {
@@ -195,21 +297,23 @@
       return;
     }
     if (bubbles.has && bubbles.has('quick-message')) {
-      if (bubbles.isCollapsed && bubbles.isCollapsed('quick-message')) bubbles.open('quick-message');
-      return;
+      if (active && active.isConnected) {
+        if (bubbles.isCollapsed && bubbles.isCollapsed('quick-message')) bubbles.open('quick-message');
+        return;
+      }
+      if (bubbles.remove) bubbles.remove('quick-message');   // stale registration (sheet is gone): clear it and open a fresh one
     }
     const root = document.createElement('div');
     root.className = 'qm-sheet adr-layer';
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', 'Quick Message');
-    root.innerHTML = '<header class="um-m-bar qm-mobile-bar"><span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Quick Message</span><button type="button" class="qm-mobile-close wm-close" aria-label="Close Quick Message"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>' +
+    root.innerHTML = '<header class="um-m-bar qm-mobile-bar"><span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Quick Message</span></header>' +
       '<div class="um-m-body qm-mobile-body">' + loaderMarkup() + formMarkup() + '</div>';
     document.body.appendChild(root);
     active = root;
     const header = root.querySelector('.qm-mobile-bar');
     const form = root.querySelector('.qm-form');
-    form.addEventListener('submit', send);
-    root.querySelector('.qm-mobile-close').addEventListener('click', close);
+    bindForm(form);
     const loader = root.querySelector('.qm-loading');
     const wave = root.querySelector('.wm-wave');
     let progress = 4;
@@ -230,10 +334,7 @@
       icon: 'fa-solid fa-paper-plane',
       title: 'Quick Message',
       bar: header,
-      close: () => {
-        if (root.isConnected) root.remove();
-        if (active === root) active = null;
-      }
+      close: close   // bubble drag-to-dismiss lands here; close() also removes the bubble from the manager
     });
   }
   function close() {
@@ -293,38 +394,46 @@
     e.preventDefault();
     const form = e.currentTarget;
     const button = form.querySelector('.qm-submit');
-    const status = form.querySelector('.qm-status');
     const data = Object.fromEntries(new FormData(form).entries());
     data.name = String(data.name || '').trim();
     data.email = String(data.email || '').trim();
     data.message = String(data.message || '').trim();
     data.website = String(data.website || '');
-    if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !data.message) {
-      status.textContent = 'Please enter your name, a valid email, and a message.';
-      status.dataset.state = 'error';
+    const states = { name: checkField('name', data.name), email: checkField('email', data.email), message: checkField('message', data.message) };
+    const bad = Object.keys(states).filter(k => states[k] !== 'ready');
+    if (bad.length) {
+      Object.keys(states).forEach(k => setField(form, k, states[k], states[k] === 'ready'));
+      setStatus(form, 'invalid', (bad.length === 1 ? 'One field needs' : bad.length + ' fields need') + ' a second look before this can fly.');
+      const first = form.querySelector('[name="' + bad[0] + '"]');
+      if (first) first.focus();
       return;
     }
     if (button.disabled) return;
+    Object.keys(states).forEach(k => setField(form, k, 'ready', true));
     button.disabled = true;
-    button.querySelector('span').textContent = 'Sending…';
-    status.textContent = '';
+    setBusy(button, true, 'Sending…');
+    setStatus(form, 'sending', 'Folding your paper plane…');
+    let fail = null;
     try {
       const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-      let result = {};
-      try { result = await response.json(); } catch (_) {}
-      if (!response.ok) throw new Error(result.error || 'Message could not be sent. Please try again.');
-      form.innerHTML = '<div class="qm-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><h2>Message sent.</h2><p>Thanks for reaching out. I’ll get back to you as soon as I can.</p><button type="button" class="qm-submit qm-done">Done</button></div>';
-      form.querySelector('.qm-done').addEventListener('click', close);
+      if (!response.ok) fail = failureFor(response.status, response.headers && response.headers.get('Retry-After'));
     } catch (error) {
-      status.textContent = error.message || 'Something went wrong. Please try again.';
-      status.dataset.state = 'error';
-      button.disabled = false;
-      button.querySelector('span').textContent = 'Try Again';
+      fail = navigator.onLine === false ? OFFLINE : UNAVAILABLE;
     }
+    if (fail) {
+      setStatus(form, fail.state, fail.text);
+      button.disabled = false;
+      setBusy(button, false, 'Try Again');
+      return;
+    }
+    form.innerHTML = '<div class="qm-success"><div class="qm-success-head"><span class="qm-success-mark"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span><span class="qm-tag" data-state="sent" aria-hidden="true">SENT</span></div><h2>Message sent.</h2><p>Thanks for reaching out. I’ll get back to you as soon as I can.</p><p class="qm-note-line">Your paper plane landed safely.</p><button type="button" class="qm-submit qm-done">Done</button></div>';
+    const done = form.querySelector('.qm-done');
+    done.addEventListener('click', close);
+    done.focus({ preventScroll: true });
   }
   document.addEventListener('desktop:restart', () => { if (active) close(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe, { once: true });

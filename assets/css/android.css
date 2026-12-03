@@ -205,6 +205,10 @@ html.desk-pre.desk-restart #adr-top,body:has(#boot-screen) #adr-top{visibility:h
 /* Ask Jampol head: the astronaut on a neutral disc, red dot when a reply arrived while it was folded */
 .adr-bub .adr-bub-img{width:68%;height:68%;object-fit:contain;filter:url(#jpt-tint);pointer-events:none;-webkit-user-drag:none}
 .adr-bub[data-kind="chat"],.adr-bub[data-kind="chat"].active{background:color-mix(in srgb,var(--f) 16%,var(--bg));color:var(--f)}
+/* Quick Message head: tinted like its sheet, dashed inner ring; pointer matches the sheet bar (accent 18% over the background) */
+.adr-bub[data-kind="message"]:not(.active){background:color-mix(in srgb,var(--a) 28%,var(--bg))}
+.adr-bub[data-kind="message"].active::after{border-bottom-color:color-mix(in srgb,var(--a) 18%,var(--bg))}
+.adr-bub[data-kind="message"] .tip{border-radius:8px;background:color-mix(in srgb,var(--a) 11%,var(--bg));box-shadow:0 4px 12px rgba(0,0,0,.35);font-weight:700;letter-spacing:.03em}
 .adr-bub.unread::before{content:"";position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:var(--danger-color);box-shadow:0 0 0 2px var(--bg)}
 html.adr-sheet-chat .adr-search{visibility:hidden}
 /* pointer joining the open bubble to its sheet */
@@ -547,17 +551,25 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 /* Quick Message launchers: the hero action and the bar button reuse .adr-actions / .adr-app rules, so they match their neighbours */
 .adr-actions .qm-android-hero span{white-space:nowrap}
 .adr-bar .qm-android-bar{color:var(--f)}
-.qm-sheet{position:fixed;left:10px;right:10px;top:var(--adr-top,106px);height:var(--adr-h,calc(100dvh - 232px));width:auto;margin:0;padding:0;z-index:2147480000;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:28px;background:var(--background-color,var(--bg));color:var(--default-color);box-shadow:0 14px 36px rgba(0,0,0,.5)}
-.qm-mobile-bar{justify-content:space-between;gap:12px}
+.qm-sheet{position:fixed;left:10px;right:10px;top:var(--adr-top,106px);height:var(--adr-h,calc(100dvh - 232px));width:auto;margin:0;padding:0;z-index:2147480000;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;border:0;border-radius:28px;background:var(--qm-tint);color:var(--default-color);box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.qm-mobile-bar{justify-content:flex-start;gap:12px;min-height:52px;padding:6px 18px;background:var(--qm-bar);font-family:var(--qm-mono)}
 .qm-mobile-bar>span{display:flex;align-items:center;gap:10px;min-width:0}
 .qm-mobile-bar>span i{color:var(--accent-highlight)}
-.qm-mobile-body{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.qm-mobile-body{--qm-field:color-mix(in srgb,var(--default-color) 9%,var(--qm-tint));--qm-field-hi:color-mix(in srgb,var(--default-color) 14%,var(--qm-tint));position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:auto;background:transparent;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px))}
 .qm-mobile-body .qm-content{flex:1 1 auto;display:flex;flex-direction:column;padding:0;min-height:0}
-.qm-mobile-body .qm-form{flex:1 1 auto;gap:13px}
+.qm-mobile-body .qm-form{flex:1 1 auto;gap:10px}
 .qm-mobile-body .qm-form>label:has(textarea){flex:1 1 auto}
-.qm-mobile-body .qm-form textarea{flex:1 1 auto;min-height:96px;resize:none}
-.qm-mobile-body .qm-submit{flex:none;margin-top:auto}
-.qm-mobile-body .qm-form input,.qm-mobile-body .qm-form textarea{font-size:16px}
+.qm-mobile-body .qm-form textarea{flex:1 1 auto;min-height:72px;resize:none}
+.qm-mobile-body .qm-submit{flex:none;align-self:flex-start;min-height:48px;min-width:48px;padding:0 22px;margin-top:auto}
+.qm-mobile-body .qm-submit:focus-visible{outline:0;filter:brightness(1.12)}
+.qm-mobile-body .qm-form input,.qm-mobile-body .qm-form textarea{padding:9px 12px;font-size:16px;line-height:1.4}
+.qm-mobile-body .qm-form .qm-field{gap:5px}
+.qm-mobile-body .qm-eyebrow{margin-bottom:6px}
+.qm-mobile-body .qm-intro h2{margin-bottom:4px;font-size:20px}
+/* the taller TUI form needs the room on shorter phones; the title and heading already say what this is */
+@media (max-height:700px){.qm-mobile-body .qm-intro p{display:none}}
+.qm-mobile-body .qm-success{flex:1 1 auto}
+.qm-mobile-body .qm-success .qm-done{margin-top:auto}
 .qm-mobile-body .qm-loading{position:absolute;inset:0;min-height:0}
 .qm-mobile-body .qm-form.is-visible{opacity:1;visibility:visible}
 .qm-sheet.adr-bubbled,.qm-sheet.adr-bubbled *{visibility:hidden!important;pointer-events:none!important} /* children too: .qm-form.is-visible sets visibility:visible, which beats a hidden parent and left the form on screen while parked */
