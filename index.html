@@ -1271,29 +1271,36 @@
     </div>
     <div class="di-body" id="di-body">
       <div class="di-body-in">
-        <div class="di-grid">
+        <!-- Quick Connect: keeps the .di-grid hook, so the quick-message module still injects its
+             Message button (.qm-notch-expanded) here; CSS puts it first. -->
+        <div aria-label="Quick connect" class="di-grid di-quick" role="group">
           <button aria-label="Copy email" class="di-chip di-act js-copy-trigger" data-copy-type="email"
             data-copy-value="jpleonard.deleon@gmail.com" title="Copy email" type="button"><i aria-hidden="true"
               class="fa-solid fa-envelope"></i><span>Email</span></button>
           <button aria-label="Copy phone number" class="di-chip di-act js-copy-trigger" data-copy-type="phone"
             data-copy-value="+639760109942" title="Copy phone number" type="button"><i aria-hidden="true"
               class="fa-solid fa-phone"></i><span>Phone</span></button>
-          <a aria-label="LinkedIn profile" class="di-chip di-act" href="https://www.linkedin.com/in/jpldl/"
-            rel="noopener" target="_blank" title="LinkedIn"><i aria-hidden="true"
-              class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
-          <a aria-label="GitHub profile" class="di-chip di-act" href="https://github.com/jpldeleon" rel="noopener"
-            target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github"></i><span>GitHub</span></a>
-          <a aria-label="Upwork profile" class="di-chip di-act"
-            href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener" target="_blank"
-            title="Upwork"><i aria-hidden="true" class="fa-brands fa-upwork"></i><span>Upwork</span></a>
-          <a aria-label="GoLance profile" class="di-chip di-act"
-            href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener" target="_blank"
-            title="GoLance"><i aria-hidden="true" class="fa-solid fa-circle-nodes"></i><span>GoLance</span></a>
-          <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio" title="Projects"
-            type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span>Projects</span></button>
-          <a aria-label="Download Resume" class="di-chip di-act" download="" href="assets/johnpauldeleon_resume.pdf"
-            title="Download Resume"><i aria-hidden="true" class="fa-solid fa-download"></i><span>Resume</span></a>
         </div>
+        <!-- Secondary navigation: icon tray, the label span is shown as a tooltip on hover / focus -->
+        <nav aria-label="Profiles and links" class="di-nav">
+          <a aria-label="LinkedIn profile" class="di-chip di-act" href="https://www.linkedin.com/in/jpldl/"
+            rel="noopener" target="_blank"><i aria-hidden="true"
+              class="fa-brands fa-linkedin-in"></i><span aria-hidden="true">LinkedIn</span></a>
+          <a aria-label="GitHub profile" class="di-chip di-act" href="https://github.com/jpldeleon" rel="noopener"
+            target="_blank"><i aria-hidden="true" class="fa-brands fa-github"></i><span aria-hidden="true">GitHub</span></a>
+          <a aria-label="Upwork profile" class="di-chip di-act"
+            href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener" target="_blank"><i
+              aria-hidden="true" class="fa-brands fa-upwork"></i><span aria-hidden="true">Upwork</span></a>
+          <a aria-label="GoLance profile" class="di-chip di-act"
+            href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener" target="_blank"><i
+              aria-hidden="true" class="fa-solid fa-circle-nodes"></i><span aria-hidden="true">GoLance</span></a>
+          <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio"
+            type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span aria-hidden="true">Projects</span></button>
+          <a aria-label="Download Resume" class="di-chip di-act" download="" href="assets/johnpauldeleon_resume.pdf"><i
+              aria-hidden="true" class="fa-solid fa-download"></i><span aria-hidden="true">Resume</span></a>
+        </nav>
+        <!-- Expanded visualizer: same bars as the collapsed .di-viz (shared CSS), own element; purely decorative -->
+        <div aria-hidden="true" class="di-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div><!-- /Dynamic Island -->

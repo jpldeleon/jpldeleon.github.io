@@ -4,6 +4,8 @@
  * styles are in assets/css/dynamic-island.css.
  *
  * - Clicking the island (anywhere that is not a shortcut) or its chevron toggles it.
+ *   The chevron (.di-toggle) is the visible expand button in the collapsed notch and the
+ *   collapse button in the expanded one; it is a real <button>, so Enter / Space work too.
  * - Every shortcut (.di-act) does its own job and never toggles the island:
  *   Email / Phone use the site's existing copy system (.js-copy-trigger in main.js),
  *   Portfolio opens the existing Projects window (data-app, handled by app.js),
@@ -33,6 +35,19 @@
     viz.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 10; i++) viz.appendChild(document.createElement('i'));
     nameShort.appendChild(viz);
+  }
+
+  /* Quick Connect: the quick-message module injects its expanded Message button (.qm-notch-expanded).
+     If it ever lands outside the Quick Connect row (e.g. appended to the body instead of .di-grid),
+     move it in. Moving a node keeps its event listeners, so the module's behaviour is untouched. */
+  const quick = island.querySelector('.di-quick');
+  if (quick && window.MutationObserver) {
+    const adoptMessage = function () {
+      const msg = island.querySelector('.qm-notch-expanded');
+      if (msg && !quick.contains(msg)) quick.insertBefore(msg, quick.firstChild);
+    };
+    adoptMessage();
+    new MutationObserver(adoptMessage).observe(island, { childList: true, subtree: true });
   }
 
   /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js and the query at the top of android.css

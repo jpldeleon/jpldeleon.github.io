@@ -721,7 +721,8 @@ html.desk-reveal .di {
   pointer-events: none;
 }
 
-.di-viz i {
+.di-viz i,
+.di-eq i {
   display: block;
   width: 3px;
   height: 100%;
@@ -735,11 +736,11 @@ html.desk-reveal .di {
 }
 
 /* pairs, outermost to centre: (1,10) (2,9) (3,8) (4,7) (5,6). --o lags toward the edges (ripple outward) */
-.di-viz i:is(:nth-child(1), :nth-child(10)) { --c: var(--pal-red, var(--series-1, var(--di-accent)));    --h0: .25; --h1: .55; --h2: .35; --h3: .60; --o: -.72s; }
-.di-viz i:is(:nth-child(2), :nth-child(9))  { --c: var(--pal-yellow, var(--series-3, var(--di-accent))); --h0: .35; --h1: .70; --h2: .45; --h3: .80; --o: -.84s; }
-.di-viz i:is(:nth-child(3), :nth-child(8))  { --c: var(--pal-green, var(--series-2, var(--di-accent)));  --h0: .50; --h1: .90; --h2: .40; --h3: .75; --o: -.96s; }
-.di-viz i:is(:nth-child(4), :nth-child(7))  { --c: var(--pal-cyan, var(--series-6, var(--di-accent)));   --h0: .65; --h1: .45; --h2: 1;   --h3: .60; --o: -1.08s; }
-.di-viz i:is(:nth-child(5), :nth-child(6))  { --c: var(--di-accent);                                      --h0: .80; --h1: 1;   --h2: .55; --h3: .90; --o: -1.20s; }
+.di-viz i:is(:nth-child(1), :nth-child(10)), .di-eq i:is(:nth-child(1), :nth-child(10)) { --c: var(--pal-red, var(--series-1, var(--di-accent)));    --h0: .25; --h1: .55; --h2: .35; --h3: .60; --o: -.72s; }
+.di-viz i:is(:nth-child(2), :nth-child(9)), .di-eq i:is(:nth-child(2), :nth-child(9)) { --c: var(--pal-yellow, var(--series-3, var(--di-accent))); --h0: .35; --h1: .70; --h2: .45; --h3: .80; --o: -.84s; }
+.di-viz i:is(:nth-child(3), :nth-child(8)), .di-eq i:is(:nth-child(3), :nth-child(8)) { --c: var(--pal-green, var(--series-2, var(--di-accent)));  --h0: .50; --h1: .90; --h2: .40; --h3: .75; --o: -.96s; }
+.di-viz i:is(:nth-child(4), :nth-child(7)), .di-eq i:is(:nth-child(4), :nth-child(7)) { --c: var(--pal-cyan, var(--series-6, var(--di-accent)));   --h0: .65; --h1: .45; --h2: 1;   --h3: .60; --o: -1.08s; }
+.di-viz i:is(:nth-child(5), :nth-child(6)), .di-eq i:is(:nth-child(5), :nth-child(6)) { --c: var(--di-accent);                                      --h0: .80; --h1: 1;   --h2: .55; --h3: .90; --o: -1.20s; }
 
 @keyframes di-eq {
   0%, 100% { transform: scaleY(var(--h0)); }
@@ -754,7 +755,8 @@ html.desk-reveal .di {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .di-viz i {
+  .di-viz i,
+  .di-eq i {
     animation: none;
     transition: none;
   }
@@ -918,4 +920,438 @@ html.desk-reveal .di {
 
 .di:not([data-state="expanded"]) .di-mini {
   margin-left: 12px;         /* same distance as avatar -> bars */
+}
+/*--------------------------------------------------------------
+# Notch redesign v3: desktop-shell module (appended last so it wins over v1 / v2)
+# Collapsed: avatar, visualizer, phone / email / Message, and a visible expand chevron.
+# Expanded:  one compact Waybar-style module, grown downward in place:
+#            Row 1  portrait + identity (name, title, availability, location)
+#            Row 2  Quick Connect strip: Message | Email | Phone as segments of one tonal bar
+#            Row 3  icon tray: LinkedIn, GitHub, Upwork, GoLance, Projects, Resume (label as tooltip)
+# No borders, outlines, dividers or gradients: hierarchy comes from spacing, type and tonal steps.
+# The online dot on the portrait is hidden in the expanded state only.
+--------------------------------------------------------------*/
+.di {
+  --di-pad-t: 14px;
+  --di-pad-x: 16px;
+  --di-pad-b: 14px;
+  --di-gap: 14px;
+  --di-av-open: 68px;
+  --di-sec-gap: 12px;          /* identity -> Quick Connect */
+  --di-quick-h: 34px;
+  --di-nav-gap: 6px;           /* Quick Connect -> icon tray */
+  --di-nav-h: 28px;
+  --di-tog: 24px;              /* expanded collapse chevron (top right) */
+  --di-w-open: clamp(372px, var(--di-avail), 412px);
+  --di-grid-w: calc(var(--di-w-open) - 2 * var(--di-pad-x));
+  --di-grid-h: calc(var(--di-quick-h) + var(--di-nav-gap) + var(--di-nav-h));
+  --di-id-w: calc(var(--di-w-open) - 2 * var(--di-pad-x) - var(--di-av-open) - var(--di-gap) - var(--di-tog) - 4px);
+  --di-h-open: calc(var(--di-pad-t) + var(--di-av-open) + var(--di-sec-gap) + var(--di-grid-h) + var(--di-pad-b));
+  --di-r-open: 24px;
+  /* tonal steps (opaque, so they read the same over any wallpaper) */
+  --di-tone-2: color-mix(in srgb, var(--di-fg) 14%, var(--di-bg));
+  --di-w: 236px;               /* collapsed: v2 content + the expand chevron */
+}
+
+/* ---------- collapsed: expand chevron ---------- */
+#dyn-island .di-toggle {
+  display: grid !important;    /* v2 hid it */
+  top: 11px;
+  right: 8px;
+  width: 22px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--di-muted);
+}
+
+#dyn-island .di-toggle i {
+  font-size: 10px;
+}
+
+#dyn-island:not([data-state="expanded"]) .di-mini {
+  margin-right: 26px;          /* chevron (22px) + 4px */
+}
+
+#dyn-island .di-toggle:hover,
+#dyn-island .di-toggle:focus-visible {
+  background: var(--di-ghost-hover);
+  color: var(--di-accent);
+  outline: none;
+}
+
+/* expanded: the same button collapses, tucked into the top-right corner */
+#dyn-island[data-state="expanded"] .di-toggle {
+  top: 12px;
+  right: 12px;
+  width: var(--di-tog);
+  height: var(--di-tog);
+}
+
+/* ---------- expanded: identity ---------- */
+.di[data-state="expanded"] .di-avatar,
+.di[data-state="expanded"] .di-photo::after {
+  border-radius: 18px;
+}
+
+/* the online dot belongs to the collapsed notch only */
+.di-online {
+  transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out), opacity .2s ease .12s, transform .3s var(--di-out) .12s;
+}
+
+.di[data-state="expanded"] .di-online {
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .12s ease, transform .2s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-id {
+  height: var(--di-av-open);
+  justify-content: center;
+}
+
+.di[data-state="expanded"] .di-name {
+  height: 1.25em;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+.di[data-state="expanded"] .di-role {
+  max-height: 1.5em;
+  margin-top: 1px;
+  color: var(--di-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.di[data-state="expanded"] .di-avail {
+  max-height: 1.4em;
+  margin-top: 7px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.di-avail .di-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0;
+}
+
+.di[data-state="expanded"] .di-loc {
+  max-height: 1.4em;
+  margin-top: 1px;
+  padding-left: 12px;          /* aligns under the availability text, past its dot */
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+/* ---------- expanded: body (Quick Connect + icon tray) ---------- */
+.di-body {
+  top: calc(var(--di-pad-t) + var(--di-av-open) + var(--di-sec-gap));
+  left: var(--di-pad-x);
+  right: auto;
+  width: var(--di-grid-w);
+  height: var(--di-grid-h);
+}
+
+.di-body-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--di-nav-gap);
+  height: 100%;
+}
+
+/* Quick Connect: one tonal bar, three segments, no separators */
+.di .di-quick {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  height: var(--di-quick-h);
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--di-tone);
+}
+
+.di .di-quick > * {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--di-fg);
+  font: 500 10.5px/1 var(--di-mono);
+}
+
+.di .di-quick > * i {
+  flex: 0 0 auto;
+  width: auto;
+  color: var(--di-muted);
+  font-size: 12px;
+}
+
+.di[data-state="expanded"] .di-quick > *:hover,
+.di[data-state="expanded"] .di-quick > *:focus-visible {
+  background: var(--di-tone-2);
+  color: var(--di-fg);
+  outline: none;
+}
+
+.di[data-state="expanded"] .di-quick > *:hover i,
+.di[data-state="expanded"] .di-quick > *:focus-visible i {
+  color: var(--di-accent);
+}
+
+/* Message keeps its CTA treatment: first, bold, icon in the CTA accent (also on hover) */
+.di .di-quick .qm-notch-expanded {
+  order: -1;
+  font-weight: 700;
+}
+
+.di .di-quick .qm-notch-expanded i,
+.di[data-state="expanded"] .di-quick .qm-notch-expanded:hover i,
+.di[data-state="expanded"] .di-quick .qm-notch-expanded:focus-visible i {
+  color: var(--di-cta);
+}
+
+/* icon tray: secondary, muted, label appears as a tooltip */
+.di-nav {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;     /* the whole tray is centred under the Quick Connect pill */
+  gap: 6px;                    /* equal spacing between icons */
+  height: var(--di-nav-h);
+  padding: 0;
+}
+
+.di .di-nav > .di-chip {
+  position: relative;
+  flex: 0 0 auto;
+  justify-content: center;
+  width: 30px;
+  height: var(--di-nav-h);
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--di-muted);
+}
+
+.di .di-nav > .di-chip i {
+  flex: 0 0 auto;
+  width: auto;
+  color: var(--di-muted);
+  font-size: 13px;
+}
+
+.di[data-state="expanded"] .di-nav > .di-chip:hover,
+.di[data-state="expanded"] .di-nav > .di-chip:focus-visible {
+  background: var(--di-tone);
+  outline: none;
+}
+
+.di .di-nav > .di-chip:hover i,
+.di .di-nav > .di-chip:focus-visible i {
+  color: var(--di-accent);
+}
+
+.di .di-nav > .di-chip span {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 2;
+  padding: 4px 7px;
+  overflow: visible;
+  border-radius: 6px;
+  background: var(--di-tone-2);
+  color: var(--di-fg);
+  font: 500 10px/1 var(--di-mono);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -3px);
+  pointer-events: none;
+  transition: opacity .12s ease, transform .16s var(--di-out);
+}
+
+.di[data-state="expanded"] .di-nav > .di-chip:hover span,
+.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: .25s;
+}
+
+.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
+  transition-delay: 0s;
+}
+
+/* no outlines inside the expanded notch: focus is shown by the tonal step and the accent icon */
+.di .di-chip:focus-visible {
+  outline: none;
+}
+
+/* entrance stagger: identity rows, then Quick Connect, then the tray */
+.di .di-quick > * { --i: 1; }
+.di .di-quick .qm-notch-expanded { --i: 0; }
+.di .di-nav > :nth-child(1) { --i: 3; }
+.di .di-nav > :nth-child(2) { --i: 4; }
+.di .di-nav > :nth-child(3) { --i: 5; }
+.di .di-nav > :nth-child(4) { --i: 6; }
+.di .di-nav > :nth-child(5) { --i: 7; }
+.di .di-nav > :nth-child(6) { --i: 8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .di-online,
+  .di[data-state="expanded"] .di-online,
+  .di .di-nav > .di-chip span,
+  .di[data-state="expanded"] .di-nav > .di-chip:hover span,
+  .di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
+    transform: translate(-50%, 0);
+    transition-duration: .01s;
+    transition-delay: 0s;
+  }
+}
+
+/* ---------- expanded: photo + identity centred as one unit ----------
+   The text column gets a fixed width (the availability line is the widest, ~181px), so the group
+   width is known and the head's left padding can centre it. Padding and width both animate with the
+   existing spring, so the group glides into the centre instead of jumping. Text stays left-aligned. */
+.di {
+  --di-id-w: 188px;
+  --di-group-w: calc(var(--di-av-open) + var(--di-gap) + var(--di-id-w));
+}
+
+.di[data-state="expanded"] .di-head {
+  padding-left: max(var(--di-pad-x), calc((min(var(--di-w-open), 100vw - 24px) - var(--di-group-w)) / 2));
+}
+
+.di[data-state="expanded"] .di-id {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/*--------------------------------------------------------------
+# Collapsed: expand chevron on the left, visualizer centred on the notch (appended last)
+#   [chevron][photo] ....... [ visualizer ] ....... [phone][email][Message]
+# The visualizer itself (.di-viz) is unchanged; only its slot (.di-id) is placed so its centre is the
+# notch's centre. Everything is numeric (no auto margins / left<->right swaps), so the existing
+# expand / collapse transitions still animate it.
+#   left group  = 8 (edge) + 22 (chevron) + 8 (gap) + 30 (photo)          = 68px
+#   right group = 88 (three 28px buttons + 2 x 2px) + 8 (edge)             = 96px
+#   width       = 2 x (right group + 14px gap + 24px half visualizer)      = 268px
+--------------------------------------------------------------*/
+.di {
+  --di-w: 268px;
+  --di-c-edge: 8px;
+  --di-c-tog: 22px;
+  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 8px);   /* where the photo starts */
+}
+
+#dyn-island:not([data-state="expanded"]) .di-head {
+  padding-left: var(--di-c-left);
+  padding-right: var(--di-c-edge);
+}
+
+/* visualizer slot: 48px wide, centred on the notch */
+#dyn-island:not([data-state="expanded"]) .di-id {
+  width: 48px;
+  margin-left: calc(var(--di-w) / 2 - 24px - var(--di-c-left) - var(--di-av));
+}
+
+#dyn-island:not([data-state="expanded"]) .di-mini {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* chevron: left edge when collapsed, top-right corner when expanded (both as `left`, so it animates) */
+#dyn-island .di-toggle {
+  top: 11px;
+  right: auto;
+  left: var(--di-c-edge);
+  width: var(--di-c-tog);
+  transition: top .36s var(--di-out), left .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;
+}
+
+#dyn-island[data-state="expanded"] .di-toggle {
+  top: 12px;
+  right: auto;
+  left: calc(min(var(--di-w-open), 100vw - 24px) - 12px - var(--di-tog));
+  width: var(--di-tog);
+  transition: top .52s var(--di-spring), left .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;
+}
+
+/*--------------------------------------------------------------
+# Expanded: the same CAVA bars as the collapsed notch, under the icon tray
+# .di-eq is its own element, but its bars share the collapsed visualizer's rules above
+# (".di-viz i, .di-eq i" and the pair rules): same 10 bars, palette colours, heights and animation.
+# Here only its placement, fade-in and play state are set: it runs while open, pauses when collapsed.
+--------------------------------------------------------------*/
+.di {
+  --di-eq-gap: 8px;
+  --di-eq-h: 14px;             /* same height as the collapsed bars */
+  --di-grid-h: calc(var(--di-quick-h) + var(--di-nav-gap) + var(--di-nav-h) + var(--di-eq-gap) + var(--di-eq-h));
+}
+
+.di-body-in > .di-eq {
+  margin-top: calc(var(--di-eq-gap) - var(--di-nav-gap));   /* the column gap already adds --di-nav-gap */
+}
+
+.di-eq {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--di-eq-h);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+
+.di[data-state="expanded"] .di-eq {
+  opacity: 1;
+  transition: opacity .4s ease .32s;
+}
+
+.di-eq i {
+  animation-play-state: paused;
+}
+
+.di[data-state="expanded"] .di-eq i {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dyn-island .di-toggle,
+  #dyn-island[data-state="expanded"] .di-toggle {
+    transition-duration: .01s;
+  }
+}
+
+/*--------------------------------------------------------------
+# Spacing fine-tune (appended last)
+# Collapsed: the photo -> visualizer gap was 42px (an icon's width more than the 14px on the right).
+# The width (268px) and the centred visualizer stay fixed, so the freed space is shared out on the
+# left instead; visible gaps (icon edge to icon edge) are now roughly even:
+#   edge 14 | chevron 22 | 22 | photo 30 | 22 | visualizer 48 | 14 | buttons 88 | 8
+# Expanded: the collapse chevron sits in the top-LEFT corner.
+--------------------------------------------------------------*/
+.di {
+  --di-c-edge: 14px;
+  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 22px);   /* photo starts at 58px */
+}
+
+#dyn-island:not([data-state="expanded"]) .di-head {
+  padding-right: 8px;          /* right edge unchanged */
+}
+
+#dyn-island[data-state="expanded"] .di-toggle {
+  left: 12px;
 }

@@ -221,6 +221,13 @@
   /* live feedback: validate on blur once a field has been touched, and re-check flagged fields as they are fixed */
   function bindForm(form) {
     form.addEventListener('submit', send);
+    /* Pressing Send must not blur the field being typed in: the blur runs the focusout check below, which
+       rewrites that field's note; if the new note wraps, the button jumps down before the mouse is released
+       and the click is lost on part of the button. Keeping focus put means nothing moves mid-click;
+       send() validates every field anyway. Keyboard (Enter / Space on a focused button) is unaffected. */
+    form.addEventListener('mousedown', e => {
+      if (e.button === 0 && e.target.closest('.qm-submit')) e.preventDefault();
+    });
     form.addEventListener('input', e => {
       const el = e.target, key = el.name;
       if (!FIELDS[key]) return;
