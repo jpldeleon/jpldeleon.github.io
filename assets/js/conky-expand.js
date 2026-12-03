@@ -166,7 +166,7 @@
   function ensureBuilt(el) {
     if (el.__cxBuilt) return;
     el.__cxBuilt = true;
-    var key = el.id; /* exp-widget, skills, conky (Projects needs no extra content) */
+    var key = el.id || (el.classList.contains('prj-widget') ? 'prj-widget' : ''); /* exp-widget, skills, conky, prj-widget (class only) */
     try { if (BUILD[key]) BUILD[key](el); } catch (e) { /* never break the page for extra detail */ }
   }
 
@@ -188,12 +188,34 @@
 
   function toggleOf(el) { return el.querySelector('[data-cx-toggle]'); }
 
+  /* Projects is placed by app.js (inline top under Experience, shrunk with transform:scale), not pinned to a corner.
+     Before it expands, measure where its text really is on screen and pin the full-size card to that spot. */
+  function pinInPlace(el) {
+    if (!el.classList.contains('prj-widget')) return;
+    var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    var k = el.offsetHeight ? r.height / el.offsetHeight : 1;                      /* app.js fit scale */
+    var t = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.borderTopWidth) || 0);
+    var l = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
+    el.__cxPin = { top: el.style.top, left: el.style.left };
+    el.style.setProperty('top', Math.round(r.top + t * k) + 'px', 'important');
+    el.style.setProperty('left', Math.round(r.left + l * k) + 'px', 'important');
+  }
+  function unpin(el) {
+    if (!el.__cxPin) return;
+    el.style.removeProperty('top');
+    el.style.removeProperty('left');
+    if (el.__cxPin.top) el.style.top = el.__cxPin.top;
+    if (el.__cxPin.left) el.style.left = el.__cxPin.left;
+    el.__cxPin = null;
+  }
+
   function setExpanded(el, on, instant) {
     if (!el || el.classList.contains('is-expanded') === on) return;
     var anim = !instant && !reduce.matches;
     if (instant) el.classList.add('cx-instant');
     if (anim) el.classList.add('cx-animating');
-    if (on) { ensureBuilt(el); el.style.setProperty('--cx-maxh', maxHeightFor(el) + 'px'); }
+    if (on) { ensureBuilt(el); el.style.setProperty('--cx-maxh', maxHeightFor(el) + 'px'); pinInPlace(el); }
+    else unpin(el);
     el.classList.toggle('is-expanded', on);
     var t = toggleOf(el);
     if (t) t.setAttribute('aria-expanded', String(on));
@@ -258,6 +280,7 @@
     el.__cxOn = false;
     el.classList.remove('cx', 'is-expanded', 'cx-animating', 'cx-instant');
     el.style.removeProperty('--cx-maxh');
+    unpin(el);
     if (el.__cxHidden) {
       el.setAttribute('aria-hidden', 'true');
       if (el.__cxRole) el.removeAttribute('role');

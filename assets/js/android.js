@@ -524,22 +524,28 @@
     else render();                          // events are kept
   }
 
-  /* open: pointer drag that starts on the status bar (the very top of the screen). A plain tap does nothing. */
-  const status = $('#adr-status', top);
+  /* open: pointer drag that starts on the status bar (the very top of the screen). A plain tap does nothing,
+     except a tap on the CAVA bars (centre of the status bar), which opens or closes the shade. */
+  const status = $('#adr-status', top), viz = $('.adr-viz', top);
   let drag = null;
   status.addEventListener('pointerdown', ev => {
-    drag = { y: ev.clientY, h: shade.offsetHeight || innerHeight, dy: 0, wasOpen: shadeOpen };
+    drag = { x: ev.clientX, y: ev.clientY, h: shade.offsetHeight || innerHeight, dy: 0, dx: 0, wasOpen: shadeOpen };
     status.setPointerCapture(ev.pointerId); shade.classList.add('drag');
   });
   status.addEventListener('pointermove', ev => {
     if (!drag) return;
-    const dy = ev.clientY - drag.y; drag.dy = dy;
+    const dy = ev.clientY - drag.y; drag.dy = dy; drag.dx = ev.clientX - drag.x;
     const off = drag.wasOpen ? Math.min(0, dy) : Math.min(0, -drag.h + Math.max(0, dy));
     shade.style.transform = `translateY(${off}px)`;
   });
-  const endStatus = () => {
+  const onViz = d => {                                     // was the press on the CAVA bars (a little padding for a thumb)?
+    const r = viz ? viz.getBoundingClientRect() : null;
+    return !!r && d.x >= r.left - 14 && d.x <= r.right + 14 && d.y >= 0 && d.y <= 40;
+  };
+  const endStatus = ev => {
     if (!drag) return;
-    const { dy, wasOpen } = drag; drag = null;
+    const { dy, dx, wasOpen } = drag, d = drag; drag = null;
+    if (ev && ev.type === 'pointerup' && Math.abs(dy) < 8 && Math.abs(dx) < 8 && onViz(d)) { setShade(!wasOpen); return; }   // tap on the bars: toggle
     if (wasOpen) setShade(dy > -70);                       // swipe up on the bar closes
     else setShade(dy > 70);                                // swipe down opens
   };

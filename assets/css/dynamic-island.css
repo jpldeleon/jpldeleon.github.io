@@ -1355,3 +1355,444 @@ html.desk-reveal .di {
 #dyn-island[data-state="expanded"] .di-toggle {
   left: 12px;
 }
+
+/*--------------------------------------------------------------
+# Notch motion v4 (appended last; layout and colours are untouched, only timing and choreography change)
+#
+#   OPEN   the pill widens first (.50s), then the card drops a little longer (.62s), both on a real damped
+#          spring (about 8% overshoot, one soft settle). The collapsed content (name bars, shortcuts) leaves in
+#          ~.1s, then the expanded content arrives in order, each piece rising out of a soft blur:
+#          name -> title -> availability -> location -> Message / Email / Phone -> icon tray -> bars.
+#   CLOSE  no bounce: content leaves at once (no stagger), the card tucks back with a fast decelerating ease
+#          (height first, width a beat behind), then the bars and shortcuts fade back in as it lands.
+#   PRESS  the collapsed pill dips 3% under the pointer and springs back, so a click always feels answered.
+#
+# A spring is a `linear()` easing. Browsers without it fall back to an overshooting cubic-bezier.
+# Interrupting a half-finished open or close just retargets the transition, so fast double clicks stay smooth.
+--------------------------------------------------------------*/
+.di {
+  --di-spring: cubic-bezier(.2, 1.2, .3, 1);                 /* fallback */
+  --di-ease-c: cubic-bezier(.32, .72, 0, 1);                 /* close: fast start, long soft landing */
+  --di-t-o: .62s;                                            /* open: height / radius / padding */
+  --di-t-ow: .5s;                                            /* open: width leads the height */
+  --di-t-c: .4s;                                             /* close */
+  --di-blur: 4px;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .di {
+    --di-spring: linear(0, 0.063, 0.211, 0.394, 0.578, 0.742, 0.873, 0.97, 1.033, 1.068, 1.082, 1.082, 1.072, 1.057, 1.041, 1.027, 1.015, 1.005, 0.999, 0.995, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 1);
+  }
+}
+
+/* ---------- the shell ---------- */
+.di {
+  transform-origin: 50% 0;
+  transition:
+    width .44s var(--di-ease-c) .03s,
+    height .36s var(--di-ease-c),
+    border-radius .4s var(--di-ease-c),
+    transform .5s var(--di-spring),
+    background-color .2s ease;
+}
+
+.di[data-state="expanded"] {
+  transition:
+    width var(--di-t-ow) var(--di-spring),
+    height var(--di-t-o) var(--di-spring),
+    border-radius var(--di-t-o) var(--di-spring),
+    transform .5s var(--di-spring),
+    background-color .2s ease;
+}
+
+/* press feedback: only on the collapsed pill, and not while pressing one of its own shortcuts */
+.di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)) {
+  transform: scale(.97);
+  transition: transform .12s ease-out, width .44s var(--di-ease-c), height .36s var(--di-ease-c), border-radius .4s var(--di-ease-c), background-color .2s ease;
+}
+
+/* ---------- geometry that follows the shell (same easing, so nothing drifts apart) ---------- */
+.di-head {
+  transition: padding var(--di-t-c) var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-head {
+  transition: padding var(--di-t-o) var(--di-spring);
+}
+
+.di-photo {
+  transition: width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-photo {
+  transition: width var(--di-t-o) var(--di-spring), height var(--di-t-o) var(--di-spring);
+}
+
+.di-avatar,
+.di-photo::after {
+  transition: border-radius var(--di-t-c) var(--di-ease-c), background-color .2s ease;
+}
+
+.di[data-state="expanded"] .di-avatar,
+.di[data-state="expanded"] .di-photo::after {
+  transition: border-radius var(--di-t-o) var(--di-spring), background-color .2s ease;
+}
+
+.di-id {
+  transition: width var(--di-t-c) var(--di-ease-c), margin-left var(--di-t-c) var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-id {
+  transition: width var(--di-t-o) var(--di-spring), margin-left var(--di-t-o) var(--di-spring);
+}
+
+/* online dot: pops back in once the pill has landed, shrinks away first on open */
+.di-online {
+  transition:
+    width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c),
+    right var(--di-t-c) var(--di-ease-c), bottom var(--di-t-c) var(--di-ease-c),
+    opacity .2s ease .24s, transform .45s var(--di-spring) .24s;
+}
+
+.di[data-state="expanded"] .di-online {
+  transition: opacity .1s ease, transform .16s var(--di-ease-c);
+}
+
+/* chevron: slides to the other corner on the same spring and flips over */
+#dyn-island .di-toggle {
+  transition:
+    top var(--di-t-c) var(--di-ease-c), left var(--di-t-c) var(--di-ease-c),
+    width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c),
+    background-color .15s ease, color .15s ease;
+}
+
+#dyn-island[data-state="expanded"] .di-toggle {
+  transition:
+    top var(--di-t-o) var(--di-spring), left var(--di-t-o) var(--di-spring),
+    width var(--di-t-o) var(--di-spring), height var(--di-t-o) var(--di-spring),
+    background-color .15s ease, color .15s ease;
+}
+
+.di-toggle i {
+  transition: transform var(--di-t-c) var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-toggle i {
+  transition: transform var(--di-t-o) var(--di-spring);
+}
+
+/* ---------- collapsed content: leaves first on open, returns last on close ---------- */
+/* the name bars: shrink and blur away, then grow back in once the pill has landed */
+.di-name-short {
+  transform-origin: 50% 50%;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity .3s ease .2s,
+    transform .5s var(--di-spring) .2s,
+    filter .3s ease .2s,
+    visibility 0s linear .2s;
+}
+
+.di[data-state="expanded"] .di-name-short {
+  opacity: 0;
+  filter: blur(var(--di-blur));
+  transform: scale(.6);
+  transition:
+    opacity .1s ease,
+    transform .22s var(--di-ease-c),
+    filter .12s ease,
+    visibility 0s linear .12s;
+}
+
+/* the shortcuts: slide into the right edge and blur out, come back with a small spring */
+.di-mini {
+  transform-origin: 100% 50%;
+  filter: none;
+  transform: none;
+  transition:
+    max-width var(--di-t-c) var(--di-ease-c),
+    margin-right var(--di-t-c) var(--di-ease-c),
+    opacity .26s ease .2s,
+    transform .5s var(--di-spring) .2s,
+    filter .26s ease .2s,
+    visibility 0s;
+}
+
+.di[data-state="expanded"] .di-mini {
+  filter: blur(var(--di-blur));
+  transform: translateX(8px) scale(.8);
+  transition:
+    max-width .3s var(--di-ease-c),
+    margin-right .3s var(--di-ease-c),
+    opacity .1s ease,
+    transform .2s var(--di-ease-c),
+    filter .1s ease,
+    visibility 0s linear .12s;
+}
+
+/* ---------- expanded content: arrives in sequence once the card is on its way ---------- */
+.di-name-full {
+  filter: blur(var(--di-blur));
+  transform: translateY(8px);
+  transition:
+    opacity .1s ease,
+    transform .18s var(--di-ease-c),
+    filter .1s ease,
+    visibility 0s linear .1s;
+}
+
+.di[data-state="expanded"] .di-name-full {
+  filter: none;
+  transform: none;
+  transition:
+    opacity .3s ease .16s,
+    transform .55s var(--di-spring) .16s,
+    filter .3s ease .16s,
+    visibility 0s linear .16s;
+}
+
+.di-role,
+.di-avail,
+.di-loc {
+  filter: blur(var(--di-blur));
+  transform: translateY(6px);
+  transition:
+    max-height var(--di-t-c) var(--di-ease-c),
+    margin-top var(--di-t-c) var(--di-ease-c),
+    opacity .1s ease,
+    transform .16s var(--di-ease-c),
+    filter .1s ease;
+}
+
+.di[data-state="expanded"] .di-role,
+.di[data-state="expanded"] .di-avail,
+.di[data-state="expanded"] .di-loc {
+  filter: none;
+  transform: none;
+  transition:
+    max-height var(--di-t-o) var(--di-spring),
+    margin-top var(--di-t-o) var(--di-spring),
+    opacity .3s ease var(--d, .22s),
+    transform .55s var(--di-spring) var(--d, .22s),
+    filter .3s ease var(--d, .22s);
+}
+
+.di[data-state="expanded"] .di-role  { --d: .22s; }
+.di[data-state="expanded"] .di-avail { --d: .28s; }
+.di[data-state="expanded"] .di-loc   { --d: .34s; }
+
+/* Message / Email / Phone, then the icon tray, then the bars: one stagger driven by --i (see v3) */
+.di-chip {
+  filter: blur(var(--di-blur));
+  transform: translateY(8px) scale(.94);
+  transition:
+    opacity .1s ease,
+    transform .16s var(--di-ease-c),
+    filter .1s ease,
+    color .15s ease,
+    background-color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip {
+  filter: none;
+  transform: none;
+  transition:
+    opacity .3s ease calc(.2s + var(--i, 0) * 36ms),
+    transform .55s var(--di-spring) calc(.2s + var(--i, 0) * 36ms),
+    filter .3s ease calc(.2s + var(--i, 0) * 36ms),
+    color .15s ease,
+    background-color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip:hover,
+.di[data-state="expanded"] .di-chip:focus-visible {
+  transition-delay: 0s;
+}
+
+.di-eq {
+  transform: translateY(5px);
+  transition: opacity .1s ease, transform .16s var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-eq {
+  transform: none;
+  transition: opacity .4s ease .58s, transform .55s var(--di-spring) .58s;
+}
+
+/* the contact block becomes clickable the moment the card starts opening, and stops after the chips are gone */
+.di-body {
+  transition: visibility 0s linear .16s;
+}
+
+/* ---------- reduced motion: no springs, no blur, no movement; content just fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .di,
+  .di[data-state="expanded"],
+  .di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)),
+  .di-head,
+  .di[data-state="expanded"] .di-head,
+  .di-photo,
+  .di[data-state="expanded"] .di-photo,
+  .di-avatar,
+  .di-photo::after,
+  .di[data-state="expanded"] .di-avatar,
+  .di[data-state="expanded"] .di-photo::after,
+  .di-online,
+  .di[data-state="expanded"] .di-online,
+  .di-id,
+  .di[data-state="expanded"] .di-id,
+  #dyn-island .di-toggle,
+  #dyn-island[data-state="expanded"] .di-toggle,
+  .di-toggle i,
+  .di[data-state="expanded"] .di-toggle i,
+  .di-body {
+    transition-duration: .01s;
+    transition-delay: 0s;
+  }
+
+  .di:not([data-state="expanded"]):active { transform: none; }
+
+  .di-name-short,
+  .di[data-state="expanded"] .di-name-short,
+  .di-name-full,
+  .di[data-state="expanded"] .di-name-full,
+  .di-mini,
+  .di[data-state="expanded"] .di-mini,
+  .di-role,
+  .di-avail,
+  .di-loc,
+  .di[data-state="expanded"] .di-role,
+  .di[data-state="expanded"] .di-avail,
+  .di[data-state="expanded"] .di-loc,
+  .di-chip,
+  .di[data-state="expanded"] .di-chip,
+  .di-eq,
+  .di[data-state="expanded"] .di-eq {
+    filter: none;
+    transform: none;
+    transition: opacity .15s ease;
+  }
+}
+/*--------------------------------------------------------------
+# Notch motion v5: Hyprland "popin" choreography (appended last; layout and colours are untouched)
+#
+# Problem in v4: the Quick Connect bar (Message / Email / Phone) has its own tonal background and sits in
+# .di-body, which turns visible the instant the notch opens. The bar (and its buttons) therefore showed up
+# first, below the still-small pill, before the identity or the card had landed. On close the bar also
+# lingered until the body was hidden, and the collapsed shortcuts came back while the pill was still wide.
+#
+#   OPEN   shell grows (width leads, spring) -> photo + name -> title -> availability -> location
+#          -> Quick Connect bar and its buttons -> icon tray -> bars. Nothing but the shell is visible first.
+#   CLOSE  every expanded piece leaves at once (the bar included), the pill tucks back, and only then do
+#          the bars and the phone / email / Message shortcuts return.
+#
+# Content eases in on a calm decelerating curve (no overshoot) so only the shell has the spring, like a
+# Hyprland window popping in and the app content simply being there.
+--------------------------------------------------------------*/
+.di {
+  --di-c0: .34s;              /* open: when the Quick Connect row starts to arrive */
+  --di-step: 32ms;            /* open: gap between the Quick Connect / tray items */
+  --di-back: .34s;            /* close: when the collapsed content starts to return */
+}
+
+/* ---------- identity first: a little earlier than v4 so the card never looks empty ---------- */
+.di[data-state="expanded"] .di-name-full {
+  transition:
+    opacity .28s ease .12s,
+    transform .45s var(--di-ease-c) .12s,
+    filter .28s ease .12s,
+    visibility 0s linear .12s;
+}
+
+.di[data-state="expanded"] .di-role,
+.di[data-state="expanded"] .di-avail,
+.di[data-state="expanded"] .di-loc {
+  transition:
+    max-height var(--di-t-o) var(--di-spring),
+    margin-top var(--di-t-o) var(--di-spring),
+    opacity .28s ease var(--d, .18s),
+    transform .45s var(--di-ease-c) var(--d, .18s),
+    filter .28s ease var(--d, .18s);
+}
+
+.di[data-state="expanded"] .di-role  { --d: .18s; }
+.di[data-state="expanded"] .di-avail { --d: .23s; }
+.di[data-state="expanded"] .di-loc   { --d: .28s; }
+
+/* ---------- Quick Connect bar: its tonal background is part of the reveal, not visible in advance ---------- */
+.di .di-quick {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .08s ease, transform .16s var(--di-ease-c);
+}
+
+.di[data-state="expanded"] .di-quick {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .3s ease var(--di-c0),
+    transform .45s var(--di-ease-c) var(--di-c0);
+}
+
+/* ---------- its buttons, then the tray: one stagger that starts only after the identity is in ---------- */
+.di[data-state="expanded"] .di-chip {
+  transition:
+    opacity .28s ease calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
+    transform .45s var(--di-ease-c) calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
+    filter .28s ease calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
+    color .15s ease,
+    background-color .15s ease;
+}
+
+.di[data-state="expanded"] .di-chip:hover,
+.di[data-state="expanded"] .di-chip:focus-visible {
+  transition-delay: 0s;
+}
+
+.di[data-state="expanded"] .di-eq {
+  transition: opacity .4s ease .62s, transform .45s var(--di-ease-c) .62s;
+}
+
+/* ---------- close: collapsed content returns last, once the pill has landed ---------- */
+.di-name-short {
+  transition:
+    opacity .26s ease var(--di-back),
+    transform .45s var(--di-ease-c) var(--di-back),
+    filter .26s ease var(--di-back),
+    visibility 0s linear var(--di-back);
+}
+
+.di-mini {
+  transition:
+    max-width var(--di-t-c) var(--di-ease-c),
+    margin-right var(--di-t-c) var(--di-ease-c),
+    opacity .24s ease var(--di-back),
+    transform .45s var(--di-ease-c) var(--di-back),
+    filter .24s ease var(--di-back),
+    visibility 0s;
+}
+
+/* ---------- reduced motion: no stagger, no movement, content just fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .di .di-quick,
+  .di[data-state="expanded"] .di-quick {
+    transform: none;
+    transition: opacity .15s ease;
+  }
+
+  .di[data-state="expanded"] .di-quick,
+  .di[data-state="expanded"] .di-chip,
+  .di[data-state="expanded"] .di-name-full,
+  .di[data-state="expanded"] .di-role,
+  .di[data-state="expanded"] .di-avail,
+  .di[data-state="expanded"] .di-loc,
+  .di[data-state="expanded"] .di-eq,
+  .di-name-short,
+  .di-mini {
+    transform: none;
+    filter: none;
+    transition: opacity .15s ease;
+  }
+}

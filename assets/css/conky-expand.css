@@ -130,7 +130,8 @@
    (top, left, translate) cannot push the card against the top or left edge. The height is capped so the
    bottom also clears the taskbar by the same distance the Conky uses (--conky-bottom). */
 @media (min-width: 769px) {
-  .desk-right > .cky-widget.cx.is-expanded {
+  /* Experience + Skills: pinned to the top corner anchors */
+  .desk-right > .cky-widget.cx.is-expanded:not(.prj-widget) {
     top: var(--desk-top, 28px) !important;
     translate: none !important;
     max-height: min(
@@ -145,6 +146,16 @@
   .desk-right > .cky-widget.skl-widget.cx.is-expanded {
     right: var(--desk-pad, 28px) !important;
     left: auto !important;
+  }
+
+  /* Projects: placed by app.js (under Experience, scaled), so it is NOT pinned to a corner. conky-expand.js
+     measures where its text is on screen and writes top/left inline just before it opens; here we only stop
+     translate/right/bottom from fighting that and cap the height so it grows downward and clears the taskbar. */
+  .desk-right > .cky-widget.prj-widget.cx.is-expanded {
+    translate: none !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-height: calc(var(--cx-maxh, 70vh) - 26px) !important;
   }
 }
 

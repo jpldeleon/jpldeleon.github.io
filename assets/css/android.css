@@ -585,3 +585,5 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .adr-grab .adr-cava i:is(:nth-child(5),:nth-child(6)){--c:var(--a);--h0:.80;--h1:1;--h2:.55;--h3:.90;--o:-1.20s}
 .adr-shade:not(.open) .adr-grab .adr-cava i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.adr-grab .adr-cava i{animation:none}}
+/* tapping the status-bar CAVA bars opens/closes the shade (android.js reads the tap on the status bar, the bars stay pointer-events:none) */
+.adr-status{-webkit-tap-highlight-color:transparent}
