@@ -573,3 +573,15 @@ html.adr-sheet-chat .adr-search{visibility:hidden}
 .qm-mobile-body .qm-loading{position:absolute;inset:0;min-height:0}
 .qm-mobile-body .qm-form.is-visible{opacity:1;visibility:visible}
 .qm-sheet.adr-bubbled,.qm-sheet.adr-bubbled *{visibility:hidden!important;pointer-events:none!important} /* children too: .qm-form.is-visible sets visibility:visible, which beats a hidden parent and left the form on screen while parked */
+
+/* ---- CAVA bars replace the pill in the notification shade's grab handle (the handle still closes the shade).
+   Same size, colours, speed and animation as the status-bar bars (.adr-viz): 10 bars, 3px x 14px, 2px gap. ---- */
+.adr-grab .adr-cava{display:flex;align-items:center;justify-content:center;gap:2px;height:14px;pointer-events:none}
+.adr-grab .adr-cava i{display:block;width:3px;height:14px;border-radius:1px;background-color:var(--c,var(--a,currentColor));transform:scaleY(var(--h0,.5));transform-origin:50% 50%;animation:adr-eq 2.2s ease-in-out var(--o,0s) infinite;will-change:transform}
+.adr-grab .adr-cava i:is(:nth-child(1),:nth-child(10)){--c:var(--pal-red,var(--series-1,var(--a)));--h0:.25;--h1:.55;--h2:.35;--h3:.60;--o:-.72s}
+.adr-grab .adr-cava i:is(:nth-child(2),:nth-child(9)){--c:var(--pal-yellow,var(--series-3,var(--a)));--h0:.35;--h1:.70;--h2:.45;--h3:.80;--o:-.84s}
+.adr-grab .adr-cava i:is(:nth-child(3),:nth-child(8)){--c:var(--pal-green,var(--series-2,var(--a)));--h0:.50;--h1:.90;--h2:.40;--h3:.75;--o:-.96s}
+.adr-grab .adr-cava i:is(:nth-child(4),:nth-child(7)){--c:var(--pal-cyan,var(--series-6,var(--a)));--h0:.65;--h1:.45;--h2:1;--h3:.60;--o:-1.08s}
+.adr-grab .adr-cava i:is(:nth-child(5),:nth-child(6)){--c:var(--a);--h0:.80;--h1:1;--h2:.55;--h3:.90;--o:-1.20s}
+.adr-shade:not(.open) .adr-grab .adr-cava i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.adr-grab .adr-cava i{animation:none}}

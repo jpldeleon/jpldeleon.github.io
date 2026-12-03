@@ -69,7 +69,7 @@
       <div class="adr-nhead"><span class="adr-lab">Notifications</span><button class="adr-clear" type="button">CLEAR ALL</button></div>
       <div class="adr-list" role="log" aria-live="polite"></div>
       <div class="adr-foot">
-        <div class="adr-grab" tabindex="0" role="button" aria-label="Close notification shade"><i></i></div>
+        <div class="adr-grab" tabindex="0" role="button" aria-label="Close notification shade"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       </div>
     </section>
     <div class="adr-status" id="adr-status"><span class="adr-time"></span><span class="adr-date" aria-hidden="true"></span><span class="adr-nicons"></span>
