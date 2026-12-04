@@ -1,1 +1,51 @@
-.dotfiles{box-sizing:border-box;display:flex;flex-direction:column;flex:1 1 auto;width:100%;min-width:0;min-height:0;margin:0;padding:0;background:0 0;color:var(--default-color);font-family:inherit;font-size:13px;line-height:1.45}.df-wrap{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}.df-search{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px 6px}.df-search i{flex:none;font-size:12px;color:color-mix(in srgb,var(--default-color),transparent 40%);transition:color .15s ease}.dotfiles:focus-within .df-search i{color:var(--accent-highlight)}.df-q{flex:1;min-width:0;height:26px;padding:0;border:0;background:0 0;box-shadow:none;color:var(--default-color);font:inherit;font-size:13px;outline:0}.df-q::placeholder{color:color-mix(in srgb,var(--default-color),transparent 50%)}.df-cats{flex:none;display:flex;align-items:center;gap:2px;padding:2px 12px 10px 14px}.df-files{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:row;gap:4px;padding:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.df-files::-webkit-scrollbar{display:none}.df-arrow{appearance:none;flex:none;display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:0 0;box-shadow:none;color:color-mix(in srgb,var(--default-color),transparent 30%);font-size:10px;cursor:pointer;transition:background .15s ease,color .15s ease,opacity .15s ease}.df-arrow:hover:not(:disabled){background:color-mix(in srgb,var(--accent-highlight),transparent 84%);color:var(--accent-highlight)}.df-arrow:disabled{opacity:.25;cursor:default}.df-cats:not(.is-scrollable) .df-arrow{display:none}.df-file{appearance:none;flex:none;padding:3px 11px;border:0;border-radius:999px;background:0 0;box-shadow:none;color:color-mix(in srgb,var(--default-color),transparent 30%);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer;transition:background .15s ease,color .15s ease}.df-file:hover{color:var(--default-color);background:color-mix(in srgb,var(--default-color),transparent 92%)}.df-file:focus-visible{outline:2px solid color-mix(in srgb,var(--accent-highlight),transparent 30%);outline-offset:-2px;color:var(--default-color)}.df-file[aria-selected=true]{background:color-mix(in srgb,var(--accent-highlight),transparent 82%);color:var(--accent-highlight);font-weight:600}.dotfiles.is-searching .df-file[aria-selected=true]{background:0 0;color:color-mix(in srgb,var(--default-color),transparent 30%);font-weight:inherit}.df-view{flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 18px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent-highlight),transparent 35%) transparent}.df-pane[hidden]{display:none}.df-pane:focus{outline:0}.df-desc{margin:0 0 8px;font-size:12px;line-height:1.45;color:color-mix(in srgb,var(--default-color),transparent 30%)}.df-results .df-desc{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-highlight)}.df-results .df-desc:first-child{margin-top:0}.df-empty{margin:14px 0;font-size:12px;color:color-mix(in srgb,var(--default-color),transparent 30%)}.df-list{margin:0;padding:0;list-style:none}.df-list li{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:13px;color:var(--heading-color,var(--default-color))}.df-list li>i{flex:none;width:18px;text-align:center;font-size:13px;line-height:1;color:var(--accent-highlight)}.df-cta{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 18px 12px;color:var(--default-color);text-decoration:none;font-size:12px;transition:background .15s ease}.df-cta:focus-visible,.df-cta:hover{background:color-mix(in srgb,var(--accent-highlight),transparent 92%);outline:0}.df-cta-name{white-space:nowrap;font-weight:600;color:var(--accent-highlight)}.df-cta-desc{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:color-mix(in srgb,var(--default-color),transparent 30%)}.df-cta-desc::after{content:" \2192"}@media (prefers-reduced-motion:reduce){.df-arrow,.df-cta,.df-file,.df-search i{transition:none}}
+/* Hobbies & Interests applet (opened from the Waybar Easter egg).
+   Flat, tonal surfaces only: no cards, borders, dividers, gradients or icons. Everything derives from theme tokens. */
+.hobbies-popover{box-sizing:border-box;width:min(720px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));padding:0;overflow:hidden;border:0;border-radius:18px;color:var(--default-color);font-size:13px;line-height:1.45}
+.hobbies-popover:not([hidden]){display:flex;flex-direction:column}
+
+/* header: persistent, full width, tinted from the active theme's accent */
+.hob-head{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:18px 16px 14px;text-align:center;background:color-mix(in srgb,var(--accent-highlight) 16%,var(--surface-color))}
+.hob-logo{display:block;width:72px;height:72px;margin-bottom:4px;border-radius:18px;color:inherit;text-decoration:none}
+.hob-logo svg{display:block;width:100%;height:100%}
+.hob-title{margin:0;font-size:20px;font-weight:700;line-height:1.2;color:var(--heading-color,var(--default-color))}
+.hob-title a,.hob-title a:hover{color:inherit;text-decoration:none}
+.hob-tagline{margin:0;font-size:12.5px;color:color-mix(in srgb,var(--default-color),transparent 30%)}
+.hob-logo:focus-visible,.hob-title a:focus-visible{outline:2px solid var(--accent-highlight);outline-offset:3px;border-radius:8px}
+
+/* body: two columns, the lower area scrolls while the header stays put */
+.hob-body{flex:1 1 auto;min-height:0;display:flex;padding:8px}
+.dotfiles{box-sizing:border-box;display:flex;flex:1 1 auto;width:100%;min-width:0;min-height:0;margin:0;padding:0;background:0 0;color:var(--default-color);font-family:inherit}
+.df-wrap{flex:1 1 auto;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:8px}
+
+.df-side,.df-view{min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent-highlight),transparent 35%) transparent}
+.df-side{display:flex;flex-direction:column;gap:6px;padding:8px;background:color-mix(in srgb,var(--default-color) 5%,transparent)}
+.df-view{padding:18px 20px;background:color-mix(in srgb,var(--default-color) 9%,transparent)}
+
+.df-files{display:flex;flex-direction:column;gap:2px}
+.df-file{appearance:none;box-sizing:border-box;width:100%;padding:7px 10px;border:0;border-radius:10px;background:0 0;box-shadow:none;color:color-mix(in srgb,var(--default-color),transparent 25%);font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:background .15s ease,color .15s ease}
+.df-file:hover,.df-file:focus-visible{background:color-mix(in srgb,var(--accent-highlight) 16%,var(--surface-color));color:var(--default-color)}
+.df-file:focus-visible{outline:2px solid color-mix(in srgb,var(--accent-highlight),transparent 30%);outline-offset:-2px;color:var(--default-color)}
+.df-file[aria-selected=true],.df-file[aria-selected=true]:hover{background:color-mix(in srgb,var(--accent-highlight) 26%,var(--surface-color));color:var(--default-color);font-weight:600}
+
+.df-pane[hidden]{display:none}
+.df-pane:focus{outline:0}
+.df-pane:focus-visible{outline:2px solid color-mix(in srgb,var(--accent-highlight),transparent 40%);outline-offset:4px;border-radius:8px}
+.df-desc{margin:0 0 14px;max-width:62ch;font-size:14px;line-height:1.55;color:var(--default-color)}
+.df-list{margin:0;padding:0;list-style:none}
+.df-list li{padding:5px 0;font-size:13px;color:color-mix(in srgb,var(--default-color),transparent 12%)}
+
+@media (max-width:560px){
+  .hob-head{padding:14px 12px 12px}
+  .hob-logo{width:60px;height:60px}
+  .hob-title{font-size:18px}
+  .df-wrap{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:6px}
+  .df-side{padding:6px}
+  .df-file{padding:7px 8px;font-size:12px}
+  .df-view{padding:14px}
+  .df-desc{font-size:13px}
+}
+/* phones and narrow windows: the applet opens as a bottom sheet above the taskbar */
+@media (max-width:768px){
+  .hobbies-popover.panel-popover{position:fixed;top:auto;left:8px;right:8px;bottom:calc(var(--panel-h,56px) + 8px);width:auto;max-width:none;height:min(540px,calc(100dvh - var(--panel-h,56px) - 24px));z-index:6000}
+}
+@media (prefers-reduced-motion:reduce){.df-file{transition:none}}

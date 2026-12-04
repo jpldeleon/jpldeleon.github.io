@@ -1,0 +1,239 @@
+/*--------------------------------------------------------------
+# Waybar (desktop only, >= 769px)
+# Floating top bar: [theme + contrast + windows] [notch gap] [logo, restart, wifi + battery, clock with zones].
+# The theme applet, restart button and clock applet are the existing
+# elements, moved here by waybar.js; below 769px they go back to the taskbar
+# and this bar is hidden. Flat and matte: solid theme surfaces only, no
+# gradients, borders, dividers or outlines. Load after theme-palette.css.
+--------------------------------------------------------------*/
+:root {
+  --wb-h: 38px;              /* waybar.js sets this to the collapsed Notch height */
+  --wb-top: 0px;             /* ...and its top offset */
+  --wb-notch-w: 320px;       /* ...and the width reserved for it */
+  --wb-gap: 5px;
+  --wb-r: 12px;
+  --wb-edge: 12px;
+  --wb-surface: var(--shell-surface, var(--surface-raised-color, var(--surface-color)));   /* same surface as the Notch */
+  --wb-pill-h: 28px;         /* compact pills, centred in the bar's row (the bar itself stays Notch-high) */
+  --wb-surface-hover: color-mix(in srgb, var(--default-color) 10%, var(--wb-surface));
+  --wb-bottom: calc(var(--wb-top) + var(--wb-h));   /* where the bar ends; the Conky widgets start below this */
+}
+
+.waybar { display: none; }
+.wb-theme-name { display: none; }
+
+@media (min-width: 769px) {
+  .waybar {
+    position: fixed;
+    top: var(--wb-top);
+    left: var(--wb-edge);
+    right: var(--wb-edge);
+    height: var(--wb-h);
+    z-index: 5000;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--wb-notch-w) minmax(0, 1fr);
+    align-items: center;
+    pointer-events: none;                 /* only the chips take clicks */
+    color: var(--default-color);
+    font-family: var(--nav-font);
+    font-size: var(--fs-sm, 12px);
+    line-height: 1;
+  }
+  .wb-side {
+    display: flex;
+    align-items: center;
+    gap: var(--wb-gap);
+    min-width: 0;
+    pointer-events: none;
+  }
+  .wb-right { justify-content: flex-end; }
+  .wb-slot { display: contents; }
+  .wb-gap { height: 1px; }                /* reserves the Notch's width; the Notch itself is untouched */
+
+  /* ----- chips: small separate pills, vertically centred in the bar row (the Notch stays the only attached shape) ----- */
+  .waybar .wb-chip,
+  .waybar .panel-btn {
+    box-sizing: border-box;
+    flex: 0 1 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: var(--wb-pill-h);
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--wb-surface);
+    box-shadow: none;
+    outline: 0;
+    color: var(--default-color);
+    font: inherit;
+    font-size: var(--fs-sm, 12px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .waybar .panel-btn { pointer-events: auto; cursor: pointer; }
+  .waybar .panel-btn:hover,
+  .waybar .panel-btn:focus-visible,
+  .waybar .panel-btn[aria-expanded="true"] {
+    background: var(--wb-surface-hover);
+    color: var(--default-color);
+    outline: 0;
+  }
+  .waybar .panel-btn i,
+  .waybar .wb-chip i { flex: none; font-size: 12px; line-height: 1; }
+  .waybar .panel-btn-icon { width: auto; min-width: 30px; padding: 0 9px; justify-content: center; }
+  .waybar .panel-clock { padding: 0 11px; font-variant-numeric: tabular-nums; }
+  .waybar .panel-menu { position: static; }   /* popovers anchor to the whole bar */
+
+  /* time zones applet (separate, read-only): viewer's zone + Asia/Manila */
+  .waybar .wb-zones { gap: 9px; pointer-events: none; cursor: default; }
+  .waybar .wb-zones i { color: var(--pal-cyan, var(--accent-color)); }
+  .waybar .wbz { display: inline-flex; align-items: baseline; gap: 5px; }
+  .waybar .wbz .wbc-abbr { font-size: var(--fs-xs, 11px); color: var(--muted-color, var(--default-color)); }
+  .waybar .wbz .wbc-time { font-size: var(--fs-sm, 12px); font-variant-numeric: tabular-nums; }
+
+  /* Hobbies applet button: the Debian logo, no chip */
+  .waybar .panel-hobbies-menu { display: inline-flex; position: relative; }   /* the popover anchors to this button, not to the whole bar */
+  .waybar .wb-egg {
+    display: inline-grid; place-items: center; width: 28px; height: var(--wb-pill-h); margin: 0; padding: 0;
+    border: 0; outline: 0; background: transparent; box-shadow: none; border-radius: 999px;
+    color: var(--default-color); pointer-events: auto; cursor: pointer;
+  }
+  .waybar .wb-egg:hover, .waybar .wb-egg:focus-visible, .waybar .wb-egg[aria-expanded="true"] { background: var(--wb-surface-hover); outline: 0; }
+  .waybar .wb-egg i { font-size: 16px; line-height: 1; color: var(--pal-red, var(--accent-highlight)); }   /* Debian logo: its own palette colour, follows the theme */
+
+  /* theme applet: shows the active theme's name */
+  .waybar #panel-theme-btn { flex: none; width: 128px; justify-content: flex-start; }   /* fixed width: never follows the name */
+  .waybar .wb-theme-name {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+  }
+
+  /* ----- contrast control ----- */
+  .waybar .wb-contrast { pointer-events: auto; }
+  .waybar .wb-contrast i { color: var(--pal-purple, var(--accent-color)); }
+  .wb-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 72px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  /* Reset: compact, always visible so the pill never changes width; pointer-events come from .wb-contrast */
+  .waybar .wb-reset {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 -3px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    outline: 0;
+    background: color-mix(in srgb, var(--default-color) 14%, var(--wb-surface));
+    color: var(--default-color);
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .waybar .wb-reset i { font-size: 10px; color: inherit; }
+  .waybar .wb-reset:hover,
+  .waybar .wb-reset:focus-visible { background: var(--accent-highlight); color: var(--wb-surface); outline: 0; }
+  .wb-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--surface-sunken-color, var(--background-color)); }
+  .wb-range::-moz-range-track { height: 4px; border: 0; border-radius: 4px; background: var(--surface-sunken-color, var(--background-color)); }
+  .wb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 50%; background: var(--accent-highlight); }
+  .wb-range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent-highlight); }
+
+  /* ----- passive active-windows indicator: fixed width so nothing shifts ----- */
+  .waybar .wb-windows,
+  .waybar .wb-windows * { pointer-events: none; cursor: default; }
+  .waybar .wb-windows { position: relative; flex: none; width: 172px; gap: 9px; overflow: hidden; }
+  .wb-win { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 16px; }
+  .waybar .wb-win i { font-size: 13px; color: var(--wb-c, var(--accent-color)); }
+  .wb-win-more, .wb-win-empty { position: relative; z-index: 1; }
+  .wb-win-more,
+  .wb-win-empty { color: var(--muted-color, var(--default-color)); }
+  .wb-win-more { flex: none; font-size: var(--fs-xs, 11px); font-variant-numeric: tabular-nums; }
+
+  /* ----- network + battery (read-only status) ----- */
+  .waybar .wb-status { gap: 9px; }
+  .waybar .wb-net,
+  .waybar .wb-bat { display: inline-flex; align-items: center; gap: 4px; height: 100%; }
+  .waybar .wb-net i { color: var(--success-color, var(--accent-color)); }
+  .waybar .wb-net.is-offline i { color: var(--danger-color, var(--accent-color)); }
+  .waybar .wb-bat i { color: var(--success-color, var(--accent-color)); }
+
+  /* ----- popovers open downward from the bar ----- */
+  .waybar .panel-popover {
+    top: calc(100% + 8px);
+    bottom: auto;
+    border: 0;
+    background: var(--applet-bg, color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency, 12%)));
+    -webkit-backdrop-filter: var(--glass-filter, none);
+    backdrop-filter: var(--glass-filter, none);
+    box-shadow: var(--panel-pop-shadow, 0 14px 40px rgba(0, 0, 0, .4));
+  }
+  .waybar .panel-popover:not([hidden]) { pointer-events: auto; }
+  .waybar #panel-theme-pop.panel-popover { left: 0; right: auto; translate: none; transform-origin: top left; }
+  .waybar #hobbies-popover.panel-popover { position: absolute; top: calc(100% + (var(--wb-h) - var(--wb-pill-h)) / 2 + 8px); bottom: auto; left: auto; right: 0; translate: none; transform-origin: top right; }   /* anchored to its own button, right edges aligned */
+  /* "John Off the Wall" applet: compact, same type scale as the other applets (--fs-sm / --fs-xs) */
+  .waybar #hobbies-popover.panel-popover { width: 340px; max-width: calc(100vw - 24px); height: min(380px, calc(100dvh - 90px)); border-radius: 14px; font-size: var(--fs-sm, 12px); line-height: 1.4; }
+  .waybar #hobbies-popover .hob-head {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 9px; row-gap: 1px; align-items: center;
+    padding: 9px 12px; text-align: left;
+  }
+  .waybar #hobbies-popover .hob-logo { grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border-radius: 0; }
+  .waybar #hobbies-popover .hob-logo i { font-size: 22px; line-height: 1; color: var(--pal-red, var(--accent-highlight)); }
+  .waybar #hobbies-popover .hob-title { font-size: var(--fs-sm, 12px); line-height: 1.2; }
+  .waybar #hobbies-popover .hob-tagline { font-size: var(--fs-xs, 11px); line-height: 1.2; }
+  .waybar #hobbies-popover .hob-body { padding: 6px; }
+  .waybar #hobbies-popover .df-wrap { grid-template-columns: minmax(92px, 108px) minmax(0, 1fr); gap: 6px; }
+  .waybar #hobbies-popover .df-side { padding: 6px; }
+  .waybar #hobbies-popover .df-view { padding: 12px 14px; }
+  .waybar #hobbies-popover .df-file { padding: 6px 8px; font-size: var(--fs-sm, 12px); }
+  /* category hover / selected: solid tinted surface + the theme's text colour, so the label stays readable on every theme */
+  .waybar #hobbies-popover .df-file:hover,
+  .waybar #hobbies-popover .df-file:focus-visible { background: color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color)); color: var(--default-color); }
+  .waybar #hobbies-popover .df-file[aria-selected="true"],
+  .waybar #hobbies-popover .df-file[aria-selected="true"]:hover { background: color-mix(in srgb, var(--accent-highlight) 26%, var(--surface-color)); color: var(--default-color); font-weight: 600; }
+  .waybar #hobbies-popover .df-desc { margin-bottom: 10px; font-size: var(--fs-sm, 12px); line-height: 1.5; }
+  .waybar #hobbies-popover .df-list li { padding: 3px 0; font-size: var(--fs-sm, 12px); }
+  .waybar .clock-popover.panel-popover,
+  .waybar #clock-popover.panel-popover { left: auto; right: 0; transform-origin: top right; }
+}
+
+/* Conky widgets (Experience, Skills, Projects): --desk-top is the distance from the top edge that their text and
+   their expanded cards are pinned to (desktop.css, conky-expand.css). Derive it from the bar's measured bottom edge,
+   so the widgets never sit under the bar at any resolution. 24px = the expanded card's 12px top padding
+   + a 12px gap, so the card edge itself stays clear of the chips. This also replaces desktop.css's old
+   "+52px below the Notch" rule for narrow desktops, because the bar now spans the whole top edge. */
+@media (min-width: 769px) {
+  :root { --desk-top: max(var(--desk-pad, 28px), calc(var(--wb-bottom) + 24px)); }
+}
+
+/* narrower desktops: slimmer controls, then drop the windows chip (below 1366px) before anything collides with the Notch */
+@media (min-width: 769px) and (max-width: 1365px) {
+  .waybar .wb-windows { display: none; }
+}
+@media (min-width: 769px) and (max-width: 1099px) {
+  .waybar #wbz-manila, .waybar .wb-zones > i { display: none; }   /* narrow: keep only the viewer's own time */
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+  .wb-range { width: 56px; }
+  .waybar #panel-theme-btn { width: 104px; }
+}
+
+/* Contrast control: filter only while it is not at 100% (root filters leave fixed positioning alone) */
+html.wb-contrast-on { filter: contrast(var(--ui-contrast, 1)); }

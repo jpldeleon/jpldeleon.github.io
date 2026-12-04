@@ -1,23 +1,11 @@
-/*--------------------------------------------------------------
-# Desktop shell
-# Load AFTER main.css and app.css.
-# Top panel, compact sidebar, stats widget and
-# the locked (non-scrolling) home page.
---------------------------------------------------------------*/
-/* Type scale (one set of sizes for the whole desktop; windows scale from --fs-base) */
-:root {
-  --fs-xs: 11px;
+:root{--fs-xs: 11px;
   /* small labels, captions */
   --fs-sm: 12px;
   /* secondary text */
   --fs-base: 13px;
   /* UI text: panel, menus, popovers */
   --fs-read: 15px;
-  /* panel / window titles */
-}
-
-:root {
-  --panel-gap: 10px;
+  /* panel / window titles */}:root{--panel-gap: 10px;
   /* floating gap above / beside the bar */
   --panel-bar-h: 38px;
   /* the visible pill */
@@ -26,14 +14,7 @@
   --desk-pad: 28px;
   /* Conky / Experience / Skills / Projects: one distance from the left, right and top of the screen
      (the perimeter frame sits just outside it, see desktop-frame.css) */
-  --desk-top: var(--desk-pad);
-}
-
-/*--------------------------------------------------------------
-# Top panel
---------------------------------------------------------------*/
-.top-panel {
-  position: fixed;
+  --desk-top: var(--desk-pad);}.top-panel{position: fixed;
   top: var(--panel-gap);
   left: 12px;
   right: 12px;
@@ -53,37 +34,16 @@
   color: var(--default-color);
   font-family: var(--nav-font);
   font-size: var(--fs-base);
-  line-height: 1;
-}
-
-.panel-left,
-.panel-right {
-  display: flex;
+  line-height: 1;}.panel-left,.panel-right{display: flex;
   align-items: center;
   gap: 4px;
-  min-width: 0;
-}
-
-.panel-right {
-  justify-content: flex-end;
-}
-
-.panel-center {
-  max-width: 40vw;
+  min-width: 0;}.panel-right{justify-content: flex-end;}.panel-center{max-width: 40vw;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
   font-weight: 500;
-  color: var(--heading-color);
-}
-
-.panel-menu {
-  position: relative;
-}
-
-.panel-btn {
-  display: inline-flex;
+  color: var(--heading-color);}.panel-menu{position: relative;}.panel-btn{display: inline-flex;
   align-items: center;
   gap: 7px;
   height: 26px;
@@ -94,39 +54,15 @@
   color: var(--default-color);
   font: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.panel-btn i {
-  color: var(--accent-color);
-  font-size: 13px;
-}
-
-/* Linux Mint logo on the taskbar Menu button (same artwork as the boot screen) */
-.panel-btn .mint-ico {
-  display: block;
+  transition: background-color 0.15s ease, color 0.15s ease;}.panel-btn i{color: var(--accent-color);
+  font-size: 13px;}.panel-btn .mint-ico{display: block;
   flex: none;
   width: 17px;
   height: 17px;
-  fill: var(--accent-color);
-}
-
-.panel-btn:hover,
-.panel-btn:focus-visible,
-.panel-btn[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
-  color: var(--accent-highlight);
-}
-
-.panel-btn-icon {
-  width: 30px;
+  fill: var(--accent-color);}.panel-btn:hover,.panel-btn:focus-visible,.panel-btn[aria-expanded="true"]{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);}.panel-btn-icon{width: 30px;
   padding: 0;
-  justify-content: center;
-}
-
-.panel-dropdown,
-.panel-popover {
-  position: absolute;
+  justify-content: center;}.panel-dropdown,.panel-popover{position: absolute;
   top: calc(100% + 8px);
   z-index: 5001;
   margin: 0;
@@ -137,34 +73,13 @@
   backdrop-filter: var(--glass-filter);
   border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 65%);
   border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.panel-dropdown[hidden],
-.panel-popover[hidden] {
-  display: none;
-}
-
-.panel-dropdown {
-  left: 0;
-  min-width: 220px;
-}
-
-.panel-popover {
-  right: 0;
-  padding: 10px 14px 12px;
-}
-
-.panel-popover-label {
-  margin-bottom: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);}.panel-dropdown[hidden],.panel-popover[hidden]{display: none;}.panel-dropdown{left: 0;
+  min-width: 220px;}.panel-popover{right: 0;
+  padding: 10px 14px 12px;}.panel-popover-label{margin-bottom: 8px;
   font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  opacity: 0.65;
-}
-
-.panel-dropdown button {
-  display: flex;
+  opacity: 0.65;}.panel-dropdown button{display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -175,25 +90,11 @@
   color: var(--default-color);
   font: inherit;
   text-align: left;
-  cursor: pointer;
-}
-
-.panel-dropdown button i {
-  width: 16px;
+  cursor: pointer;}.panel-dropdown button i{width: 16px;
   text-align: center;
-  color: var(--accent-color);
-}
-
-.panel-dropdown button:hover,
-.panel-dropdown button:focus-visible {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-color);}.panel-dropdown button:hover,.panel-dropdown button:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
   color: var(--accent-highlight);
-  outline: none;
-}
-
-/* Theme dots live inside the popover now */
-.panel-popover .theme-dots {
-  position: static;
+  outline: none;}.panel-popover .theme-dots{position: static;
   left: auto;
   bottom: auto;
   transform: none;
@@ -202,22 +103,9 @@
   background: none;
   border: 0;
   -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.panel-popover .theme-dot {
-  width: 22px;
-  height: 22px;
-}
-
-/* Connect icons */
-.panel-connect {
-  display: flex;
-  gap: 2px;
-}
-
-.panel-connect a {
-  display: inline-flex;
+  backdrop-filter: none;}.panel-popover .theme-dot{width: 22px;
+  height: 22px;}.panel-connect{display: flex;
+  gap: 2px;}.panel-connect a{display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 28px;
@@ -225,62 +113,20 @@
   border-radius: 8px;
   color: var(--default-color);
   font-size: 14px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.panel-connect a:hover,
-.panel-connect a:focus-visible {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
-  color: var(--accent-highlight);
-}
-
-.panel-clock {
-  padding: 0 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;}.panel-connect a:hover,.panel-connect a:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);}.panel-clock{padding: 0 8px;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/*--------------------------------------------------------------
-# Sidebar: smaller avatar, icon-only contact buttons, stats widget
---------------------------------------------------------------*/
-.hero-sidebar {
-  top: var(--panel-h);
+  font-variant-numeric: tabular-nums;}.hero-sidebar{top: var(--panel-h);
   height: calc(100vh - var(--panel-h));
   height: calc(100dvh - var(--panel-h));
-  padding: 16px 28px;
-}
-
-.hero-sidebar-inner {
-  gap: 14px;
-}
-
-.hero-sidebar h1 {
-  font-size: 30px;
-}
-
-/* Email + phone: side by side, icon only */
-.hero-sidebar .sidebar-contact {
-  flex-direction: row;
+  padding: 16px 28px;}.hero-sidebar-inner{gap: 14px;}.hero-sidebar h1{font-size: 30px;}.hero-sidebar .sidebar-contact{flex-direction: row;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 0;
-}
-
-.hero-sidebar .sidebar-contact-item {
-  width: 48px;
+  margin-bottom: 0;}.hero-sidebar .sidebar-contact-item{width: 48px;
   height: 48px;
   max-width: none;
   padding: 0;
-  border-radius: 12px;
-}
-
-.hero-sidebar .sidebar-contact-item i {
-  font-size: 18px;
-}
-
-/* location + live local time: plain muted text, theme palette colours */
-.hero-sidebar .sidebar-local {
-  display: flex;
+  border-radius: 12px;}.hero-sidebar .sidebar-contact-item i{font-size: 18px;}.hero-sidebar .sidebar-local{display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
@@ -289,269 +135,50 @@
   margin: 0;
   font-size: var(--fs-xs);
   line-height: 1.4;
-  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));
-}
-.hero-sidebar .sidebar-local > span {
-  display: inline-flex;
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));}.hero-sidebar .sidebar-local > span{display: inline-flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
-}
-.hero-sidebar .sidebar-local i { margin: 0; font-size: 11px; }
-.hero-sidebar .sidebar-local-place i { color: var(--pal-orange, var(--quote-color)); }
-.hero-sidebar .sidebar-local-time i { color: var(--pal-blue, var(--typed-color)); }
-.hero-sidebar .sidebar-local time {
-  font-variant-numeric: tabular-nums;
-  color: var(--pal-blue, var(--typed-color));
-}
-
-@media (max-height: 720px) {
-  .hero-sidebar-inner {
-    gap: 10px;
-  }
-
-  .hero-sidebar h1 {
-    font-size: 26px;
-  }
-}
-
-/*--------------------------------------------------------------
-# Locked home page (desktop): no page scroll, content is windows
---------------------------------------------------------------*/
-@media (min-width: 769px) {
-
-  html,
-  body.index-page {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  body.index-page #footer,
-  body.index-page .scroll-top {
-    display: none !important;
-  }
-
-  body.index-page main.main {
-    height: 100vh;
+  white-space: nowrap;}.hero-sidebar .sidebar-local i{margin: 0; font-size: 11px;}.hero-sidebar .sidebar-local-place i{color: var(--pal-orange, var(--quote-color));}.hero-sidebar .sidebar-local-time i{color: var(--pal-blue, var(--typed-color));}.hero-sidebar .sidebar-local time{font-variant-numeric: tabular-nums;
+  color: var(--pal-blue, var(--typed-color));}@media (max-height: 720px){.hero-sidebar-inner{gap: 10px;}.hero-sidebar h1{font-size: 26px;}}@media (min-width: 769px){html,body.index-page{height: 100%;
+    overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}body.index-page main.main{height: 100vh;
     height: 100dvh;
     padding: calc(var(--panel-h) + 24px) 0 96px;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-  }
-
-  /* auto margins centre the section when there is room and never push it
-     up under the top panel when there is not (app.js also scales it to fit) */
-  body.index-page main.main>section {
-    width: 100%;
+    flex-direction: column;}body.index-page main.main>section{width: 100%;
     margin-block: auto;
     padding-top: 0;
-    padding-bottom: 0;
-  }
-}
-
-/*--------------------------------------------------------------
-# Small screens: the page scrolls normally, panel gets compact
---------------------------------------------------------------*/
-@media (max-width: 768px) {
-  body.index-page {
-    padding-top: var(--panel-h);
-  }
-
-  .hero-sidebar {
-    top: auto;
-    height: auto;
-  }
-}
-
-@media (max-width: 640px) {
-  .panel-center {
-    display: none;
-  }
-
-  .panel-left .panel-btn {
-    width: 30px;
+    padding-bottom: 0;}}@media (max-width: 768px){body.index-page{padding-top: var(--panel-h);}.hero-sidebar{top: auto;
+    height: auto;}}@media (max-width: 640px){.panel-center{display: none;}.panel-left .panel-btn{width: 30px;
     padding: 0;
-    justify-content: center;
-  }
-
-  .top-panel {
-    grid-template-columns: auto 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .panel-clock {
-    display: none;
-  }
-}
-
-/*--------------------------------------------------------------
-# Compatibility with app.css (window manager)
---------------------------------------------------------------*/
-
-/* app.css hides every .theme-dots on mobile while a window is open.
-   The dots now live in the top panel popover, so keep them usable there. */
-@media (max-width: 768px) {
-  body.wm-has-window .panel-popover .theme-dots {
-    display: grid;
-  }
-}
-
-/*--------------------------------------------------------------
-# Sidebar profile photo: bigger than the About and Resume photos
---------------------------------------------------------------*/
-.hero-sidebar {
-  padding-top: 32px;
-}
-
-.sidebar-avatar {
-  --avatar: clamp(168px, 29vh, 226px);
+    justify-content: center;}.top-panel{grid-template-columns: auto 1fr;}}@media (max-width: 520px){.panel-clock{display: none;}}@media (max-width: 768px){body.wm-has-window .panel-popover .theme-dots{display: grid;}}.hero-sidebar{padding-top: 32px;}.sidebar-avatar{--avatar: clamp(168px, 29vh, 226px);
   width: var(--avatar);
   height: var(--avatar);
-  margin: 0 auto 12px;
-}
-
-.sidebar-avatar .profile-image {
-  width: 100%;
-  height: 100%;
-}
-
-.hero-sidebar .sidebar-contact {
-  position: relative;
-}
-
-/*--------------------------------------------------------------
-# No smoke, no glow
---------------------------------------------------------------*/
-
-.hero-sidebar .sidebar-contact-item:hover {
+  margin: 0 auto 12px;}.sidebar-avatar .profile-image{width: 100%;
+  height: 100%;}.hero-sidebar .sidebar-contact{position: relative;}.hero-sidebar .sidebar-contact-item:hover{box-shadow: none;}.sidebar-avatar .profile-image{border: 4px solid var(--accent-highlight);
   box-shadow: none;
-}
-
-/* Photo 1 (sidebar): keep the border */
-.sidebar-avatar .profile-image {
-  border: 4px solid var(--accent-highlight);
-  box-shadow: none;
-  transition: none;
-}
-
-.sidebar-avatar {
-  border-radius: 50%;
-}
-
-/* Resting state: four zero-size bands (needed so the hover animates smoothly).
-   About keeps its soft drop shadow as a fifth layer. */
-.sidebar-avatar {
-  --shadow-extra: 0 0 0 0 transparent;
+  transition: none;}.sidebar-avatar{border-radius: 50%;}.sidebar-avatar{--shadow-extra: 0 0 0 0 transparent;
   box-shadow:
     0 0 0 0 var(--band-1),
     0 0 0 0 var(--band-2),
     0 0 0 0 var(--band-3),
     var(--shadow-extra);
-  transition: box-shadow 0.35s var(--lx-ease);
-}
-
-/* Hover / keyboard focus: concentric rings on the round photos */
-.sidebar-avatar:hover,
-.sidebar-avatar:focus-within {
-  box-shadow:
+  transition: box-shadow 0.35s var(--lx-ease);}.sidebar-avatar:hover,.sidebar-avatar:focus-within{box-shadow:
     0 0 0 calc(var(--band-size) * 1) var(--band-1),
     0 0 0 calc(var(--band-size) * 2) var(--band-2),
     0 0 0 calc(var(--band-size) * 3) var(--band-3),
     0 0 0 calc(var(--band-size) * 4) var(--band-4),
-    var(--shadow-extra);
-}
-
-/* Hover / keyboard focus: flat stripes stacked under the rectangular photo */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .sidebar-avatar {
-    transition: none;
-  }
-}
-
-/*--------------------------------------------------------------
-# Linux (GTK style) hover for buttons: flat tint, no lift,
-# no shadow. Pressed = a bit stronger. Keyboard focus = outline.
---------------------------------------------------------------*/
-:root {
-  --lx-hover: color-mix(in srgb, var(--accent-highlight), transparent 84%);
-  --lx-active: color-mix(in srgb, var(--accent-highlight), transparent 72%);
-}
-
-.hero-sidebar .sidebar-contact-item,
-.portfolio .portfolio-filters li,
-.wm-project-card {
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-}
-
-.hero-sidebar .sidebar-contact-item:hover,
-.wm-project-card:hover {
-  transform: none;
+    var(--shadow-extra);}@media (prefers-reduced-motion: reduce){.sidebar-avatar{transition: none;}}:root{--lx-hover: color-mix(in srgb, var(--accent-highlight), transparent 84%);
+  --lx-active: color-mix(in srgb, var(--accent-highlight), transparent 72%);}.hero-sidebar .sidebar-contact-item,.portfolio .portfolio-filters li,.wm-project-card{transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;}.hero-sidebar .sidebar-contact-item:hover,.wm-project-card:hover{transform: none;
   box-shadow: none;
   background: var(--lx-hover);
   border-color: color-mix(in srgb, var(--accent-highlight), transparent 45%);
-  color: var(--accent-highlight);
-}
-
-.hero-sidebar .sidebar-contact-item:hover i {
-  color: var(--accent-highlight);
-}
-
-.hero-sidebar .sidebar-contact-item:active,
-.wm-project-card:active {
-  background: var(--lx-active);
-}
-
-.hero-sidebar .sidebar-contact-item:focus-visible,
-.portfolio .portfolio-filters li:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-/* Portfolio filters: flat tint, keep the left accent bar */
-.portfolio .portfolio-filters li:hover {
-  background-color: var(--lx-hover);
-  color: var(--accent-highlight);
-}
-
-.portfolio .portfolio-filters li:active {
-  background-color: var(--lx-active);
-}
-
-/* Window-style command buttons (terminals, project cards, lightbox):
-   keep their colours, drop the lift / zoom / ring */
-html body .terminal-command-btn:hover,
-html body .terminal-command-btn:focus-visible,
-html body .lightbox-window-panel .win-btn:hover,
-html body .lightbox-window-panel .win-btn:focus-visible {
-  transform: none !important;
+  color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:hover i{color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:active,.wm-project-card:active{background: var(--lx-active);}.hero-sidebar .sidebar-contact-item:focus-visible,.portfolio .portfolio-filters li:focus-visible{outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;}.portfolio .portfolio-filters li:hover{background-color: var(--lx-hover);
+  color: var(--accent-highlight);}.portfolio .portfolio-filters li:active{background-color: var(--lx-active);}html body .lightbox-window-panel .win-btn:hover,html body .lightbox-window-panel .win-btn:focus-visible{transform: none !important;
   box-shadow: none !important;
-  filter: brightness(1.15);
-}
-
-html body .terminal-command-btn:active,
-html body .lightbox-window-panel .win-btn:active {
-  filter: brightness(0.92);
-}
-
-html body .terminal-command-btn:focus-visible,
-html body .lightbox-window-panel .win-btn:focus-visible {
-  outline: 2px solid var(--accent-highlight) !important;
-  outline-offset: 2px;
-}
-
-/* Project cards: no lift on hover */
-.portfolio .portfolio-wrap:hover {
-  transform: none;
-}
-
-/* Resume: a quiet secondary action. Same size, surface and weight as the
-   Email / Phone / GitHub buttons, so it never outranks them. */
-.hero-sidebar .sidebar-cta {
-  display: flex;
+  filter: brightness(1.15);}html body .lightbox-window-panel .win-btn:active{filter: brightness(0.92);}html body .lightbox-window-panel .win-btn:focus-visible{outline: 2px solid var(--accent-highlight) !important;
+  outline-offset: 2px;}.portfolio .portfolio-wrap:hover{transform: none;}.hero-sidebar .sidebar-cta{display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -565,268 +192,60 @@ html body .lightbox-window-panel .win-btn:focus-visible {
   font-size: var(--fs-base);
   font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-}
-
-.hero-sidebar .sidebar-cta i {
-  font-size: 15px;
-  color: var(--accent-highlight);
-}
-
-.hero-sidebar .sidebar-cta:hover,
-.hero-sidebar .sidebar-cta:focus-visible {
-  background: var(--lx-hover);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;}.hero-sidebar .sidebar-cta i{font-size: 15px;
+  color: var(--accent-highlight);}.hero-sidebar .sidebar-cta:hover,.hero-sidebar .sidebar-cta:focus-visible{background: var(--lx-hover);
   border-color: color-mix(in srgb, var(--accent-highlight), transparent 45%);
   color: var(--accent-highlight);
   box-shadow: none;
-  filter: none;
-}
-
-.hero-sidebar .sidebar-cta:active {
-  background: var(--lx-active);
-}
-
-.hero-sidebar .sidebar-cta:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-.hero-sidebar .sidebar-contact {
-  display: grid;
+  filter: none;}.hero-sidebar .sidebar-cta:active{background: var(--lx-active);}.hero-sidebar .sidebar-cta:focus-visible{outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;}.hero-sidebar .sidebar-contact{display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  width: 100%;
-}
-
-.hero-sidebar .sidebar-contact .sidebar-contact-item {
-  width: 100%;
+  width: 100%;}.hero-sidebar .sidebar-contact .sidebar-contact-item{width: 100%;
   height: 44px;
   gap: 8px;
   padding: 0 8px;
   font-size: var(--fs-base);
   font-weight: 500;
-  text-decoration: none;
-}
-
-.hero-sidebar .sidebar-contact .sidebar-contact-item i {
-  font-size: 15px;
-  color: var(--accent-highlight);
-}
-
-.sidebar-link-label,
-.sidebar-quick-label {
-  white-space: nowrap;
-}
-
-.app-menu-sep {
-  height: 1px;
+  text-decoration: none;}.hero-sidebar .sidebar-contact .sidebar-contact-item i{font-size: 15px;
+  color: var(--accent-highlight);}.sidebar-link-label,.sidebar-quick-label{white-space: nowrap;}.app-menu-sep{height: 1px;
   margin: 6px 8px;
   list-style: none;
-  background: none;
-}
-
-/* Role: a string literal (dominant) with the typed roles as a comment beneath */
-.hero-sidebar .role-code {
-  display: flex;
+  background: none;}.hero-sidebar .role-code{display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   max-width: 100%;
   padding: 12px 16px;
-  text-align: center;
-}
-
-.role-code .role-string {
-  font-size: clamp(0.8rem, 4.4vw, 1.05rem);
+  text-align: center;}.role-code .role-string{font-size: clamp(0.8rem, 4.4vw, 1.05rem);
   font-weight: 700;
   white-space: nowrap;
-  color: var(--accent-highlight);
-}
-
-.role-code .role-string .brace {
-  color: var(--heading-color);
-  font-weight: 400;
-}
-
-.role-code .role-string .quote {
-  color: var(--heading-color);
-  font-weight: 400;
-}
-
-.role-code .role-comment,
-.role-code .role-comment .typed,
-.role-code .role-comment .typed-cursor {
-  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-highlight);}.role-code .role-string .brace{color: var(--heading-color);
+  font-weight: 400;}.role-code .role-string .quote{color: var(--heading-color);
+  font-weight: 400;}.role-code .role-comment,.role-code .role-comment .typed,.role-code .role-comment .typed-cursor{font-family: 'JetBrains Mono', monospace;
   font-size: var(--fs-base);
   font-style: italic;
-  color: color-mix(in srgb, var(--default-color), transparent 45%);
-}
-
-/*--------------------------------------------------------------
-# Mobile (phones): sidebar, dock, project rail, windows
-# Everything here is scoped to <= 768px (the same breakpoint app.js
-# uses for isMobile()), so desktop and tablet are untouched.
---------------------------------------------------------------*/
-@media (max-width: 768px) {
-  :root {
-    --dock-space: 84px;
-  }
-
-  /* ----- Sidebar becomes the top of the page ----- */
-  .hero-sidebar {
-    padding: 24px 16px 20px;
+  color: color-mix(in srgb, var(--default-color), transparent 45%);}@media (max-width: 768px){:root{--dock-space: 84px;}.hero-sidebar{padding: 24px 16px 20px;
     border-right: 0;
-    border-bottom: 0;
-  }
-
-  .hero-sidebar-inner {
-    gap: 12px;
+    border-bottom: 0;}.hero-sidebar-inner{gap: 12px;
     max-width: 460px;
-    margin-inline: auto;
-  }
-
-  .hero-sidebar h1 {
-    font-size: 26px;
-  }
-
-  .sidebar-avatar {
-    --avatar: clamp(120px, 38vw, 156px);
-    margin-bottom: 4px;
-  }
-
-  .hero-sidebar .sidebar-contact {
-    width: 100%;
-  }
-
-  .hero-sidebar .sidebar-contact {
-    gap: 8px;
-    margin-bottom: 0;
-  }
-
-  .hero-sidebar .sidebar-contact .sidebar-contact-item,
-  .hero-sidebar .sidebar-cta {
-    height: 46px;
-  }
-
-  /* Room for the dock under the last bit of content */
-  main,
-  #footer {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  }
-
-  /* ----- Top panel ----- */
-  .panel-btn {
-    height: 30px;
-  }
-
-  .panel-connect a {
-    width: 32px;
-    height: 30px;
-  }
-
-  .panel-dropdown {
-    max-height: calc(100dvh - var(--panel-h) - var(--dock-space) - 16px);
-    overflow-y: auto;
-  }
-
-  .panel-dropdown button {
-    padding: 12px 10px;
-  }
-
-  /* bigger tap rows */
-
-  /* ----- Bottom dock: hugs the 3 static icons, grows as apps open -----
-     mint | resume | projects | divider | active apps...
-     The three static icons never shrink or scroll. Only the active-apps strip
-     (.wm-dock-apps) swipes sideways once the dock reaches the screen edge. */
-  .linux-dock {
-    width: max-content;
+    margin-inline: auto;}.hero-sidebar h1{font-size: 26px;}.sidebar-avatar{--avatar: clamp(120px, 38vw, 156px);
+    margin-bottom: 4px;}.hero-sidebar .sidebar-contact{width: 100%;}.hero-sidebar .sidebar-contact{gap: 8px;
+    margin-bottom: 0;}.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{height: 46px;}main,#footer{padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));}.panel-btn{height: 30px;}.panel-connect a{width: 32px;
+    height: 30px;}.panel-dropdown{max-height: calc(100dvh - var(--panel-h) - var(--dock-space) - 16px);
+    overflow-y: auto;}.panel-dropdown button{padding: 12px 10px;}.linux-dock{width: max-content;
     max-width: calc(100% - 16px);
     justify-content: flex-start;
     align-items: flex-end;
     gap: 4px;
     padding: 6px 8px 10px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  }
-
-  /* ----- Windows ----- */
-  .wm-window {
-    border-radius: 12px;
-    transition: left .3s var(--lx-ease), width .3s var(--lx-ease);
-  }
-
-  .wm-titlebar {
-    min-height: 44px;
-  }
-
-  .wm-title {
-    font-size: var(--fs-base);
-  }
-
-  .wm-body {
-    overscroll-behavior: contain;
-  }
-
-  .wm-body>section .container {
-    padding-inline: 14px;
-  }
-}
-
-@media (max-width: 360px) {
-
-  .hero-sidebar .sidebar-contact .sidebar-contact-item,
-  .hero-sidebar .sidebar-cta {
-    font-size: var(--fs-sm);
-    gap: 6px;
-  }
-}
-
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
-  .wm-window {
-    transition: none;
-  }
-}
-
-/*--------------------------------------------------------------
-# Desktop (>= 992px)
-# - Left: the hero is a notification panel (bell in the top panel), About note under it
-# - Middle: Conky system monitor.  Right: Professional Experience (visual only)
-# - Nothing scrolls; Resume / Projects open as windows only when asked
---------------------------------------------------------------*/
-:root {
-  --notif-w: 340px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));}.wm-window{border-radius: 12px;
+    transition: left .3s var(--lx-ease), width .3s var(--lx-ease);}.wm-titlebar{min-height: 44px;}.wm-title{font-size: var(--fs-base);}.wm-body{overscroll-behavior: contain;}.wm-body>section .container{padding-inline: 14px;}}@media (max-width: 360px){.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{font-size: var(--fs-sm);
+    gap: 6px;}}@media (max-width: 768px) and (prefers-reduced-motion: reduce){.wm-window{transition: none;}}:root{--notif-w: 340px;
   --sidebar-w: 358px;
   /* room the open panel takes on the right: windows centre around it */
-  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */
-}
-
-body.sidebar-collapsed {
-  --sidebar-w: 0px;
-}
-
-/* the bell only exists where the panel can collapse */
-@media (max-width: 768px) {
-  #panel-notif-btn {
-    display: none;
-  }
-}
-
-@media (min-width: 769px) {
-
-  html,
-  body.index-page {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  body.index-page #footer,
-  body.index-page .scroll-top {
-    display: none !important;
-  }
-
-  /* ---------- Notification panel (the hero) ---------- */
-  .hero-sidebar {
-    top: calc(var(--panel-h) + 8px);
+  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}body.sidebar-collapsed{--sidebar-w: 0px;}@media (max-width: 768px){#panel-notif-btn{display: none;}}@media (min-width: 769px){html,body.index-page{height: 100%;
+    overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}.hero-sidebar{top: calc(var(--panel-h) + 8px);
     left: 10px;
     right: auto;
     width: var(--notif-w);
@@ -842,57 +261,20 @@ body.sidebar-collapsed {
     backdrop-filter: var(--glass-filter);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
     transform-origin: top left;
-    transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;
-  }
-
-  /* collapsed: only the hero panel slides away to the left (About stays put) */
-  body.sidebar-collapsed .hero-sidebar {
-    transform: translateY(calc(-100% - var(--panel-h) - 16px));
+    transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;}body.sidebar-collapsed .hero-sidebar{transform: translateY(calc(-100% - var(--panel-h) - 16px));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
-  }
-
-  .sidebar-noanim .hero-sidebar {
-    transition: none !important;
-  }
-
-  .hero-sidebar-inner {
-    gap: 12px;
-  }
-
-  .sidebar-avatar {
-    --avatar: clamp(116px, 19vh, 168px);
-    margin-bottom: 8px;
-  }
-
-  /* panel no longer pushes the page */
-  body.index-page .hero-sidebar~main,
-  body.index-page .hero-sidebar~#footer {
-    margin-left: 0;
-  }
-
-  /* ---------- Main is only a holder for the floating widgets ---------- */
-  body.index-page main.main {
-    height: 0;
+    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;}.sidebar-noanim .hero-sidebar{transition: none !important;}.hero-sidebar-inner{gap: 12px;}.sidebar-avatar{--avatar: clamp(116px, 19vh, 168px);
+    margin-bottom: 8px;}body.index-page .hero-sidebar~main,body.index-page .hero-sidebar~#footer{margin-left: 0;}body.index-page main.main{height: 0;
     padding: 0;
     margin: 0;
     display: block;
-    overflow: visible;
-  }
-
-  /* ---------- Conky (middle-left) + Professional Experience (right) ---------- */
-  .conky {
-    position: fixed;
+    overflow: visible;}.conky{position: fixed;
     left: calc(var(--notif-w) + 44px);
     top: calc(var(--panel-h) + 18px);
     width: 290px;
-    z-index: 12;
-  }
-
-  .desk-right {
-    position: fixed;
+    z-index: 12;}.desk-right{position: fixed;
     right: 28px;
     top: 18px;
     /* no top bar on desktop: don't reserve --panel-h */
@@ -3214,15 +2596,15 @@ html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot
 @media (min-width: 769px) {
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget {
-    left: 14px !important;
+    left: calc(var(--desk-pad, 28px) - 14px) !important;
     width: calc(clamp(260px, 26vw, 330px) + 28px) !important;
   }
 
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
-  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { top: 2px !important; }   /* 14px minus the 12px card padding: headings sit at the same height as the other themes */
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { top: calc(var(--desk-top, 28px) - 12px) !important; }   /* the shared anchor (--desk-top) minus the 12px card padding: headings sit exactly where they do in the other themes, at every width */
 
   html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget {
-    right: 14px !important;
+    right: calc(var(--desk-pad, 28px) - 14px) !important;
     width: calc(clamp(240px, 25vw, 380px) + 28px) !important;
   }
 }
@@ -3284,5 +2666,4 @@ html body .hero .hero-visual .profile-container::after {
   background-color: var(--photo-tint);
   mix-blend-mode: color;
   opacity: var(--photo-tint-amount);
-  pointer-events: none;
-}
+  pointer-events: none;}

@@ -1,43 +1,8 @@
-/*--------------------------------------------------------------
-# Taskbar: the former top panel, now along the bottom edge.
-# Load LAST (after panel-applets.css). Same look as before: this file
-# only moves the bar, flips its popovers upward, and styles the
-# open-app buttons. Colours come from the theme variables, so every
-# theme follows automatically.
---------------------------------------------------------------*/
-
-/* ----- the bar: same panel, pinned to the bottom instead of the top ----- */
-.top-panel.taskbar {
-  top: auto !important;
-  bottom: 8px !important;
-}
-
-@supports (padding: max(0px)) {
-  .top-panel.taskbar { bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important; }
-}
-
-/* ----- popovers open upward, with the same 8px gap the downward ones had ----- */
-.top-panel.taskbar .panel-popover,
-.top-panel.taskbar .panel-dropdown {
-  top: auto;
+.top-panel.taskbar{top: auto !important;
+  bottom: 8px !important;}@supports (padding: max(0px)){.top-panel.taskbar{bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;}}.top-panel.taskbar .panel-popover,.top-panel.taskbar .panel-dropdown{top: auto;
   bottom: calc(100% + 8px);
-  transform-origin: bottom right;
-}
-
-html body .top-panel.taskbar .panel-popover[hidden] {
-  transform: translateY(22px);
-}
-
-/* ----- Menu button (left end): same look as the other panel buttons ----- */
-.taskbar-menu.active,
-.taskbar-menu[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
-  color: var(--accent-highlight);
-}
-
-/* ----- Ask Jampol search bar (far left of the taskbar, followed by the theme button) ----- */
-.taskbar-search {
-  display: flex;
+  transform-origin: bottom right;}html body .top-panel.taskbar .panel-popover[hidden]{transform: translateY(22px);}.taskbar-menu.active,.taskbar-menu[aria-expanded="true"]{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);}.taskbar-search{display: flex;
   align-items: center;
   gap: 8px;
   flex: 0 1 190px;
@@ -50,11 +15,7 @@ html body .top-panel.taskbar .panel-popover[hidden] {
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
   color: var(--default-color);
   cursor: text;
-  transition: flex-basis 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-.taskbar-search > i { flex: none; font-size: 12px; color: var(--accent-color); }
-.taskbar-search input {
-  flex: 1;
+  transition: flex-basis 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;}.taskbar-search > i{flex: none; font-size: 12px; color: var(--accent-color);}.taskbar-search input{flex: 1;
   min-width: 0;
   height: 100%;
   padding: 0;
@@ -63,11 +24,7 @@ html body .top-panel.taskbar .panel-popover[hidden] {
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 13px;
-}
-.taskbar-search input::placeholder { color: inherit; opacity: 0.6; }
-.taskbar-send {
-  display: grid;
+  font-size: 13px;}.taskbar-search input::placeholder{color: inherit; opacity: 0.6;}.taskbar-send{display: grid;
   place-items: center;
   flex: none;
   width: 20px;
@@ -79,33 +36,13 @@ html body .top-panel.taskbar .panel-popover[hidden] {
   background: transparent;
   color: var(--accent-highlight);
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-}
-.taskbar-send i { font-size: 11px; color: inherit; }
-.taskbar-send:disabled { opacity: 0.4; cursor: default; }
-.taskbar-send:not(:disabled):hover,
-.taskbar-send:not(:disabled):focus-visible {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 78%);
-  outline: none;
-}
-.taskbar-search:focus-within,
-.taskbar-search.is-open {
-  flex-basis: 260px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;}.taskbar-send i{font-size: 11px; color: inherit;}.taskbar-send:disabled{opacity: 0.4; cursor: default;}.taskbar-send:not(:disabled):hover,.taskbar-send:not(:disabled):focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 78%);
+  outline: none;}.taskbar-search:focus-within,.taskbar-search.is-open{flex-basis: 260px;
   border-color: var(--accent-highlight);
-  background: color-mix(in srgb, var(--accent-highlight), transparent 88%);
-}
-
-/* ----- left group: Ask Jampol search bar, then the theme button (its panel opens upward, anchored left) ----- */
-.top-panel.taskbar .panel-left {
-  display: flex;
+  background: color-mix(in srgb, var(--accent-highlight), transparent 88%);}.top-panel.taskbar .panel-left{display: flex;
   align-items: center;
   gap: 4px;
-  min-width: 0;
-}
-.top-panel.taskbar .panel-left .panel-menu { position: static; flex: none; }   /* applets anchor to the bar itself */
-.top-panel.taskbar .panel-left #panel-theme-pop.panel-popover,
-.top-panel.taskbar .panel-left .panel-popover {
-  top: auto;
+  min-width: 0;}.top-panel.taskbar .panel-left .panel-menu{position: static; flex: none;}.top-panel.taskbar .panel-left #panel-theme-pop.panel-popover,.top-panel.taskbar .panel-left .panel-popover{top: auto;
   bottom: calc(100% + 8px);              /* same 8px gap above the bar as the toolbox applet */
   left: 0;                               /* flush with the bar's left end */
   right: auto;
@@ -382,5 +319,20 @@ html body .top-panel.taskbar .panel-popover[hidden] {
 
 @media (prefers-reduced-motion: reduce) {
   .taskbar-pill,
-  .taskbar-pill.is-leaving { animation: none; }
+  .taskbar-pill.is-leaving { animation: none; }}
+
+/*--------------------------------------------------------------
+# Taskbar width (desktop only)
+# 85vw, capped at 1200px, centred at the bottom. Height, background, radius, icons and the order of its
+# contents are unchanged; only the container width is. No shadow: flat, matte. Phones keep the Android layout.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  html body .top-panel.taskbar {
+    left: 0 !important;
+    right: 0 !important;
+    width: min(85vw, 1200px) !important;
+    margin-inline: auto !important;
+    box-sizing: border-box;
+    box-shadow: none !important;
+  }
 }

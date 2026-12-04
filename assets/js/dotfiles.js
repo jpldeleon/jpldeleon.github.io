@@ -1,1 +1,69 @@
-!function(){"use strict";const e=document.getElementById("dotfiles");if(!e||e.dataset.dfReady)return;e.dataset.dfReady="1";const t=Array.prototype.slice.call(e.querySelectorAll(".df-file")),i=Array.prototype.slice.call(e.querySelectorAll(".df-pane")),r=e.querySelector(".df-view"),o=e.querySelector(".df-wrap"),n=e.querySelector(".df-files"),a=function(e){return String(e).replace(/[&<>"]/g,function(e){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[e]})},l=[[/linux|ubuntu|mint|arch\b|distro/i,"fa-brands fa-linux"],[/android|lineage/i,"fa-brands fa-android"],[/rom|firmware|flash|chip|embedded|arduino|raspberry/i,"fa-solid fa-microchip"],[/hardware|pc build|\bpc\b|computer|troubleshoot|repair/i,"fa-solid fa-computer"],[/open[- ]?source|foss|free (&|and) /i,"fa-solid fa-code-branch"],[/llm|\bai\b|artificial|machine learning|model/i,"fa-solid fa-robot"],[/ui\/?ux|design|ui\b|ux\b|graphic|art\b|draw|sketch/i,"fa-solid fa-pen-ruler"],[/web|site|internet|browser|wordpress/i,"fa-solid fa-globe"],[/cod(e|ing)|program|script|develop|learn/i,"fa-solid fa-code"],[/news|emerging|trend|article|blog/i,"fa-solid fa-newspaper"],[/desktop|custom|theme|rice|dotfile/i,"fa-solid fa-desktop"],[/mobile|phone|smartphone|gadget/i,"fa-solid fa-mobile-screen"],[/terminal|shell|cli\b|command/i,"fa-solid fa-terminal"],[/server|self-?host|homelab|cloud/i,"fa-solid fa-server"],[/network|wi-?fi|router/i,"fa-solid fa-network-wired"],[/secur|privacy|vpn/i,"fa-solid fa-shield-halved"],[/guitar/i,"fa-solid fa-guitar"],[/music|song|playlist|band|listen/i,"fa-solid fa-music"],[/game|gaming|esport|console/i,"fa-solid fa-gamepad"],[/chess/i,"fa-solid fa-chess"],[/movie|film|cinema|series|show|anime|watch/i,"fa-solid fa-film"],[/book|read|novel|manga|comic/i,"fa-solid fa-book-open"],[/photo|camera|video|film making|edit/i,"fa-solid fa-camera"],[/travel|trip|explor|adventure|hik|road/i,"fa-solid fa-earth-asia"],[/cook|food|bak|coffee|tea\b/i,"fa-solid fa-utensils"],[/gym|fitness|workout|exercise|lift/i,"fa-solid fa-dumbbell"],[/run|jog|cycl|bike|swim|sport|basketball|football|badminton/i,"fa-solid fa-person-running"],[/3d|print|maker|diy|build/i,"fa-solid fa-cube"],[/space|astronom|science|physics/i,"fa-solid fa-rocket"],[/car|motor|drive/i,"fa-solid fa-car-side"],[/pet|dog|cat\b/i,"fa-solid fa-paw"]],s=function(e){for(let t=0;t<l.length;t++)if(l[t][0].test(e))return l[t][1];return"fa-solid fa-circle-dot"};i.forEach(function(e){Array.prototype.forEach.call(e.querySelectorAll(".df-list li"),function(e){e.querySelector(":scope > i")||e.insertAdjacentHTML("afterbegin",'<i class="'+s(e.textContent.trim())+'" aria-hidden="true"></i>')})});let c=null,d=null;if(o&&r){const e=document.createElement("div");e.className="df-search",e.innerHTML='<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="df-q" type="text" placeholder="Search hobbies" aria-label="Search hobbies and interests" autocomplete="off" spellcheck="false">',o.insertBefore(e,o.firstChild),c=e.querySelector("input"),d=document.createElement("div"),d.className="df-pane df-results",d.hidden=!0,d.setAttribute("aria-live","polite"),r.appendChild(d)}let f=function(){};if(n&&n.parentNode){const e=document.createElement("div");e.className="df-cats";const t=function(e,t,i){const r=document.createElement("button");return r.type="button",r.className="df-arrow",r.tabIndex=-1,r.setAttribute("aria-label",i),r.innerHTML='<i class="fa-solid '+t+'" aria-hidden="true"></i>',r.addEventListener("click",function(){n.scrollBy({left:e*Math.max(120,.7*n.clientWidth),behavior:"smooth"})}),r},i=t(-1,"fa-chevron-left","Scroll categories left"),r=t(1,"fa-chevron-right","Scroll categories right");n.parentNode.insertBefore(e,n),e.appendChild(i),e.appendChild(n),e.appendChild(r),f=function(){const t=n.scrollWidth-n.clientWidth;e.classList.toggle("is-scrollable",t>1),i.disabled=n.scrollLeft<=1,r.disabled=n.scrollLeft>=t-1},n.addEventListener("scroll",f,{passive:!0}),window.addEventListener("resize",f),window.ResizeObserver&&new ResizeObserver(f).observe(n)}function u(){return t.filter(function(e){return"true"===e.getAttribute("aria-selected")})[0]||t[0]}function p(){const o=c.value.trim().toLowerCase();if(e.classList.toggle("is-searching",!!o),!o){d.hidden=!0;const e=u();return void i.forEach(function(t){t.hidden=!e||t.id!==e.getAttribute("aria-controls")})}i.forEach(function(e){e.hidden=!0});let n="",l=0;t.forEach(function(e){const t=document.getElementById(e.getAttribute("aria-controls"));if(!t)return;const i=Array.prototype.filter.call(t.querySelectorAll(".df-list li"),function(e){return e.textContent.toLowerCase().indexOf(o)>-1});i.length&&(l+=i.length,n+='<p class="df-desc">'+a(e.textContent.trim())+'</p><ul class="df-list">'+i.map(function(e){const t=e.querySelector(":scope > i");return'<li><i class="'+a(t?t.className:s(e.textContent))+'" aria-hidden="true"></i>'+a(e.textContent.trim())+"</li>"}).join("")+"</ul>")}),d.innerHTML=l?n:'<p class="df-empty">Nothing matches “'+a(c.value.trim())+"”.</p>",d.hidden=!1,r.scrollTop=0}function h(){return!(!c||!c.value)&&(c.value="",p(),!0)}function m(e,o){h(),t.forEach(function(t){const i=t===e;t.setAttribute("aria-selected",i?"true":"false"),t.tabIndex=i?0:-1}),i.forEach(function(t){t.hidden=t.id!==e.getAttribute("aria-controls")}),r&&(r.scrollTop=0),n&&n.scrollTo({left:e.offsetLeft-(n.clientWidth-e.offsetWidth)/2,behavior:"smooth"}),o&&e.focus({preventScroll:!0})}c&&(c.addEventListener("input",p),c.addEventListener("keydown",function(e){if("Escape"===e.key&&h())e.stopPropagation(),e.preventDefault();else if("ArrowDown"===e.key){e.preventDefault();const t=u();t&&t.focus()}}));const b=Array.prototype.slice.call(document.querySelectorAll(".hub-tab")),g=document.getElementById("panel-clock"),y=document.getElementById("clock-popover");function v(e,t){b.forEach(function(t){const i=t===e;t.setAttribute("aria-selected",i?"true":"false"),t.tabIndex=i?0:-1;const r=document.getElementById(t.getAttribute("aria-controls"));r&&(r.hidden=!i)}),"hub-tab-hobbies"===e.id&&c?c.focus({preventScroll:!0}):t&&e.focus()}b.forEach(function(e,t){e.addEventListener("click",function(){v(e,!1)}),e.addEventListener("keydown",function(e){let i=t;if("ArrowRight"===e.key)i=(t+1)%b.length;else{if("ArrowLeft"!==e.key)return;i=(t-1+b.length)%b.length}e.preventDefault(),v(b[i],!0)})}),g&&y&&g.addEventListener("click",function(){setTimeout(function(){if(y.hidden||!c)return;const e=document.getElementById("hub-tab-hobbies");e&&"true"===e.getAttribute("aria-selected")&&c.focus({preventScroll:!0})},0)}),e.addEventListener("click",function(e){const t=e.target.closest(".df-file");t&&m(t,!1)}),e.addEventListener("keydown",function(e){const i=e.target.closest(".df-file");if(!i)return;let r=t.indexOf(i);if("ArrowDown"===e.key||"ArrowRight"===e.key)r=(r+1)%t.length;else if("ArrowUp"===e.key||"ArrowLeft"===e.key)r=(r-1+t.length)%t.length;else if("Home"===e.key)r=0;else{if("End"!==e.key)return;r=t.length-1}e.preventDefault(),m(t[r],!0)})}();
+/* Hobbies & Interests: category tabs (vertical) and open/close from the Waybar Easter egg. */
+(function () {
+  'use strict';
+  var root = document.getElementById('dotfiles');
+  if (!root || root.dataset.dfReady) return;
+  root.dataset.dfReady = '1';
+
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.df-file'));
+  var panes = Array.prototype.slice.call(root.querySelectorAll('.df-pane'));
+  var view = root.querySelector('.df-view');
+  var tablist = root.querySelector('.df-files');
+
+  function current() {
+    return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+  }
+
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panes.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    if (view) view.scrollTop = 0;
+    if (tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest' });
+    if (focus) tab.focus({ preventScroll: true });
+  }
+
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('.df-file');
+    if (t) select(t, false);
+  });
+  root.addEventListener('keydown', function (e) {
+    var t = e.target.closest('.df-file');
+    if (!t) return;
+    var i = tabs.indexOf(t);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    select(tabs[i], true);
+  });
+
+  /* ---------- open / close (independent of the clock and the other applets) ---------- */
+  var btn = document.getElementById('panel-hobbies-btn');
+  var pop = document.getElementById('hobbies-popover');
+  if (!btn || !pop) return;
+
+  function setOpen(open, focus) {
+    pop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!focus) return;
+    if (open) { var t = current(); if (t) t.focus({ preventScroll: true }); }
+    else btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function (e) {
+    /* detail 0 = opened from the keyboard: move focus into the applet; a mouse click leaves focus alone */
+    setOpen(pop.hidden, e.detail === 0 && pop.hidden);
+  });
+  document.addEventListener('click', function (e) {
+    if (pop.hidden || pop.contains(e.target) || btn.contains(e.target)) return;
+    setOpen(false, false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) { setOpen(false, true); }
+  });
+})();

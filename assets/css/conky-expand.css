@@ -1,68 +1,24 @@
-/*--------------------------------------------------------------
-# conky-expand.css  (single merged file: base + fixes)
-# Click-to-expand for the Conky widgets, desktop only (conky-expand.js adds
-# the .cx classes only when the desktop layout is active, so the Android view
-# is untouched). Load after theme-palette.css and hero-applet-mint.css.
-#
-# Colours, transparency, glass and shadow all come from the theme variables,
-# so every theme follows automatically.
---------------------------------------------------------------*/
-
-/* ----- widgets stay "purely visual" (desktop.css: pointer-events:none) ----------------------------
-   Only the title row (the button) and an expanded widget (it must scroll) take the mouse.
-   conky-expand.js matches clicks by position, so nothing else is needed. */
-.cx { cursor: default; }
-.cx [data-cx-toggle] {
-  pointer-events: auto;
+.cx{cursor: default;}.cx [data-cx-toggle]{pointer-events: auto;
   cursor: pointer;
   border-radius: 8px;
-  transition: background-color .15s ease;
-}
-.cx [data-cx-toggle]:hover,
-.cx [data-cx-toggle]:focus-visible {
-  background: color-mix(in srgb, var(--accent-highlight), transparent 88%);
-  outline: none;
-}
-
-/* ----- extra content: hidden while collapsed, grows open smoothly ----------------------------------- */
-.cx-more {
-  display: grid;
+  transition: background-color .15s ease;}.cx [data-cx-toggle]:hover,.cx [data-cx-toggle]:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 88%);
+  outline: none;}.cx-more{display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
-  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease, visibility 0s linear .32s;
-}
-.cx-more-inner { min-height: 0; overflow: hidden; }
-.cx.is-expanded .cx-more {
-  grid-template-rows: 1fr;
+  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease, visibility 0s linear .32s;}.cx-more-inner{min-height: 0; overflow: hidden;}.cx.is-expanded .cx-more{grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease .06s, visibility 0s;
-}
-.cx.cx-instant .cx-more,
-.cx.cx-instant { transition: none !important; animation: none !important; }
-
-/* details text: same scale as the rest of the widgets (label / description / meta) */
-.cx-note {
-  margin: 4px 0 6px;
+  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease .06s, visibility 0s;}.cx.cx-instant .cx-more,.cx.cx-instant{transition: none !important; animation: none !important;}.cx-note{margin: 4px 0 6px;
   font-size: var(--fs-xs);
   line-height: 1.35;
-  opacity: .6;
-}
-.cx-list {
-  margin: 4px 0 2px;
+  opacity: .6;}.cx-list{margin: 4px 0 2px;
   padding: 0;
-  list-style: none;
-}
-.cx-list li {
-  position: relative;
+  list-style: none;}.cx-list li{position: relative;
   margin: 0 0 4px;
   padding-left: 12px;
   font-size: var(--fs-xs);
-  line-height: 1.4;
-}
-.cx-list li::before {
-  content: '';
+  line-height: 1.4;}.cx-list li::before{content: '';
   position: absolute;
   left: 2px;
   top: .6em;
@@ -70,44 +26,21 @@
   height: 4px;
   border-radius: 50%;
   background: var(--accent-color);
-  opacity: .8;
-}
-.cx-chips {
-  display: flex;
+  opacity: .8;}.cx-chips{display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin: 4px 0 2px;
   padding: 0;
-  list-style: none;
-}
-.cx-chips li {
-  padding: 1px 8px;
+  list-style: none;}.cx-chips li{padding: 1px 8px;
   border-radius: 999px;
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--heading-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 86%);
-}
-.cx-more .cky-row { margin-top: 8px; }
-.cx-more .cky-label i { margin-right: 6px; }
-
-/* ----- expanded: a card in the same glass style as the rest of the desktop -------------------------- */
-.cx.is-expanded {
-  pointer-events: auto;
+  background: color-mix(in srgb, var(--accent-color), transparent 86%);}.cx-more .cky-row{margin-top: 8px;}.cx-more .cky-label i{margin-right: 6px;}.cx.is-expanded{pointer-events: auto;
   user-select: text;
   -webkit-user-select: text;
   box-sizing: border-box;
-  overscroll-behavior: contain;
-}
-
-/* the three right/left column widgets are position:fixed and scaled by app.js; expanded they are shown at
-   full size with their own scroll, wrapped by padding that is cancelled by negative margins, so the text
-   does not move when the card opens. */
-.desk-right > .cky-widget.cx {
-  transition: background-color .3s ease, box-shadow .3s ease, padding .3s var(--lx-ease, ease), margin .3s var(--lx-ease, ease);
-}
-.desk-right > .cky-widget.cx.is-expanded {
-  box-sizing: content-box !important;
+  overscroll-behavior: contain;}.desk-right > .cky-widget.cx{transition: background-color .3s ease, box-shadow .3s ease, padding .3s var(--lx-ease, ease), margin .3s var(--lx-ease, ease);}.desk-right > .cky-widget.cx.is-expanded{box-sizing: content-box !important;
   padding: 12px 2px 12px 14px;                                   /* right side = 2px + the 12px scrollbar lane = the original 14px */
   margin: -12px -14px;
   border: 0;
@@ -299,4 +232,4 @@ html .prj-widget .cx-more .cx-chips li {
   white-space: nowrap;
 }
 html .prj-widget .cx-more .cx-chips li::before,
-html .prj-widget .cx-more .cx-chips li::after { content: none !important; display: none !important; }
+html .prj-widget .cx-more .cx-chips li::after { content: none !important; display: none !important;}

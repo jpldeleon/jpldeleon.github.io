@@ -1,23 +1,4 @@
-/*--------------------------------------------------------------
-# Hyprland Notch (desktop only)
-# Attached to the top edge of the screen, centred and symmetrical. Two concave
-# "ear" flares (::before / ::after) carry the desktop perimeter line (desktop-frame.css)
-# into its side walls, so the Notch reads as part of that frame; the bottom corners
-# are rounded.
-# Collapsed: small avatar, "Jampol", four shortcuts, expand chevron.
-# Expanded:  three zones in one row, grown downward in place:
-#            photo (+ online dot) | identity | 2 x 4 contact grid.
-# The same element grows and shrinks (Hyprland-style spring on expand,
-# soft ease-out on collapse).
-#
-# Flat and matte on purpose: one solid theme surface, tonal layering only.
-# No gradients, borders, dividers, shadows or backdrop blur. Colours come
-# from the existing theme variables, so every theme works without overrides.
-# Behaviour: assets/js/dynamic-island.js (element id and .di-* hooks unchanged)
---------------------------------------------------------------*/
-
-.di {
-  /* theme-driven tokens */
+.di{/* theme-driven tokens */
   /* the shared Notch/perimeter surface (defined in desktop-frame.css; same expression as the fallback) */
   --di-bg: var(--shell-surface, var(--surface-raised-color, var(--surface-color)));
   --di-fg: var(--default-color);
@@ -86,27 +67,7 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: width .36s var(--di-out), height .36s var(--di-out), border-radius .36s var(--di-out), background-color .2s ease;
-}
-
-.di *,
-.di *::before,
-.di *::after {
-  box-sizing: border-box;
-}
-
-/* ---------- ears: the perimeter line flares into the Notch ----------
-   The perimeter frame runs a few pixels below the top edge (--di-rail-i, thickness --di-rail-l) and passes
-   behind the Notch. Each ear is a mask-built piece of the Notch surface that continues that line into the
-   Notch's side wall, with a concave flare on both sides of it:
-     - lower flare (radius --di-ear): tangent to the underside of the line, curving down into the wall
-     - upper flare (radius --di-rail-i): tangent to the top of the line, curving up into the wall at the screen edge
-     - the line itself, so there is no hairline between the flares
-   Nothing is drawn as a separate line: the ears take the Notch's own background (background-color: inherit),
-   which is the same --shell-surface the frame uses. */
-.di::before,
-.di::after {
-  content: "";
+  transition: width .36s var(--di-out), height .36s var(--di-out), border-radius .36s var(--di-out), background-color .2s ease;}.di *,.di *::before,.di *::after{box-sizing: border-box;}.di::before,.di::after{content: "";
   position: absolute;
   top: 0;
   width: var(--di-ear);
@@ -123,12 +84,7 @@
   mask-size:
     var(--di-ear) calc(var(--di-ear) + 1px),
     var(--di-rail-i) calc(var(--di-rail-i) + 1px),
-    100% var(--di-rail-l);
-}
-
-/* left ear: the Notch wall is on its right */
-.di::before {
-  right: 100%;
+    100% var(--di-rail-l);}.di::before{right: 100%;
   -webkit-mask-image:
     radial-gradient(circle at 0 100%, transparent calc(var(--di-ear) - .5px), #000 var(--di-ear)),
     radial-gradient(circle at 0 0, transparent calc(var(--di-rail-i) - .5px), #000 var(--di-rail-i)),
@@ -144,12 +100,7 @@
   mask-position:
     0 calc(var(--di-rail-i) + var(--di-rail-l) - 1px),
     calc(var(--di-ear) - var(--di-rail-i)) 0,
-    0 var(--di-rail-i);
-}
-
-/* right ear: mirror image, the Notch wall is on its left */
-.di::after {
-  left: 100%;
+    0 var(--di-rail-i);}.di::after{left: 100%;
   -webkit-mask-image:
     radial-gradient(circle at 100% 100%, transparent calc(var(--di-ear) - .5px), #000 var(--di-ear)),
     radial-gradient(circle at 100% 0, transparent calc(var(--di-rail-i) - .5px), #000 var(--di-rail-i)),
@@ -165,67 +116,32 @@
   mask-position:
     0 calc(var(--di-rail-i) + var(--di-rail-l) - 1px),
     0 0,
-    0 var(--di-rail-i);
-}
-
-.di[data-state="expanded"] {
-  --di-w: var(--di-w-open);
+    0 var(--di-rail-i);}.di[data-state="expanded"]{--di-w: var(--di-w-open);
   --di-h: var(--di-h-open);
   --di-av: var(--di-av-open);
   --di-r: var(--di-r-open);
   cursor: default;
-  transition: width .52s var(--di-spring), height .52s var(--di-spring), border-radius .52s var(--di-spring), background-color .2s ease;
-}
-
-/* ---------- row: photo | identity | (collapsed shortcuts) ---------- */
-.di-head {
-  position: relative;
+  transition: width .52s var(--di-spring), height .52s var(--di-spring), border-radius .52s var(--di-spring), background-color .2s ease;}.di-head{position: relative;
   display: flex;
   align-items: center;
   height: 100%;
   padding: 8px 10px;
-  transition: padding .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-head {
-  padding: var(--di-pad-t) var(--di-pad-x) var(--di-pad-b);
-  transition: padding .52s var(--di-spring);
-}
-
-/* ---------- photo + online dot ---------- */
-.di-photo {
-  position: relative;
+  transition: padding .36s var(--di-out);}.di[data-state="expanded"] .di-head{padding: var(--di-pad-t) var(--di-pad-x) var(--di-pad-b);
+  transition: padding .52s var(--di-spring);}.di-photo{position: relative;
   display: block;
   flex: 0 0 auto;
   width: var(--di-av);
   height: var(--di-av);
   isolation: isolate;
-  transition: width .36s var(--di-out), height .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-photo {
-  transition: width .52s var(--di-spring), height .52s var(--di-spring);
-}
-
-.di-avatar {
-  display: block;
+  transition: width .36s var(--di-out), height .36s var(--di-out);}.di[data-state="expanded"] .di-photo{transition: width .52s var(--di-spring), height .52s var(--di-spring);}.di-avatar{display: block;
   width: 100%;
   height: 100%;
   border-radius: 10px;
   object-fit: cover;
   object-position: center 20%;
   background: var(--di-tone);
-  transition: border-radius .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-avatar {
-  border-radius: 16px;
-  transition: border-radius .52s var(--di-spring);
-}
-
-/* theme-aware photo tint: follows the active theme and light/dark variant through --di-accent / --di-bg */
-.di-photo::after {
-  content: "";
+  transition: border-radius .36s var(--di-out);}.di[data-state="expanded"] .di-avatar{border-radius: 16px;
+  transition: border-radius .52s var(--di-spring);}.di-photo::after{content: "";
   position: absolute;
   inset: 0;
   border-radius: 10px;
@@ -233,16 +149,8 @@
   mix-blend-mode: color;
   opacity: var(--di-photo-tint-amount);
   pointer-events: none;
-  transition: border-radius .36s var(--di-out), background-color .2s ease;
-}
-
-.di[data-state="expanded"] .di-photo::after {
-  border-radius: 16px;
-  transition: border-radius .52s var(--di-spring), background-color .2s ease;
-}
-
-.di-online {
-  position: absolute;
+  transition: border-radius .36s var(--di-out), background-color .2s ease;}.di[data-state="expanded"] .di-photo::after{border-radius: 16px;
+  transition: border-radius .52s var(--di-spring), background-color .2s ease;}.di-online{position: absolute;
   right: -2px;
   bottom: -2px;
   width: 9px;
@@ -251,38 +159,20 @@
   border-radius: 50%;
   background: var(--di-online);
   box-shadow: 0 0 0 2px var(--di-bg);
-  transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-online {
-  right: -3px;
+  transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out);}.di[data-state="expanded"] .di-online{right: -3px;
   bottom: -3px;
   width: 13px;
   height: 13px;
-  transition: width .52s var(--di-spring), height .52s var(--di-spring), right .52s var(--di-spring), bottom .52s var(--di-spring);
-}
-
-/* ---------- identity ---------- */
-.di-id {
-  display: flex;
+  transition: width .52s var(--di-spring), height .52s var(--di-spring), right .52s var(--di-spring), bottom .52s var(--di-spring);}.di-id{display: flex;
   flex: 0 0 auto;
   flex-direction: column;
   justify-content: center;
   width: 58px;
   min-width: 0;
   margin-left: 10px;
-  transition: width .36s var(--di-out), margin-left .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-id {
-  width: var(--di-id-w);
+  transition: width .36s var(--di-out), margin-left .36s var(--di-out);}.di[data-state="expanded"] .di-id{width: var(--di-id-w);
   margin-left: var(--di-gap);
-  transition: width .52s var(--di-spring), margin-left .52s var(--di-spring);
-}
-
-/* name: one slot, two names, never visible together */
-.di-name {
-  position: relative;
+  transition: width .52s var(--di-spring), margin-left .52s var(--di-spring);}.di-name{position: relative;
   display: block;
   width: 100%;
   height: 1.3em;
@@ -290,116 +180,47 @@
   color: var(--di-fg);
   font-size: 14px;
   font-weight: 700;
-  line-height: 1.3;
-}
-
-.di-name-short,
-.di-name-full {
-  position: absolute;
+  line-height: 1.3;}.di-name-short,.di-name-full{position: absolute;
   top: 0;
   left: 0;
-  white-space: nowrap;
-}
-
-/* collapsed: "Jampol" is in; "John Paul De Leon" leaves first, then "Jampol" arrives */
-.di-name-short {
-  opacity: 1;
+  white-space: nowrap;}.di-name-short{opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity .2s ease .14s, transform .34s var(--di-out) .14s, visibility 0s linear .14s;
-}
-
-.di-name-full {
-  opacity: 0;
+  transition: opacity .2s ease .14s, transform .34s var(--di-out) .14s, visibility 0s linear .14s;}.di-name-full{opacity: 0;
   visibility: hidden;
   transform: translateX(-8px);
-  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
-}
-
-/* expanded: "Jampol" leaves first, then "John Paul De Leon" arrives */
-.di[data-state="expanded"] .di-name-short {
-  opacity: 0;
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;}.di[data-state="expanded"] .di-name-short{opacity: 0;
   visibility: hidden;
   transform: translateX(8px);
-  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;
-}
-
-.di[data-state="expanded"] .di-name-full {
-  opacity: 1;
+  transition: opacity .12s ease, transform .3s var(--di-out), visibility 0s linear .12s;}.di[data-state="expanded"] .di-name-full{opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity .2s ease .14s, transform .38s var(--di-out) .14s, visibility 0s linear .14s;
-}
-
-/* title, availability, location: expanded only */
-.di-role,
-.di-avail,
-.di-loc {
-  display: block;
+  transition: opacity .2s ease .14s, transform .38s var(--di-out) .14s, visibility 0s linear .14s;}.di-role,.di-avail,.di-loc{display: block;
   max-height: 0;
   margin-top: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height .3s var(--di-out), margin-top .3s var(--di-out), opacity .12s ease;
-}
-
-.di-role {
-  white-space: nowrap;
+  transition: max-height .3s var(--di-out), margin-top .3s var(--di-out), opacity .12s ease;}.di-role{white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--di-muted);
   font-size: 11.5px;
   font-weight: 500;
-  line-height: 1.4;
-}
-
-.di-avail {
-  display: flex;
+  line-height: 1.4;}.di-avail{display: flex;
   align-items: flex-start;
   gap: 7px;
   color: var(--di-fg);
-  font: 500 10px/1.35 var(--di-mono);
-}
-
-.di-dot {
-  flex: 0 0 auto;
+  font: 500 10px/1.35 var(--di-mono);}.di-dot{flex: 0 0 auto;
   width: 7px;
   height: 7px;
   margin-top: .3em;
   border-radius: 50%;
-  background: var(--di-online);
-}
-
-.di-loc {
-  color: var(--di-muted);
+  background: var(--di-online);}.di-loc{color: var(--di-muted);
   font: 500 10px/1.35 var(--di-mono);
-  white-space: nowrap;
-}
-
-.di[data-state="expanded"] .di-role,
-.di[data-state="expanded"] .di-avail,
-.di[data-state="expanded"] .di-loc {
-  opacity: 1;
-  transition: max-height .52s var(--di-spring), margin-top .52s var(--di-spring), opacity .2s ease .16s;
-}
-
-.di[data-state="expanded"] .di-role {
-  max-height: 1.6em;
-  margin-top: 2px;
-}
-
-.di[data-state="expanded"] .di-avail {
-  max-height: 3em;
-  margin-top: 8px;
-}
-
-.di[data-state="expanded"] .di-loc {
-  max-height: 1.6em;
-  margin-top: 3px;
-}
-
-/* ---------- collapsed shortcuts ---------- */
-.di-mini {
-  display: flex;
+  white-space: nowrap;}.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc{opacity: 1;
+  transition: max-height .52s var(--di-spring), margin-top .52s var(--di-spring), opacity .2s ease .16s;}.di[data-state="expanded"] .di-role{max-height: 1.6em;
+  margin-top: 2px;}.di[data-state="expanded"] .di-avail{max-height: 3em;
+  margin-top: 8px;}.di[data-state="expanded"] .di-loc{max-height: 1.6em;
+  margin-top: 3px;}.di-mini{display: flex;
   align-items: center;
   gap: 2px;
   max-width: 124px;
@@ -408,19 +229,11 @@
   overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition: max-width .36s var(--di-out), margin-right .36s var(--di-out), opacity .2s ease .12s, visibility 0s;
-}
-
-.di[data-state="expanded"] .di-mini {
-  max-width: 0;
+  transition: max-width .36s var(--di-out), margin-right .36s var(--di-out), opacity .2s ease .12s, visibility 0s;}.di[data-state="expanded"] .di-mini{max-width: 0;
   margin-right: 0;
   opacity: 0;
   visibility: hidden;
-  transition: max-width .3s var(--di-out), margin-right .3s var(--di-out), opacity .12s ease, visibility 0s linear .12s;
-}
-
-.di-mini-btn {
-  display: grid;
+  transition: max-width .3s var(--di-out), margin-right .3s var(--di-out), opacity .12s ease, visibility 0s linear .12s;}.di-mini-btn{display: grid;
   flex: 0 0 auto;
   place-items: center;
   width: 28px;
@@ -433,26 +246,10 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color .15s ease, color .15s ease;
-}
-
-.di-mini-btn i {
-  font-size: 13px;
-  line-height: 1;
-}
-
-.di-mini-btn:hover,
-.di-mini-btn:focus-visible {
-  background: var(--di-ghost-hover);
+  transition: background-color .15s ease, color .15s ease;}.di-mini-btn i{font-size: 13px;
+  line-height: 1;}.di-mini-btn:hover,.di-mini-btn:focus-visible{background: var(--di-ghost-hover);
   color: var(--di-accent);
-  outline: none;
-}
-
-/* ---------- expand indicator / collapse handle ----------
-   Collapsed: chevron at the right end of the bar.
-   Expanded:  a small handle centred on the bottom edge. */
-.di-toggle {
-  position: absolute;
+  outline: none;}.di-toggle{position: absolute;
   top: 11px;
   right: 10px;
   display: grid;
@@ -466,66 +263,28 @@
   color: var(--di-muted);
   font: inherit;
   cursor: pointer;
-  transition: top .36s var(--di-out), right .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;
-}
-
-.di[data-state="expanded"] .di-toggle {
-  top: calc(var(--di-h-open) - 22px);
+  transition: top .36s var(--di-out), right .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;}.di[data-state="expanded"] .di-toggle{top: calc(var(--di-h-open) - 22px);
   right: calc(50% - 14px);
   width: 28px;
   height: 16px;
   border-radius: 8px;
-  transition: top .52s var(--di-spring), right .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;
-}
-
-.di-toggle i {
-  font-size: 10px;
+  transition: top .52s var(--di-spring), right .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;}.di-toggle i{font-size: 10px;
   line-height: 1;
-  transition: transform .36s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-toggle i {
-  transform: rotate(180deg);
-  transition: transform .52s var(--di-spring);
-}
-
-.di-toggle:hover,
-.di-toggle:focus-visible {
-  background: var(--di-ghost-hover);
+  transition: transform .36s var(--di-out);}.di[data-state="expanded"] .di-toggle i{transform: rotate(180deg);
+  transition: transform .52s var(--di-spring);}.di-toggle:hover,.di-toggle:focus-visible{background: var(--di-ghost-hover);
   color: var(--di-accent);
-  outline: none;
-}
-
-/* ---------- contact grid (right zone): 2 columns x 4 rows, plain inline icon + label ---------- */
-.di-body {
-  position: absolute;
+  outline: none;}.di-body{position: absolute;
   top: var(--di-pad-t);
   right: var(--di-pad-x);
   width: var(--di-grid-w);
   height: var(--di-grid-h);
   visibility: hidden;
-  transition: visibility 0s linear .3s;
-}
-
-.di[data-state="expanded"] .di-body {
-  visibility: visible;
-  transition: visibility 0s;
-}
-
-.di-body-in {
-  height: 100%;
-}
-
-.di-grid {
-  display: grid;
+  transition: visibility 0s linear .3s;}.di[data-state="expanded"] .di-body{visibility: visible;
+  transition: visibility 0s;}.di-body-in{height: 100%;}.di-grid{display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: var(--di-row);
   gap: var(--di-row-gap) var(--di-col-gap);
-  height: 100%;
-}
-
-.di-chip {
-  display: flex;
+  height: 100%;}.di-chip{display: flex;
   align-items: center;
   gap: 7px;
   min-width: 0;
@@ -541,189 +300,48 @@
   cursor: pointer;
   opacity: 0;
   transform: translateY(5px);
-  transition: opacity .12s ease, transform .12s ease, color .15s ease;
-}
-
-.di-chip i {
-  flex: 0 0 14px;
+  transition: opacity .12s ease, transform .12s ease, color .15s ease;}.di-chip i{flex: 0 0 14px;
   width: 14px;
   color: var(--di-muted);
   font-size: 12px;
   line-height: 1;
   text-align: center;
-  transition: color .15s ease;
-}
-
-.di-chip span {
-  min-width: 0;
+  transition: color .15s ease;}.di-chip span{min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.di[data-state="expanded"] .di-chip {
-  opacity: 1;
+  white-space: nowrap;}.di[data-state="expanded"] .di-chip{opacity: 1;
   transform: none;
-  transition: opacity .24s ease calc(90ms + var(--i, 0) * 24ms), transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms), color .15s ease;
-}
-
-.di[data-state="expanded"] .di-chip:hover,
-.di[data-state="expanded"] .di-chip:focus-visible {
-  color: var(--di-accent);
-  transition-delay: 0s;
-}
-
-.di .di-chip:hover i,
-.di .di-chip:focus-visible i {
-  color: var(--di-accent);
-}
-
-.di-chip:focus-visible {
-  outline: 1.5px solid var(--di-accent);
-  outline-offset: 3px;
-}
-
-.di-grid> :nth-child(1) { --i: 0; }
-.di-grid> :nth-child(2) { --i: 1; }
-.di-grid> :nth-child(3) { --i: 2; }
-.di-grid> :nth-child(4) { --i: 3; }
-.di-grid> :nth-child(5) { --i: 4; }
-.di-grid> :nth-child(6) { --i: 5; }
-.di-grid> :nth-child(7) { --i: 6; }
-.di-grid> :nth-child(8) { --i: 7; }
-
-/* ---------- narrower desktops: the Conky columns leave less room, so the zones tighten ---------- */
-@media (max-width: 1279px) {
-  .di {
-    --di-pad-x: 14px;
+  transition: opacity .24s ease calc(90ms + var(--i, 0) * 24ms), transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms), color .15s ease;}.di[data-state="expanded"] .di-chip:hover,.di[data-state="expanded"] .di-chip:focus-visible{color: var(--di-accent);
+  transition-delay: 0s;}.di .di-chip:hover i,.di .di-chip:focus-visible i{color: var(--di-accent);}.di-chip:focus-visible{outline: 1.5px solid var(--di-accent);
+  outline-offset: 3px;}.di-grid> :nth-child(1){--i: 0;}.di-grid> :nth-child(2){--i: 1;}.di-grid> :nth-child(3){--i: 2;}.di-grid> :nth-child(4){--i: 3;}.di-grid> :nth-child(5){--i: 4;}.di-grid> :nth-child(6){--i: 5;}.di-grid> :nth-child(7){--i: 6;}.di-grid> :nth-child(8){--i: 7;}@media (max-width: 1279px){.di{--di-pad-x: 14px;
     --di-gap: 12px;
     --di-row: 19px;
     --di-row-gap: 3px;
     --di-col-gap: 10px;
     --di-grid-w: 180px;
-    --di-w-open: clamp(440px, var(--di-avail), 480px);
-  }
-
-  .di-name {
-    font-size: 13px;
-  }
-
-  .di-role {
-    font-size: 11px;
-  }
-
-  .di-chip {
-    gap: 6px;
-    font-size: 10px;
-  }
-
-  .di-chip i {
-    flex-basis: 12px;
+    --di-w-open: clamp(440px, var(--di-avail), 480px);}.di-name{font-size: 13px;}.di-role{font-size: 11px;}.di-chip{gap: 6px;
+    font-size: 10px;}.di-chip i{flex-basis: 12px;
     width: 12px;
-    font-size: 11px;
-  }
-}
-
-/* ---------- boot / restart: appears with the rest of the desktop ---------- */
-html.desk-pre .di {
-  opacity: 0;
+    font-size: 11px;}}html.desk-pre .di{opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-}
-
-@keyframes di-in {
-  from {
+  pointer-events: none;}@keyframes di-in{from {
     opacity: 0;
     translate: 0 -100%;
-  }
-}
-
-html.desk-reveal .di {
-  animation: di-in .7s var(--lx-ease, ease) .2s backwards;
-}
-
-/* ---------- reduced motion: instant size changes, content still fades ---------- */
-@media (prefers-reduced-motion: reduce) {
-
-  .di,
-  .di[data-state="expanded"],
-  .di-head,
-  .di[data-state="expanded"] .di-head,
-  .di-photo,
-  .di[data-state="expanded"] .di-photo,
-  .di-avatar,
-  .di[data-state="expanded"] .di-avatar,
-  .di-photo::after,
-  .di[data-state="expanded"] .di-photo::after,
-  .di-online,
-  .di[data-state="expanded"] .di-online,
-  .di-id,
-  .di[data-state="expanded"] .di-id,
-  .di-role,
-  .di-avail,
-  .di-loc,
-  .di[data-state="expanded"] .di-role,
-  .di[data-state="expanded"] .di-avail,
-  .di[data-state="expanded"] .di-loc,
-  .di-mini,
-  .di[data-state="expanded"] .di-mini,
-  .di-toggle,
-  .di[data-state="expanded"] .di-toggle,
-  .di-toggle i,
-  .di[data-state="expanded"] .di-toggle i,
-  .di-body,
-  .di[data-state="expanded"] .di-body {
-    transition-duration: .01s;
-    transition-delay: 0s;
-  }
-
-  .di-name-short,
-  .di-name-full,
-  .di[data-state="expanded"] .di-name-short,
-  .di[data-state="expanded"] .di-name-full,
-  .di-chip,
-  .di[data-state="expanded"] .di-chip {
-    transform: none;
-    transition: opacity .15s ease;
-  }
-
-  html.desk-reveal .di {
-    animation: none;
-  }
-}
-
-/* ---------- collapsed visualizer: mirrored Fastfetch x CAVA bars in place of the short name ----------
-   Only the collapsed name slot changes; the notch size, shape, position and the expanded layout are untouched.
-   10 bars, mirrored around the centre: bar n and bar 11-n share colour, heights and timing, so the pattern is
-   symmetric. Every bar grows and shrinks from the centre line (up and down equally), the centre bars reach
-   the full height and the outer ones stay lower, and the motion lags slightly toward the edges so the energy
-   reads as spreading outward from the middle. Colours are the theme palette in Fastfetch colour-block order
-   (red, yellow, green, cyan, accent), so every theme and light/dark variant follows. Flat fills only: no
-   gradients, no glow. The name text stays for assistive tech (font-size 0, transparent); the bars sit inside
-   .di-name-short, so they fade with the same transitions the name used. */
-.di-name-short {
-  display: flex;
+  }}html.desk-reveal .di{animation: di-in .7s var(--lx-ease, ease) .2s backwards;}@media (prefers-reduced-motion: reduce){.di,.di[data-state="expanded"],.di-head,.di[data-state="expanded"] .di-head,.di-photo,.di[data-state="expanded"] .di-photo,.di-avatar,.di[data-state="expanded"] .di-avatar,.di-photo::after,.di[data-state="expanded"] .di-photo::after,.di-online,.di[data-state="expanded"] .di-online,.di-id,.di[data-state="expanded"] .di-id,.di-role,.di-avail,.di-loc,.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc,.di-mini,.di[data-state="expanded"] .di-mini,.di-toggle,.di[data-state="expanded"] .di-toggle,.di-toggle i,.di[data-state="expanded"] .di-toggle i,.di-body,.di[data-state="expanded"] .di-body{transition-duration: .01s;
+    transition-delay: 0s;}.di-name-short,.di-name-full,.di[data-state="expanded"] .di-name-short,.di[data-state="expanded"] .di-name-full,.di-chip,.di[data-state="expanded"] .di-chip{transform: none;
+    transition: opacity .15s ease;}html.desk-reveal .di{animation: none;}}.di-name-short{display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
   font-size: 0;
   line-height: 0;
-  color: transparent;
-}
-
-.di-viz {
-  display: flex;
+  color: transparent;}.di-viz{display: flex;
   align-items: center;                                     /* bars share one centre line */
   justify-content: center;
   gap: 2px;
   height: 14px;
-  pointer-events: none;
-}
-
-.di-viz i,
-.di-eq i {
-  display: block;
+  pointer-events: none;}.di-viz i,.di-eq i{display: block;
   width: 3px;
   height: 100%;
   border-radius: 1px;
@@ -732,64 +350,13 @@ html.desk-reveal .di {
   transform: scaleY(var(--h0, .5));
   animation: di-eq 2.2s ease-in-out var(--o, 0s) infinite;
   transition: background-color .4s ease;                   /* smooth colour change when the theme switches */
-  will-change: transform;
-}
-
-/* pairs, outermost to centre: (1,10) (2,9) (3,8) (4,7) (5,6). --o lags toward the edges (ripple outward) */
-.di-viz i:is(:nth-child(1), :nth-child(10)), .di-eq i:is(:nth-child(1), :nth-child(10)) { --c: var(--pal-red, var(--series-1, var(--di-accent)));    --h0: .25; --h1: .55; --h2: .35; --h3: .60; --o: -.72s; }
-.di-viz i:is(:nth-child(2), :nth-child(9)), .di-eq i:is(:nth-child(2), :nth-child(9)) { --c: var(--pal-yellow, var(--series-3, var(--di-accent))); --h0: .35; --h1: .70; --h2: .45; --h3: .80; --o: -.84s; }
-.di-viz i:is(:nth-child(3), :nth-child(8)), .di-eq i:is(:nth-child(3), :nth-child(8)) { --c: var(--pal-green, var(--series-2, var(--di-accent)));  --h0: .50; --h1: .90; --h2: .40; --h3: .75; --o: -.96s; }
-.di-viz i:is(:nth-child(4), :nth-child(7)), .di-eq i:is(:nth-child(4), :nth-child(7)) { --c: var(--pal-cyan, var(--series-6, var(--di-accent)));   --h0: .65; --h1: .45; --h2: 1;   --h3: .60; --o: -1.08s; }
-.di-viz i:is(:nth-child(5), :nth-child(6)), .di-eq i:is(:nth-child(5), :nth-child(6)) { --c: var(--di-accent);                                      --h0: .80; --h1: 1;   --h2: .55; --h3: .90; --o: -1.20s; }
-
-@keyframes di-eq {
-  0%, 100% { transform: scaleY(var(--h0)); }
+  will-change: transform;}.di-viz i:is(:nth-child(1), :nth-child(10)),.di-eq i:is(:nth-child(1), :nth-child(10)){--c: var(--pal-red, var(--series-1, var(--di-accent)));    --h0: .25; --h1: .55; --h2: .35; --h3: .60; --o: -.72s;}.di-viz i:is(:nth-child(2), :nth-child(9)),.di-eq i:is(:nth-child(2), :nth-child(9)){--c: var(--pal-yellow, var(--series-3, var(--di-accent))); --h0: .35; --h1: .70; --h2: .45; --h3: .80; --o: -.84s;}.di-viz i:is(:nth-child(3), :nth-child(8)),.di-eq i:is(:nth-child(3), :nth-child(8)){--c: var(--pal-green, var(--series-2, var(--di-accent)));  --h0: .50; --h1: .90; --h2: .40; --h3: .75; --o: -.96s;}.di-viz i:is(:nth-child(4), :nth-child(7)),.di-eq i:is(:nth-child(4), :nth-child(7)){--c: var(--pal-cyan, var(--series-6, var(--di-accent)));   --h0: .65; --h1: .45; --h2: 1;   --h3: .60; --o: -1.08s;}.di-viz i:is(:nth-child(5), :nth-child(6)),.di-eq i:is(:nth-child(5), :nth-child(6)){--c: var(--di-accent);                                      --h0: .80; --h1: 1;   --h2: .55; --h3: .90; --o: -1.20s;}@keyframes di-eq{0%, 100% { transform: scaleY(var(--h0)); }
   25%      { transform: scaleY(var(--h1)); }
   52%      { transform: scaleY(var(--h2)); }
-  78%      { transform: scaleY(var(--h3)); }
-}
-
-/* expanded: the bars are hidden with the name, so stop animating them */
-.di[data-state="expanded"] .di-viz i {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .di-viz i,
-  .di-eq i {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* ---------- Message CTA accent (collapsed icon: icon colour only) ---------- */
-.di-mini .qm-notch-mini,
-.di-mini .qm-notch-mini:hover,
-.di-mini .qm-notch-mini:focus-visible {
-  color: var(--di-cta);
-}
-
-/* ---------- mobile: no Notch at all ----------
-   This query is the Android-mode query from app.js (ANDROID_MQ) and android.css, verbatim.
-   Keep it identical, and keep this block LAST in the file. */
-@media (max-width: 768px),
+  78%      { transform: scaleY(var(--h3)); }}.di[data-state="expanded"] .di-viz i{animation-play-state: paused;}@media (prefers-reduced-motion: reduce){.di-viz i,.di-eq i{animation: none;
+    transition: none;}}.di-mini .qm-notch-mini,.di-mini .qm-notch-mini:hover,.di-mini .qm-notch-mini:focus-visible{color: var(--di-cta);}@media (max-width: 768px),
 (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
-(hover: none) and (pointer: coarse) and (max-height: 500px) {
-  html body .di {
-    display: none !important;
-  }
-}
-
-/*--------------------------------------------------------------
-# Notch redesign v2 (appended last so it wins over the rules above)
-# Collapsed: avatar, visualizer, then ONLY phone, email and Message.
-# Expanded:  stacked card. Row 1: big photo + identity.
-#            Row 2: 3 x 3 grid of tonal pill buttons, Message first and
-#            filled with the accent as the primary action.
-# Still flat and theme-driven: no gradients, borders or shadows.
---------------------------------------------------------------*/
-.di {
-  --di-pad-t: 18px;
+(hover: none) and (pointer: coarse) and (max-height: 500px){html body .di{display: none !important;}}.di{--di-pad-t: 18px;
   --di-pad-b: 18px;
   --di-pad-x: 18px;
   --di-gap: 16px;
@@ -803,136 +370,25 @@ html.desk-reveal .di {
   --di-id-w: calc(var(--di-w-open) - 2 * var(--di-pad-x) - var(--di-av-open) - var(--di-gap));
   --di-h-open: calc(var(--di-pad-t) + var(--di-av-open) + 16px + var(--di-grid-h) + var(--di-pad-b));
   --di-r-open: 28px;
-  --di-w: 236px;               /* collapsed: sized for 3 shortcuts instead of 4 + chevron */
-}
-
-/* the header toggles the notch; the chevron stays hidden */
-#dyn-island .di-toggle { display: none !important; }
-#dyn-island .di-head { cursor: pointer; }
-
-/* ---------- collapsed: phone, email, Message only ---------- */
-.di-mini {
-  max-width: 92px;
-  margin-right: 6px;
-}
-
-.di-mini .di-mini-btn:not([data-copy-type="phone"]):not([data-copy-type="email"]):not([href^="mailto:"]):not(.qm-notch-mini) {
-  display: none;
-}
-
-/* ---------- expanded: row 1 (photo + identity) ---------- */
-.di[data-state="expanded"] .di-head {
-  align-items: flex-start;
-}
-
-.di[data-state="expanded"] .di-avatar,
-.di[data-state="expanded"] .di-photo::after {
-  border-radius: 22px;
-}
-
-.di[data-state="expanded"] .di-id {
-  height: var(--di-av-open);
-  justify-content: center;
-}
-
-.di[data-state="expanded"] .di-name {
-  font-size: 18px;
-}
-
-.di[data-state="expanded"] .di-role {
-  max-height: 1.6em;
+  --di-w: 236px;               /* collapsed: sized for 3 shortcuts instead of 4 + chevron */}#dyn-island .di-toggle{display: none !important;}#dyn-island .di-head{cursor: pointer;}.di-mini{max-width: 92px;
+  margin-right: 6px;}.di-mini .di-mini-btn:not([data-copy-type="phone"]):not([data-copy-type="email"]):not([href^="mailto:"]):not(.qm-notch-mini){display: none;}.di[data-state="expanded"] .di-head{align-items: flex-start;}.di[data-state="expanded"] .di-avatar,.di[data-state="expanded"] .di-photo::after{border-radius: 22px;}.di[data-state="expanded"] .di-id{height: var(--di-av-open);
+  justify-content: center;}.di[data-state="expanded"] .di-name{font-size: 18px;}.di[data-state="expanded"] .di-role{max-height: 1.6em;
   margin-top: 2px;
-  font-size: 12px;
-}
-
-.di[data-state="expanded"] .di-avail {
-  max-height: 3em;
-  margin-top: 8px;
-}
-
-.di[data-state="expanded"] .di-loc {
-  max-height: 1.6em;
-  margin-top: 2px;
-}
-
-/* ---------- expanded: row 2 (3 x 3 pill buttons) ---------- */
-.di-body {
-  top: calc(var(--di-pad-t) + var(--di-av-open) + 16px);
+  font-size: 12px;}.di[data-state="expanded"] .di-avail{max-height: 3em;
+  margin-top: 8px;}.di[data-state="expanded"] .di-loc{max-height: 1.6em;
+  margin-top: 2px;}.di-body{top: calc(var(--di-pad-t) + var(--di-av-open) + 16px);
   left: var(--di-pad-x);
-  right: auto;
-}
-
-.di-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.di-chip {
-  gap: 8px;
+  right: auto;}.di-grid{grid-template-columns: repeat(3, minmax(0, 1fr));}.di-chip{gap: 8px;
   padding: 0 10px;
   border-radius: 10px;
   background: var(--di-tone);
-  font-size: 10px;
-}
-
-.di-chip i {
-  color: var(--di-accent);
-}
-
-.di[data-state="expanded"] .di-chip {
-  transition:
+  font-size: 10px;}.di-chip i{color: var(--di-accent);}.di[data-state="expanded"] .di-chip{transition:
     opacity .24s ease calc(90ms + var(--i, 0) * 24ms),
     transform .4s var(--di-out) calc(90ms + var(--i, 0) * 24ms),
     color .15s ease,
-    background-color .15s ease;
-}
-
-.di[data-state="expanded"] .di-chip:hover,
-.di[data-state="expanded"] .di-chip:focus-visible {
-  background: color-mix(in srgb, var(--di-accent) 20%, var(--di-tone));
-}
-
-/* Message: primary action, first cell; same chip as the others, only the icon carries the CTA accent */
-.di .qm-notch-expanded {
-  order: -1;
-  font-weight: 700;
-}
-
-.di .qm-notch-expanded i,
-.di[data-state="expanded"] .qm-notch-expanded:hover i,
-.di[data-state="expanded"] .qm-notch-expanded:focus-visible i {
-  color: var(--di-cta);
-}
-/*--------------------------------------------------------------
-# Collapsed notch: tighter spacing (appended last)
-# The identity slot was 58px wide for a 48px visualizer and the shortcuts were pushed to the far
-# right with margin-left:auto, so a wide empty gap sat between the bars and the buttons.
-# Now the slot is exactly as wide as the bars, the shortcuts sit one even gap after them, and the
-# notch is narrowed to fit that content. Expanded layout is untouched.
---------------------------------------------------------------*/
-.di {
-  --di-w: 216px;
-}
-
-.di:not([data-state="expanded"]) .di-id {
-  width: 48px;               /* 10 bars x 3px + 9 gaps x 2px */
-  margin-left: 12px;
-}
-
-.di:not([data-state="expanded"]) .di-mini {
-  margin-left: 12px;         /* same distance as avatar -> bars */
-}
-/*--------------------------------------------------------------
-# Notch redesign v3: desktop-shell module (appended last so it wins over v1 / v2)
-# Collapsed: avatar, visualizer, phone / email / Message, and a visible expand chevron.
-# Expanded:  one compact Waybar-style module, grown downward in place:
-#            Row 1  portrait + identity (name, title, availability, location)
-#            Row 2  Quick Connect strip: Message | Email | Phone as segments of one tonal bar
-#            Row 3  icon tray: LinkedIn, GitHub, Upwork, GoLance, Projects, Resume (label as tooltip)
-# No borders, outlines, dividers or gradients: hierarchy comes from spacing, type and tonal steps.
-# The online dot on the portrait is hidden in the expanded state only.
---------------------------------------------------------------*/
-.di {
-  --di-pad-t: 14px;
+    background-color .15s ease;}.di[data-state="expanded"] .di-chip:hover,.di[data-state="expanded"] .di-chip:focus-visible{background: color-mix(in srgb, var(--di-accent) 20%, var(--di-tone));}.di .qm-notch-expanded{order: -1;
+  font-weight: 700;}.di .qm-notch-expanded i,.di[data-state="expanded"] .qm-notch-expanded:hover i,.di[data-state="expanded"] .qm-notch-expanded:focus-visible i{color: var(--di-cta);}.di{--di-w: 216px;}.di:not([data-state="expanded"]) .di-id{width: 48px;               /* 10 bars x 3px + 9 gaps x 2px */
+  margin-left: 12px;}.di:not([data-state="expanded"]) .di-mini{margin-left: 12px;         /* same distance as avatar -> bars */}.di{--di-pad-t: 14px;
   --di-pad-x: 16px;
   --di-pad-b: 14px;
   --di-gap: 14px;
@@ -950,133 +406,53 @@ html.desk-reveal .di {
   --di-r-open: 24px;
   /* tonal steps (opaque, so they read the same over any wallpaper) */
   --di-tone-2: color-mix(in srgb, var(--di-fg) 14%, var(--di-bg));
-  --di-w: 236px;               /* collapsed: v2 content + the expand chevron */
-}
-
-/* ---------- collapsed: expand chevron ---------- */
-#dyn-island .di-toggle {
-  display: grid !important;    /* v2 hid it */
+  --di-w: 236px;               /* collapsed: v2 content + the expand chevron */}#dyn-island .di-toggle{display: grid !important;    /* v2 hid it */
   top: 11px;
   right: 8px;
   width: 22px;
   height: 24px;
   border-radius: 8px;
-  color: var(--di-muted);
-}
-
-#dyn-island .di-toggle i {
-  font-size: 10px;
-}
-
-#dyn-island:not([data-state="expanded"]) .di-mini {
-  margin-right: 26px;          /* chevron (22px) + 4px */
-}
-
-#dyn-island .di-toggle:hover,
-#dyn-island .di-toggle:focus-visible {
-  background: var(--di-ghost-hover);
+  color: var(--di-muted);}#dyn-island .di-toggle i{font-size: 10px;}#dyn-island:not([data-state="expanded"]) .di-mini{margin-right: 26px;          /* chevron (22px) + 4px */}#dyn-island .di-toggle:hover,#dyn-island .di-toggle:focus-visible{background: var(--di-ghost-hover);
   color: var(--di-accent);
-  outline: none;
-}
-
-/* expanded: the same button collapses, tucked into the top-right corner */
-#dyn-island[data-state="expanded"] .di-toggle {
-  top: 12px;
+  outline: none;}#dyn-island[data-state="expanded"] .di-toggle{top: 12px;
   right: 12px;
   width: var(--di-tog);
-  height: var(--di-tog);
-}
-
-/* ---------- expanded: identity ---------- */
-.di[data-state="expanded"] .di-avatar,
-.di[data-state="expanded"] .di-photo::after {
-  border-radius: 18px;
-}
-
-/* the online dot belongs to the collapsed notch only */
-.di-online {
-  transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out), opacity .2s ease .12s, transform .3s var(--di-out) .12s;
-}
-
-.di[data-state="expanded"] .di-online {
-  opacity: 0;
+  height: var(--di-tog);}.di[data-state="expanded"] .di-avatar,.di[data-state="expanded"] .di-photo::after{border-radius: 18px;}.di-online{transition: width .36s var(--di-out), height .36s var(--di-out), right .36s var(--di-out), bottom .36s var(--di-out), opacity .2s ease .12s, transform .3s var(--di-out) .12s;}.di[data-state="expanded"] .di-online{opacity: 0;
   transform: scale(.4);
-  transition: opacity .12s ease, transform .2s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-id {
-  height: var(--di-av-open);
-  justify-content: center;
-}
-
-.di[data-state="expanded"] .di-name {
-  height: 1.25em;
+  transition: opacity .12s ease, transform .2s var(--di-out);}.di[data-state="expanded"] .di-id{height: var(--di-av-open);
+  justify-content: center;}.di[data-state="expanded"] .di-name{height: 1.25em;
   font-size: 16px;
   line-height: 1.25;
-  letter-spacing: -.01em;
-}
-
-.di[data-state="expanded"] .di-role {
-  max-height: 1.5em;
+  letter-spacing: -.01em;}.di[data-state="expanded"] .di-role{max-height: 1.5em;
   margin-top: 1px;
   color: var(--di-muted);
   font-size: 11.5px;
-  line-height: 1.35;
-}
-
-.di[data-state="expanded"] .di-avail {
-  max-height: 1.4em;
+  line-height: 1.35;}.di[data-state="expanded"] .di-avail{max-height: 1.4em;
   margin-top: 7px;
   align-items: center;
   gap: 6px;
   font-size: 10px;
   line-height: 1.3;
-  white-space: nowrap;
-}
-
-.di-avail .di-dot {
-  width: 6px;
+  white-space: nowrap;}.di-avail .di-dot{width: 6px;
   height: 6px;
-  margin-top: 0;
-}
-
-.di[data-state="expanded"] .di-loc {
-  max-height: 1.4em;
+  margin-top: 0;}.di[data-state="expanded"] .di-loc{max-height: 1.4em;
   margin-top: 1px;
   padding-left: 12px;          /* aligns under the availability text, past its dot */
   font-size: 10px;
-  line-height: 1.3;
-}
-
-/* ---------- expanded: body (Quick Connect + icon tray) ---------- */
-.di-body {
-  top: calc(var(--di-pad-t) + var(--di-av-open) + var(--di-sec-gap));
+  line-height: 1.3;}.di-body{top: calc(var(--di-pad-t) + var(--di-av-open) + var(--di-sec-gap));
   left: var(--di-pad-x);
   right: auto;
   width: var(--di-grid-w);
-  height: var(--di-grid-h);
-}
-
-.di-body-in {
-  display: flex;
+  height: var(--di-grid-h);}.di-body-in{display: flex;
   flex-direction: column;
   gap: var(--di-nav-gap);
-  height: 100%;
-}
-
-/* Quick Connect: one tonal bar, three segments, no separators */
-.di .di-quick {
-  display: flex;
+  height: 100%;}.di .di-quick{display: flex;
   flex: 0 0 auto;
   gap: 2px;
   height: var(--di-quick-h);
   padding: 3px;
   border-radius: 12px;
-  background: var(--di-tone);
-}
-
-.di .di-quick > * {
-  display: flex;
+  background: var(--di-tone);}.di .di-quick > *{display: flex;
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
@@ -1088,53 +464,19 @@ html.desk-reveal .di {
   border-radius: 9px;
   background: transparent;
   color: var(--di-fg);
-  font: 500 10.5px/1 var(--di-mono);
-}
-
-.di .di-quick > * i {
-  flex: 0 0 auto;
+  font: 500 10.5px/1 var(--di-mono);}.di .di-quick > * i{flex: 0 0 auto;
   width: auto;
   color: var(--di-muted);
-  font-size: 12px;
-}
-
-.di[data-state="expanded"] .di-quick > *:hover,
-.di[data-state="expanded"] .di-quick > *:focus-visible {
-  background: var(--di-tone-2);
+  font-size: 12px;}.di[data-state="expanded"] .di-quick > *:hover,.di[data-state="expanded"] .di-quick > *:focus-visible{background: var(--di-tone-2);
   color: var(--di-fg);
-  outline: none;
-}
-
-.di[data-state="expanded"] .di-quick > *:hover i,
-.di[data-state="expanded"] .di-quick > *:focus-visible i {
-  color: var(--di-accent);
-}
-
-/* Message keeps its CTA treatment: first, bold, icon in the CTA accent (also on hover) */
-.di .di-quick .qm-notch-expanded {
-  order: -1;
-  font-weight: 700;
-}
-
-.di .di-quick .qm-notch-expanded i,
-.di[data-state="expanded"] .di-quick .qm-notch-expanded:hover i,
-.di[data-state="expanded"] .di-quick .qm-notch-expanded:focus-visible i {
-  color: var(--di-cta);
-}
-
-/* icon tray: secondary, muted, label appears as a tooltip */
-.di-nav {
-  display: flex;
+  outline: none;}.di[data-state="expanded"] .di-quick > *:hover i,.di[data-state="expanded"] .di-quick > *:focus-visible i{color: var(--di-accent);}.di .di-quick .qm-notch-expanded{order: -1;
+  font-weight: 700;}.di .di-quick .qm-notch-expanded i,.di[data-state="expanded"] .di-quick .qm-notch-expanded:hover i,.di[data-state="expanded"] .di-quick .qm-notch-expanded:focus-visible i{color: var(--di-cta);}.di-nav{display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;     /* the whole tray is centred under the Quick Connect pill */
   gap: 6px;                    /* equal spacing between icons */
   height: var(--di-nav-h);
-  padding: 0;
-}
-
-.di .di-nav > .di-chip {
-  position: relative;
+  padding: 0;}.di .di-nav > .di-chip{position: relative;
   flex: 0 0 auto;
   justify-content: center;
   width: 30px;
@@ -1142,29 +484,11 @@ html.desk-reveal .di {
   padding: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--di-muted);
-}
-
-.di .di-nav > .di-chip i {
-  flex: 0 0 auto;
+  color: var(--di-muted);}.di .di-nav > .di-chip i{flex: 0 0 auto;
   width: auto;
   color: var(--di-muted);
-  font-size: 13px;
-}
-
-.di[data-state="expanded"] .di-nav > .di-chip:hover,
-.di[data-state="expanded"] .di-nav > .di-chip:focus-visible {
-  background: var(--di-tone);
-  outline: none;
-}
-
-.di .di-nav > .di-chip:hover i,
-.di .di-nav > .di-chip:focus-visible i {
-  color: var(--di-accent);
-}
-
-.di .di-nav > .di-chip span {
-  position: absolute;
+  font-size: 13px;}.di[data-state="expanded"] .di-nav > .di-chip:hover,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible{background: var(--di-tone);
+  outline: none;}.di .di-nav > .di-chip:hover i,.di .di-nav > .di-chip:focus-visible i{color: var(--di-accent);}.di .di-nav > .di-chip span{position: absolute;
   top: calc(100% + 6px);
   left: 50%;
   z-index: 2;
@@ -1178,133 +502,29 @@ html.desk-reveal .di {
   opacity: 0;
   transform: translate(-50%, -3px);
   pointer-events: none;
-  transition: opacity .12s ease, transform .16s var(--di-out);
-}
-
-.di[data-state="expanded"] .di-nav > .di-chip:hover span,
-.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
-  opacity: 1;
+  transition: opacity .12s ease, transform .16s var(--di-out);}.di[data-state="expanded"] .di-nav > .di-chip:hover span,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{opacity: 1;
   transform: translate(-50%, 0);
-  transition-delay: .25s;
-}
-
-.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
-  transition-delay: 0s;
-}
-
-/* no outlines inside the expanded notch: focus is shown by the tonal step and the accent icon */
-.di .di-chip:focus-visible {
-  outline: none;
-}
-
-/* entrance stagger: identity rows, then Quick Connect, then the tray */
-.di .di-quick > * { --i: 1; }
-.di .di-quick .qm-notch-expanded { --i: 0; }
-.di .di-nav > :nth-child(1) { --i: 3; }
-.di .di-nav > :nth-child(2) { --i: 4; }
-.di .di-nav > :nth-child(3) { --i: 5; }
-.di .di-nav > :nth-child(4) { --i: 6; }
-.di .di-nav > :nth-child(5) { --i: 7; }
-.di .di-nav > :nth-child(6) { --i: 8; }
-
-@media (prefers-reduced-motion: reduce) {
-  .di-online,
-  .di[data-state="expanded"] .di-online,
-  .di .di-nav > .di-chip span,
-  .di[data-state="expanded"] .di-nav > .di-chip:hover span,
-  .di[data-state="expanded"] .di-nav > .di-chip:focus-visible span {
-    transform: translate(-50%, 0);
+  transition-delay: .25s;}.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transition-delay: 0s;}.di .di-chip:focus-visible{outline: none;}.di .di-quick > *{--i: 1;}.di .di-quick .qm-notch-expanded{--i: 0;}.di .di-nav > :nth-child(1){--i: 3;}.di .di-nav > :nth-child(2){--i: 4;}.di .di-nav > :nth-child(3){--i: 5;}.di .di-nav > :nth-child(4){--i: 6;}.di .di-nav > :nth-child(5){--i: 7;}.di .di-nav > :nth-child(6){--i: 8;}@media (prefers-reduced-motion: reduce){.di-online,.di[data-state="expanded"] .di-online,.di .di-nav > .di-chip span,.di[data-state="expanded"] .di-nav > .di-chip:hover span,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transform: translate(-50%, 0);
     transition-duration: .01s;
-    transition-delay: 0s;
-  }
-}
-
-/* ---------- expanded: photo + identity centred as one unit ----------
-   The text column gets a fixed width (the availability line is the widest, ~181px), so the group
-   width is known and the head's left padding can centre it. Padding and width both animate with the
-   existing spring, so the group glides into the centre instead of jumping. Text stays left-aligned. */
-.di {
-  --di-id-w: 188px;
-  --di-group-w: calc(var(--di-av-open) + var(--di-gap) + var(--di-id-w));
-}
-
-.di[data-state="expanded"] .di-head {
-  padding-left: max(var(--di-pad-x), calc((min(var(--di-w-open), 100vw - 24px) - var(--di-group-w)) / 2));
-}
-
-.di[data-state="expanded"] .di-id {
-  align-items: flex-start;
-  text-align: left;
-}
-
-/*--------------------------------------------------------------
-# Collapsed: expand chevron on the left, visualizer centred on the notch (appended last)
-#   [chevron][photo] ....... [ visualizer ] ....... [phone][email][Message]
-# The visualizer itself (.di-viz) is unchanged; only its slot (.di-id) is placed so its centre is the
-# notch's centre. Everything is numeric (no auto margins / left<->right swaps), so the existing
-# expand / collapse transitions still animate it.
-#   left group  = 8 (edge) + 22 (chevron) + 8 (gap) + 30 (photo)          = 68px
-#   right group = 88 (three 28px buttons + 2 x 2px) + 8 (edge)             = 96px
-#   width       = 2 x (right group + 14px gap + 24px half visualizer)      = 268px
---------------------------------------------------------------*/
-.di {
-  --di-w: 268px;
+    transition-delay: 0s;}}.di{--di-id-w: 188px;
+  --di-group-w: calc(var(--di-av-open) + var(--di-gap) + var(--di-id-w));}.di[data-state="expanded"] .di-head{padding-left: max(var(--di-pad-x), calc((min(var(--di-w-open), 100vw - 24px) - var(--di-group-w)) / 2));}.di[data-state="expanded"] .di-id{align-items: flex-start;
+  text-align: left;}.di{--di-w: 268px;
   --di-c-edge: 8px;
   --di-c-tog: 22px;
-  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 8px);   /* where the photo starts */
-}
-
-#dyn-island:not([data-state="expanded"]) .di-head {
-  padding-left: var(--di-c-left);
-  padding-right: var(--di-c-edge);
-}
-
-/* visualizer slot: 48px wide, centred on the notch */
-#dyn-island:not([data-state="expanded"]) .di-id {
-  width: 48px;
-  margin-left: calc(var(--di-w) / 2 - 24px - var(--di-c-left) - var(--di-av));
-}
-
-#dyn-island:not([data-state="expanded"]) .di-mini {
-  margin-left: auto;
-  margin-right: 0;
-}
-
-/* chevron: left edge when collapsed, top-right corner when expanded (both as `left`, so it animates) */
-#dyn-island .di-toggle {
-  top: 11px;
+  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 8px);   /* where the photo starts */}#dyn-island:not([data-state="expanded"]) .di-head{padding-left: var(--di-c-left);
+  padding-right: var(--di-c-edge);}#dyn-island:not([data-state="expanded"]) .di-id{width: 48px;
+  margin-left: calc(var(--di-w) / 2 - 24px - var(--di-c-left) - var(--di-av));}#dyn-island:not([data-state="expanded"]) .di-mini{margin-left: auto;
+  margin-right: 0;}#dyn-island .di-toggle{top: 11px;
   right: auto;
   left: var(--di-c-edge);
   width: var(--di-c-tog);
-  transition: top .36s var(--di-out), left .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;
-}
-
-#dyn-island[data-state="expanded"] .di-toggle {
-  top: 12px;
+  transition: top .36s var(--di-out), left .36s var(--di-out), width .36s var(--di-out), height .36s var(--di-out), background-color .15s ease, color .15s ease;}#dyn-island[data-state="expanded"] .di-toggle{top: 12px;
   right: auto;
   left: calc(min(var(--di-w-open), 100vw - 24px) - 12px - var(--di-tog));
   width: var(--di-tog);
-  transition: top .52s var(--di-spring), left .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;
-}
-
-/*--------------------------------------------------------------
-# Expanded: the same CAVA bars as the collapsed notch, under the icon tray
-# .di-eq is its own element, but its bars share the collapsed visualizer's rules above
-# (".di-viz i, .di-eq i" and the pair rules): same 10 bars, palette colours, heights and animation.
-# Here only its placement, fade-in and play state are set: it runs while open, pauses when collapsed.
---------------------------------------------------------------*/
-.di {
-  --di-eq-gap: 8px;
+  transition: top .52s var(--di-spring), left .52s var(--di-spring), width .52s var(--di-spring), height .52s var(--di-spring), background-color .15s ease, color .15s ease;}.di{--di-eq-gap: 8px;
   --di-eq-h: 14px;             /* same height as the collapsed bars */
-  --di-grid-h: calc(var(--di-quick-h) + var(--di-nav-gap) + var(--di-nav-h) + var(--di-eq-gap) + var(--di-eq-h));
-}
-
-.di-body-in > .di-eq {
-  margin-top: calc(var(--di-eq-gap) - var(--di-nav-gap));   /* the column gap already adds --di-nav-gap */
-}
-
-.di-eq {
-  display: flex;
+  --di-grid-h: calc(var(--di-quick-h) + var(--di-nav-gap) + var(--di-nav-h) + var(--di-eq-gap) + var(--di-eq-h));}.di-body-in > .di-eq{margin-top: calc(var(--di-eq-gap) - var(--di-nav-gap));   /* the column gap already adds --di-nav-gap */}.di-eq{display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -1312,179 +532,35 @@ html.desk-reveal .di {
   height: var(--di-eq-h);
   pointer-events: none;
   opacity: 0;
-  transition: opacity .12s ease;
-}
-
-.di[data-state="expanded"] .di-eq {
-  opacity: 1;
-  transition: opacity .4s ease .32s;
-}
-
-.di-eq i {
-  animation-play-state: paused;
-}
-
-.di[data-state="expanded"] .di-eq i {
-  animation-play-state: running;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #dyn-island .di-toggle,
-  #dyn-island[data-state="expanded"] .di-toggle {
-    transition-duration: .01s;
-  }
-}
-
-/*--------------------------------------------------------------
-# Spacing fine-tune (appended last)
-# Collapsed: the photo -> visualizer gap was 42px (an icon's width more than the 14px on the right).
-# The width (268px) and the centred visualizer stay fixed, so the freed space is shared out on the
-# left instead; visible gaps (icon edge to icon edge) are now roughly even:
-#   edge 14 | chevron 22 | 22 | photo 30 | 22 | visualizer 48 | 14 | buttons 88 | 8
-# Expanded: the collapse chevron sits in the top-LEFT corner.
---------------------------------------------------------------*/
-.di {
-  --di-c-edge: 14px;
-  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 22px);   /* photo starts at 58px */
-}
-
-#dyn-island:not([data-state="expanded"]) .di-head {
-  padding-right: 8px;          /* right edge unchanged */
-}
-
-#dyn-island[data-state="expanded"] .di-toggle {
-  left: 12px;
-}
-
-/*--------------------------------------------------------------
-# Notch motion v4 (appended last; layout and colours are untouched, only timing and choreography change)
-#
-#   OPEN   the pill widens first (.50s), then the card drops a little longer (.62s), both on a real damped
-#          spring (about 8% overshoot, one soft settle). The collapsed content (name bars, shortcuts) leaves in
-#          ~.1s, then the expanded content arrives in order, each piece rising out of a soft blur:
-#          name -> title -> availability -> location -> Message / Email / Phone -> icon tray -> bars.
-#   CLOSE  no bounce: content leaves at once (no stagger), the card tucks back with a fast decelerating ease
-#          (height first, width a beat behind), then the bars and shortcuts fade back in as it lands.
-#   PRESS  the collapsed pill dips 3% under the pointer and springs back, so a click always feels answered.
-#
-# A spring is a `linear()` easing. Browsers without it fall back to an overshooting cubic-bezier.
-# Interrupting a half-finished open or close just retargets the transition, so fast double clicks stay smooth.
---------------------------------------------------------------*/
-.di {
-  --di-spring: cubic-bezier(.2, 1.2, .3, 1);                 /* fallback */
+  transition: opacity .12s ease;}.di[data-state="expanded"] .di-eq{opacity: 1;
+  transition: opacity .4s ease .32s;}.di-eq i{animation-play-state: paused;}.di[data-state="expanded"] .di-eq i{animation-play-state: running;}@media (prefers-reduced-motion: reduce){#dyn-island .di-toggle,#dyn-island[data-state="expanded"] .di-toggle{transition-duration: .01s;}}.di{--di-c-edge: 14px;
+  --di-c-left: calc(var(--di-c-edge) + var(--di-c-tog) + 22px);   /* photo starts at 58px */}#dyn-island:not([data-state="expanded"]) .di-head{padding-right: 8px;          /* right edge unchanged */}#dyn-island[data-state="expanded"] .di-toggle{left: 12px;}.di{--di-spring: cubic-bezier(.2, 1.2, .3, 1);                 /* fallback */
   --di-ease-c: cubic-bezier(.32, .72, 0, 1);                 /* close: fast start, long soft landing */
   --di-t-o: .62s;                                            /* open: height / radius / padding */
   --di-t-ow: .5s;                                            /* open: width leads the height */
   --di-t-c: .4s;                                             /* close */
-  --di-blur: 4px;
-}
-
-@supports (transition-timing-function: linear(0, 1)) {
-  .di {
-    --di-spring: linear(0, 0.063, 0.211, 0.394, 0.578, 0.742, 0.873, 0.97, 1.033, 1.068, 1.082, 1.082, 1.072, 1.057, 1.041, 1.027, 1.015, 1.005, 0.999, 0.995, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 1);
-  }
-}
-
-/* ---------- the shell ---------- */
-.di {
-  transform-origin: 50% 0;
+  --di-blur: 4px;}@supports (transition-timing-function: linear(0, 1)){.di{--di-spring: linear(0, 0.063, 0.211, 0.394, 0.578, 0.742, 0.873, 0.97, 1.033, 1.068, 1.082, 1.082, 1.072, 1.057, 1.041, 1.027, 1.015, 1.005, 0.999, 0.995, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 1);}}.di{transform-origin: 50% 0;
   transition:
     width .44s var(--di-ease-c) .03s,
     height .36s var(--di-ease-c),
     border-radius .4s var(--di-ease-c),
     transform .5s var(--di-spring),
-    background-color .2s ease;
-}
-
-.di[data-state="expanded"] {
-  transition:
+    background-color .2s ease;}.di[data-state="expanded"]{transition:
     width var(--di-t-ow) var(--di-spring),
     height var(--di-t-o) var(--di-spring),
     border-radius var(--di-t-o) var(--di-spring),
     transform .5s var(--di-spring),
-    background-color .2s ease;
-}
-
-/* press feedback: only on the collapsed pill, and not while pressing one of its own shortcuts */
-.di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)) {
-  transform: scale(.97);
-  transition: transform .12s ease-out, width .44s var(--di-ease-c), height .36s var(--di-ease-c), border-radius .4s var(--di-ease-c), background-color .2s ease;
-}
-
-/* ---------- geometry that follows the shell (same easing, so nothing drifts apart) ---------- */
-.di-head {
-  transition: padding var(--di-t-c) var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-head {
-  transition: padding var(--di-t-o) var(--di-spring);
-}
-
-.di-photo {
-  transition: width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-photo {
-  transition: width var(--di-t-o) var(--di-spring), height var(--di-t-o) var(--di-spring);
-}
-
-.di-avatar,
-.di-photo::after {
-  transition: border-radius var(--di-t-c) var(--di-ease-c), background-color .2s ease;
-}
-
-.di[data-state="expanded"] .di-avatar,
-.di[data-state="expanded"] .di-photo::after {
-  transition: border-radius var(--di-t-o) var(--di-spring), background-color .2s ease;
-}
-
-.di-id {
-  transition: width var(--di-t-c) var(--di-ease-c), margin-left var(--di-t-c) var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-id {
-  transition: width var(--di-t-o) var(--di-spring), margin-left var(--di-t-o) var(--di-spring);
-}
-
-/* online dot: pops back in once the pill has landed, shrinks away first on open */
-.di-online {
-  transition:
+    background-color .2s ease;}.di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)){transform: scale(.97);
+  transition: transform .12s ease-out, width .44s var(--di-ease-c), height .36s var(--di-ease-c), border-radius .4s var(--di-ease-c), background-color .2s ease;}.di-head{transition: padding var(--di-t-c) var(--di-ease-c);}.di[data-state="expanded"] .di-head{transition: padding var(--di-t-o) var(--di-spring);}.di-photo{transition: width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c);}.di[data-state="expanded"] .di-photo{transition: width var(--di-t-o) var(--di-spring), height var(--di-t-o) var(--di-spring);}.di-avatar,.di-photo::after{transition: border-radius var(--di-t-c) var(--di-ease-c), background-color .2s ease;}.di[data-state="expanded"] .di-avatar,.di[data-state="expanded"] .di-photo::after{transition: border-radius var(--di-t-o) var(--di-spring), background-color .2s ease;}.di-id{transition: width var(--di-t-c) var(--di-ease-c), margin-left var(--di-t-c) var(--di-ease-c);}.di[data-state="expanded"] .di-id{transition: width var(--di-t-o) var(--di-spring), margin-left var(--di-t-o) var(--di-spring);}.di-online{transition:
     width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c),
     right var(--di-t-c) var(--di-ease-c), bottom var(--di-t-c) var(--di-ease-c),
-    opacity .2s ease .24s, transform .45s var(--di-spring) .24s;
-}
-
-.di[data-state="expanded"] .di-online {
-  transition: opacity .1s ease, transform .16s var(--di-ease-c);
-}
-
-/* chevron: slides to the other corner on the same spring and flips over */
-#dyn-island .di-toggle {
-  transition:
+    opacity .2s ease .24s, transform .45s var(--di-spring) .24s;}.di[data-state="expanded"] .di-online{transition: opacity .1s ease, transform .16s var(--di-ease-c);}#dyn-island .di-toggle{transition:
     top var(--di-t-c) var(--di-ease-c), left var(--di-t-c) var(--di-ease-c),
     width var(--di-t-c) var(--di-ease-c), height var(--di-t-c) var(--di-ease-c),
-    background-color .15s ease, color .15s ease;
-}
-
-#dyn-island[data-state="expanded"] .di-toggle {
-  transition:
+    background-color .15s ease, color .15s ease;}#dyn-island[data-state="expanded"] .di-toggle{transition:
     top var(--di-t-o) var(--di-spring), left var(--di-t-o) var(--di-spring),
     width var(--di-t-o) var(--di-spring), height var(--di-t-o) var(--di-spring),
-    background-color .15s ease, color .15s ease;
-}
-
-.di-toggle i {
-  transition: transform var(--di-t-c) var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-toggle i {
-  transition: transform var(--di-t-o) var(--di-spring);
-}
-
-/* ---------- collapsed content: leaves first on open, returns last on close ---------- */
-/* the name bars: shrink and blur away, then grow back in once the pill has landed */
-.di-name-short {
-  transform-origin: 50% 50%;
+    background-color .15s ease, color .15s ease;}.di-toggle i{transition: transform var(--di-t-c) var(--di-ease-c);}.di[data-state="expanded"] .di-toggle i{transition: transform var(--di-t-o) var(--di-spring);}.di-name-short{transform-origin: 50% 50%;
   opacity: 1;
   filter: none;
   transform: none;
@@ -1492,23 +568,14 @@ html.desk-reveal .di {
     opacity .3s ease .2s,
     transform .5s var(--di-spring) .2s,
     filter .3s ease .2s,
-    visibility 0s linear .2s;
-}
-
-.di[data-state="expanded"] .di-name-short {
-  opacity: 0;
+    visibility 0s linear .2s;}.di[data-state="expanded"] .di-name-short{opacity: 0;
   filter: blur(var(--di-blur));
   transform: scale(.6);
   transition:
     opacity .1s ease,
     transform .22s var(--di-ease-c),
     filter .12s ease,
-    visibility 0s linear .12s;
-}
-
-/* the shortcuts: slide into the right edge and blur out, come back with a small spring */
-.di-mini {
-  transform-origin: 100% 50%;
+    visibility 0s linear .12s;}.di-mini{transform-origin: 100% 50%;
   filter: none;
   transform: none;
   transition:
@@ -1517,11 +584,7 @@ html.desk-reveal .di {
     opacity .26s ease .2s,
     transform .5s var(--di-spring) .2s,
     filter .26s ease .2s,
-    visibility 0s;
-}
-
-.di[data-state="expanded"] .di-mini {
-  filter: blur(var(--di-blur));
+    visibility 0s;}.di[data-state="expanded"] .di-mini{filter: blur(var(--di-blur));
   transform: translateX(8px) scale(.8);
   transition:
     max-width .3s var(--di-ease-c),
@@ -1529,270 +592,84 @@ html.desk-reveal .di {
     opacity .1s ease,
     transform .2s var(--di-ease-c),
     filter .1s ease,
-    visibility 0s linear .12s;
-}
-
-/* ---------- expanded content: arrives in sequence once the card is on its way ---------- */
-.di-name-full {
-  filter: blur(var(--di-blur));
+    visibility 0s linear .12s;}.di-name-full{filter: blur(var(--di-blur));
   transform: translateY(8px);
   transition:
     opacity .1s ease,
     transform .18s var(--di-ease-c),
     filter .1s ease,
-    visibility 0s linear .1s;
-}
-
-.di[data-state="expanded"] .di-name-full {
-  filter: none;
+    visibility 0s linear .1s;}.di[data-state="expanded"] .di-name-full{filter: none;
   transform: none;
   transition:
     opacity .3s ease .16s,
     transform .55s var(--di-spring) .16s,
     filter .3s ease .16s,
-    visibility 0s linear .16s;
-}
-
-.di-role,
-.di-avail,
-.di-loc {
-  filter: blur(var(--di-blur));
+    visibility 0s linear .16s;}.di-role,.di-avail,.di-loc{filter: blur(var(--di-blur));
   transform: translateY(6px);
   transition:
     max-height var(--di-t-c) var(--di-ease-c),
     margin-top var(--di-t-c) var(--di-ease-c),
     opacity .1s ease,
     transform .16s var(--di-ease-c),
-    filter .1s ease;
-}
-
-.di[data-state="expanded"] .di-role,
-.di[data-state="expanded"] .di-avail,
-.di[data-state="expanded"] .di-loc {
-  filter: none;
+    filter .1s ease;}.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc{filter: none;
   transform: none;
   transition:
     max-height var(--di-t-o) var(--di-spring),
     margin-top var(--di-t-o) var(--di-spring),
     opacity .3s ease var(--d, .22s),
     transform .55s var(--di-spring) var(--d, .22s),
-    filter .3s ease var(--d, .22s);
-}
-
-.di[data-state="expanded"] .di-role  { --d: .22s; }
-.di[data-state="expanded"] .di-avail { --d: .28s; }
-.di[data-state="expanded"] .di-loc   { --d: .34s; }
-
-/* Message / Email / Phone, then the icon tray, then the bars: one stagger driven by --i (see v3) */
-.di-chip {
-  filter: blur(var(--di-blur));
+    filter .3s ease var(--d, .22s);}.di[data-state="expanded"] .di-role{--d: .22s;}.di[data-state="expanded"] .di-avail{--d: .28s;}.di[data-state="expanded"] .di-loc{--d: .34s;}.di-chip{filter: blur(var(--di-blur));
   transform: translateY(8px) scale(.94);
   transition:
     opacity .1s ease,
     transform .16s var(--di-ease-c),
     filter .1s ease,
     color .15s ease,
-    background-color .15s ease;
-}
-
-.di[data-state="expanded"] .di-chip {
-  filter: none;
+    background-color .15s ease;}.di[data-state="expanded"] .di-chip{filter: none;
   transform: none;
   transition:
     opacity .3s ease calc(.2s + var(--i, 0) * 36ms),
     transform .55s var(--di-spring) calc(.2s + var(--i, 0) * 36ms),
     filter .3s ease calc(.2s + var(--i, 0) * 36ms),
     color .15s ease,
-    background-color .15s ease;
-}
-
-.di[data-state="expanded"] .di-chip:hover,
-.di[data-state="expanded"] .di-chip:focus-visible {
-  transition-delay: 0s;
-}
-
-.di-eq {
-  transform: translateY(5px);
-  transition: opacity .1s ease, transform .16s var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-eq {
-  transform: none;
-  transition: opacity .4s ease .58s, transform .55s var(--di-spring) .58s;
-}
-
-/* the contact block becomes clickable the moment the card starts opening, and stops after the chips are gone */
-.di-body {
-  transition: visibility 0s linear .16s;
-}
-
-/* ---------- reduced motion: no springs, no blur, no movement; content just fades ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .di,
-  .di[data-state="expanded"],
-  .di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)),
-  .di-head,
-  .di[data-state="expanded"] .di-head,
-  .di-photo,
-  .di[data-state="expanded"] .di-photo,
-  .di-avatar,
-  .di-photo::after,
-  .di[data-state="expanded"] .di-avatar,
-  .di[data-state="expanded"] .di-photo::after,
-  .di-online,
-  .di[data-state="expanded"] .di-online,
-  .di-id,
-  .di[data-state="expanded"] .di-id,
-  #dyn-island .di-toggle,
-  #dyn-island[data-state="expanded"] .di-toggle,
-  .di-toggle i,
-  .di[data-state="expanded"] .di-toggle i,
-  .di-body {
-    transition-duration: .01s;
-    transition-delay: 0s;
-  }
-
-  .di:not([data-state="expanded"]):active { transform: none; }
-
-  .di-name-short,
-  .di[data-state="expanded"] .di-name-short,
-  .di-name-full,
-  .di[data-state="expanded"] .di-name-full,
-  .di-mini,
-  .di[data-state="expanded"] .di-mini,
-  .di-role,
-  .di-avail,
-  .di-loc,
-  .di[data-state="expanded"] .di-role,
-  .di[data-state="expanded"] .di-avail,
-  .di[data-state="expanded"] .di-loc,
-  .di-chip,
-  .di[data-state="expanded"] .di-chip,
-  .di-eq,
-  .di[data-state="expanded"] .di-eq {
-    filter: none;
+    background-color .15s ease;}.di[data-state="expanded"] .di-chip:hover,.di[data-state="expanded"] .di-chip:focus-visible{transition-delay: 0s;}.di-eq{transform: translateY(5px);
+  transition: opacity .1s ease, transform .16s var(--di-ease-c);}.di[data-state="expanded"] .di-eq{transform: none;
+  transition: opacity .4s ease .58s, transform .55s var(--di-spring) .58s;}.di-body{transition: visibility 0s linear .16s;}@media (prefers-reduced-motion: reduce){.di,.di[data-state="expanded"],.di:not([data-state="expanded"]):active:not(:has(.di-mini-btn:active, .qm-notch-mini:active, .di-toggle:active)),.di-head,.di[data-state="expanded"] .di-head,.di-photo,.di[data-state="expanded"] .di-photo,.di-avatar,.di-photo::after,.di[data-state="expanded"] .di-avatar,.di[data-state="expanded"] .di-photo::after,.di-online,.di[data-state="expanded"] .di-online,.di-id,.di[data-state="expanded"] .di-id,#dyn-island .di-toggle,#dyn-island[data-state="expanded"] .di-toggle,.di-toggle i,.di[data-state="expanded"] .di-toggle i,.di-body{transition-duration: .01s;
+    transition-delay: 0s;}.di:not([data-state="expanded"]):active{transform: none;}.di-name-short,.di[data-state="expanded"] .di-name-short,.di-name-full,.di[data-state="expanded"] .di-name-full,.di-mini,.di[data-state="expanded"] .di-mini,.di-role,.di-avail,.di-loc,.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc,.di-chip,.di[data-state="expanded"] .di-chip,.di-eq,.di[data-state="expanded"] .di-eq{filter: none;
     transform: none;
-    transition: opacity .15s ease;
-  }
-}
-/*--------------------------------------------------------------
-# Notch motion v5: Hyprland "popin" choreography (appended last; layout and colours are untouched)
-#
-# Problem in v4: the Quick Connect bar (Message / Email / Phone) has its own tonal background and sits in
-# .di-body, which turns visible the instant the notch opens. The bar (and its buttons) therefore showed up
-# first, below the still-small pill, before the identity or the card had landed. On close the bar also
-# lingered until the body was hidden, and the collapsed shortcuts came back while the pill was still wide.
-#
-#   OPEN   shell grows (width leads, spring) -> photo + name -> title -> availability -> location
-#          -> Quick Connect bar and its buttons -> icon tray -> bars. Nothing but the shell is visible first.
-#   CLOSE  every expanded piece leaves at once (the bar included), the pill tucks back, and only then do
-#          the bars and the phone / email / Message shortcuts return.
-#
-# Content eases in on a calm decelerating curve (no overshoot) so only the shell has the spring, like a
-# Hyprland window popping in and the app content simply being there.
---------------------------------------------------------------*/
-.di {
-  --di-c0: .34s;              /* open: when the Quick Connect row starts to arrive */
+    transition: opacity .15s ease;}}.di{--di-c0: .34s;              /* open: when the Quick Connect row starts to arrive */
   --di-step: 32ms;            /* open: gap between the Quick Connect / tray items */
-  --di-back: .34s;            /* close: when the collapsed content starts to return */
-}
-
-/* ---------- identity first: a little earlier than v4 so the card never looks empty ---------- */
-.di[data-state="expanded"] .di-name-full {
-  transition:
+  --di-back: .34s;            /* close: when the collapsed content starts to return */}.di[data-state="expanded"] .di-name-full{transition:
     opacity .28s ease .12s,
     transform .45s var(--di-ease-c) .12s,
     filter .28s ease .12s,
-    visibility 0s linear .12s;
-}
-
-.di[data-state="expanded"] .di-role,
-.di[data-state="expanded"] .di-avail,
-.di[data-state="expanded"] .di-loc {
-  transition:
+    visibility 0s linear .12s;}.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc{transition:
     max-height var(--di-t-o) var(--di-spring),
     margin-top var(--di-t-o) var(--di-spring),
     opacity .28s ease var(--d, .18s),
     transform .45s var(--di-ease-c) var(--d, .18s),
-    filter .28s ease var(--d, .18s);
-}
-
-.di[data-state="expanded"] .di-role  { --d: .18s; }
-.di[data-state="expanded"] .di-avail { --d: .23s; }
-.di[data-state="expanded"] .di-loc   { --d: .28s; }
-
-/* ---------- Quick Connect bar: its tonal background is part of the reveal, not visible in advance ---------- */
-.di .di-quick {
-  opacity: 0;
+    filter .28s ease var(--d, .18s);}.di[data-state="expanded"] .di-role{--d: .18s;}.di[data-state="expanded"] .di-avail{--d: .23s;}.di[data-state="expanded"] .di-loc{--d: .28s;}.di .di-quick{opacity: 0;
   transform: translateY(8px);
-  transition: opacity .08s ease, transform .16s var(--di-ease-c);
-}
-
-.di[data-state="expanded"] .di-quick {
-  opacity: 1;
+  transition: opacity .08s ease, transform .16s var(--di-ease-c);}.di[data-state="expanded"] .di-quick{opacity: 1;
   transform: none;
   transition:
     opacity .3s ease var(--di-c0),
-    transform .45s var(--di-ease-c) var(--di-c0);
-}
-
-/* ---------- its buttons, then the tray: one stagger that starts only after the identity is in ---------- */
-.di[data-state="expanded"] .di-chip {
-  transition:
+    transform .45s var(--di-ease-c) var(--di-c0);}.di[data-state="expanded"] .di-chip{transition:
     opacity .28s ease calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
     transform .45s var(--di-ease-c) calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
     filter .28s ease calc(var(--di-c0) + var(--i, 0) * var(--di-step)),
     color .15s ease,
-    background-color .15s ease;
-}
-
-.di[data-state="expanded"] .di-chip:hover,
-.di[data-state="expanded"] .di-chip:focus-visible {
-  transition-delay: 0s;
-}
-
-.di[data-state="expanded"] .di-eq {
-  transition: opacity .4s ease .62s, transform .45s var(--di-ease-c) .62s;
-}
-
-/* ---------- close: collapsed content returns last, once the pill has landed ---------- */
-.di-name-short {
-  transition:
+    background-color .15s ease;}.di[data-state="expanded"] .di-chip:hover,.di[data-state="expanded"] .di-chip:focus-visible{transition-delay: 0s;}.di[data-state="expanded"] .di-eq{transition: opacity .4s ease .62s, transform .45s var(--di-ease-c) .62s;}.di-name-short{transition:
     opacity .26s ease var(--di-back),
     transform .45s var(--di-ease-c) var(--di-back),
     filter .26s ease var(--di-back),
-    visibility 0s linear var(--di-back);
-}
-
-.di-mini {
-  transition:
+    visibility 0s linear var(--di-back);}.di-mini{transition:
     max-width var(--di-t-c) var(--di-ease-c),
     margin-right var(--di-t-c) var(--di-ease-c),
     opacity .24s ease var(--di-back),
     transform .45s var(--di-ease-c) var(--di-back),
     filter .24s ease var(--di-back),
-    visibility 0s;
-}
-
-/* ---------- reduced motion: no stagger, no movement, content just fades ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .di .di-quick,
-  .di[data-state="expanded"] .di-quick {
-    transform: none;
-    transition: opacity .15s ease;
-  }
-
-  .di[data-state="expanded"] .di-quick,
-  .di[data-state="expanded"] .di-chip,
-  .di[data-state="expanded"] .di-name-full,
-  .di[data-state="expanded"] .di-role,
-  .di[data-state="expanded"] .di-avail,
-  .di[data-state="expanded"] .di-loc,
-  .di[data-state="expanded"] .di-eq,
-  .di-name-short,
-  .di-mini {
-    transform: none;
+    visibility 0s;}@media (prefers-reduced-motion: reduce){.di .di-quick,.di[data-state="expanded"] .di-quick{transform: none;
+    transition: opacity .15s ease;}.di[data-state="expanded"] .di-quick,.di[data-state="expanded"] .di-chip,.di[data-state="expanded"] .di-name-full,.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc,.di[data-state="expanded"] .di-eq,.di-name-short,.di-mini{transform: none;
     filter: none;
-    transition: opacity .15s ease;
-  }
-}
+    transition: opacity .15s ease;}}
