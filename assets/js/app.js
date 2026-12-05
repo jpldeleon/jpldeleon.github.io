@@ -73,8 +73,14 @@
     /* no divider lines */
     hr{display:none!important}
     section,.section,header,footer,.section-title,.page-title .container{border-top:0!important;border-bottom:0!important}
-    /* generic fallback for pages that use plain .card / *-card markup */
-    [class~="card"],[class*="-card "],[class$="-card"]{border:1px solid color-mix(in srgb,var(--default-color,#fff) 18%,var(--surface-color,#222))!important;border-radius:12px!important;box-shadow:none!important;background:var(--surface-color,#222)!important}`;
+    /* generic fallback for pages that use plain .card / *-card markup: filled surface, no outline */
+    [class~="card"],[class*="-card "],[class$="-card"]{border:0!important;border-radius:12px!important;box-shadow:none!important;background:var(--surface-color,#222)!important}
+    /* project-page layout (inspector.css): no card outlines, no divider lines. Buttons and filter chips keep their own borders. */
+    html.wm-embedded .pi-feature,html.wm-embedded .pi-chapters li,html.wm-embedded .pi-tools li,html.wm-embedded a.pi-thumb,html.wm-embedded .pi-props{border:0!important}
+    html.wm-embedded .pi-props dd,html.wm-embedded .pi-props dt{border-bottom:0!important}
+    html.wm-embedded .pi-side,html.wm-embedded .pi-tree{border-right:0!important}
+    html.wm-embedded .pi-head{border-bottom:0!important}
+    html.wm-embedded .pi-actions{border-top:0!important}`;
 
   /* =====================================================================
    * 2. HELPERS
