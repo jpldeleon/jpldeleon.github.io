@@ -188,28 +188,6 @@
   .waybar .panel-popover:not([hidden]) { pointer-events: auto; }
   .waybar #panel-theme-pop.panel-popover { left: 0; right: auto; translate: none; transform-origin: top left; }
   .waybar #hobbies-popover.panel-popover { position: absolute; top: calc(100% + (var(--wb-h) - var(--wb-pill-h)) / 2 + 8px); bottom: auto; left: auto; right: 0; translate: none; transform-origin: top right; }   /* anchored to its own button, right edges aligned */
-  /* "John Off the Wall" applet: compact, same type scale as the other applets (--fs-sm / --fs-xs) */
-  .waybar #hobbies-popover.panel-popover { width: 340px; max-width: calc(100vw - 24px); height: min(380px, calc(100dvh - 90px)); border-radius: 14px; font-size: var(--fs-sm, 12px); line-height: 1.4; }
-  .waybar #hobbies-popover .hob-head {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 9px; row-gap: 1px; align-items: center;
-    padding: 9px 12px; text-align: left;
-  }
-  .waybar #hobbies-popover .hob-logo { grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border-radius: 0; }
-  .waybar #hobbies-popover .hob-logo i { font-size: 22px; line-height: 1; color: var(--pal-red, var(--accent-highlight)); }
-  .waybar #hobbies-popover .hob-title { font-size: var(--fs-sm, 12px); line-height: 1.2; }
-  .waybar #hobbies-popover .hob-tagline { font-size: var(--fs-xs, 11px); line-height: 1.2; }
-  .waybar #hobbies-popover .hob-body { padding: 6px; }
-  .waybar #hobbies-popover .df-wrap { grid-template-columns: minmax(92px, 108px) minmax(0, 1fr); gap: 6px; }
-  .waybar #hobbies-popover .df-side { padding: 6px; }
-  .waybar #hobbies-popover .df-view { padding: 12px 14px; }
-  .waybar #hobbies-popover .df-file { padding: 6px 8px; font-size: var(--fs-sm, 12px); }
-  /* category hover / selected: solid tinted surface + the theme's text colour, so the label stays readable on every theme */
-  .waybar #hobbies-popover .df-file:hover,
-  .waybar #hobbies-popover .df-file:focus-visible { background: color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color)); color: var(--default-color); }
-  .waybar #hobbies-popover .df-file[aria-selected="true"],
-  .waybar #hobbies-popover .df-file[aria-selected="true"]:hover { background: color-mix(in srgb, var(--accent-highlight) 26%, var(--surface-color)); color: var(--default-color); font-weight: 600; }
-  .waybar #hobbies-popover .df-desc { margin-bottom: 10px; font-size: var(--fs-sm, 12px); line-height: 1.5; }
-  .waybar #hobbies-popover .df-list li { padding: 3px 0; font-size: var(--fs-sm, 12px); }
   .waybar .clock-popover.panel-popover,
   .waybar #clock-popover.panel-popover { left: auto; right: 0; transform-origin: top right; }
 }

@@ -11,11 +11,29 @@
   margin: 0 0 0 4px;                    /* follows the theme and toolbox buttons */
   padding: 0 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--default-color), transparent 90%);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  background: var(--surface-raised-color);   /* solid, matte: no border, no transparency */
+  border: 0;
   color: var(--default-color);
   cursor: text;
-  transition: flex-basis 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;}.taskbar-search > i{flex: none; font-size: 12px; color: var(--accent-color);}.taskbar-search input{flex: 1;
+  transition: flex-basis 0.2s ease, background-color 0.15s ease;}
+/* + button: opens the topic menu above the bar */
+.taskbar-plus{display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;}
+.taskbar-plus i{font-size: 11px; color: inherit; transition: transform 0.18s ease;}
+.taskbar-plus:hover{background: var(--surface-sunken-color);}
+.taskbar-plus:focus-visible,.taskbar-plus[aria-expanded="true"]{background: var(--accent-color); color: var(--on-accent-color); outline: none;}
+.taskbar-plus[aria-expanded="true"] i{transform: rotate(45deg);}.taskbar-search input{flex: 1;
   min-width: 0;
   height: 100%;
   padding: 0;
@@ -34,12 +52,10 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--accent-highlight);
+  color: var(--default-color);
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;}.taskbar-send i{font-size: 11px; color: inherit;}.taskbar-send:disabled{opacity: 0.4; cursor: default;}.taskbar-send:not(:disabled):hover,.taskbar-send:not(:disabled):focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 78%);
-  outline: none;}.taskbar-search:focus-within,.taskbar-search.is-open{flex-basis: 260px;
-  border-color: var(--accent-highlight);
-  background: color-mix(in srgb, var(--accent-highlight), transparent 88%);}.top-panel.taskbar .panel-left{display: flex;
+  transition: background-color 0.15s ease, opacity 0.15s ease;}.taskbar-send i{font-size: 11px; color: inherit;}.taskbar-send:disabled{opacity: 0.4; cursor: default;}.taskbar-send:not(:disabled){background: var(--accent-color); color: var(--on-accent-color);}.taskbar-send:not(:disabled):hover{filter: brightness(1.08);}.taskbar-send:not(:disabled):focus-visible{outline: none; filter: brightness(1.15);}.taskbar-search:focus-within,.taskbar-search.is-open{flex-basis: min(400px, 34vw);   /* roomier while the chat is open; shrinks (flex-shrink 1) before it can crowd the app icons */
+  background: color-mix(in srgb, var(--surface-raised-color) 80%, var(--default-color));}.top-panel.taskbar .panel-left{display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;}.top-panel.taskbar .panel-left .panel-menu{position: static; flex: none;}.top-panel.taskbar .panel-left #panel-theme-pop.panel-popover,.top-panel.taskbar .panel-left .panel-popover{top: auto;
@@ -53,6 +69,7 @@
 /* narrow desktops: a slimmer search bar */
 @media (max-width: 1024px) {
   .taskbar-search { flex-basis: 160px; }
+  .taskbar-search:focus-within,.taskbar-search.is-open { flex-basis: min(300px, 34vw); }
 }
 
 /* ----- open apps (center) ----- */
@@ -150,7 +167,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .taskbar-search { transition: none; }
+  .taskbar-search,.taskbar-plus,.taskbar-plus i { transition: none; }
   .taskbar-item { transition: none; }
 }
 

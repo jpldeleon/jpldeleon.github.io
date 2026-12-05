@@ -24,11 +24,9 @@
   /* ---- core ---- */
   add('help', ['help', 'commands', 'menu', 'options', 'what can you do', 'what can i ask', 'what do you know', 'how does this work', 'how to use', 'topics', 'list topics'],
     [
-      `Happy to help! Ask me anything about me in plain English, like "why should we hire you?", or tap a topic:`,
+      `Happy to help! Ask me anything in plain English, like "why should we hire you?", "do you know technical SEO?" or "what do you do for fun?". Or tap a topic:`,
       ``,
       `• **Professional:** {{about}}, {{experience}}, {{skills}}, {{projects}}, {{education}}, {{certs}}, {{resume}}, {{contact}}`,
-      `• **Off the clock:** {{hobbies}}, {{johnoffthewall}}`,
-      `• **Hiring questions:** {{interview}}`,
       ``,
       `{{clear}} wipes the slate whenever you like.`
     ],
@@ -155,11 +153,11 @@
       `SEO is my home turf.`,
       ``,
       `• **Off-page:** 5+ years of research-driven link prospecting, qualification, vetting and outreach lists`,
-      `• **Technical:** learned through the SEO Workout certification and hands-on projects`,
+      `• **Technical:** learned through the SEO Workout certification and hands-on projects, including a full technical audit in {{superbdan}}`,
       `• **Focus areas:** Core Web Vitals, performance, schema markup and site architecture`,
       `• **Tools:** full list in {{skills}}`,
       ``,
-      `The proof is in {{auditkit}}, {{badlands ink}} and {{nothingtechblob}}.`
+      `The proof is in {{superbdan}}, {{auditkit}}, {{badlands ink}} and {{nothingtechblob}}.`
     ],
     { cmd: ['seo', 'technical seo'] });
 
@@ -171,7 +169,7 @@
       `• Indexing problems and crawlability`,
       `• Page speed and structured data`,
       ``,
-      `I also like exploring ideas for tools that could make that work easier, like {{auditkit}}. My wider SEO background is in {{seo}}.`
+      `I also like exploring ideas for tools that could make that work easier, like {{auditkit}}. A full technical audit of a WordPress site is in {{superbdan}}, and my wider SEO background is in {{seo}}.`
     ],
     { w: 2.5 });
 
@@ -235,7 +233,7 @@
       `• {{personality}}: how I'm wired`,
       `• Dreams: {{bucket list}}, {{dream careers}} and {{life goals}}`,
       ``,
-      `For even more of me outside work, visit {{johnoffthewall}}.`
+      `For even more of me outside work, tap the Debian logo in the panel or visit {{johnoffthewall}}.`
     ],
     { w: 1.5, cmd: ['hobbies', 'hobby', 'interests', 'dotfiles', 'off the clock'] });
 
@@ -564,12 +562,12 @@
     { w: 3, cmd: ['decisions', 'decision making'] });
 
   /* ---- projects & design story (from the JuPiter knowledge base) ---- */
-  add('q-personal-projects', ['personal projects', 'side projects', 'side project', 'custom roms', 'what projects', 'hobby projects', 'things he built', 'what has he built', 'what did you build', 'android roms', 'linux distros', 'distros', 'distro'],
+  add('q-personal-projects', ['personal projects', 'side projects', 'side project', 'custom roms', 'hobby projects', 'things he built', 'what has he built', 'what did you build', 'android roms', 'linux distros', 'distros', 'distro'],
     [
       `Outside of work, I tinker and build.`,
       ``,
       `• **Tinkering:** custom Android ROMs and Linux distributions`,
-      `• **Builds:** SEO, web development and WordPress projects, all 7 in {{projects}}`,
+      `• **Builds:** SEO, web development and WordPress projects, all 8 in {{projects}}`,
       `• **Resume website:** this desktop, my proudest build ({{proudest project}})`
     ],
     { w: 2.5 });
@@ -619,14 +617,15 @@
     { cmd: ['certs', 'certifications', 'certificates'] });
 
   /* ---- projects ---- */
-  add('projects', ['projects', 'portfolio', 'built', 'build', 'apps', 'demos', 'samples', 'capstone'],
+  add('projects', ['projects', 'portfolio', 'built', 'build', 'apps', 'demos', 'samples', 'capstone', 'what projects', 'what projects have you built', 'what have you built', 'what have you made', 'what have you worked on', 'what projects have you worked on', 'your projects', 'project experience', 'portfolio projects', 'projects you built', 'projects you have built'],
     [
-      `I've shipped **7 projects**:`,
+      `I've built **8 projects**:`,
       ``,
       `• **SEO + WordPress:** [Badlands Ink](${SITE}/badlands-ink/) ({{badlands ink}}) and [NothingTechBlob](${SITE}/nothingtechblob/) ({{nothingtechblob}})`,
+      `• **Technical SEO audit:** [SuperbDan Audit](${SITE}/superbdan/), a crawlability, indexation and on-page audit with a prioritized roadmap ({{superbdan}})`,
       `• **API:** [AuditKit](${SITE}/auditkit/), my capstone ({{auditkit}})`,
       `• **Node.js, Express & EJS:** [PixelLog](${SITE}/pixellog/) ({{pixellog}}), [JamporuDEX](${SITE}/jamporudex/) with PostgreSQL ({{jamporudex}}) and [Route 196](${SITE}/route196/) ({{route196}})`,
-      `• **HTML & CSS:** [John Off the Wall](${SITE}/johnoffthewall/), my capstone and personal site ({{johnoffthewall}})`
+      `• **HTML & CSS:** [John Off the Wall](${SITE}/johnoffthewall/), my bootcamp capstone and personal site ({{johnoffthewall}})`
     ],
     { cmd: ['projects', 'portfolio', 'ls portfolio', 'ls ~/portfolio'] });
 
@@ -634,8 +633,34 @@
     `Wait for it: **AuditKit** is my API capstone project, and you can [take it for a spin here](${SITE}/auditkit/).`, { w: 3 });
   add('nothingtechblob', ['nothingtechblob', 'nothing tech blob', 'blob'],
     `**NothingTechBlob** is where I pair technical and on-page SEO with WordPress development, and you can [see it live here](${SITE}/nothingtechblob/).`, { w: 3 });
-  add('superbdan', ['superbdan', 'superb dan', 'superbdan audit'],
-    `**SuperbDan Audit** is a technical SEO audit of a WordPress tech news site, covering crawlability, indexation and on-page metadata with a prioritized fix roadmap, and you can [read the case here](${SITE}/superbdan/).`, { w: 3 });
+  add('superbdan', ['superbdan', 'superb dan', 'superbdan audit', 'superbdan.com', 'seo audit', 'technical seo audit', 'seo audits', 'technical seo audits', 'audit work', 'audit project', 'audit projects', 'audit experience', 'audit scope', 'audit approach', 'audit methodology', 'site audit', 'website audit', 'seo audit experience', 'seo audit project', 'seo audit work', 'technical seo project', 'wordpress audit', 'audit deliverables', 'audit tools', 'scope of the audit', 'scope of your audit', 'scope of the project', 'what did the audit cover', 'what did you audit', 'what was audited', 'what did you cover', 'technical seo aspects', 'seo aspects', 'aspects covered', 'what did you check', 'how did you audit', 'how did you approach the audit', 'approach to the audit', 'tools did you use', 'tools you used', 'which tools did you use', 'tools used for the audit', 'tools used'],
+    [
+      `**SuperbDan Audit** is my technical SEO audit of superbdan.com, a WordPress site, done in November 2026. It's documented as a prioritized roadmap, so it's about what to fix and in what order.`,
+      ``,
+      `• **Scope:** crawlability, indexation, site architecture and on-page metadata, separating what went well from what needs work`,
+      `• **Approach:** a Screaming Frog crawl, PageSpeed Insights and Core Web Vitals checks on key templates, Rich Results Test and Schema Markup Validator checks, and content originality checks across key pages`,
+      `• **My own tools:** I also used AuditKit for page performance and Route 196 for Wayback Machine history and redirect checks, both built by me ({{auditkit}}, {{route196}})`,
+      `• **Deliverables:** an audit report and an audit workbook, backed by 15 screenshots of the crawl data and validation checks`,
+      `• **Findings:** seven issues ranked by impact and effort ({{superbdan findings}})`,
+      ``,
+      `[Read the case](${SITE}/superbdan/), or open the [Audit Report](https://docs.google.com/document/d/1uj7VvoMPfD50E0p--rgxxmFcQQOucOKF29_PoMHWZQI/edit?tab=t.0) and [Audit Data](https://docs.google.com/spreadsheets/d/1jqZqe6MHXGz04SaOmCDe7vCbPjdaenZVA8RXH_1ptYI/edit?usp=sharing).`
+    ],
+    { w: 3, cmd: ['superbdan', 'superb dan', 'superbdan audit'] });
+  add('superbdan-findings', ['superbdan findings', 'superbdan recommendations', 'audit findings', 'seo findings', 'findings', 'seo recommendations', 'audit recommendations', 'recommendations', 'roadmap', 'audit roadmap', 'seo roadmap', 'audit results', 'seo audit results', 'documented results', 'what did you find', 'what issues', 'issues found', 'audit issues', 'seo issues found', 'impact and effort', 'prioritized', 'prioritised', 'prioritized roadmap', 'pagination', 'paginated', 'paginated archives', 'author pagination', 'redirect hops', 'http redirects', 'xml sitemap', 'outdated sitemap', 'accidental noindex', 'noindex', '4xx', 'parameter urls', 'canonicals', 'what went well', 'sitemap issues', 'sitemap problems', 'did seo improve', 'seo improvement', 'seo improvements', 'measurable results', 'measurable improvements', 'were the fixes implemented', 'fixes implemented', 'did you implement', 'did you fix', 'outcome of the audit', 'audit outcome', 'audit outcomes', 'results of the audit', 'ranking improvements', 'traffic increase'],
+    [
+      `Here's what the SuperbDan audit documented, ranked by impact and effort:`,
+      ``,
+      `• **High impact, medium effort:** 39 paginated archive URLs (/page/2/ to /page/13/) are open to indexation. Recommendation: noindex, follow from page 2 on`,
+      `• **High impact, low effort:** 5 author filter URLs (?section=review) fragment link equity. Recommendation: point links and canonicals to the clean master URLs`,
+      `• **Medium impact, medium effort:** the archive logic appends author names to pagination URLs, producing 404s and pushing content past 4 clicks deep`,
+      `• **Medium impact, low effort:** 3,516 internal links in the footer and off-canvas menu use http:// and trigger a 301 on every page view`,
+      `• **Medium impact, low effort:** 15 internal URLs (23 inlinks) return 4xx, mostly relative X/Twitter handles in author bio boxes`,
+      `• **Medium impact, low effort:** the XML sitemap lists redirected and non-canonical URLs. Recommendation: regenerate it with 200-OK canonical URLs only`,
+      `• **Low impact, low effort:** a published review article carries a noindex tag. Recommendation: switch it to index, follow`,
+      ``,
+      `These are audit findings and recommendations. The project documents no implemented fixes and no measured SEO gains, so I don't claim any. Full detail is in the [Audit Report](https://docs.google.com/document/d/1uj7VvoMPfD50E0p--rgxxmFcQQOucOKF29_PoMHWZQI/edit?tab=t.0) and [Audit Data](https://docs.google.com/spreadsheets/d/1jqZqe6MHXGz04SaOmCDe7vCbPjdaenZVA8RXH_1ptYI/edit?usp=sharing), and {{superbdan}} has the overview.`
+    ],
+    { w: 3, cmd: ['superbdan findings', 'audit findings', 'findings', 'recommendations', 'roadmap'] });
   add('badlands', ['badlands', 'badlands ink', 'ink', 'tattoo'],
     `**Badlands Ink** is my playground for technical, local and e-commerce SEO with WordPress and WooCommerce, from the product catalog and payments to optimization, and you can [explore it here](${SITE}/badlands-ink/).`,
     { w: 3, cmd: ['badlands ink', 'badlands'] });
@@ -648,14 +673,13 @@
 
   add('johnoffthewall', ['johnoffthewall', 'john off the wall', 'off the wall', 'jotw', 'offthewall'],
     [
-      `**John Off the Wall** ("Me, off the wall.") is my personal corner of the web and my HTML and CSS capstone, the best place to get to know me outside of work.`,
+      `**John Off the Wall** is my personal corner of the web and my HTML and CSS bootcamp capstone. It's \"the stuff I geek out over\", and the best place to get to know me outside of work.`,
       ``,
-      `• **Built with:** HTML5, CSS3, JavaScript, Bootstrap 5 and GLightbox`,
-      `• **Look and feel:** dynamic light and dark mode, and a fully responsive layout (Bootstrap 5 grids plus custom media queries)`,
-      `• **Interactions:** GLightbox pop-ups with touch gestures and custom button alignment scripting`,
-      `• **Under the hood:** semantic HTML5, with DOM error handling that swaps in fallback SVG placeholders for missing images`,
-      `• **Also:** a contact form and featured project showcases`,
+      `• **Built with:** HTML5, CSS3 and JavaScript`,
+      `• **Look and feel:** light and dark mode with a responsive layout`,
+      `• **Interactions:** lightbox dialogs and a contact form`,
       `• **Inside:** {{music}}, {{gaming}} and {{dogs}}, with {{hobbies}} as the quick tour`,
+      `• **Shortcut:** the Debian logo in the panel opens the same hobbies and interests hub right here`,
       ``,
       `Visit the [project page](${SITE}/johnoffthewall/), the [live site](https://johnoffthewall.github.io/) or the [GitHub repo](https://github.com/johnoffthewall/johnoffthewall.github.io).`
     ],
@@ -738,7 +762,7 @@
       `I'm candid about where I'm still growing:`,
       ``,
       `• **Time management:** my curiosity keeps sparking new ideas and experiments, so I handle responsibilities and deadlines first and explore later`,
-      `• **Newer skills:** hands-on technical SEO is the newest part of my toolkit, built through {{badlands ink}}, {{nothingtechblob}} and {{auditkit}}`,
+      `• **Newer skills:** hands-on technical SEO is the newest part of my toolkit, built through {{superbdan}}, {{badlands ink}}, {{nothingtechblob}} and {{auditkit}}`,
       `• **Continuous learning:** SEO, web development and AI keep changing ({{learning style}})`
     ],
     { w: 2.5 });
@@ -879,7 +903,7 @@
       `Since May 2025, I've been deliberately upskilling:`,
       ``,
       `• The Complete Full-Stack Web Development Bootcamp and the Technical SEO and SEO Sprint certification ({{certs}})`,
-      `• Seven shipped projects across WordPress, WooCommerce, Node.js, Express and PostgreSQL ({{projects}})`,
+      `• Eight projects across WordPress, WooCommerce, Node.js, Express and PostgreSQL, including a technical SEO audit ({{projects}})`,
       `• AI-assisted workflows and local LLMs with Ollama ({{ai}})`
     ],
     { w: 2 });
@@ -1001,18 +1025,17 @@
   add('sudo', [], `Nice try! 😄 guest isn't in the sudoers file, and this incident will be reported.`, { cmd: ['sudo', 'sudo su', 'sudo hire jp'] });
   add('rm', [], `Whoa there! Permission denied: removing '/' isn't allowed, which is lucky, because that is the entire portfolio.`, { cmd: ['rm -rf /', 'rm -rf', 'rm -rf /*'] });
   add('neofetch', [],
-    `**guest@jp-portfolio** is running Arch Linux x86_64 with zsh 5.9 and the Everforest theme, and it belongs to me, an SEO & Web Specialist who works in HTML, CSS, JS, Node and PostgreSQL and has 7 projects and 2 certifications to my name.`,
+    `**guest@jp-portfolio** is running Arch Linux x86_64 with zsh 5.9 and the Everforest theme, and it belongs to me, an SEO & Web Specialist who works in HTML, CSS, JS, Node and PostgreSQL and has 8 projects and 2 certifications to my name.`,
     { cmd: ['neofetch', 'fastfetch'] });
 
   /* ───────────────────────── MATCHING ───────────────────────── */
-  const SUGGEST = ['about', 'experience', 'skills', 'projects', 'hobbies', 'interview', 'contact'];
-  const norm = s => s.toLowerCase().replace(/[^a-z0-9+#.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const norm = s => s.toLowerCase().replace(/[^a-z0-9+#.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  function find(q) {
-    const t = norm(q);
-    if (!t) return null;
-    const t2 = t.replace(/^(cat|ls|open|show|run|\.\/|\$)\s*/, '').trim();
-    for (const e of E) if (e.cmd.includes(t) || e.cmd.includes(t2)) return e;
+  /* generic interview phrasing is stripped when there is more to the query, so "interview question about your strengths"
+     is answered by the strengths answer, while a bare "interview" still finds the interview entry */
+  const FILLER = /\b(interview|interviews|interviewer|question|questions|faq)\b/g;
+
+  function rank(t) {
     const toks = t.split(' ');
     let best = null, bs = 0;
     for (const e of E) {
@@ -1027,6 +1050,20 @@
     return bs > 0 ? best : null;
   }
 
+  function find(q) {
+    const t = norm(q);
+    if (!t) return null;
+    const t2 = t.replace(/^(cat|ls|open|show|run|\.\/|\$)\s*/, '').trim();
+    for (const e of E) if (e.cmd.includes(t) || e.cmd.includes(t2)) return e;
+    const t3 = t.replace(FILLER, ' ').replace(/\s+/g, ' ').trim();
+    if (t3 && t3 !== t) {
+      for (const e of E) if (e.cmd.includes(t3)) return e;
+      const hit = rank(t3);
+      if (hit) return hit;
+    }
+    return rank(t);
+  }
+
   /* ───────────────────────── UI ─────────────────────────
    * The chat is a search bar on the taskbar (built below, #taskbar-ask) plus any form[data-ask] (the phone layout's bottom bar).
    * Focusing or submitting the taskbar bar opens this chat box right above it.
@@ -1037,105 +1074,115 @@
   })();
 
   const css = `
-.jpt{--bg:var(--background-color,#2d353b);--bg2:color-mix(in srgb,var(--bg) 80%,#000);--bg2t:color-mix(in srgb,var(--bg2) 55%,transparent);--fg:var(--default-color,#d3c6aa);--dim:var(--muted-color,color-mix(in srgb,var(--fg) 62%,var(--bg)));--lk:var(--link-color,var(--typed-color,#7fbbb3));--on:var(--on-accent-color,var(--bg));--bd:var(--border-color,color-mix(in srgb,var(--fg) 14%,transparent));--g:var(--accent-highlight,#a7c080);--a:var(--accent-color,#83c092);--y:var(--heading-color,#dbbc7f);--b:var(--typed-color,#7fbbb3);--r:var(--danger-color,var(--cmd-red,#e67e80));
- font-family:inherit;font-size:13.5px;line-height:1.55;color:var(--fg);position:fixed;left:0;right:0;top:var(--jpt-top,0px);height:var(--jpt-vh,100%);z-index:2147483000;display:none;align-items:flex-end;justify-content:center;padding:16px 16px var(--jpt-bot,64px)}
-.jpt *{box-sizing:border-box}
+/* Palette hierarchy (all from the site's theme variables, so every theme and light/dark variant follows):
+   window = --surface-color, conversation = --surface-sunken-color, assistant bubble = --surface-color,
+   user bubble + composer + menu = --surface-raised-color. Solid, matte: no borders, lines, gradients, blur or shadows. */
+.jpt{--win:var(--surface-color);--well:var(--surface-sunken-color);--raise:var(--surface-raised-color);--hov:color-mix(in srgb,var(--raise) 88%,var(--default-color));--hov2:color-mix(in srgb,var(--win) 88%,var(--default-color));--hov3:color-mix(in srgb,var(--raise) 80%,var(--default-color));--fg:var(--default-color);--hd:var(--heading-color);--dim:var(--muted-color);--ac:var(--accent-color);--on:var(--on-accent-color);--cm:var(--typed-color);
+  font-family:inherit;font-size:13.5px;line-height:1.6;color:var(--fg);position:fixed;left:0;right:0;top:var(--jpt-top,0px);height:var(--jpt-vh,100%);z-index:2147483000;display:none;align-items:flex-end;justify-content:center;padding:16px 16px var(--jpt-bot,64px)}
+.jpt,.jpt *{box-sizing:border-box}
 .jpt.open{display:flex}
 .jpt-svg{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-/* no focus mode: no dimming backdrop, and the page behind the chat stays fully clickable */
 .jpt{pointer-events:none}
 .jpt-win{pointer-events:auto}
 .jpt-back{display:none!important}
 
-/* the chat box: centered horizontally, just above the taskbar, translucent, frosted */
-.jpt-win{position:relative;display:flex;flex-direction:column;width:min(560px,100%);height:min(540px,100%);max-height:none;padding:0!important;margin:0!important;background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:0;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);overflow:hidden;animation:jpt-in .15s ease-out}
+/* the applet: one solid surface, centered above the taskbar */
+.jpt-win{position:relative;display:flex;flex-direction:column;width:min(560px,100%);height:min(560px,100%);max-height:none;padding:0!important;margin:0!important;background:var(--win);border:0;border-radius:16px;box-shadow:none;overflow:visible;animation:jpt-in .15s ease-out}
 @keyframes jpt-in{from{opacity:0}to{opacity:1}}
 
-/* taskbar mode (desktop): the box is a flyout anchored above the taskbar search bar. its left edge follows the bar (--jpt-left),
-   the dim backdrop stops at the taskbar so the bar stays usable, and the bar itself is the input, so the box's own field is hidden */
+/* taskbar mode (desktop): the taskbar search bar is the composer (its + button opens the topic menu), so the applet's own field is hidden */
 .jpt.jpt-tb{justify-content:flex-start;padding-left:var(--jpt-left,16px);pointer-events:none}
-.jpt.jpt-tb .jpt-back{bottom:calc(var(--jpt-bot,64px) - 8px);pointer-events:auto}
 .jpt.jpt-tb .jpt-win{pointer-events:auto;transform-origin:bottom left;animation-name:jpt-rise}
-.jpt.jpt-tb .jpt-in{display:none}
+.jpt.jpt-tb .jpt-comp{display:none}
 .jpt.jpt-tb .jpt-chips{padding-bottom:12px}
+.jpt.jpt-tb .jpt-win:has(.jpt-chips[hidden]) .jpt-out{margin-bottom:12px}
 @keyframes jpt-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* header: the astronaut, static (no animation, no hover effect) */
-.jpt-bar{display:flex;align-items:center;gap:10px;padding:12px 10px 10px 16px;flex:none}
-.jpt-ico{display:block;width:36px;height:36px;flex:none;object-fit:contain;filter:url(#jpt-tint);user-select:none;-webkit-user-drag:none}
-.jpt-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.jpt-ttl b{font-weight:600;font-size:15px;color:var(--fg)}
-.jpt-ttl small{color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jpt-ib{background:none;border:0;padding:0;color:var(--dim);width:30px;height:30px;display:grid;place-items:center;border-radius:8px;cursor:pointer;flex:none}
+/* header: avatar, name, existing controls */
+.jpt-bar{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;flex:none}
+.jpt-ico{display:block;width:32px;height:32px;flex:none;object-fit:contain;filter:url(#jpt-tint);user-select:none;-webkit-user-drag:none}
+.jpt-ttl{flex:1;min-width:0;display:flex;align-items:center;line-height:1.25}
+.jpt-ttl b{font-weight:600;font-size:15px;color:var(--hd)}
+.jpt-ib{background:none;border:0;padding:0;color:var(--dim);width:32px;height:32px;display:grid;place-items:center;border-radius:8px;cursor:pointer;flex:none;transition:background-color .15s ease,color .15s ease}
 .jpt-ib svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.jpt-ib:hover,.jpt-ib:focus-visible{color:var(--g);background:color-mix(in srgb,var(--fg) 8%,transparent);outline:none}
-.jpt-x:hover,.jpt-x:focus-visible{color:var(--r)}
+.jpt-ib:hover{color:var(--fg);background:var(--hov2)}
+.jpt-ib:focus-visible{outline:0;color:var(--on);background:var(--ac)}
 
-/* conversation: chat bubbles */
-.jpt-out{flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
-.jpt-out::-webkit-scrollbar{width:4px}.jpt-out::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 25%,transparent);border-radius:2px}
-.jpt-ln{margin:0;padding:8px 13px;max-width:90%;overflow-wrap:anywhere;border-radius:14px;background:color-mix(in srgb,var(--fg) 9%,transparent);align-self:flex-start;border-bottom-left-radius:4px}
-.jpt-ln.u{align-self:flex-end;background:color-mix(in srgb,var(--g) 28%,transparent);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
-.jpt-ln b{color:var(--y);font-weight:600}
-.jpt-li{display:block;padding-left:2ch;text-indent:-2ch;margin:2px 0}
-.jpt-gap{display:block;height:6px}
-.jpt-ln code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--b);background:var(--bg2t);padding:0 4px;border-radius:3px}
-.jpt-ln a{color:var(--lk);text-decoration:underline;text-underline-offset:2px}
-.jpt-cmd{font:inherit;color:var(--g);background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
-.jpt-cmd:hover,.jpt-cmd:focus-visible{text-decoration-style:solid;outline:none}
-.jpt-chips{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none;flex:none}
-.jpt-chips::-webkit-scrollbar{display:none}
-/* desktop: the chips wrap onto a second row so every suggestion is visible (a hidden-scrollbar strip can't be scrolled with a mouse) */
-@media (min-width:769px){.jpt-chips{flex-wrap:wrap;overflow-x:visible}}
-.jpt-chips .jpt-cmd{white-space:nowrap;flex:none;color:var(--dim);text-decoration:none;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
-.jpt-chips .jpt-cmd:hover,.jpt-chips .jpt-cmd:focus-visible{color:var(--g)}
-.jpt-in{display:flex;gap:6px;align-items:center;margin:0 12px 12px;padding:0 4px 0 16px;flex:none;border-radius:999px;background:color-mix(in srgb,var(--fg) 10%,transparent);border:0}
-.jpt-in:focus-within{background:color-mix(in srgb,var(--fg) 15%,transparent)}
-.jpt-in input{flex:1;min-width:0;height:40px;background:none;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--g)}
+/* conversation: a recessed surface inside the applet */
+.jpt-out{flex:1 1 0;min-height:0;overflow-y:auto;margin:0 12px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;border-radius:12px;background:var(--well);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}
+.jpt-out::-webkit-scrollbar{width:6px}.jpt-out::-webkit-scrollbar-thumb{background:var(--raise);border-radius:3px}
+.jpt-ln{margin:0;padding:10px 14px;max-width:92%;overflow-wrap:anywhere;border-radius:12px;background:var(--win);color:var(--fg);align-self:flex-start}
+.jpt-ln.u{align-self:flex-end;background:var(--raise);max-width:85%}
+.jpt-ln b{color:var(--hd);font-weight:600}
+.jpt-li{display:block;padding-left:2ch;text-indent:-2ch;margin:3px 0}
+.jpt-gap{display:block;height:8px}
+.jpt-ln code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--cm);background:var(--well);padding:1px 5px;border-radius:4px}
+
+/* hyperlinks: same colour as the text, no underline or marker. Accent colour on hover/focus only. */
+.jpt .jpt-ln a{color:inherit;text-decoration:none;border-radius:3px;transition:color .18s ease}
+.jpt .jpt-ln a:hover{color:var(--ac)}
+.jpt .jpt-ln a:focus-visible{outline:0;color:var(--on);background:var(--ac)}
+/* in-answer command links share that behaviour; a tonal background keeps them recognisable as tappable */
+.jpt .jpt-ln .jpt-cmd{font:inherit;color:inherit;background:var(--well);border:0;margin:0;padding:0 6px;border-radius:5px;cursor:pointer;text-align:left;text-decoration:none;transition:color .18s ease}
+.jpt .jpt-ln .jpt-cmd:hover{color:var(--ac)}
+.jpt .jpt-ln .jpt-cmd:focus-visible{outline:0;color:var(--on);background:var(--ac)}
+
+/* suggestions: small conversation starters, only while the conversation is empty */
+.jpt-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;flex:none}
+.jpt-chips[hidden]{display:none}
+.jpt .jpt-chips .jpt-cmd{font:inherit;font-size:12.5px;line-height:1.3;color:var(--dim);background:var(--raise);border:0;border-radius:8px;padding:5px 11px;margin:0;cursor:pointer;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+.jpt .jpt-chips .jpt-cmd:hover{color:var(--fg);background:var(--hov)}
+.jpt .jpt-chips .jpt-cmd:focus-visible{outline:0;color:var(--on);background:var(--ac)}
+
+/* composer: + on the left, the field in the middle, send on the right */
+.jpt-comp{position:relative;flex:none;padding:10px 12px 12px}
+.jpt-in{display:flex;align-items:center;gap:4px;min-height:54px;padding:6px 8px;border-radius:16px;background:var(--hov);border:0;transition:background-color .15s ease}
+.jpt-in:focus-within{background:var(--hov3)}
+.jpt-in input{flex:1;min-width:0;height:40px;padding:0 6px;background:none;border:0;outline:0;box-shadow:none;color:var(--fg);font:inherit;font-size:14px;caret-color:var(--ac)}
 .jpt-in input::placeholder{color:var(--dim)}
-.jpt-send:not(:disabled){color:var(--g)}
-.jpt-send:disabled{opacity:.4;cursor:default}
-.jpt-caret{display:inline-block;width:.5em;height:1em;margin-left:1px;vertical-align:text-bottom;background:var(--g);animation:jpt-blink 1s steps(1) infinite}
+.jpt-in .jpt-ib{width:38px;height:38px;border-radius:10px}
+.jpt-in .jpt-ib svg{width:18px;height:18px}
+.jpt-plus[aria-expanded=true]{color:var(--on);background:var(--ac)}
+.jpt-plus svg{transition:transform .18s ease}
+.jpt-plus[aria-expanded=true] svg{transform:rotate(45deg)}
+.jpt-send:not(:disabled){color:var(--on);background:var(--ac)}
+.jpt-send:not(:disabled):hover{color:var(--on);background:var(--ac);filter:brightness(1.08)}
+.jpt-send:disabled{opacity:.45;cursor:default}
+
+/* + menu: compact capability list above the composer */
+.jpt-menu{position:fixed;left:var(--jpt-mx,12px);bottom:var(--jpt-my,64px);z-index:5;pointer-events:auto;width:248px;max-width:calc(100vw - 16px);max-height:min(372px,64vh);overflow-y:auto;padding:6px;margin:0;list-style:none;border-radius:14px;background:var(--hov);scrollbar-width:thin;scrollbar-color:var(--dim) transparent;animation:jpt-in .12s ease-out}
+.jpt-menu[hidden]{display:none}
+.jpt-mh{padding:6px 10px 4px;font-size:11.5px;color:var(--dim)}
+.jpt-mi{display:flex;align-items:center;gap:10px;width:100%;padding:5px 10px;border:0;border-radius:9px;background:none;color:var(--fg);font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:background-color .12s ease}
+.jpt-mi i{flex:none;width:16px;text-align:center;font-size:13px;color:var(--dim)}
+.jpt-mi:hover,.jpt-mi:focus-visible{outline:0;background:var(--hov3);font-weight:600}
+.jpt-mi:hover i{color:var(--ac)}
+.jpt-mi:focus-visible{color:var(--on);background:var(--ac)}
+.jpt-mi:focus-visible i{color:var(--on)}
+
+.jpt-caret{display:inline-block;width:.5em;height:1em;margin-left:1px;vertical-align:text-bottom;background:var(--ac);animation:jpt-blink 1s steps(1) infinite}
 @keyframes jpt-blink{50%{opacity:0}}
 .jpt-dots:after{content:"";animation:jpt-d 1s steps(4) infinite}
 @keyframes jpt-d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
-/* phone (<=768px): the chat is an Android-style bubble sheet in Material 3 colours: tonal surfaces, 28dp sheet, 20dp message shapes,
-   filled-tonal chips, a 28dp pill field and a filled send button. the sheet keeps one fixed height. Flat colours, no borders, no gradients. */
+/* phone (<=768px): same surfaces inside the Android bubble sheet. Flat, no borders, no shadows. */
 @media (max-width:768px){
 .jpt.adr-on{display:block;padding:0;pointer-events:none;z-index:2147480000}
 .jpt.adr-on .jpt-back{display:none}
-.jpt.adr-on .jpt-win{position:fixed;left:var(--adr-left,8px);right:auto;top:var(--adr-top,106px);bottom:auto;width:var(--adr-w,calc(100% - 16px));height:var(--adr-h,calc(100dvh - 232px));max-height:none;padding:0!important;
-  pointer-events:auto;background:color-mix(in srgb,var(--fg) 7%,var(--bg));-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:none}
+.jpt.adr-on .jpt-win{position:fixed;left:var(--adr-left,8px);right:auto;top:var(--adr-top,106px);bottom:auto;width:var(--adr-w,calc(100% - 16px));height:var(--adr-h,calc(100dvh - 232px));max-height:none;padding:0!important;pointer-events:auto;background:var(--win);border:0;border-radius:20px;box-shadow:none;animation:none;overflow:visible}
 .jpt.adr-on .jpt-win.adr-bubbled{visibility:hidden;pointer-events:none}
-/* top app bar */
-.jpt.adr-on .jpt-bar{min-height:56px;padding:8px 8px 8px 20px;gap:12px;border:0;background:color-mix(in srgb,var(--g) 26%,var(--bg))}
-.jpt.adr-on .jpt-ico{width:34px;height:34px}
-.jpt.adr-on .jpt-ttl b{font-size:16px;font-weight:600;letter-spacing:.01em}
-.jpt.adr-on .jpt-ttl small{font-size:12px}
+.jpt.adr-on .jpt-bar{min-height:56px;padding:8px 8px 8px 18px}
 .jpt.adr-on .jpt-ib{width:40px;height:40px;border-radius:50%}
-.jpt.adr-on .jpt-ib svg{width:20px;height:20px}
-.jpt.adr-on .jpt-ib:hover,.jpt.adr-on .jpt-ib:focus-visible{background:color-mix(in srgb,var(--fg) 12%,transparent)}
 .jpt.adr-on .jpt-x{display:none}
-/* messages */
-.jpt.adr-on .jpt-out{flex:1 1 0;min-height:0;padding:14px 14px 6px;gap:6px}
-.jpt.adr-on .jpt-ln{max-width:88%;padding:10px 14px;border-radius:20px 20px 20px 6px;background:color-mix(in srgb,var(--fg) 13%,var(--bg));font-size:14px;line-height:1.5}
-.jpt.adr-on .jpt-ln.u{border-radius:20px 20px 6px 20px;background:color-mix(in srgb,var(--g) 34%,var(--bg))}
-/* suggestion chips */
-.jpt.adr-on .jpt-chips{gap:8px;padding:6px 14px 10px}
-.jpt.adr-on .jpt-chips .jpt-cmd{height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;background:color-mix(in srgb,var(--fg) 11%,var(--bg));color:var(--fg);font-size:13px;font-weight:500}
-.jpt.adr-on .jpt-chips .jpt-cmd:active{background:color-mix(in srgb,var(--g) 30%,var(--bg))}
-/* text field + send */
-.jpt.adr-on .jpt-in{margin:0 12px calc(12px + env(safe-area-inset-bottom,0px));padding:0 6px 0 20px;height:52px;border:0;border-radius:28px;background:color-mix(in srgb,var(--fg) 13%,var(--bg))}
-.jpt.adr-on .jpt-in:focus-within{box-shadow:inset 0 0 0 2px var(--g)}
+.jpt.adr-on .jpt-out{padding:14px 12px}
+.jpt.adr-on .jpt-ln{max-width:90%;font-size:14px}
+.jpt.adr-on .jpt-comp{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.jpt.adr-on .jpt-in{min-height:52px}
 .jpt.adr-on .jpt-in input{height:100%;font-size:16px}
-.jpt.adr-on .jpt-send{width:40px;height:40px;background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--dim)}
-.jpt.adr-on .jpt-send:not(:disabled){background:var(--g);color:var(--on)}
-.jpt.adr-on .jpt-send:disabled{opacity:1}
+.jpt.adr-on .jpt-in .jpt-ib{width:40px;height:40px;border-radius:50%}
 }
-
 @media (max-width:480px){.jpt{padding:10px 10px var(--jpt-bot,64px)}.jpt-in input{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.jpt-win,.jpt-dots:after,.jpt-caret{animation:none!important}.jpt *{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){.jpt-win,.jpt-menu,.jpt-dots:after,.jpt-caret,.jpt-plus svg{animation:none!important;transition:none!important}.jpt *{scroll-behavior:auto!important;transition:none!important}}
 `;
 
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1172,18 +1219,22 @@
       </filter>
     </svg>
     <div class="jpt-back"></div>
+    <ul class="jpt-menu" id="jpt-menu" role="menu" aria-label="Topics" hidden></ul>
     <section class="jpt-win" id="jpt-win" role="dialog" aria-label="Ask Jampol">
       <div class="jpt-bar">
         <img class="jpt-ico" src="${ICON}" alt="" width="36" height="36" draggable="false">
-        <div class="jpt-ttl"><b>Ask Jampol</b><small>Get to know John Paul De Leon</small></div>
+        <div class="jpt-ttl"><b>Ask Jampol</b></div>
         <button class="jpt-ib jpt-clr" type="button" aria-label="Clear chat" title="Clear chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button>
         <button class="jpt-ib jpt-x" type="button" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="jpt-out" role="log" aria-live="polite"></div>
-      <div class="jpt-chips" aria-label="Suggestions"></div>
-      <div class="jpt-in">
-        <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask me anything, or type help" aria-label="Ask Jampol a question">
-        <button class="jpt-ib jpt-send" type="button" aria-label="Send" title="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      <div class="jpt-chips" role="group" aria-label="Suggested questions"></div>
+      <div class="jpt-comp">
+        <div class="jpt-in">
+          <button class="jpt-ib jpt-plus" type="button" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask me anything" aria-label="Ask Jampol a question">
+          <button class="jpt-ib jpt-send" type="button" aria-label="Send" title="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        </div>
       </div>
     </section>`;
   document.body.appendChild(root);
@@ -1207,13 +1258,79 @@
   const out = $('.jpt-out'), input = $('.jpt-in input'), chips = $('.jpt-chips');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hist = []; let hi = 0, booted = false;
-  let searchForm = null, tbInput = null;   // the taskbar search bar (set by mountSearch)
+  let searchForm = null, tbInput = null, tbPlus = null;   // the taskbar search bar (set by mountSearch)
 
-  SUGGEST.forEach(s => {
+  /* conversation starters (shown only while the chat is empty): label = what the visitor "asks", q = the existing topic it opens */
+  const STARTERS = [
+    { label: 'Who are you?', q: 'about' },
+    { label: 'Where have you worked?', q: 'experience' },
+    { label: 'What are your skills?', q: 'skills' },
+    { label: 'What have you built?', q: 'projects' },
+    { label: 'What do you do for fun?', q: 'hobbies' },
+    { label: 'How can I contact you?', q: 'contact' }
+  ];
+  STARTERS.forEach(s => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'jpt-cmd'; b.dataset.q = s; b.textContent = s;
+    b.type = 'button'; b.className = 'jpt-cmd'; b.dataset.q = s.q; b.dataset.label = s.label; b.textContent = s.label;
     chips.appendChild(b);
   });
+  const syncChips = () => { chips.hidden = !!out.querySelector('.jpt-ln.u'); };
+
+  /* + menu: the existing sections, each opening its existing answer */
+  const MENU = [
+    ['About me', 'about', 'fa-user'], ['Experience', 'experience', 'fa-briefcase'], ['Skills', 'skills', 'fa-screwdriver-wrench'],
+    ['Projects', 'projects', 'fa-folder-open'], ['Education', 'education', 'fa-graduation-cap'], ['Certifications', 'certs', 'fa-certificate'],
+    ['Resume', 'resume', 'fa-file-lines'], ['Contact', 'contact', 'fa-envelope']
+  ];
+  const menuEl = $('.jpt-menu'), plusBtn = $('.jpt-plus');
+  menuEl.innerHTML = '<li role="presentation" class="jpt-mh">Ask about</li>' + MENU.map(m =>
+    '<li role="none"><button type="button" role="menuitem" class="jpt-mi" data-q="' + m[1] + '" data-label="' + m[0] + '"><i class="' + (/\bfa-brands\b/.test(m[2]) ? m[2] : 'fa-solid ' + m[2]) + '" aria-hidden="true"></i><span>' + m[0] + '</span></button></li>').join('');
+  const menuItems = () => [...menuEl.querySelectorAll('.jpt-mi')];
+  const menuOpen = () => !menuEl.hidden;
+  let anchor = plusBtn;   // the + that opened the menu: the taskbar bar's on desktop, the applet's on phones
+  const plusBtns = () => [plusBtn, tbPlus].filter(Boolean);
+  const placeMenu = () => {
+    const r = anchor.getBoundingClientRect();
+    root.style.setProperty('--jpt-mx', Math.round(Math.max(8, Math.min(r.left, innerWidth - 248 - 8))) + 'px');
+    root.style.setProperty('--jpt-my', Math.round(innerHeight - r.top + 8) + 'px');
+  };
+  const setMenu = (open, back, from) => {
+    if (from) anchor = from;
+    if (open) placeMenu();
+    menuEl.hidden = !open;
+    plusBtns().forEach(b => b.setAttribute('aria-expanded', open && b === anchor ? 'true' : 'false'));
+    if (open) menuItems()[0].focus();
+    else if (back) anchor.focus();
+  };
+  const plusKeys = ev => {
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { toggleMenuFrom(ev.currentTarget, true); ev.preventDefault(); }
+    else if (ev.key === 'Escape' && menuOpen()) { setMenu(false, true); ev.stopPropagation(); }
+  };
+  const toggleMenuFrom = (btn, forceOpen) => {
+    if (menuOpen() && anchor === btn && !forceOpen) { setMenu(false); return; }
+    if (!isOpen()) toggle(true);
+    setMenu(true, false, btn);
+  };
+  addEventListener('resize', () => { if (menuOpen()) placeMenu(); });
+  plusBtn.addEventListener('click', () => toggleMenuFrom(plusBtn));
+  plusBtn.addEventListener('keydown', plusKeys);
+  menuEl.addEventListener('click', ev => {
+    const it = ev.target.closest('.jpt-mi');
+    if (!it) return;
+    setMenu(false);
+    run(it.dataset.q, it.dataset.label);
+    focusIn();
+  });
+  menuEl.addEventListener('keydown', ev => {
+    const its = menuItems(), i = its.indexOf(document.activeElement);
+    if (ev.key === 'ArrowDown') { its[(i + 1) % its.length].focus(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp') { its[(i - 1 + its.length) % its.length].focus(); ev.preventDefault(); }
+    else if (ev.key === 'Home') { its[0].focus(); ev.preventDefault(); }
+    else if (ev.key === 'End') { its[its.length - 1].focus(); ev.preventDefault(); }
+    else if (ev.key === 'Escape') { setMenu(false, true); ev.stopPropagation(); ev.preventDefault(); }
+    else if (ev.key === 'Tab') setMenu(false);
+  });
+  document.addEventListener('click', ev => { if (menuOpen() && !ev.target.closest('.jpt-menu,.jpt-plus,.taskbar-plus')) setMenu(false); });
 
   const print = (html, cls = '') => {
     const p = document.createElement('div');
@@ -1221,6 +1338,7 @@
     p.innerHTML = html;
     out.appendChild(p);
     out.scrollTop = out.scrollHeight;
+    if (cls === 'u') syncChips();
     return p;
   };
 
@@ -1254,13 +1372,7 @@
   function boot() {
     if (booted) return;
     booted = true;
-    print(fmt(`Hi there! 👋 I'm **John Paul De Leon**, but my friends call me **Jampol**. Ask me anything about my work, my projects or what I'm into off the clock.`), 's');
-    say(fmt([
-      'Where would you like to start?', '',
-      '• **The professional side:** {{experience}}, {{skills}}, {{projects}} or the classic {{interview}} questions',
-      '• **Off the clock:** {{hobbies}} or my personal corner of the web, {{johnoffthewall}}',
-      '• **Not sure?** Just say {{help}}'
-    ].join('\n')));
+    print(fmt(`Hi there! 👋 I'm **Jampol**. Ask me anything about my work or what I'm into, or pick a question below.`), 's');
   }
 
   /* typewriter for bot replies: reveals text node by node so links, bold and
@@ -1324,7 +1436,9 @@
   function clearChat() {
     if (typer) typer.skip();
     out.innerHTML = '';
-    print(fmt('Fresh start! Tap a suggestion or type {{help}} to begin again.'), 's');
+    print(fmt('Fresh start! Pick a question below or type {{help}} to begin again.'), 's');
+    syncChips();
+    setMenu(false);
   }
 
   const sendBtn = $('.jpt-send');
@@ -1371,14 +1485,15 @@
     if (!open && tbInput && document.activeElement === tbInput) tbInput.blur();
     if (open) root.classList.toggle('jpt-tb', useTb());
     root.classList.toggle('open', open);
-    if (open) { place(); boot(); setTimeout(focusIn, 30); }
+    if (!open) setMenu(false);
+    if (open) { place(); boot(); setTimeout(() => { if (!menuOpen()) focusIn(); }, 30); }
   }
 
-  function run(q) {
+  function run(q, shown) {
     q = q.trim();
     if (!q) return;
     if (typer) typer.skip();
-    print(esc(q), 'u');
+    print(esc(shown || q), 'u');
     hist.push(q); hi = hist.length;
     const n = norm(q);
     if (n === 'clear' || n === 'cls') { clearChat(); return; }
@@ -1389,7 +1504,7 @@
       if (dots) dots.remove();
       const e = find(q);
       if (e) say(fmt(e.a));
-      else say(fmt(`Hmm, I couldn't find anything for **${q.slice(0, 40)}**. I can only talk about my resume, work experience, projects and career, so try {{help}} or {{interview}}, or {{contact}} me directly.`));
+      else say(fmt(`Hmm, I couldn't find anything for **${q.slice(0, 40)}**. I can only talk about my resume, work experience, projects and career, so try {{help}}, or ask something like "what are your strengths?" or "what have you built?". You can also {{contact}} me directly.`));
     }, wait);
   }
 
@@ -1397,7 +1512,7 @@
   $('.jpt-back').addEventListener('click', () => toggle(false));
   root.addEventListener('click', ev => {
     const b = ev.target.closest('.jpt-cmd');
-    if (b) { run(b.dataset.q); focusIn(); }
+    if (b) { run(b.dataset.q, b.dataset.label); focusIn(); }
   });
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape' && isOpen()) toggle(false);
@@ -1447,7 +1562,7 @@
     if (!bar) return;
     const f = document.createElement('form');
     f.id = 'taskbar-ask'; f.className = 'taskbar-search'; f.setAttribute('role', 'search'); f.setAttribute('autocomplete', 'off');
-    f.innerHTML = '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' +
+    f.innerHTML = '<button type="button" class="taskbar-plus" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
       '<input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol a question" autocomplete="off" autocapitalize="off" spellcheck="false">' +
       '<button type="submit" class="taskbar-send" aria-label="Send" title="Send" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>';
     const social = bar.querySelector('.panel-connect');
@@ -1458,7 +1573,9 @@
     else if (social) social.before(f);
     else if (mb) mb.before(f);
     else bar.insertBefore(f, bar.firstChild);
-    searchForm = f; tbInput = f.querySelector('input');
+    searchForm = f; tbInput = f.querySelector('input'); tbPlus = f.querySelector('.taskbar-plus');
+    tbPlus.addEventListener('click', () => { if (!mqp.matches) toggleMenuFrom(tbPlus); });
+    tbPlus.addEventListener('keydown', ev => { ev.stopPropagation(); plusKeys(ev); });
     const sendB = f.querySelector('.taskbar-send');
     const sync = () => { sendB.disabled = !tbInput.value.trim(); };
     tbInput.addEventListener('input', sync);
@@ -1495,8 +1612,52 @@
   /* optional hooks for other buttons */
   window.jptReset = () => {
     if (typer) typer.skip();
-    out.innerHTML = ''; booted = false; hist.length = 0; hi = 0;
+    out.innerHTML = ''; booted = false; hist.length = 0; hi = 0; syncChips(); setMenu(false);
     input.value = ''; syncSend(); toggle(false);
   };
   window.jptOpen = () => toggle(true);
+})();
+
+/* Desktop only: the Ask Jampol chat acts like a window.
+   Focus / click inside it (its window, topic menu or the taskbar search field) brings it to the front.
+   A click or focus anywhere else (another window, the desktop, the taskbar) sends it behind the windows.
+   CSS side: window-frame.css section 10 (.jpt-behind). Android uses its own bubble/sheet logic and is skipped. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(min-width: 769px)');
+  var root = null;
+
+  function chat() { return root && root.isConnected ? root : (root = document.querySelector('.jpt')); }
+  function inChat(t) {
+    return !!(t && t.closest && t.closest('.jpt-win, .jpt-menu, #taskbar-ask'));
+  }
+  function setFront(front) {
+    var r = chat();
+    if (!r) return;
+    if (!mq.matches || r.classList.contains('adr-on')) { r.classList.remove('jpt-behind'); return; }
+    r.classList.toggle('jpt-behind', !front);
+  }
+  function onFocus(e) { setFront(inChat(e.target)); }
+
+  document.addEventListener('pointerdown', onFocus, true);
+  document.addEventListener('focusin', onFocus, true);
+
+  /* opening the chat always starts it in front */
+  var wasOpen = false;
+  function watch() {
+    var r = chat();
+    if (!r) return false;
+    new MutationObserver(function () {
+      var open = r.classList.contains('open');
+      if (open && !wasOpen) setFront(true);
+      wasOpen = open;
+    }).observe(r, { attributes: true, attributeFilter: ['class'] });
+    wasOpen = r.classList.contains('open');
+    return true;
+  }
+  var tries = 0;
+  (function wait() { if (!watch() && ++tries < 40) setTimeout(wait, 250); })();
+
+  /* leaving the desktop layout (resize / rotate): never leave the class behind */
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { setFront(true); });
 })();

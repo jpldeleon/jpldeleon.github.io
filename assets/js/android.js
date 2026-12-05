@@ -1,6 +1,6 @@
 /*!
  * android.js: phone layout (<= 768px). Builds the Android-style home screen on top of the existing desktop page:
- * status bar + swipe-down notification shade with quick-settings tiles, a contrast slider and the Update Manager tile, a scrolling home (hero applet, About me applet,
+ * status bar + swipe-down notification shade with quick-settings tiles, a contrast slider and the Tools tile, a scrolling home (hero applet, About me applet,
  * conky-style Experience + Skills), a floating icon dock above the "Ask Jampol" search.
  * It reuses the page's own pieces (theme dots, copy buttons, data-app windows, #restart button); it adds no dependencies.
  */
@@ -53,9 +53,9 @@
     <section class="adr-shade" id="adr-shade" inert aria-label="Notifications and quick settings">
       <div class="adr-tiles">
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
-        <button class="adr-tile" data-toolbox-open type="button" aria-label="Update Manager"><span class="ic"><i class="fa-solid fa-toolbox"></i></span><span class="tx"><b>Update Manager</b><small>Tap to open</small></span></button>
-        <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b><small>Reload page</small></span></button>
-        <button class="adr-tile" data-tile="hobbies" type="button" aria-label="Hobbies &amp; Interests"><span class="ic"><i class="fa-solid fa-guitar"></i></span><span class="tx"><b>Hobbies</b><small>&amp; Interests</small></span></button>
+        <button class="adr-tile" data-toolbox-open type="button" aria-label="Tools"><span class="ic"><i class="fa-solid fa-toolbox"></i></span><span class="tx"><b>Tools</b></span></button>
+        <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
+        <div class="adr-mon" role="group" aria-label="System monitor"><span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img" title="CPU"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span><span aria-label="RAM" class="hob-gauge" data-stat="ram" role="img" title="RAM"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span><span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img" title="Storage"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span></div>
       </div>
       <div class="adr-cs" role="group" aria-label="Contrast">
         <i class="adr-cs-ic fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
@@ -70,6 +70,7 @@
       <div class="adr-list" role="log" aria-live="polite"></div>
       <div class="adr-foot">
         <div class="adr-grab" tabindex="0" role="button" aria-label="Close notification shade"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <button class="adr-deb" data-tile="hobbies" type="button" aria-label="Hobbies &amp; Interests"><i class="fa-brands fa-android" data-art="thesvg:lineageos/mono" aria-hidden="true"></i></button>
       </div>
     </section>
     <div class="adr-status" id="adr-status"><span class="adr-time"></span><span class="adr-date" aria-hidden="true"></span><span class="adr-nicons"></span>
@@ -432,44 +433,68 @@
   artCss.textContent = '.adr-hob .lg .adr-art{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1}.adr-hob .lg .adr-art svg{display:block;width:100%;height:100%;fill:currentColor}';
   document.head.appendChild(artCss);
 
-  /* ───────── Hobbies & Interests: a bubble sheet, same format as the Update Manager / Projects sheets ───────── */
+  /* ───────── Hobbies & Interests: a bubble sheet, same format as the Tools / Projects sheets ───────── */
   const HOB_ID = 'hobbies';
   let hobSheet = null;
-  const hobTabs = () => $$('#dotfiles .df-file').map(b => [b.id.replace('df-tab-', ''), txt(b)]);
-  const hobChips = tabs => tabs.map(t => `<button type="button" role="tab" class="um-m-chip" aria-selected="${t[0] === hobTab}" data-hob="${t[0]}">${esc(t[1])}</button>`).join('');
-  function hobBody() {
-    const pane = $('#df-pane-' + hobTab);
+  /* categories come from the desktop applet's own buttons (names, icons), so nothing is duplicated:
+     4 text pills (.df-pill) in a 2x2 grid and 6 icon-only buttons (.df-ico) in one row */
+  const hobCats = sel => $$('#dotfiles ' + sel).map(b => {
+    const ic = b.querySelector('i');
+    return { id: b.id.replace('df-tab-', ''), name: b.getAttribute('aria-label') || txt(b), icon: ic ? ic.className : '' };
+  });
+  const hobNav = (pills, icos) => `<div class="hb-nav" role="tablist" aria-label="Categories">
+      <div class="hb-pills">${pills.map(c => `<button type="button" role="tab" class="hb-pill" aria-selected="false" data-hob="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+      <div class="hb-icons">${icos.map(c => `<button type="button" role="tab" class="hb-ico" aria-selected="false" aria-label="${esc(c.name)}" data-hob="${c.id}"><i class="${c.icon}" aria-hidden="true"></i></button>`).join('')}</div>
+    </div>`;
+  function hobBody(id, name) {
+    const pane = $('#df-pane-' + id);
     const desc = pane ? txt($('.df-desc', pane)) : '';
     const rows = pane ? $$('.df-list li', pane).map(li => txt(li)).filter(Boolean) : [];
-    /* settings-style grouped list: a round badge with the hobby's icon, rows joined into one rounded group */
-    return (desc ? `<p class="adr-hobdesc">${esc(desc)}</p>` : '') + (rows.length
-      ? `<ul class="adr-hob">${rows.map(r => `<li><span class="lg" aria-hidden="true">${hobGlyph(r)}</span><span class="tx">${esc(r)}</span></li>`).join('')}</ul>`
-      : '<p class="adr-hobdesc">Nothing to show yet.</p>');
+    return `<h3 class="hb-title">${esc(name)}</h3>` + (desc ? `<p class="hb-desc">${esc(desc)}</p>` : '') +
+      (rows.length ? `<ul class="hb-list">${rows.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '');
   }
+  /* the LineageOS mark for the chat head: fetched once through the existing art loader (1.5 s at most), Android mark as the fallback */
+  const LIN = 'thesvg:lineageos/mono';
+  const lineageSvg = () => art.get(LIN) ? Promise.resolve(art.get(LIN)) : Promise.race([
+    artFetch(LIN).then(t => { const s = cleanSvg(t); if (!s) throw 0; art.set(LIN, s); return s; }),
+    new Promise(r => setTimeout(() => r(false), 1500))
+  ]).catch(() => false);
+  let hobOpening = false;
   function openHobbies() {
-    const B = window.adrBubbles; if (!B) return;
+    const B = window.adrBubbles; if (!B || hobOpening) return;
     if (hobSheet && hobSheet.isConnected) { if (B.isCollapsed(HOB_ID)) B.open(HOB_ID); return; }   // already open: just bring it back
-    const tabs = hobTabs();
-    if (tabs.length && !tabs.some(t => t[0] === hobTab)) hobTab = tabs[0][0];
+    hobOpening = true;
+    const pills = hobCats('.df-pill'), icos = hobCats('.df-ico');
+    hobTab = null;                                                                                   // nothing is pinned: it opens collapsed
     const el = document.createElement('div');
     el.className = 'hb-sheet adr-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hobbies & Interests');
-    el.innerHTML = `<div class="um-m-bar"><span>Hobbies &amp; Interests</span></div>
-      <div class="um-m-body"><div class="um-m-chips" role="tablist">${hobChips(tabs)}</div><div class="um-m-list">${tabs.length ? hobBody() : '<p class="adr-hobdesc">Nothing to show yet.</p>'}</div></div>`;
-    document.body.appendChild(el); hobSheet = el;
-    hydrateArt(el);
-    el.addEventListener('click', ev => { const b = ev.target.closest('[data-hob]'); if (b) pickHob(b.dataset.hob); });
-    B.add({
-      id: HOB_ID, el, kind: 'hobbies', icon: 'fa-solid fa-guitar', title: 'Hobbies & Interests', bar: $('.um-m-bar', el),
-      close: () => { B.remove(HOB_ID); el.remove(); if (hobSheet === el) hobSheet = null; }
+    el.innerHTML = `<div class="hb-swipe" aria-hidden="true"></div>
+      <div class="hb-head"><i class="fa-brands fa-android" data-art="thesvg:lineageos/mono" aria-hidden="true"></i><h2>${esc(txt($('.hob-title')) || 'John Off the Wall')}</h2><p>${esc(txt($('.hob-tagline')) || 'The stuff I geek out over.')}</p></div>
+      <div class="hb-body">${hobNav(pills, icos)}<div class="hb-view"><div class="hb-view-inner"><div class="hb-pane"></div></div></div></div>`;
+    lineageSvg().then(svg => {
+      hobOpening = false;
+      document.body.appendChild(el); hobSheet = el;
+      hydrateArt(el);                                                                                // header mark (falls back to the Android mark)
+      el.addEventListener('click', ev => { const b = ev.target.closest('[data-hob]'); if (b) pickHob(b.dataset.hob); });
+      B.add({
+        id: HOB_ID, el, kind: 'hobbies', icon: 'fa-brands fa-android', iconHTML: svg ? `<span class="adr-art" aria-hidden="true">${svg}</span>` : '',
+        title: 'Hobbies & Interests', bar: $('.hb-swipe', el),
+        close: () => { B.remove(HOB_ID); el.remove(); if (hobSheet === el) hobSheet = null; }
+      });
     });
   }
-  /* tapping a category swaps the description + list; the chip strip keeps its scroll position */
+  /* tapping a category expands it in place and swaps the content; tapping the open one collapses it */
   function pickHob(id) {
     if (!hobSheet) return;
-    hobTab = id;
-    $$('[data-hob]', hobSheet).forEach(b => b.setAttribute('aria-selected', String(b.dataset.hob === id)));
-    const lst = $('.um-m-list', hobSheet); lst.innerHTML = hobBody(); lst.scrollTop = 0;
-    hydrateArt(lst);
+    hobTab = hobTab === id ? null : id;
+    $$('[data-hob]', hobSheet).forEach(b => b.setAttribute('aria-selected', String(b.dataset.hob === hobTab)));
+    const view = $('.hb-view', hobSheet), pane = $('.hb-pane', hobSheet);
+    if (hobTab) {
+      const b = $(`[data-hob="${hobTab}"]`, hobSheet);
+      pane.innerHTML = hobBody(hobTab, b.getAttribute('aria-label') || txt(b));
+      $('.hb-body', hobSheet).scrollTop = 0;
+    }
+    view.classList.toggle('is-open', !!hobTab);
   }
 
   function render() {
@@ -477,11 +502,11 @@
     const keep = list.scrollTop;
     list.innerHTML = html || '<div class="adr-empty">No notifications</div>';
     list.scrollTop = keep;
-    hydrateArt(list);
+    hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
     $('.adr-nicons', top).innerHTML = events.slice(0, 3).map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
     $('[data-tile="theme"] small', shade).textContent = themeName();
-    /* quick tile state: Theme is always lit; Hobbies, Restart and Update Manager are momentary */
+    /* quick tile state: Theme is always lit; Hobbies, Restart and Tools are momentary */
     $$('.adr-tile[data-tile]', shade).forEach(b => {
       const k = b.dataset.tile;
       const on = k === 'theme';
@@ -519,6 +544,7 @@
   function setShade(open) {
     shadeOpen = open; shade.classList.remove('drag'); shade.style.transform = '';
     shade.classList.toggle('open', open); shade.inert = !open; scrim.classList.toggle('show', open);
+    if (open && window.HobStats && HobStats.refresh) HobStats.refresh();
     $('#adr-status', top).classList.toggle('shade-open', open);
     if (open) { heads.classList.remove('show'); render(); }
     else render();                          // events are kept
@@ -615,7 +641,7 @@
   $('.adr-grab', shade).addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') setShade(false); });
 
   shade.addEventListener('click', ev => {
-    const t = ev.target.closest('.adr-tile[data-tile]');
+    const t = ev.target.closest('.adr-tile[data-tile], .adr-deb[data-tile]');
     if (t) {
       const k = t.dataset.tile;
       if (k === 'theme') {
@@ -657,7 +683,7 @@
   csIn.addEventListener('change', saveContrast);
   const resetContrast = () => { contrast = 100; paintContrast(); applyContrast(); saveContrast(); };
   csReset.addEventListener('click', resetContrast);
-  /* theme change / restart: every open window (Project, Certificate, Resume, Projects, chat, Update Manager) closes and contrast goes back to 100% */
+  /* theme change / restart: every open window (Project, Certificate, Resume, Projects, chat, Tools) closes and contrast goes back to 100% */
   const closeWindows = () => { if (window.adrBubbles && window.adrBubbles.closeAll) window.adrBubbles.closeAll(); };
   /* dragging the slider must not be read as a swipe-up that closes the shade */
   ['touchstart', 'touchmove'].forEach(t => csBox.addEventListener(t, ev => ev.stopPropagation(), { passive: true }));

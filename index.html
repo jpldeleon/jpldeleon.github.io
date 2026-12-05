@@ -127,6 +127,7 @@
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
   <link href="assets/css/taskbar.css" rel="stylesheet" />
   <link href="assets/css/hub.css" rel="stylesheet" />
+  <link href="assets/css/window-frame.css" rel="stylesheet" />
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
   <style id="hero-applet-css">
     /*--------------------------------------------------------------
@@ -921,6 +922,7 @@
   <link href="assets/css/desktop-frame.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.css and dynamic-island.css) -->
   <link href="assets/css/waybar.css" rel="stylesheet" />
+  <link href="assets/css/window-frame.css" rel="stylesheet">
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1093,24 +1095,31 @@
             <p class="hob-tagline">The stuff I geek out over.</p>
           </header>
           <div class="hob-body" id="hub-hobbies">
-            <section aria-label="Hobbies and interests" class="dotfiles" id="dotfiles">
-              <div class="df-wrap">
-                <div class="df-side">
-                  <div aria-label="Categories" aria-orientation="vertical" class="df-files" role="tablist">
-                    <button aria-controls="df-pane-tech" aria-selected="true" class="df-file" id="df-tab-tech" role="tab" tabindex="0" type="button">Tech</button>
-                    <button aria-controls="df-pane-creative" aria-selected="false" class="df-file" id="df-tab-creative" role="tab" tabindex="-1" type="button">Creative</button>
-                    <button aria-controls="df-pane-adventures" aria-selected="false" class="df-file" id="df-tab-adventures" role="tab" tabindex="-1" type="button">Out &amp; About</button>
-                    <button aria-controls="df-pane-gaming" aria-selected="false" class="df-file" id="df-tab-gaming" role="tab" tabindex="-1" type="button">Gaming</button>
-                    <button aria-controls="df-pane-music" aria-selected="false" class="df-file" id="df-tab-music" role="tab" tabindex="-1" type="button">Music</button>
-                    <button aria-controls="df-pane-dogs" aria-selected="false" class="df-file" id="df-tab-dogs" role="tab" tabindex="-1" type="button">Dogs</button>
-                    <button aria-controls="df-pane-watchlist" aria-selected="false" class="df-file" id="df-tab-watchlist" role="tab" tabindex="-1" type="button">On My Watchlist</button>
-                    <button aria-controls="df-pane-bucketlist" aria-selected="false" class="df-file" id="df-tab-bucketlist" role="tab" tabindex="-1" type="button">Someday, Somehow</button>
-                    <button aria-controls="df-pane-career" aria-selected="false" class="df-file" id="df-tab-career" role="tab" tabindex="-1" type="button">Career</button>
-                    <button aria-controls="df-pane-personal" aria-selected="false" class="df-file" id="df-tab-personal" role="tab" tabindex="-1" type="button">The Big Picture</button>
+              <div class="hob-sys" id="hob-sys">
+                <span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span>
+                <span aria-label="Memory" class="hob-gauge" data-stat="ram" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span>
+                <span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span>
+              </div>
+              <section aria-label="Hobbies and interests" class="dotfiles" id="dotfiles">
+                <div class="df-wrap">
+                  <div aria-label="Categories" class="df-nav" role="tablist">
+                    <div class="df-pills">
+                      <button aria-controls="df-pane-tech" aria-selected="false" class="df-file df-pill" id="df-tab-tech" role="tab" tabindex="-1" type="button">Tech</button>
+                      <button aria-controls="df-pane-creative" aria-selected="false" class="df-file df-pill" id="df-tab-creative" role="tab" tabindex="-1" type="button">Creative</button>
+                      <button aria-controls="df-pane-career" aria-selected="false" class="df-file df-pill" id="df-tab-career" role="tab" tabindex="-1" type="button">Career</button>
+                      <button aria-controls="df-pane-personal" aria-selected="false" class="df-file df-pill" id="df-tab-personal" role="tab" tabindex="-1" type="button">The Big Picture</button>
+                    </div>
+                    <div class="df-icons">
+                      <button aria-controls="df-pane-adventures" aria-selected="false" class="df-file df-ico" aria-label="Out &amp; About" id="df-tab-adventures" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-person-hiking"></i></button>
+                      <button aria-controls="df-pane-gaming" aria-selected="false" class="df-file df-ico" aria-label="Gaming" id="df-tab-gaming" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-gamepad"></i></button>
+                      <button aria-controls="df-pane-music" aria-selected="false" class="df-file df-ico" aria-label="Music" id="df-tab-music" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-music"></i></button>
+                      <button aria-controls="df-pane-dogs" aria-selected="false" class="df-file df-ico" aria-label="Dogs" id="df-tab-dogs" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-dog"></i></button>
+                      <button aria-controls="df-pane-watchlist" aria-selected="false" class="df-file df-ico" aria-label="On My Watchlist" id="df-tab-watchlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-film"></i></button>
+                      <button aria-controls="df-pane-bucketlist" aria-selected="false" class="df-file df-ico" aria-label="Someday, Somehow" id="df-tab-bucketlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-star"></i></button>
+                    </div>
                   </div>
-                </div>
-                <div class="df-view">
-                  <div aria-labelledby="df-tab-tech" class="df-pane" id="df-pane-tech" role="tabpanel" tabindex="0"><p class="df-desc">I like taking things apart, tweaking them, and seeing what I can make them do, especially Linux, Android, and anything open source.</p><ul class="df-list"><li>Linux &amp; desktop customization</li><li>Android &amp; mobile technology</li><li>Custom ROMs &amp; firmware</li><li>PC hardware &amp; troubleshooting</li><li>Free &amp; open-source software</li><li>Local LLMs &amp; AI tools</li><li>Web building &amp; experimentation</li><li>Coding &amp; learning</li><li>Tech news &amp; emerging technology</li><li>UI/UX design</li></ul></div>
+                  <div class="df-view" id="df-view"><div class="df-view-inner">
+                  <div aria-labelledby="df-tab-tech" class="df-pane" hidden id="df-pane-tech" role="tabpanel" tabindex="0"><p class="df-desc">I like taking things apart, tweaking them, and seeing what I can make them do, especially Linux, Android, and anything open source.</p><ul class="df-list"><li>Linux &amp; desktop customization</li><li>Android &amp; mobile technology</li><li>Custom ROMs &amp; firmware</li><li>PC hardware &amp; troubleshooting</li><li>Free &amp; open-source software</li><li>Local LLMs &amp; AI tools</li><li>Web building &amp; experimentation</li><li>Coding &amp; learning</li><li>Tech news &amp; emerging technology</li><li>UI/UX design</li></ul></div>
                   <div aria-labelledby="df-tab-creative" class="df-pane" hidden id="df-pane-creative" role="tabpanel" tabindex="0"><p class="df-desc">Sometimes I like getting creative, whether it&#x27;s editing photos, putting videos together, or messing around with designs.</p><ul class="df-list"><li>Photoshop</li><li>Lightroom</li><li>DaVinci Resolve</li><li>Graphic design</li><li>Photography</li></ul></div>
                   <div aria-labelledby="df-tab-adventures" class="df-pane" hidden id="df-pane-adventures" role="tabpanel" tabindex="0"><p class="df-desc">There&#x27;s a big world outside the screen. I&#x27;d love to spend more time exploring it, finding new places, and taking the scenic route.</p><ul class="df-list"><li>Travel and exploring places</li><li>Motorcycles</li><li>Cars and driving</li><li>Cycling</li><li>Hiking and nature</li><li>Food trips and local cuisine</li></ul></div>
                   <div aria-labelledby="df-tab-gaming" class="df-pane" hidden id="df-pane-gaming" role="tabpanel" tabindex="0"><p class="df-desc">From old-school RTS games to shooters and racing games, there&#x27;s always room for a little gaming nostalgia.</p><ul class="df-list"><li>Dota 1</li><li>NBA 2K</li><li>MAT Online</li><li>Counter-Strike</li><li>Red Alert</li><li>Battle Realms</li><li>Call of Duty</li><li>PUBG</li><li>Left 4 Dead</li><li>Need for Speed</li></ul></div>
@@ -1120,9 +1129,9 @@
                   <div aria-labelledby="df-tab-bucketlist" class="df-pane" hidden id="df-pane-bucketlist" role="tabpanel" tabindex="0"><p class="df-desc">A long list of things I&#x27;d love to try at least once. The more adventurous, the better.</p><ul class="df-list"><li>Solo camping</li><li>Bikepacking</li><li>Skydiving</li><li>Skiing</li><li>Snowboarding</li><li>Downhill longboarding</li><li>Wingsuit flying</li><li>Hang gliding</li><li>Paragliding</li><li>Surfing</li></ul></div>
                   <div aria-labelledby="df-tab-career" class="df-pane" hidden id="df-pane-career" role="tabpanel" tabindex="0"><p class="df-desc">Still figuring things out, learning new skills, and working toward a future in tech. There&#x27;s a lot I&#x27;d love to build and explore.</p><ul class="df-list"><li>SEO &amp; Web Specialist</li><li>Software Developer</li><li>Data Scientist</li><li>AI Engineer</li></ul></div>
                   <div aria-labelledby="df-tab-personal" class="df-pane" hidden id="df-pane-personal" role="tabpanel" tabindex="0"><p class="df-desc">The dream? A little more freedom, a place close to nature, and a life with fewer things tying me down.</p><ul class="df-list"><li>A home by the sea, lake, river, or surrounded by nature</li><li>Off-grid living</li><li>Dream cars</li><li>Dream motorcycles</li></ul></div>
+                  </div></div>
                 </div>
-              </div>
-            </section>
+              </section>
           </div>
         </div>
       </div>
@@ -1222,6 +1231,7 @@
           <img alt="John Paul De Leon" class="photo-original" fetchpriority="high"
             src="assets/img/profile/jp_profile_1.webp" />
         </a>
+        <span aria-hidden="true" class="avatar-badge" title="Debian"><i class="fa-brands fa-debian"></i></span>
         <span aria-hidden="true" class="orbit-sys"><span class="orb"></span><span class="orb"></span><span
             class="orb"></span><span class="orb"></span><span class="orb"></span><span class="tw"></span><span
             class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span><span

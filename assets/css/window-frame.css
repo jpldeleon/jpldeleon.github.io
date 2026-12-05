@@ -1,0 +1,384 @@
+/* ==========================================================================
+   window-frame.css: shared window design system (desktop + Android)
+   Load LAST (after waybar.css / desktop-frame.css / theme-palette.css).
+
+   Anatomy
+     outer frame  = --surface-color            (titlebar is part of it, no divider)
+     inner viewport = --background-color      (recessed, 12px radius, all four corners)
+   Outer radius: 16px top corners, 6px bottom corners.
+   Only theme tokens are used (surface / background / heading / default / --sh-rgb),
+   so every theme, light or dark, follows automatically.
+   Desktop min / max / close buttons are NOT touched here.
+   ========================================================================== */
+
+:root {
+  --wm-r-top: 16px;
+  --wm-r-bottom: 6px;
+  --wm-r-view: 12px;
+  --wm-inset: 8px;          /* frame thickness around the viewport (sides + bottom) */
+  --wm-ctrl-w: 96px;        /* room reserved on EACH side of the title: keeps it centred on the window */
+}
+
+/* ---- tokens: solid, matte, theme-driven ---- */
+.wm-window,
+.qm-window,
+.qm-sheet,
+.um-sheet,
+.hb-sheet {
+  --wm-frame: var(--surface-color);
+  --wm-frame-idle: color-mix(in srgb, var(--surface-color) 72%, var(--background-color));
+  --wm-view: var(--background-color);
+  --wm-ink: var(--heading-color, var(--default-color));
+  --wm-ink-idle: color-mix(in srgb, var(--default-color) 62%, var(--surface-color));
+}
+
+/* ==========================================================================
+   1. OUTER FRAME  (desktop windows + Quick Message window)
+   ========================================================================== */
+html:root body .wm-window.wm-window.wm-window,
+html:root body .qm-window.qm-window.qm-window {
+  box-sizing: border-box;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom) !important;
+  background: var(--wm-frame-idle) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 6px 18px rgba(var(--sh-rgb, 0, 0, 0), .22) !important;
+  overflow: hidden;
+}
+html:root body .wm-window.wm-window.wm-window.is-focused,
+html:root body .qm-window.qm-window.qm-window {
+  background: var(--wm-frame) !important;
+  box-shadow: 0 10px 28px rgba(var(--sh-rgb, 0, 0, 0), .30) !important;
+}
+html:root body .wm-window.wm-window.wm-window.is-maximized {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* the dimming veil on unfocused mobile windows is translucent; focus is shown by the frame tone instead */
+html:root body .wm-window.wm-window.wm-window::after { display: none !important; }
+
+/* ==========================================================================
+   2. TITLEBAR: part of the frame, no divider, title centred on the WINDOW
+   ========================================================================== */
+html:root body .wm-window.wm-window .wm-titlebar,
+html:root body .qm-window.qm-window .qm-titlebar {
+  position: relative;
+  background: inherit !important;           /* same solid tone as the frame */
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  min-height: 40px;
+  padding: 4px 8px 4px 14px;
+}
+
+/* Title: taken out of the flex flow and centred against the whole titlebar,
+   so it stays centred whatever the controls occupy. Clamped so it can never run under them. */
+html:root body .wm-window.wm-window .wm-title,
+html:root body .qm-window.qm-window .wm-title {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block !important;
+  flex: none !important;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--wm-ctrl-w));
+  margin: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center !important;
+  color: var(--wm-ink-idle);
+  opacity: 1 !important;
+  pointer-events: none;                      /* drag / double-click still reach the titlebar */
+}
+html:root body .wm-window.wm-window.is-focused .wm-title,
+html:root body .qm-window.qm-window .wm-title { color: var(--wm-ink); }
+
+/* app icon keeps its own per-app hue (--wh) and stays beside the title */
+html:root body .wm-window.wm-window .wm-title i,
+html:root body .qm-window.qm-window .wm-title i { margin-right: 8px; }
+
+/* controls: intentionally untouched; just make sure they stay above the centred title */
+.wm-titlebar .wm-controls,
+.qm-titlebar .wm-controls { position: relative; z-index: 2; }
+
+/* ==========================================================================
+   3. INNER VIEWPORT: recessed, rounded on all four sides
+   ========================================================================== */
+html:root body .wm-window.wm-window .wm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 var(--wm-inset) var(--wm-inset);
+  border: 0 !important;
+  border-radius: var(--wm-r-view) !important;
+  background: var(--wm-view) !important;
+  overflow-x: hidden;                       /* the radius clips scrolled content */
+}
+html:root body .wm-window.wm-window .wm-body.is-frame { overflow: hidden; }
+/* project / certificate windows set their own transparent body; the viewport tone is now the shared one */
+html:root body .wm-window.wm-window .wm-body.is-cert { background: var(--wm-view) !important; }
+
+/* Quick Message window: same recessed viewport, fields sit on the viewport tone */
+html:root body .qm-window.qm-window .qm-content {
+  margin: 0 var(--wm-inset) var(--wm-inset);
+  border-radius: var(--wm-r-view);
+  background: var(--wm-view);
+}
+.qm-window,
+.qm-sheet { --qm-tint: var(--background-color); --qm-bar: var(--surface-color); }
+
+/* resize grips sit on the frame, never over the rounded viewport corners */
+.wm-window .wm-resize[data-dir="s"],
+.wm-window .wm-resize[data-dir="e"],
+.wm-window .wm-resize[data-dir="w"] { z-index: 1; }
+
+/* ==========================================================================
+   4. ANDROID: same language, mobile proportions, no desktop controls
+      (keyed on the existing mobile classes: .adr-sheet / .um-sheet / .qm-sheet / .hb-sheet)
+   ========================================================================== */
+
+/* Everything in 4a and 4c is wrapped in the SAME mobile query android.css uses, because
+   android.js adds .adr-sheet on desktop too: unscoped, it would hide the desktop buttons. */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+  /* 4a. windows opened as sheets (resume, projects, certificates, ...) */
+  html:root body .wm-window.wm-window.wm-window.adr-sheet {
+    --wm-inset: 6px;
+    --wm-ctrl-w: 20px;                        /* controls are hidden here, so only a small safe gap */
+    max-width: 100vw;
+    border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom) !important;
+    box-shadow: 0 8px 22px rgba(var(--sh-rgb, 0, 0, 0), .30) !important;
+  }
+  html:root body .wm-window.wm-window.adr-sheet .wm-titlebar {
+    min-height: 48px;
+    padding: 6px 14px;
+    background: inherit !important;
+    touch-action: none;                       /* keeps the swipe-down-to-bubble gesture */
+  }
+  html:root body .wm-window.wm-window.adr-sheet .wm-controls,
+  html:root body .wm-window.wm-window.adr-sheet .wm-min,
+  html:root body .wm-window.wm-window.adr-sheet .wm-max,
+  html:root body .wm-window.wm-window.adr-sheet .wm-close { display: none !important; }
+  html:root body .wm-window.wm-window.adr-sheet .wm-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--wm-ink);
+  }
+  html:root body .wm-window.wm-window.adr-sheet .wm-title i { display: inline-block !important; margin-right: 8px; }
+  html:root body .wm-window.wm-window.adr-sheet .wm-body { margin: 0 var(--wm-inset) var(--wm-inset); }
+
+
+  /* Resume profile: the viewer's narrow-container rule (@container wm, max 520px) moves the name block to
+     row 2. On Android the photo and name must sit side by side (84px photo | text), so pin that here. */
+  html:root body .wm-window.wm-window.adr-sheet .rv .rv-profile {
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 0 14px;
+  }
+  html:root body .wm-window.wm-window.adr-sheet .rv .rv-profile > .rv-photo,
+  html:root body .wm-window.wm-window.adr-sheet .rv .rv-profile::after { grid-area: 1 / 1; }
+  html:root body .wm-window.wm-window.adr-sheet .rv .rv-profile > .rv-id { grid-area: 1 / 2; min-width: 0; }
+}
+
+/* 4b. non-sheet windows on narrow screens (they keep their small min / close buttons) */
+@media (max-width: 768px) {
+  html:root body .wm-window.wm-window.wm-window:not(.adr-sheet) {
+    --wm-inset: 6px;
+    --wm-ctrl-w: 84px;
+    max-width: 100vw;
+  }
+  html:root body .wm-window.wm-window:not(.adr-sheet) .wm-titlebar { min-height: 46px; padding: 4px 8px 4px 14px; }
+}
+
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+  /* 4c. standalone mobile sheets built in JS (Messages, Quick Message, Hobbies) */
+  html:root body .um-sheet.adr-layer.adr-layer,
+  html:root body .qm-sheet.adr-layer.adr-layer,
+  html:root body .hb-sheet.adr-layer.adr-layer {
+    box-sizing: border-box;
+    max-width: 100vw;
+    border: 0 !important;
+    border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom) !important;
+    background: var(--wm-frame) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 8px 22px rgba(var(--sh-rgb, 0, 0, 0), .30) !important;
+    overflow: hidden;
+  }
+  html:root body .um-sheet .um-m-bar,
+  html:root body .qm-sheet .um-m-bar {
+    position: relative;
+    justify-content: center;
+    min-height: 48px;
+    padding: 6px 14px;
+    background: var(--wm-frame) !important;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+    color: var(--wm-ink);
+  }
+  html:root body .um-sheet .um-m-body,
+  html:root body .qm-sheet .um-m-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 6px 6px;
+    border-radius: var(--wm-r-view);
+    background: var(--wm-view);
+    overflow-x: hidden;
+  }
+  /* the sheet's contents are scoped inside the radius, nothing may spill sideways */
+  html:root body .um-sheet .um-m-detail { margin-left: -16px; margin-right: -16px; }
+
+}
+
+/* ==========================================================================
+   5. REDUCED MOTION + FOCUS
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html:root body .wm-window.wm-window,
+  html:root body .wm-window.wm-window .wm-titlebar { transition: none !important; }
+}
+
+/* ==========================================================================
+   6. APPLETS (desktop): thin frame only, no titlebar
+      Outer shell = --surface-color (16px top / 6px bottom corners). A recessed
+      --background-color panel (12px corners) sits inside it, leaving a thin even ring of frame.
+      The panel is a pseudo-element behind the applet's own content, so no markup or layout changes.
+   ========================================================================== */
+@media (min-width: 769px) {
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #notif-pop, #hobbies-popover, #clock-popover),
+  html:root body #um-pop,
+  html:root body .app-menu.app-menu.app-menu,
+  html:root body .hero-sidebar.hero-applet.hero-applet.hero-applet:not(.app-menu *) {
+    --applet-ring: 4px;
+    box-sizing: border-box;
+    isolation: isolate;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom) !important;
+    background: var(--surface-color) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 8px 24px rgba(var(--sh-rgb, 0, 0, 0), .28) !important;
+    /* no overflow clipping: the hero applet needs overflow:visible (its button row sits outside the card box) */
+  }
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #notif-pop, #hobbies-popover, #clock-popover)::before,
+  html:root body #um-pop::before,
+  html:root body .app-menu.app-menu.app-menu::before,
+  html:root body .hero-sidebar.hero-applet.hero-applet.hero-applet:not(.app-menu *)::before {
+    content: "";
+    position: absolute;
+    inset: var(--applet-ring);
+    z-index: -1;                              /* above the shell, behind the applet's content */
+    border-radius: var(--wm-r-view);
+    background: var(--background-color);
+    pointer-events: none;
+  }
+  /* the notification popover had zero padding; keep its rows off the ring */
+  html:root body .notif-popover.panel-popover.panel-popover { padding: var(--applet-ring, 4px); }
+  /* the hero card nested inside the Start menu stays unframed (the menu already carries the frame),
+     and the button row (Resume / Projects) is lifted above it so it can never be covered */
+  html:root body .app-menu.app-menu .hero-sidebar.hero-applet {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  html:root body .app-menu.app-menu > ul { position: relative; z-index: 2; }
+}
+
+/* ==========================================================================
+   7. TOAST notifications (the pop-ups above the taskbar): NO border, NO frame
+   ========================================================================== */
+html:root body .taskbar-pills .taskbar-pill.taskbar-pill {
+  border: 0 !important;
+  outline: 0 !important;
+  background: color-mix(in srgb, var(--surface-color), var(--background-color) 10%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 6px 18px rgba(var(--sh-rgb, 0, 0, 0), .28) !important;
+}
+/* the little caret under the stack: same solid colour, its two border lines removed */
+html:root body .taskbar-pills.taskbar-pills::after {
+  border: 0 !important;
+  background: color-mix(in srgb, var(--surface-color), var(--background-color) 10%) !important;
+}
+
+/* ==========================================================================
+   8. WAYBAR LAYERING: the bar and its pills always sit BEHIND every window
+      Windows live in #wm-layer (z-index 900); the bar was 5000. It is now below that.
+      While one of its popovers is open (theme, clock, hobbies) the bar is lifted back
+      above the windows so the menu stays usable, then drops behind them again on close.
+   ========================================================================== */
+@media (min-width: 769px) {
+  html:root body .waybar.waybar { z-index: 800 !important; }
+  html:root body .waybar.waybar:has(.panel-popover:not([hidden])) { z-index: 5000 !important; }
+}
+
+/* ==========================================================================
+   9. "Ask Jampol" chatbot (jpt-chat.js): same frame values as the windows
+      Frame --surface-color, 16px top / 6px bottom corners, title centred on the whole window,
+      conversation = recessed 12px viewport on --background-color, 8px frame thickness.
+      The chat injects its own <style> at runtime; these selectors are stronger, so they win.
+   ========================================================================== */
+html:root body .jpt .jpt-win.jpt-win {
+  --wm-ctrl-w: 96px;
+  background: var(--surface-color);
+  border: 0;
+  border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom);
+  box-shadow: 0 10px 28px rgba(var(--sh-rgb, 0, 0, 0), .30);
+}
+/* titlebar: avatar left, controls right, title centred against the whole window */
+html:root body .jpt .jpt-win .jpt-bar {
+  position: relative;
+  background: inherit;
+  border: 0;
+  border-radius: var(--wm-r-top) var(--wm-r-top) 0 0;   /* the window is overflow:visible, so the bar must carry the same top radius or its square corners poke out */
+}
+html:root body .jpt .jpt-win .jpt-ttl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex: none;
+  justify-content: center;
+  max-width: calc(100% - 2 * var(--wm-ctrl-w));
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+}
+html:root body .jpt .jpt-win .jpt-bar .jpt-clr { margin-left: auto; }   /* keeps the controls on the right now the title is out of the flow */
+/* recessed conversation viewport */
+html:root body .jpt .jpt-win .jpt-out {
+  margin: 0 var(--wm-inset);
+  border-radius: var(--wm-r-view);
+  background: var(--background-color);
+}
+html:root body .jpt .jpt-win .jpt-chips { padding-left: var(--wm-inset); padding-right: var(--wm-inset); }
+html:root body .jpt .jpt-win .jpt-comp { padding: 8px var(--wm-inset) var(--wm-inset); }
+html:root body .jpt .jpt-win .jpt-in { border-radius: var(--wm-r-view); }
+
+/* Android sheet (the chat registers as a sheet on narrow screens): same shape, mobile proportions */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px) {
+  html:root body .jpt.adr-on .jpt-win.jpt-win {
+    --wm-inset: 6px;
+    --wm-ctrl-w: 64px;                          /* only the clear button remains on the right */
+    border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom);
+    box-shadow: 0 8px 22px rgba(var(--sh-rgb, 0, 0, 0), .30);
+  }
+  html:root body .jpt.adr-on .jpt-win .jpt-comp { padding-bottom: calc(var(--wm-inset) + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ==========================================================================
+   10. Chatbot layering (desktop): behaves like a window
+       In front only while it has focus. Clicking anywhere else, or focusing another window,
+       sends it BEHIND the windows (window-layering.js toggles .jpt-behind). Windows live in a
+       layer at z-index 900, so 850 is "behind every window, still above the desktop".
+   ========================================================================== */
+@media (min-width: 769px) {
+  html:root body .jpt.jpt-behind:not(.adr-on) { z-index: 850; }
+}
