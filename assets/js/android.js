@@ -78,6 +78,22 @@
 
   document.body.append(home, top);
 
+  /* First load: the status bar, dock and Ask bar fade in through the CSS animations in android.css. The icon fonts
+     (Solid and Brands are separate files) can arrive after that fade, so icons popped in one by one. html.adr-wait
+     only PAUSES those existing fades until the fonts are in; it never swaps one animation for another (swapping
+     replays them, which was the "loads again" bug). The timeout means a failed font can never keep them hidden. */
+  (() => {
+    const de = document.documentElement;
+    de.classList.add('adr-wait');
+    const go = () => requestAnimationFrame(() => de.classList.remove('adr-wait'));
+    const t = setTimeout(go, 1000);
+    if (!document.fonts || !document.fonts.load) { go(); return; }
+    Promise.all([
+      document.fonts.load('900 1em "Font Awesome 7 Free"'),
+      document.fonts.load('400 1em "Font Awesome 7 Brands"')
+    ]).catch(() => {}).then(() => { clearTimeout(t); go(); });
+  })();
+
   /* ───────── dock "there is more" guide: a compact scroll bar under the dock, only while the icons overflow ───────── */
   (() => {
     const dock = $('.adr-dock', home), bar = $('.adr-dockbar', home), thumb = bar && bar.firstElementChild;

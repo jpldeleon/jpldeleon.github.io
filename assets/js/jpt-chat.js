@@ -1534,9 +1534,14 @@
   const menuBtn = document.getElementById('taskbar-menu-btn');
   const closeMenu = () => { if (menu && menuBtn && menu.classList.contains('open')) menuBtn.click(); };
   /* every form[data-ask] (the phone layout's bottom search bar) opens this chat */
-  document.querySelectorAll('form[data-ask]').forEach(askForm => {
+  /* Bound once per form, and retried: android.js builds its bar on its own schedule, so a form that did not exist
+     yet when this script ran used to stay dead (the Ask bar looked late or ignored the first taps). */
+  const askBound = new WeakSet();
+  const hookAsk = askForm => {
+    if (askBound.has(askForm)) return;
     const askInput = askForm.querySelector('input');
     if (!askInput) return;
+    askBound.add(askForm);
     askForm.addEventListener('submit', ev => {
       ev.preventDefault();
       const q = askInput.value.trim();
@@ -1551,7 +1556,12 @@
       ev.stopPropagation();
       if (ev.key === 'Escape') { askInput.blur(); closeMenu(); }
     });
-  });
+  };
+  const hookAllAsk = () => document.querySelectorAll('form[data-ask]').forEach(hookAsk);
+  hookAllAsk();
+  document.addEventListener('DOMContentLoaded', hookAllAsk);
+  document.addEventListener('desktop:booted', hookAllAsk);
+  { let n = 0; const t = setInterval(() => { hookAllAsk(); if (++n > 20) clearInterval(t); }, 250); }
 
   /* ───────────── taskbar search bar: the far left of the taskbar, before the social links ─────────────
    * Click or focus it and the chat opens above it. Type a question and press Enter to ask it. The bar stays
