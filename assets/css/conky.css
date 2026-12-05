@@ -1,0 +1,235 @@
+.cx{cursor: default;}.cx [data-cx-toggle]{pointer-events: auto;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color .15s ease;}.cx [data-cx-toggle]:hover,.cx [data-cx-toggle]:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 88%);
+  outline: none;}.cx-more{display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease, visibility 0s linear .32s;}.cx-more-inner{min-height: 0; overflow: hidden;}.cx.is-expanded .cx-more{grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows .32s var(--lx-ease, ease), opacity .24s ease .06s, visibility 0s;}.cx.cx-instant .cx-more,.cx.cx-instant{transition: none !important; animation: none !important;}.cx-note{margin: 4px 0 6px;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  opacity: .6;}.cx-list{margin: 4px 0 2px;
+  padding: 0;
+  list-style: none;}.cx-list li{position: relative;
+  margin: 0 0 4px;
+  padding-left: 12px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;}.cx-list li::before{content: '';
+  position: absolute;
+  left: 2px;
+  top: .6em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: .8;}.cx-chips{display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 2px;
+  padding: 0;
+  list-style: none;}.cx-chips li{padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--heading-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 86%);}.cx-more .cky-row{margin-top: 8px;}.cx-more .cky-label i{margin-right: 6px;}.cx.is-expanded{pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  box-sizing: border-box;
+  overscroll-behavior: contain;}.desk-right > .cky-widget.cx{transition: background-color .3s ease, box-shadow .3s ease, padding .3s var(--lx-ease, ease), margin .3s var(--lx-ease, ease);}.desk-right > .cky-widget.cx.is-expanded{box-sizing: content-box !important;
+  padding: 12px 2px 12px 14px;                                   /* right side = 2px + the 12px scrollbar lane = the original 14px */
+  margin: -12px -14px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency, 12%));
+  -webkit-backdrop-filter: var(--glass-filter, blur(14px));
+  backdrop-filter: var(--glass-filter, blur(14px));
+  box-shadow: var(--panel-pop-shadow, 0 14px 40px rgba(0, 0, 0, .4));
+  transform: none !important;                                    /* ignore linux-mint.js's fit scale */
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  z-index: 30;
+}
+/* breathing room: an open card always keeps its anchor, so it never hugs or crosses the screen edge.
+   The text stays exactly where the collapsed text is (--desk-top / --desk-pad from the screen edge); the card's
+   own padding (12px top/bottom, 14px sides, see above) is the margin around it, so the card sits 12px above the
+   title and 14px outside the text. Position is pinned here, so whatever the open/close script writes inline
+   (top, left, translate) cannot push the card against the top or left edge. The height is capped so the
+   bottom also clears the taskbar by the same distance the Conky uses (--conky-bottom). */
+@media (min-width: 769px) {
+  /* Experience + Skills: pinned to the top corner anchors */
+  .desk-right > .cky-widget.cx.is-expanded:not(.prj-widget) {
+    top: var(--desk-top, 28px) !important;
+    translate: none !important;
+    max-height: min(
+      calc(var(--cx-maxh, 70vh) - 26px),
+      calc(100dvh - var(--conky-bottom, 72px) - var(--desk-top, 28px) - 12px)
+    ) !important;
+  }
+  .desk-right > .cky-widget.exp-widget.cx.is-expanded {
+    left: var(--desk-pad, 28px) !important;
+    right: auto !important;
+  }
+  .desk-right > .cky-widget.skl-widget.cx.is-expanded {
+    right: var(--desk-pad, 28px) !important;
+    left: auto !important;
+  }
+
+  /* Projects: placed by linux-mint.js (under Experience, scaled), so it is NOT pinned to a corner. conky.js
+     measures where its text is on screen and writes top/left inline just before it opens; here we only stop
+     translate/right/bottom from fighting that and cap the height so it grows downward and clears the taskbar. */
+  .desk-right > .cky-widget.prj-widget.cx.is-expanded {
+    translate: none !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-height: calc(var(--cx-maxh, 70vh) - 26px) !important;
+  }
+}
+
+/* zoom in: the card grows from its own corner (uses the separate `scale` property, so it never fights the transform rules) */
+.desk-right > .cky-widget.cx.cx-animating.is-expanded { animation: cx-pop .34s var(--lx-ease, ease) both; }
+@keyframes cx-pop {
+  from { scale: .965; opacity: .55; }
+  to   { scale: 1;    opacity: 1; }
+}
+
+/* scrollbar: theme-aware colours shared by both engines.
+   Chromium/Safari: 12px lane, 5px pill thumb, 4px inset, track pulled in 14px top/bottom (::-webkit-scrollbar).
+   Firefox: thin bar, inset from the card edge by a transparent border (see the @supports block).
+   The lane is always reserved (scrollbar-gutter), so the text never jumps when the bar appears. */
+.cx.is-expanded {
+  --cx-sb-thumb:       color-mix(in srgb, var(--accent-color),     transparent 60%);
+  --cx-sb-thumb-hover: color-mix(in srgb, var(--accent-highlight), transparent 35%);
+  scrollbar-gutter: stable;
+}
+
+/* Chromium / Safari: unchanged look */
+.cx.is-expanded::-webkit-scrollbar { width: 12px; height: 0; background: transparent; }
+.cx.is-expanded::-webkit-scrollbar-track { background: transparent; margin: 14px 0; }
+.cx.is-expanded::-webkit-scrollbar-thumb {
+  background-color: var(--cx-sb-thumb);
+  background-clip: padding-box;
+  border: solid transparent;
+  border-width: 0 4px 0 3px;            /* 12 - 3 - 4 = 5px visible thumb, 4px inset from the card edge */
+  border-radius: 9999px;
+}
+.cx.is-expanded:hover::-webkit-scrollbar-thumb { background-color: var(--cx-sb-thumb-hover); }
+.cx.is-expanded::-webkit-scrollbar-corner { background: transparent; }
+
+/* Firefox: no ::-webkit-scrollbar, so use the standard properties.
+   (Chromium 121+ also understands scrollbar-color/width, which would override the pill styling above,
+   so they live only inside this feature query, which Chromium and Safari skip.) */
+@supports not selector(::-webkit-scrollbar) {
+  .cx.is-expanded {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cx-sb-thumb) transparent;
+  }
+  .cx.is-expanded:hover { scrollbar-color: var(--cx-sb-thumb-hover) transparent; }
+
+  /* Firefox draws its scrollbar just inside the element's border, so a transparent border
+     insets the bar from the card edge (4px right) and from the rounded corners (6px top/bottom).
+     The glass background still paints under the border (background-clip: border-box), so it is invisible.
+     Padding is reduced by the same amount, so the text stays exactly where it was:
+     right: 2 padding + 4 border + ~8 thin bar = 14px, top/bottom: 6 padding + 6 border = 12px. */
+  .desk-right > .cky-widget.cx.is-expanded {
+    border: solid transparent !important;
+    border-width: 6px 4px 6px 0 !important;
+    padding: 6px 2px 6px 14px;
+    background-clip: border-box;
+  }
+}
+.cx.is-expanded .cx-more-inner { padding-right: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx [data-cx-toggle],
+  .cx-more,
+  .cx.is-expanded .cx-more,
+  .desk-right > .cky-widget.cx { transition: none !important; }
+  .desk-right > .cky-widget.cx.cx-animating.is-expanded { animation: none !important; }
+}
+
+/* ----- Projects details ------------------------------------------------------------------------------ */
+.prj-list > li > .cx-more { grid-column: 2; position: relative; z-index: 1; }
+.cx-open {
+  display: inline-block;
+  margin: 2px 0 4px;
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--grp, var(--accent-highlight));
+  text-decoration: none;
+}
+.cx-open:hover, .cx-open:focus-visible {
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+/*--------------------------------------------------------------
+# One type system for the three widgets (Experience, Projects, Skills) and their expanded details.
+# Pinned with !important for the same reason linux-mint.css pins its sizes: theme files load later
+# and used to change weight, case and size per theme. Colours are untouched (still theme / group driven).
+#   widget title ........ 12px / 700, uppercase
+#   section label ....... 11px / 700, uppercase, wide tracking   (job, project group, skill category)
+#   item name ........... 11px / 600                              (skill, project)
+#   values / body ....... 11px / 400                              (months, counts, responsibilities)
+#   meta / description .. 10px / 400, muted                       (dates, places, descriptions)
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  html .desk-right .cky-widget { font-style: normal; }
+  html .desk-right .cky-host { font-size: 12px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
+  html .desk-right .cky-sub,
+  html .desk-right .cky-sub * { font-size: 10px !important; font-weight: 400 !important; line-height: 1.25 !important; }
+
+  html .desk-right .cky-label,
+  html .desk-right .prj-widget .prj-group-name {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+  }
+  html .desk-right .cky-label i { font-size: 11px; width: 1.1em; text-align: center; }
+
+  html .desk-right .skl-name,
+  html .desk-right .prj-link { font-size: 11px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: normal !important; text-transform: none !important; }
+
+  html .desk-right .cky-val,
+  html .desk-right .prj-group-n,
+  html .desk-right .cx-list li { font-size: 11px !important; font-weight: 400 !important; line-height: 1.3 !important; letter-spacing: normal !important; }
+
+  html .desk-right .skl-desc,
+  html .desk-right .cky-sub-row,
+  html .desk-right .cky-sub-row *,
+  html .desk-right .cx-note,
+  html .desk-right .cx-chips li,
+  html .desk-right .prj-ext { font-size: 10px !important; font-weight: 400 !important; line-height: 1.25 !important; letter-spacing: normal !important; }
+
+  html .desk-right .cky-sub-row { opacity: .85 !important; color: var(--muted-color, var(--default-color)); }
+  html .desk-right .cx-note { opacity: .85; color: var(--muted-color, var(--default-color)); margin: 3px 0 5px; }
+  html .desk-right .cx-open { font-size: 11px !important; font-weight: 600 !important; }
+  html .desk-right .cx-list li::before { top: .55em; }
+}
+
+/* Projects: the details live inside .prj-list > li, so the timeline rules for project rows (connector line,
+   dot, indent, grid placement) also match the chip <li>s. Reset them so the chips lay out like the Skills ones. */
+html .prj-widget .cx-more .cx-chips li {
+  position: static !important;
+  display: block !important;
+  grid-column: auto !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 1px 8px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+html .prj-widget .cx-more .cx-chips li::before,
+html .prj-widget .cx-more .cx-chips li::after { content: none !important; display: none !important;}

@@ -1,0 +1,2669 @@
+:root{--fs-xs: 11px;
+  /* small labels, captions */
+  --fs-sm: 12px;
+  /* secondary text */
+  --fs-base: 13px;
+  /* UI text: panel, menus, popovers */
+  --fs-read: 15px;
+  /* panel / window titles */}:root{--panel-gap: 10px;
+  /* floating gap above / beside the bar */
+  --panel-bar-h: 38px;
+  /* the visible pill */
+  --panel-h: calc(var(--panel-gap) + var(--panel-bar-h));
+  /* space reserved at the top */
+  --desk-pad: 28px;
+  /* Conky / Experience / Skills / Projects: one distance from the left, right and top of the screen
+     (the perimeter frame sits just outside it, see desktop-frame.css) */
+  --desk-top: var(--desk-pad);}.top-panel{position: fixed;
+  top: var(--panel-gap);
+  left: 12px;
+  right: 12px;
+  height: var(--panel-bar-h);
+  z-index: 5000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 14px;
+  /* floating pill: fully round left + right ends, so it never reads as browser chrome */
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  color: var(--default-color);
+  font-family: var(--nav-font);
+  font-size: var(--fs-base);
+  line-height: 1;}.panel-left,.panel-right{display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;}.panel-right{justify-content: flex-end;}.panel-center{max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-weight: 500;
+  color: var(--heading-color);}.panel-menu{position: relative;}.panel-btn{display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--default-color);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;}.panel-btn i{color: var(--accent-color);
+  font-size: 13px;}.panel-btn .mint-ico{display: block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: var(--accent-color);}.panel-btn:hover,.panel-btn:focus-visible,.panel-btn[aria-expanded="true"]{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);}.panel-btn-icon{width: 30px;
+  padding: 0;
+  justify-content: center;}.panel-dropdown,.panel-popover{position: absolute;
+  top: calc(100% + 8px);
+  z-index: 5001;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 65%);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);}.panel-dropdown[hidden],.panel-popover[hidden]{display: none;}.panel-dropdown{left: 0;
+  min-width: 220px;}.panel-popover{right: 0;
+  padding: 10px 14px 12px;}.panel-popover-label{margin-bottom: 8px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;}.panel-dropdown button{display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--default-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;}.panel-dropdown button i{width: 16px;
+  text-align: center;
+  color: var(--accent-color);}.panel-dropdown button:hover,.panel-dropdown button:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);
+  outline: none;}.panel-popover .theme-dots{position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  gap: 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;}.panel-popover .theme-dot{width: 22px;
+  height: 22px;}.panel-connect{display: flex;
+  gap: 2px;}.panel-connect a{display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--default-color);
+  font-size: 14px;
+  transition: background-color 0.15s ease, color 0.15s ease;}.panel-connect a:hover,.panel-connect a:focus-visible{background: color-mix(in srgb, var(--accent-highlight), transparent 82%);
+  color: var(--accent-highlight);}.panel-clock{padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;}.hero-sidebar{top: var(--panel-h);
+  height: calc(100vh - var(--panel-h));
+  height: calc(100dvh - var(--panel-h));
+  padding: 16px 28px;}.hero-sidebar-inner{gap: 14px;}.hero-sidebar h1{font-size: 30px;}.hero-sidebar .sidebar-contact{flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 0;}.hero-sidebar .sidebar-contact-item{width: 48px;
+  height: 48px;
+  max-width: none;
+  padding: 0;
+  border-radius: 12px;}.hero-sidebar .sidebar-contact-item i{font-size: 18px;}.hero-sidebar .sidebar-local{display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 14px;
+  width: 100%;
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));}.hero-sidebar .sidebar-local > span{display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;}.hero-sidebar .sidebar-local i{margin: 0; font-size: 11px;}.hero-sidebar .sidebar-local-place i{color: var(--pal-orange, var(--quote-color));}.hero-sidebar .sidebar-local-time i{color: var(--pal-blue, var(--typed-color));}.hero-sidebar .sidebar-local time{font-variant-numeric: tabular-nums;
+  color: var(--pal-blue, var(--typed-color));}@media (max-height: 720px){.hero-sidebar-inner{gap: 10px;}.hero-sidebar h1{font-size: 26px;}}@media (min-width: 769px){html,body.index-page{height: 100%;
+    overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}body.index-page main.main{height: 100vh;
+    height: 100dvh;
+    padding: calc(var(--panel-h) + 24px) 0 96px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;}body.index-page main.main>section{width: 100%;
+    margin-block: auto;
+    padding-top: 0;
+    padding-bottom: 0;}}@media (max-width: 768px){body.index-page{padding-top: var(--panel-h);}.hero-sidebar{top: auto;
+    height: auto;}}@media (max-width: 640px){.panel-center{display: none;}.panel-left .panel-btn{width: 30px;
+    padding: 0;
+    justify-content: center;}.top-panel{grid-template-columns: auto 1fr;}}@media (max-width: 520px){.panel-clock{display: none;}}@media (max-width: 768px){body.wm-has-window .panel-popover .theme-dots{display: grid;}}.hero-sidebar{padding-top: 32px;}.sidebar-avatar{--avatar: clamp(168px, 29vh, 226px);
+  width: var(--avatar);
+  height: var(--avatar);
+  margin: 0 auto 12px;}.sidebar-avatar .profile-image{width: 100%;
+  height: 100%;}.hero-sidebar .sidebar-contact{position: relative;}.hero-sidebar .sidebar-contact-item:hover{box-shadow: none;}.sidebar-avatar .profile-image{border: 4px solid var(--accent-highlight);
+  box-shadow: none;
+  transition: none;}.sidebar-avatar{border-radius: 50%;}.sidebar-avatar{--shadow-extra: 0 0 0 0 transparent;
+  box-shadow:
+    0 0 0 0 var(--band-1),
+    0 0 0 0 var(--band-2),
+    0 0 0 0 var(--band-3),
+    var(--shadow-extra);
+  transition: box-shadow 0.35s var(--lx-ease);}.sidebar-avatar:hover,.sidebar-avatar:focus-within{box-shadow:
+    0 0 0 calc(var(--band-size) * 1) var(--band-1),
+    0 0 0 calc(var(--band-size) * 2) var(--band-2),
+    0 0 0 calc(var(--band-size) * 3) var(--band-3),
+    0 0 0 calc(var(--band-size) * 4) var(--band-4),
+    var(--shadow-extra);}@media (prefers-reduced-motion: reduce){.sidebar-avatar{transition: none;}}:root{--lx-hover: color-mix(in srgb, var(--accent-highlight), transparent 84%);
+  --lx-active: color-mix(in srgb, var(--accent-highlight), transparent 72%);}.hero-sidebar .sidebar-contact-item,.portfolio .portfolio-filters li,.wm-project-card{transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;}.hero-sidebar .sidebar-contact-item:hover,.wm-project-card:hover{transform: none;
+  box-shadow: none;
+  background: var(--lx-hover);
+  border-color: color-mix(in srgb, var(--accent-highlight), transparent 45%);
+  color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:hover i{color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:active,.wm-project-card:active{background: var(--lx-active);}.hero-sidebar .sidebar-contact-item:focus-visible,.portfolio .portfolio-filters li:focus-visible{outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;}.portfolio .portfolio-filters li:hover{background-color: var(--lx-hover);
+  color: var(--accent-highlight);}.portfolio .portfolio-filters li:active{background-color: var(--lx-active);}html body .lightbox-window-panel .win-btn:hover,html body .lightbox-window-panel .win-btn:focus-visible{transform: none !important;
+  box-shadow: none !important;
+  filter: brightness(1.15);}html body .lightbox-window-panel .win-btn:active{filter: brightness(0.92);}html body .lightbox-window-panel .win-btn:focus-visible{outline: 2px solid var(--accent-highlight) !important;
+  outline-offset: 2px;}.portfolio .portfolio-wrap:hover{transform: none;}.hero-sidebar .sidebar-cta{display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--surface-color), var(--background-color) 50%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  color: var(--default-color);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;}.hero-sidebar .sidebar-cta i{font-size: 15px;
+  color: var(--accent-highlight);}.hero-sidebar .sidebar-cta:hover,.hero-sidebar .sidebar-cta:focus-visible{background: var(--lx-hover);
+  border-color: color-mix(in srgb, var(--accent-highlight), transparent 45%);
+  color: var(--accent-highlight);
+  box-shadow: none;
+  filter: none;}.hero-sidebar .sidebar-cta:active{background: var(--lx-active);}.hero-sidebar .sidebar-cta:focus-visible{outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;}.hero-sidebar .sidebar-contact{display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;}.hero-sidebar .sidebar-contact .sidebar-contact-item{width: 100%;
+  height: 44px;
+  gap: 8px;
+  padding: 0 8px;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  text-decoration: none;}.hero-sidebar .sidebar-contact .sidebar-contact-item i{font-size: 15px;
+  color: var(--accent-highlight);}.sidebar-link-label,.sidebar-quick-label{white-space: nowrap;}.app-menu-sep{height: 1px;
+  margin: 6px 8px;
+  list-style: none;
+  background: none;}.hero-sidebar .role-code{display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 12px 16px;
+  text-align: center;}.role-code .role-string{font-size: clamp(0.8rem, 4.4vw, 1.05rem);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--accent-highlight);}.role-code .role-string .brace{color: var(--heading-color);
+  font-weight: 400;}.role-code .role-string .quote{color: var(--heading-color);
+  font-weight: 400;}.role-code .role-comment,.role-code .role-comment .typed,.role-code .role-comment .typed-cursor{font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs-base);
+  font-style: italic;
+  color: color-mix(in srgb, var(--default-color), transparent 45%);}@media (max-width: 768px){:root{--dock-space: 84px;}.hero-sidebar{padding: 24px 16px 20px;
+    border-right: 0;
+    border-bottom: 0;}.hero-sidebar-inner{gap: 12px;
+    max-width: 460px;
+    margin-inline: auto;}.hero-sidebar h1{font-size: 26px;}.sidebar-avatar{--avatar: clamp(120px, 38vw, 156px);
+    margin-bottom: 4px;}.hero-sidebar .sidebar-contact{width: 100%;}.hero-sidebar .sidebar-contact{gap: 8px;
+    margin-bottom: 0;}.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{height: 46px;}main,#footer{padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));}.panel-btn{height: 30px;}.panel-connect a{width: 32px;
+    height: 30px;}.panel-dropdown{max-height: calc(100dvh - var(--panel-h) - var(--dock-space) - 16px);
+    overflow-y: auto;}.panel-dropdown button{padding: 12px 10px;}.linux-dock{width: max-content;
+    max-width: calc(100% - 16px);
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 6px 8px 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));}.wm-window{border-radius: 12px;
+    transition: left .3s var(--lx-ease), width .3s var(--lx-ease);}.wm-titlebar{min-height: 44px;}.wm-title{font-size: var(--fs-base);}.wm-body{overscroll-behavior: contain;}.wm-body>section .container{padding-inline: 14px;}}@media (max-width: 360px){.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{font-size: var(--fs-sm);
+    gap: 6px;}}@media (max-width: 768px) and (prefers-reduced-motion: reduce){.wm-window{transition: none;}}:root{--notif-w: 340px;
+  --sidebar-w: 358px;
+  /* room the open panel takes on the right: windows centre around it */
+  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}body.sidebar-collapsed{--sidebar-w: 0px;}@media (max-width: 768px){#panel-notif-btn{display: none;}}@media (min-width: 769px){html,body.index-page{height: 100%;
+    overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}.hero-sidebar{top: calc(var(--panel-h) + 8px);
+    left: 10px;
+    right: auto;
+    width: var(--notif-w);
+    height: auto;
+    max-height: calc(100dvh - var(--panel-h) - 250px);
+    /* leaves room for the About note below */
+    padding: 22px 22px 20px;
+    align-items: flex-start;
+    border: 0;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+    transform-origin: top left;
+    transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;}body.sidebar-collapsed .hero-sidebar{transform: translateY(calc(-100% - var(--panel-h) - 16px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;}.sidebar-noanim .hero-sidebar{transition: none !important;}.hero-sidebar-inner{gap: 12px;}.sidebar-avatar{--avatar: clamp(116px, 19vh, 168px);
+    margin-bottom: 8px;}body.index-page .hero-sidebar~main,body.index-page .hero-sidebar~#footer{margin-left: 0;}body.index-page main.main{height: 0;
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow: visible;}.conky{position: fixed;
+    left: calc(var(--notif-w) + 44px);
+    top: calc(var(--panel-h) + 18px);
+    width: 290px;
+    z-index: 12;}.desk-right{position: fixed;
+    right: 28px;
+    top: 18px;
+    /* no top bar on desktop: don't reserve --panel-h */
+    width: clamp(240px, calc(100vw - var(--hero-span, 340px) - 30px - 28px - 24px), 350px);
+    transform-origin: top right;
+    z-index: 12;
+  }
+}
+
+/* ---------- Small screens: everything stacks below the hero panel ---------- */
+@media (max-width: 768px) {
+
+  .conky,
+  .desk-right {
+    width: auto;
+    max-width: 460px;
+    margin: 22px 20px 0;
+  }
+
+  .desk-right {
+    margin-bottom: 8px;
+  }
+}
+
+.hero-sidebar,
+.conky,
+.desk-right,
+.cky-widget {
+  box-sizing: border-box;
+}
+
+/*--------------------------------------------------------------
+# Certificate window (same chrome as project windows, no overlay/dim)
+--------------------------------------------------------------*/
+.wm-body.is-cert {
+  overflow: hidden;
+  background: var(--surface-color);
+}
+
+.wm-cert {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: auto;
+}
+
+.wm-cert-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/*--------------------------------------------------------------
+# Mobile: Portfolio window = two-column grid
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+  .wm-body .portfolio .isotope-container {
+    --bs-gutter-x: 0.7rem;
+    --bs-gutter-y: 0.7rem;
+  }
+
+  .wm-body .portfolio .isotope-container>.portfolio-item {
+    width: 50%;
+    max-width: 50%;
+  }
+
+  .wm-body .portfolio .portfolio-image-link {
+    inset: 34px 0 0;
+  }
+
+  .wm-body .portfolio .portfolio-info .content h4 {
+    font-size: 14px;
+  }
+
+  .wm-body .portfolio .portfolio-info .content .category {
+    font-size: 10px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Conky system monitor + Professional Experience
+# Bare text on the desktop: no background, card, border or shadow.
+# Purely visual: no pointer events, no selection.
+--------------------------------------------------------------*/
+.conky,
+.desk-right,
+.cky-widget {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--default-color), transparent 18%);
+}
+
+.cky-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cky-host {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.cky-sub {
+  font-size: var(--fs-xs);
+  opacity: 0.55;
+}
+
+.cky-block {
+  margin-bottom: 14px;
+}
+
+.cky-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.cky-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-highlight);
+}
+
+.cky-val {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--heading-color);
+}
+
+.cky-sub-row {
+  margin: 5px 0 0;
+  font-size: var(--fs-xs);
+  opacity: 0.6;
+}
+
+.cky-sub-row em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bars: thin track + fill that glides to each new value */
+.cky-bar {
+  --p: 0;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--default-color), transparent 86%);
+}
+
+.cky-bar>i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar, var(--accent-highlight));
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  transition: transform 0.95s linear;
+}
+
+.conky .cky-block:nth-of-type(3) .cky-bar {
+  --bar: var(--typed-color, var(--accent-highlight));
+}
+
+.conky .cky-block:nth-of-type(4) .cky-bar {
+  --bar: var(--quote-color, var(--accent-color));
+}
+
+.conky .cky-block:nth-of-type(7) .cky-bar {
+  --bar: var(--accent-color, var(--accent-highlight));
+}
+
+/* Experience: each job is a monitor row. The bar is its duration (63 mos = full). */
+.desk-right .cky-widget+.cky-widget {
+  margin-top: 20px;
+}
+
+.desk-right .cky-block {
+  margin-bottom: 11px;
+}
+
+.exp-widget .cky-label {
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.exp-widget .cky-bar>i {
+  animation: cky-grow 1.3s var(--lx-ease) both;
+  transition: none;
+}
+
+.exp-widget .cky-block:first-of-type .cky-bar>i {
+  --bar: var(--quote-color, var(--accent-color));
+}
+
+.exp-widget .cky-block:not(:first-of-type) .cky-bar>i {
+  opacity: 0.8;
+}
+
+.cky-ell {
+  min-width: 0;
+}
+
+.cky-sub-row>span:last-child {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+@keyframes cky-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(var(--p));
+  }
+}
+
+/* Skills: monitor-style service list with a softly pulsing status dot */
+.skl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skl-list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 2px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.skl-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-highlight);
+  align-self: center;
+  animation: cky-pulse 3.2s ease-in-out infinite;
+}
+
+.skl-list li:nth-child(2) .skl-dot {
+  animation-delay: 0.6s;
+}
+
+.skl-list li:nth-child(3) .skl-dot {
+  animation-delay: 1.2s;
+}
+
+.skl-name {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+.skl-desc {
+  grid-column: 2;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  opacity: 0.6;
+}
+
+@keyframes cky-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cky-bar>i {
+    transition: none;
+  }
+
+  .exp-widget .cky-bar>i {
+    animation: none;
+    transform: scaleX(var(--p));
+  }
+
+  .skl-dot {
+    animation: none;
+  }
+}
+
+/* Conky system monitor: desktop only */
+@media (max-width: 768px) {
+  .conky {
+    display: none !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero: About terminal card (inside the sidebar)
+# Theme colours only, so every theme (Everforest, Aurora, ...) applies.
+--------------------------------------------------------------*/
+/* Taller content scrolls instead of being clipped at the top */
+.hero-sidebar {
+  align-items: flex-start;
+}
+
+.hero-sidebar-inner {
+  margin-block: auto;
+}
+
+@media (min-width: 769px) {
+  .sidebar-avatar {
+    --avatar: clamp(104px, 17vh, 156px);
+  }
+
+  /* room for the About card */
+}
+
+.ab-term {
+  width: 100%;
+  text-align: left;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent-highlight) 6%, var(--surface-color)), transparent 45%);
+  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+}
+
+.ab-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px 0 12px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color)), transparent 45%);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
+}
+
+.ab-term.is-collapsed .ab-term-bar {
+  border-bottom: 0;
+}
+
+.ab-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ab-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-highlight), transparent 55%);
+}
+
+.ab-dots i:first-child {
+  background: var(--accent-highlight);
+}
+
+.ab-term-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 11px/1 'JetBrains Mono', monospace;
+  color: var(--heading-color);
+}
+
+.ab-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-highlight);
+  cursor: pointer;
+}
+
+.ab-toggle:hover {
+  background: var(--lx-hover, color-mix(in srgb, var(--accent-highlight), transparent 84%));
+}
+
+.ab-toggle:focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 1px;
+}
+
+.ab-toggle i {
+  transition: transform .2s var(--lx-ease);
+}
+
+.ab-term.is-collapsed .ab-toggle i {
+  transform: rotate(-90deg);
+}
+
+.ab-term-body {
+  padding: 12px 14px 14px;
+}
+
+.ab-term-body[hidden] {
+  display: none;
+}
+
+.ab-cmd {
+  margin: 0 0 8px;
+  font: 500 11px/1.4 'JetBrains Mono', monospace;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+.ab-cmd span {
+  color: var(--accent-highlight);
+  margin-right: 6px;
+}
+
+.ab-term h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-read);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.ab-term-body>p:not(.ab-cmd) {
+  margin: 0 0 10px;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--default-color), transparent 10%);
+}
+
+.ab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-tags li {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font: 500 11px/1.4 'JetBrains Mono', monospace;
+  color: var(--accent-highlight);
+  background: color-mix(in srgb, var(--accent-highlight), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
+}
+
+/* focus tags: Core / Exploring groups with a quiet label */
+.ab-tag-group + .ab-tag-group {
+  margin-top: 8px;
+}
+
+.ab-tag-label {
+  margin: 0 0 4px;
+  font: 500 10px/1.2 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted-color, var(--default-color)), transparent 25%);
+}
+
+.ab-term .ab-tag-group .ab-tags {
+  margin-top: 0;
+}
+
+.ab-term.is-flash {
+  animation: ab-flash 1.1s ease;
+}
+
+@keyframes ab-flash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-highlight), transparent 30%), 0 8px 22px rgba(0, 0, 0, .22);
+  }
+
+  60% {
+    box-shadow: 0 0 0 10px transparent, 0 8px 22px rgba(0, 0, 0, .22);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent, 0 8px 22px rgba(0, 0, 0, .22);
+  }
+}
+
+/*--------------------------------------------------------------
+# Clock popover: "Why hire me now?" (left) + calendar applet (right)
+--------------------------------------------------------------*/
+button.panel-clock {
+  cursor: pointer;
+}
+
+.clock-popover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 18px;
+  width: min(640px, calc(100vw - 16px));
+  max-height: calc(100dvh - var(--panel-h) - 20px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  overscroll-behavior: contain;
+}
+
+.clock-popover[hidden] {
+  display: none;
+}
+
+/* Phones: popover spans the screen under the panel, panes stack */
+@media (max-width: 640px) {
+  .panel-clock-menu {
+    position: static;
+  }
+
+  .clock-popover {
+    left: 8px;
+    right: 8px;
+    top: calc(100% + 6px);
+    width: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-toggle i {
+    transition: none;
+  }
+
+  .ab-term.is-flash {
+    animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero applet: [headerbar] / [Hero | About inspector]
+# initHeroApplet() (linux-mint.js) wraps the existing hero and About card.
+# < 992px: wrapper is display:contents, bar hidden = the old stacked layout.
+# 992-1359px: floating panel, About stacked under the hero (one scroller).
+# >= 1360px: true 2-pane, each pane scrolls on its own.
+--------------------------------------------------------------*/
+.hero-applet .hero-bar {
+  display: none;
+}
+
+.hero-applet .hero-card,
+.hero-applet .hero-body {
+  display: contents;
+}
+
+.hero-applet .hero-inspector {
+  margin-top: 14px;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+/*--------------------------------------------------------------
+# Clock popover: "Why hire me now?" (left) + calendar applet (right)
+--------------------------------------------------------------*/
+button.panel-clock {
+  cursor: pointer;
+}
+
+.clock-popover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 18px;
+  width: min(640px, calc(100vw - 16px));
+  max-height: calc(100dvh - var(--panel-h) - 20px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  overscroll-behavior: contain;
+}
+
+.clock-popover[hidden] {
+  display: none;
+}
+
+/* Phones: popover spans the screen under the panel, panes stack */
+@media (max-width: 640px) {
+  .panel-clock-menu {
+    position: static;
+  }
+
+  .clock-popover {
+    left: 8px;
+    right: 8px;
+    top: calc(100% + 6px);
+    width: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-toggle i {
+    transition: none;
+  }
+
+  .ab-term.is-flash {
+    animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero applet: [headerbar] / [Hero | About inspector]
+# initHeroApplet() (linux-mint.js) wraps the existing hero and About card.
+# < 992px: wrapper is display:contents, bar hidden = the old stacked layout.
+# 992-1359px: floating panel, About stacked under the hero (one scroller).
+# >= 1360px: true 2-pane, each pane scrolls on its own.
+--------------------------------------------------------------*/
+.hero-applet .hero-bar {
+  display: none;
+}
+
+.hero-applet .hero-body {
+  display: contents;
+}
+
+.hero-applet .hero-inspector {
+  margin-top: 14px;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+@media (min-width: 769px) {
+  .hero-sidebar.hero-applet {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hero-applet .hero-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 14px;
+    background: color-mix(in srgb, color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color)), transparent 45%);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
+    user-select: none;
+  }
+
+  .hero-bar-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 11px/1 'JetBrains Mono', monospace;
+    color: var(--heading-color);
+  }
+
+  .hero-applet .hero-body {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 22px 20px;
+  }
+
+  .hero-applet .hero-main {
+    margin-block: 0;
+    max-width: none;
+  }
+
+  .hero-applet .hero-inspector {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 1360px) {
+  :root {
+    --notif-w: 660px;
+    --sidebar-w: 678px;
+  }
+
+  /* panel is wider; Conky / Experience already follow --notif-w */
+
+  .hero-applet .hero-body {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .hero-applet .hero-main {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+  }
+
+  /* About becomes the details/inspector pane */
+  .hero-applet .hero-inspector {
+    flex: 0 0 min(320px, 48%);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    /* no vertical divider between the two panes */
+    border-radius: 0;
+    box-shadow: none;
+    background: color-mix(in srgb, color-mix(in srgb, var(--accent-highlight) 5%, var(--surface-color)), transparent 45%);
+  }
+
+  .hero-applet .hero-inspector .ab-term-bar {
+    flex: 0 0 auto;
+  }
+
+  .hero-applet .hero-inspector .ab-dots {
+    display: none;
+  }
+
+  /* the applet headerbar already has them */
+  .hero-applet .hero-inspector .ab-term-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .hero-applet .hero-inspector .ab-toggle i {
+    transform: rotate(90deg);
+  }
+
+  /* expanded: arrow points left */
+  .hero-applet .hero-inspector.is-collapsed .ab-toggle i {
+    transform: rotate(-90deg);
+  }
+
+  /* collapsed: arrow points right */
+
+  /* collapsed: slim rail that only keeps the toggle */
+  .hero-applet .hero-inspector.is-collapsed {
+    flex-basis: 44px;
+  }
+
+  .hero-applet .hero-inspector.is-collapsed .ab-term-bar {
+    justify-content: center;
+    padding: 0;
+    min-height: 34px;
+  }
+
+  .hero-applet .hero-inspector.is-collapsed .ab-term-title {
+    display: none;
+  }
+
+  .hero-applet .hero-inspector.is-collapsed .ab-term-body {
+    display: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Clock popover: left = clock + date + existing content/buttons, right = calendar
+--------------------------------------------------------------*/
+/* Anchor to the top panel (a fixed box) instead of the small clock wrapper,
+   so the popover can never run off the left edge of the screen. */
+.panel-clock-menu,
+.panel-menu:has(> .clock-popover) {
+  position: static;
+}
+
+.clock-popover {
+  z-index: 5002;
+  box-sizing: border-box;
+}
+
+@media (min-width: 641px) {
+  .clock-popover {
+    left: auto;
+    right: 0;
+    width: min(640px, 100%);
+    max-height: calc(100dvh - var(--panel-h) - 24px);
+  }
+}
+
+.cp-time {
+  font: 700 clamp(1.7rem, 4vw, 2.15rem)/1.1 var(--nav-font, inherit);
+  font-variant-numeric: tabular-nums;
+  color: var(--heading-color);
+}
+
+/* Phones: the time stays in the panel (it used to disappear), the popover spans the screen */
+@media (max-width: 520px) {
+  .panel-clock {
+    display: inline-flex;
+    font-size: 0;
+    padding: 0 8px;
+  }
+
+  .panel-clock::after {
+    content: attr(data-short);
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (max-width: 640px) {
+  .clock-popover {
+    max-height: calc(100dvh - var(--panel-h) - var(--dock-space, 0px) - 24px);
+    padding: 14px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Theme-aware scrollbars (every scroller: hero panes, clock popover, windows, menus)
+# Colours derive from --accent-highlight / --surface-color, so they follow whichever
+# theme dot is active. Elements that hide their scrollbar on purpose (dock rail,
+# .wm-dock-apps) keep their own, more specific rules.
+--------------------------------------------------------------*/
+@supports (-moz-appearance: none) {
+
+  /* Firefox: standard properties */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent-highlight) 38%, transparent) transparent;
+  }
+
+  *:hover {
+    scrollbar-color: color-mix(in srgb, var(--accent-highlight) 65%, transparent) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+/* Chrome / Edge / Safari */
+*::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--accent-highlight) 5%, transparent);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-highlight) 38%, transparent);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background: color-mix(in srgb, var(--accent-highlight) 65%, transparent);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/*--------------------------------------------------------------
+# Clock applet v2: two balanced cards, one button style
+# (replaces the look of the earlier cp-* rules; later in the file, so it wins)
+--------------------------------------------------------------*/
+.clock-popover {
+  gap: 14px;
+  padding: 14px;
+  align-items: stretch;
+  border-radius: 14px;
+}
+
+@media (min-width: 641px) {
+  .clock-popover {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    width: min(680px, 100%);
+  }
+}
+
+/* left pane: a column that pins the buttons to the bottom, level with the calendar */
+
+.cp-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: inherit;
+}
+
+.cp-time .t-main {
+  font: 700 clamp(2rem, 6vw, 2.6rem)/1 var(--nav-font, inherit);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  color: var(--heading-color);
+}
+
+.cp-time .t-ap {
+  margin-left: 2px;
+  font: 600 var(--fs-sm)/1 var(--nav-font, inherit);
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+/*--------------------------------------------------------------
+# Conky: static, bottom-left corner. The hero panel stops above it
+# (--hero-reserve is measured by initConkyStatic in linux-mint.js).
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  .conky {
+    left: 30px;
+    top: auto;
+    bottom: 16px;
+    transition: none;
+  }
+
+  .conky.is-clipped {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .hero-sidebar.hero-applet {
+    max-height: calc(100dvh - var(--panel-h) - 8px - var(--hero-reserve, 120px));
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero avatar: never squash. In the 2-pane applet the left pane has a fixed height,
+# so its flex children keep their size and the pane scrolls instead.
+--------------------------------------------------------------*/
+.hero-applet .hero-main>* {
+  flex-shrink: 0;
+}
+
+.hero-applet .sidebar-avatar {
+  flex: 0 0 auto;
+  min-width: var(--avatar);
+  min-height: var(--avatar);
+}
+
+.hero-applet .sidebar-avatar .profile-image {
+  object-fit: cover;
+}
+
+/*--------------------------------------------------------------
+# Clock applet v3: a terminal window, same look as the About card
+# (window bar, `$ command` prompts, mono type, flat surfaces, thin accent lines)
+--------------------------------------------------------------*/
+.clock-popover {
+  padding: 0;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-sm);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .42);
+}
+
+.clock-popover button {
+  font-family: inherit;
+}
+
+/* $ date */
+
+.cp-time .t-main {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  letter-spacing: -.04em;
+}
+
+.cp-time::after {
+  /* terminal cursor */
+  content: "";
+  align-self: center;
+  width: .55em;
+  height: 1.15em;
+  margin-left: 4px;
+  background: var(--accent-highlight);
+  animation: cp-blink 1.2s cubic-bezier(.4, 0, .6, 1) infinite;
+}
+
+@keyframes cp-blink {
+  50% {
+    opacity: .15;
+  }
+}
+
+/* buttons: same terminal language everywhere in the applet */
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-time::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .clock-popover {
+    padding: 0 0 14px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Phones / small tablets (<= 768px): the panel button opens ONLY "Why hire me".
+# No clock, date or calendar there.
+--------------------------------------------------------------*/
+
+@media (max-width: 768px) {
+  .panel-clock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    padding: 0 10px;
+    min-width: 34px;
+  }
+
+  .panel-clock::after {
+    /* briefcase icon instead of the time */
+    content: "\f0b1";
+    font-family: "Font Awesome 7 Free", "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .clock-popover {
+    grid-template-columns: 1fr;
+    left: auto;
+    right: 0;
+    width: min(420px, 100%);
+    padding: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Wallpaper first, using the desktop's OWN animations.
+# html.desk-pre = the hero sits in its collapsed pose (the same pose the bell gives it),
+# so removing the class makes it slide down with the hero's real expand transition.
+# Conky / right column wait hidden, then fade in; the Experience bars, which have their
+# own grow animation, are held at 0 and play when they appear. linux-mint.js removes
+# desk-pre after the pause and adds desk-reveal for a couple of seconds.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  html.desk-pre.desk-restart .hero-sidebar {
+    /* identical to body.sidebar-collapsed .hero-sidebar */
+    transform: translateY(calc(-100% - var(--panel-h) - 16px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* phones: the hero is page content, so it fades in */
+  html.desk-pre.desk-restart .hero-sidebar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  html.desk-reveal .hero-sidebar {
+    animation: desk-in .7s var(--lx-ease, ease) .05s backwards;
+  }
+}
+
+html.desk-pre.desk-restart .conky,
+html.desk-pre.desk-restart .desk-right,
+html.desk-pre.desk-restart #wm-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.desk-pre .cky-bar>i,
+html.desk-pre .skl-dot {
+  animation-play-state: paused;
+}
+
+/* Resume / Projects are plain sections inside <main> until linux-mint.js parks them in their windows
+   (it runs after every script above it has downloaded). html.desk-pre is set before first paint, so hide
+   those raw originals meanwhile: a slow connection never shows the Projects page unstyled ahead of the boot
+   screen. Once parked they are no longer children of <main>, so this stops matching by itself. */
+html.desk-pre main.main>#resume,
+html.desk-pre main.main>#portfolio {
+  display: none !important;
+}
+
+@keyframes desk-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+html.desk-reveal .conky {
+  animation: desk-in .7s var(--lx-ease, ease) .40s backwards;
+}
+
+html.desk-reveal .desk-right {
+  animation: desk-in .7s var(--lx-ease, ease) .60s backwards;
+}
+
+html.desk-reveal .desk-right .cky-bar>i {
+  animation-delay: .75s;
+}
+
+/* bars grow just after the column appears */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.desk-reveal .hero-sidebar,
+  html.desk-reveal .conky,
+  html.desk-reveal .desk-right {
+    animation: none;
+  }
+}
+
+.clock-popover.panel-popover {
+  transform-origin: top right;
+  transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;
+}
+
+.clock-popover.panel-popover[hidden] {
+  display: block;
+  /* keep it rendered so it can animate out */
+  transform: translateY(-22px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .clock-popover.panel-popover,
+  .clock-popover.panel-popover[hidden] {
+    transition: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Boot screen: minimal, centred, translucent over the bare wallpaper.
+# While html.boot-on is set only the wallpaper (and ambient scene) is visible: no panel, dock, widgets or windows.
+# (#boot selectors beat boot.css's .boot rules even though boot.css loads later.)
+--------------------------------------------------------------*/
+/* first-load boot removed (speed / LCP): the old #boot overlay never shows and nothing is hidden for it */
+#boot { display: none !important; }
+
+#boot {
+  background: color-mix(in srgb, var(--surface-sunken-color, #080a0e) 42%, transparent) !important;
+  /* translucent veil instead of black */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* panel + dock appear after the boot, over the wallpaper */
+
+html.boot-ui-in #top-panel,
+html.boot-ui-in .linux-dock {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.boot-ui-in #top-panel,
+  html.boot-ui-in .linux-dock {
+    animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero actions (redesign): three equal tiles + one solid Download Resume button.
+# Kept last in the file so it wins over the earlier button rules (incl. phone sizes).
+--------------------------------------------------------------*/
+.hero-sidebar .sidebar-contact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Email, Phone, GitHub, Resume */
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 62px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent-highlight), transparent 90%);
+  color: var(--default-color);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+  transform: none;
+  box-shadow: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item i {
+  font-size: 18px;
+  color: var(--accent-highlight);
+  transition: color .15s ease;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item:hover,
+.hero-sidebar .sidebar-contact .sidebar-contact-item:focus-visible {
+  background: color-mix(in srgb, var(--accent-highlight), transparent 78%);
+  color: var(--heading-color);
+  transform: none;
+  box-shadow: none;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item:active {
+  background: color-mix(in srgb, var(--accent-highlight), transparent 68%);
+}
+
+/* Resume: the fourth tile in the row, same size, filled with the accent colour */
+.hero-sidebar .sidebar-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  height: 62px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent-highlight);
+  color: var(--contrast-color);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  box-shadow: none;
+  transition: filter .15s ease;
+}
+
+.hero-sidebar .sidebar-cta i {
+  font-size: 18px;
+  color: var(--contrast-color);
+}
+
+.hero-sidebar .sidebar-cta:hover,
+.hero-sidebar .sidebar-cta:focus-visible {
+  background: var(--accent-highlight);
+  color: var(--contrast-color);
+  filter: brightness(1.1);
+  box-shadow: none;
+}
+
+.hero-sidebar .sidebar-cta:active {
+  background: var(--accent-highlight);
+  filter: brightness(.92);
+}
+
+@media (max-width: 768px) {
+
+  .hero-sidebar .sidebar-contact .sidebar-contact-item,
+  .hero-sidebar .sidebar-cta {
+    height: 62px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Fonts: JetBrains Mono everywhere (loaded in index.html)
+--------------------------------------------------------------*/
+:root {
+  --default-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --heading-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nav-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--default-font);
+}
+
+/*--------------------------------------------------------------
+# Hero actions, minimal: no fills, just a small icon + label.
+# A faint tint appears on hover / focus only. Resume matches the others.
+--------------------------------------------------------------*/
+.hero-sidebar .sidebar-contact {
+  gap: 4px;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item,
+.hero-sidebar .sidebar-cta {
+  height: 52px;
+  gap: 6px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: transparent;
+  color: color-mix(in srgb, var(--default-color), transparent 22%);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  filter: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item i,
+.hero-sidebar .sidebar-cta i {
+  font-size: 16px;
+  color: var(--accent-highlight);
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item:hover,
+.hero-sidebar .sidebar-contact .sidebar-contact-item:focus-visible,
+.hero-sidebar .sidebar-cta:hover,
+.hero-sidebar .sidebar-cta:focus-visible {
+  background: color-mix(in srgb, var(--accent-highlight), transparent 90%);
+  color: var(--heading-color);
+  filter: none;
+}
+
+.hero-sidebar .sidebar-contact .sidebar-contact-item:active,
+.hero-sidebar .sidebar-cta:active {
+  background: color-mix(in srgb, var(--accent-highlight), transparent 80%);
+  filter: none;
+}
+
+.hero-sidebar .sidebar-cta:hover i,
+.hero-sidebar .sidebar-cta:focus-visible i {
+  color: var(--accent-highlight);
+}
+
+@media (max-width: 768px) {
+
+  .hero-sidebar .sidebar-contact .sidebar-contact-item,
+  .hero-sidebar .sidebar-cta {
+    height: 52px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Name stays on one line (JetBrains Mono is wide, so it is sized to fit the card)
+--------------------------------------------------------------*/
+.hero-sidebar h1 {
+  font-size: 24px;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 400px) {
+  .hero-sidebar h1 {
+    font-size: 21px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About pane: compact type and spacing so the whole text fits without scrolling
+# (JetBrains Mono is wide). It only scrolls as a last resort on very short screens.
+--------------------------------------------------------------*/
+/* The About card is a <section>: cancel main.css's `section { padding: 60px 0 }`,
+   which was the empty space above "About me" and below the text. */
+.ab-term {
+  padding: 0;
+  margin: 0;
+}
+
+.ab-term .ab-term-body {
+  padding: 10px 14px 12px;
+}
+
+.ab-term .ab-term-body h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-read);
+  line-height: 1.3;
+}
+
+.ab-term .ab-term-body>p:not(.ab-cmd) {
+  margin: 0 0 8px;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.ab-term .ab-tags {
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.ab-term .ab-tags li {
+  padding: 2px 7px;
+  font-size: var(--fs-xs);
+}
+
+/*--------------------------------------------------------------
+# Boot sequence (Restart)
+# Phones: LineageOS logo. Desktop: Linux Mint logo + progress bar.
+# Translucent backdrop; all colours are theme variables.
+--------------------------------------------------------------*/
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: color-mix(in srgb, var(--background-color), transparent 35%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--default-color);
+  opacity: 0;
+  pointer-events: all;
+  cursor: wait;
+  transition: opacity .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.boot-screen.is-on {
+  opacity: 1;
+}
+
+/* Logo: solid theme accent (the old left-to-right sweep gradient is no longer referenced),
+   stationary, with a slow breathing glow. Colours derive from --accent-highlight,
+   so each theme and its light/dark variant picks its own. */
+.boot-logo {
+  --glow-lo: color-mix(in srgb, var(--accent-highlight) 34%, transparent);
+  --glow-hi: color-mix(in srgb, var(--accent-highlight) 60%, transparent);
+  width: min(30vw, 130px);
+  height: auto;
+  fill: var(--accent-highlight);
+  filter: drop-shadow(0 0 12px var(--glow-lo));
+  animation: boot-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes boot-breathe {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px var(--glow-lo));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px var(--glow-hi));
+  }
+}
+
+.boot-logo .bg-a {
+  stop-color: var(--accent-highlight);
+}
+
+.boot-logo .bg-b {
+  stop-color: color-mix(in srgb, var(--accent-highlight), #fff 70%);
+}
+
+.boot-mint .boot-logo {
+  width: min(26vw, 120px);
+}
+
+/* Linux Mint: the logo just pulses, no progress bar. The bar is taken out of the layout and made
+   invisible rather than display:none, so its animation still runs if linux-mint.js waits on it to finish. */
+.boot-mint .boot-bar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.boot-bar {
+  width: min(240px, 50vw);
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent-highlight), transparent 80%);
+}
+
+.boot-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent-highlight);
+  animation: boot-fill var(--boot-ms, 3.4s) cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+@keyframes boot-fill {
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen {
+    transition: none;
+  }
+
+  .boot-screen,
+  .boot-screen * {
+    animation: none !important;
+  }
+
+  .boot-bar i {
+    width: 100%;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero + About me: two separate applets, side by side (>= 1360px).
+# Same margins as Conky / Experience: 30px from the left edge, top
+# aligned with the Experience column, 20px gap between the applets.
+# 992-1359px: same two applets, stacked with the same gap.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  :root {
+    --hero-card-w: 340px;
+    --about-w: 300px;
+    --applet-gap: 20px;
+    --hero-h: calc(100dvh - var(--panel-h) - 18px - var(--hero-reserve, 120px));
+  }
+
+  /* the wrapper is just a transparent row; each applet carries its own glass */
+  .hero-sidebar.hero-applet {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--applet-gap);
+    top: calc(var(--panel-h) + 18px);
+    left: 30px;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .hero-applet .hero-card,
+  .hero-applet .hero-inspector {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    max-width: none;
+    border: 0;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface-color), transparent var(--glass-transparency));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+  }
+
+  .hero-applet .hero-card {
+    width: var(--hero-card-w);
+    max-height: calc(var(--hero-h) - 70px);
+  }
+
+  .hero-applet .hero-inspector {
+    width: var(--hero-card-w);
+    max-height: 60px;
+  }
+
+  .hero-applet .hero-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 14px;
+    background: color-mix(in srgb, color-mix(in srgb, var(--accent-highlight) 16%, var(--surface-color)), transparent 45%);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-highlight), transparent 72%);
+    user-select: none;
+  }
+
+  .hero-bar-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 11px/1 'JetBrains Mono', monospace;
+    color: var(--heading-color);
+  }
+
+  .hero-applet .hero-body {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 22px 20px;
+  }
+
+  .hero-applet .hero-main {
+    margin-block: 0;
+    max-width: none;
+  }
+
+  .hero-applet .hero-inspector .ab-term-bar {
+    flex: 0 0 auto;
+  }
+
+  .hero-applet .hero-inspector .ab-term-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 160px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .hero-applet .hero-inspector:not(.is-collapsed) {
+    max-height: 230px;
+  }
+
+  .hero-applet .hero-inspector .ab-toggle i {
+    transform: none;
+  }
+
+  .hero-applet .hero-inspector.is-collapsed .ab-toggle i {
+    transform: rotate(180deg);
+  }
+
+  .hero-applet .hero-inspector.is-collapsed .ab-term-body {
+    display: none;
+  }
+}
+
+@media (min-width: 1360px) {
+  :root {
+    --notif-w: 660px;
+    --sidebar-w: 678px;
+  }
+
+  /* Conky / Experience follow the combined width */
+
+  .hero-sidebar.hero-applet {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .hero-applet .hero-card {
+    max-height: var(--hero-h);
+  }
+
+  .hero-applet .hero-inspector {
+    width: var(--about-w);
+    max-height: var(--hero-h);
+  }
+
+  .hero-applet .hero-inspector:not(.is-collapsed) {
+    max-height: var(--hero-h);
+  }
+
+  .hero-applet .hero-inspector .ab-term-body {
+    max-height: none;
+  }
+
+  .hero-applet .hero-inspector.is-collapsed {
+    max-height: 60px;
+  }
+}
+/*--------------------------------------------------------------
+# Wide screens (>= 1700px wide, >= 880px tall): Professional Experience on the
+# left-most side, Skills as a vertical column on the right-most side. The hero
+# card now lives in the Mint start menu (centre). Smaller desktops keep the old
+# single scaled column on the right.
+--------------------------------------------------------------*/
+@media (min-width: 1700px) {
+  .desk-right {
+    display: contents;
+  }
+
+  .desk-right .cky-widget.skl-widget,
+  .desk-right .cky-widget.exp-widget {
+    position: fixed;
+    top: 14px;
+    margin: 0;
+    z-index: 12;
+  }
+
+  .desk-right .exp-widget {
+    left: 28px;
+    width: 330px;
+  }
+
+  .desk-right .skl-widget {
+    right: 28px;
+    width: 380px;
+    max-height: calc(100dvh - var(--panel-bar-h) - var(--panel-gap) - 36px);
+  }
+
+  .skl-widget .cky-head {
+    margin-bottom: 10px;
+  }
+
+  .skl-widget .cky-block {
+    margin-bottom: 5px;
+  }
+
+  .skl-widget .cky-row {
+    margin-bottom: 3px;
+  }
+
+  .skl-widget .skl-list li {
+    margin-bottom: 2px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Theme applet: 3x3 grid of swatch tiles (Cinnamon "style" picker look)
+# Each tile previews its theme: background, surface bar, text line,
+# accent dot and highlight dot. The active tile gets a ring + check.
+# Buttons keep .theme-dot / data-theme-choice so main.js and the
+# Android tile work unchanged. Colours come from --t-* in main.css.
+--------------------------------------------------------------*/
+#panel-theme-pop.panel-popover {
+  width: min(300px, calc(100vw - 16px));
+  box-sizing: border-box;
+}
+
+html body .panel-popover .theme-dots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+html body .panel-popover .theme-dots .theme-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 5px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: var(--default-color);
+  font: inherit;
+  cursor: pointer;
+  transform: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html body .panel-popover .theme-dots .theme-dot:hover,
+html body .panel-popover .theme-dots .theme-dot:focus-visible {
+  background: color-mix(in srgb, var(--accent-highlight), transparent 86%);
+  transform: none;
+  outline: none;
+}
+
+html body .panel-popover .theme-dots .theme-dot:focus-visible {
+  border-color: color-mix(in srgb, var(--accent-highlight), transparent 40%);
+}
+
+html body .panel-popover .theme-dots .theme-dot.active {
+  border-color: var(--accent-highlight);
+  background: color-mix(in srgb, var(--accent-highlight), transparent 90%);
+  transform: none;
+}
+
+.theme-dot .tsw {
+  position: relative;
+  display: block;
+  height: 40px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--t-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.theme-dot .tsw b {
+  position: absolute;
+  display: block;
+}
+
+.theme-dot .tsw .s {
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--t-surf);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.theme-dot .tsw .f {
+  top: 12px;
+  left: 12px;
+  width: 46%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--t-fg);
+}
+
+.theme-dot .tsw .a,
+.theme-dot .tsw .h,
+.theme-dot .tsw .q,
+.theme-dot .tsw .t {
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.theme-dot .tsw .a { left: 6px;  background: var(--t-acc); }
+.theme-dot .tsw .h { left: 19px; background: var(--t-hi); }
+.theme-dot .tsw .q { left: 32px; background: var(--t-q); }
+.theme-dot .tsw .t { left: 45px; background: var(--t-t); }
+
+.theme-dot.active .tsw::after {
+  content: "\2713";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  color: var(--t-hi);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.theme-dot .tname {
+  display: block;
+  min-height: 2.3em;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--default-color), transparent 12%);
+}
+
+.theme-dot.active .tname {
+  color: var(--accent-highlight);
+  font-weight: 600;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html body .panel-popover .theme-dots .theme-dot { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .panel-popover .theme-dots .theme-dot { transition: none; }
+}
+
+/*--------------------------------------------------------------
+# DESKTOP FIT (laptops: mdpi 1366x768, hiDPI scaled ~960-1280px, touch laptops)
+# Desktop view now starts at 769px (lineageos.css owns everything below / touch portrait tablets).
+# - --hero-span = width the hero (+About) occupy from the left edge, so the right column never collides.
+# - right column (Experience + Skills) never runs under the taskbar: it is capped to the free height,
+#   gets tighter spacing on short screens, and fades out instead of overlapping the dock.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  :root { --hero-span: 340px; }
+
+  .desk-right {
+    max-height: calc(100dvh - 18px - var(--panel-h) - 20px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+}
+
+@media (min-width: 1360px) {
+  :root { --hero-span: 660px; }
+}
+
+/* below the wide-screen layout the right column is ONE column: keep it compact so Skills fit */
+@media (min-width: 769px) and (max-height: 900px) {
+  .desk-right { font-size: 11px; line-height: 1.25; }
+  .desk-right .cky-head { margin-bottom: 8px; }
+  .desk-right .cky-block { margin-bottom: 7px; }
+  .desk-right .cky-widget + .cky-widget { margin-top: 12px; }
+  .desk-right .skl-list li { margin-bottom: 2px; }
+  .desk-right .skl-desc { font-size: 10px; line-height: 1.25; }
+}
+
+@media (min-width: 769px) and (max-height: 760px) {
+  .desk-right .skl-desc { display: none; }   /* names only on 720p-class screens; full text is in the Skills window */
+  .desk-right .cky-block { margin-bottom: 5px; }
+}
+
+/* the wide layout (>=1700x880) has its own placement: do not cap or fade it */
+@media (min-width: 1700px) {
+  .desk-right { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
+
+/*--------------------------------------------------------------
+# LAPTOP FIT v2 (mdpi 1366x768, hiDPI scaled 960-1536px wide, touch laptops)
+# - Conky sits above the taskbar: linux-mint.js (initHeroReserve) measures the taskbar into --conky-bottom.
+#   It used to be pinned at bottom:16px, i.e. underneath the bottom taskbar (z-index 5000).
+# - The right column is scaled to the free height by linux-mint.js, so the old hard max-height + mask
+#   (which clipped it before it could scale) is lifted. It only comes back as .is-fit-clipped,
+#   when even the smallest scale does not fit.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  .conky {
+    bottom: var(--conky-bottom, 72px);
+    width: clamp(220px, 24vw, 290px);
+    transform-origin: left bottom;
+  }
+
+  .desk-right {
+    max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .desk-right.is-fit-clipped {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+}
+
+/* very short viewports (hiDPI laptops at 150-200%, small windows): tighter Conky text */
+@media (min-width: 769px) and (max-height: 700px) {
+  .conky { font-size: 11px; line-height: 1.25; }
+  .conky .cky-head { margin-bottom: 8px; }
+  .conky .cky-block { margin-bottom: 7px; }
+}
+
+/*--------------------------------------------------------------
+# DESKTOP COLUMNS (all desktop sizes: laptop mdpi, hiDPI, touch laptops, wide)
+# Professional Experience is on the LEFT and Skills on the RIGHT everywhere, exactly like the wide layout.
+# linux-mint.js (initRightColumn) scales each widget to the free height; if Experience cannot clear the Conky
+# (bottom-left) it parks the Conky beside it through --conky-left.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  .desk-right {
+    display: contents;
+  }
+
+  .desk-right > .cky-widget.exp-widget,
+  .desk-right > .cky-widget.skl-widget {
+    position: fixed;
+    top: var(--desk-top, 28px);
+    margin: 0;
+    max-height: none;
+    box-sizing: border-box;
+    z-index: 12;
+  }
+
+  .desk-right > .cky-widget.exp-widget {
+    left: var(--desk-pad, 28px);
+    right: auto;
+    width: clamp(260px, 26vw, 330px);
+    transform-origin: top left;
+  }
+
+  .desk-right > .cky-widget.skl-widget {
+    right: var(--desk-pad, 28px);
+    left: auto;
+    width: clamp(240px, 25vw, 360px);
+    transform-origin: top right;
+  }
+
+  .desk-right > .cky-widget.is-fit-clipped {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+
+  .conky {
+    left: var(--conky-left, var(--desk-pad, 28px));
+  }
+
+  /* narrow desktops: the Notch is wider than the gap between the two top columns, so they start below it */
+  @media (max-width: 899px) {
+    :root {
+      --desk-top: calc(var(--desk-pad) + 52px);
+    }
+  }
+
+  /* the column wrapper no longer exists as a box: animate the widgets themselves */
+  html.desk-reveal .desk-right {
+    animation: none;
+  }
+
+  html.desk-reveal .desk-right > .cky-widget {
+    animation: desk-in .7s var(--lx-ease, ease) .60s backwards;
+  }
+}
+
+@media (min-width: 1700px) {
+  .desk-right > .cky-widget.exp-widget { width: 330px; }
+  .desk-right > .cky-widget.skl-widget { width: 380px; }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  html.desk-reveal .desk-right > .cky-widget { animation: none; }
+}
+
+/*--------------------------------------------------------------
+# Experience + Skills: ONE format for every theme (the Everforest look).
+# Pinned with !important so theme files (theme-palette.css, main.css ...) loaded after this one cannot change
+# the size, spacing, width or description style per theme. Desktop only.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  html .desk-right,
+  html .desk-right .cky-widget { font-size: 11px !important; line-height: 1.25 !important; letter-spacing: normal; }
+  html .desk-right > .cky-widget.exp-widget { width: clamp(260px, 26vw, 330px) !important; }
+  html .desk-right > .cky-widget.skl-widget { width: clamp(240px, 25vw, 380px) !important; }
+  html .desk-right .cky-head { margin-bottom: 8px !important; }
+  html .desk-right .cky-block { margin-bottom: 5px !important; }
+  html .desk-right .cky-row { margin-bottom: 3px !important; }
+  html .desk-right .skl-list li { margin-bottom: 2px !important; }
+  html .desk-right .skl-name { font-size: 11px !important; font-weight: 600 !important; }
+  html .desk-right .skl-desc { font-size: 10px !important; line-height: 1.25 !important; color: var(--muted-color, var(--default-color)) !important; opacity: .85 !important; }   /* same dimness in every theme */
+  html .desk-right .cky-sub-row,
+  html .desk-right .cky-sub-row * { line-height: 1.25 !important; }   /* paper themes used 1.5 here: taller widgets, smaller Projects */
+}
+@media (min-width: 1700px) {
+  html .desk-right > .cky-widget.exp-widget { width: 330px !important; }
+  html .desk-right > .cky-widget.skl-widget { width: 380px !important; }
+}
+/*--------------------------------------------------------------
+# Projects conky widget (desktop): under Professional Experience.
+# Two groups (SEO & WordPress, Web Dev), each a vertical "rail" with one node per project:
+#   name ............ #tags  (SEO group)  |  Live  Repo  (Web Dev group)
+#   one-line description
+# The whole row is the click target for the project window; Live / Repo are their own links.
+# The widget is click-through by default; only the links take the pointer.
+# linux-mint.js (initRightColumn) sets its top, scales it to the free height and hides it when there is no room.
+--------------------------------------------------------------*/
+@media (min-width: 769px) {
+  .desk-right > .cky-widget.prj-widget {
+    position: fixed;
+    top: var(--prj-top, 360px);
+    left: var(--desk-pad, 28px);
+    right: auto;
+    width: clamp(260px, 26vw, 330px);
+    margin: 0;
+    max-height: none;
+    box-sizing: border-box;
+    z-index: 12;
+    transform-origin: top left;
+  }
+
+  .desk-right > .cky-widget.prj-widget.is-hidden { display: none; }
+}
+
+@media (min-width: 1700px) {
+  .desk-right > .cky-widget.prj-widget { width: 330px; }
+}
+
+/* group colour: one variable drives the heading, rail, dots and names */
+.prj-widget .prj-group {
+  --grp-base: var(--accent-highlight);
+  --grp: var(--grp-base);
+}
+
+.prj-widget .prj-group[data-group="dev"] {
+  --grp-base: var(--typed-color, var(--accent-color));
+}
+
+html .desk-right .prj-widget .prj-group { margin-bottom: 10px !important; }
+html .desk-right .prj-widget .prj-group:last-child { margin-bottom: 0 !important; }
+
+/* group heading: LABEL ───────── 03 (a conky "hr" with a counter) */
+.prj-widget .prj-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grp);
+}
+
+.prj-widget .prj-group-head::after {
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--grp) 55%, transparent), transparent);
+}
+
+.prj-widget .prj-group-n {
+  order: 2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  opacity: .6;
+}
+
+/* rail: a thin line from each status dot down to the next one (none below the last) */
+.prj-widget .prj-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .72em;
+  bottom: calc(-7px - .72em);
+  width: 1px;
+  background: color-mix(in srgb, var(--grp) 38%, transparent);
+}
+
+html .desk-right .prj-widget .skl-list li {
+  position: relative;
+  margin-bottom: 7px !important;
+}
+
+html .desk-right .prj-widget .skl-list li:last-child { margin-bottom: 0 !important; }
+
+.prj-widget .skl-dot {
+  position: relative;               /* above the rail */
+  background: var(--grp);
+  box-shadow: 0 0 0 3px var(--cky-rail-gap, transparent);
+  transition: transform .15s ease;
+}
+
+/* name on the left, tags or Live / Repo links on the right */
+.prj-widget .prj-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  min-width: 0;
+  transition: transform .15s ease;
+}
+
+.prj-widget .prj-link {
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--grp);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .12s ease;
+}
+
+/* stretched hit area: the whole row (dot, name, description) opens the project */
+.prj-widget .prj-link::after {
+  content: "";
+  position: absolute;
+  inset: -3px -4px -3px -2px;
+  border-radius: 4px;
+}
+
+.prj-widget .prj-link:hover,
+.prj-widget .prj-link:focus-visible {
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+.prj-widget .prj-link:focus-visible::after {
+  outline: 1px dashed var(--grp);
+  outline-offset: 0;
+}
+
+.prj-widget li:has(.prj-link:hover) .skl-dot,
+.prj-widget li:has(.prj-link:focus-visible) .skl-dot {
+  animation: none;
+  opacity: 1;
+  transform: scale(1.7);
+}
+
+.prj-widget li:has(.prj-link:hover) .prj-top,
+.prj-widget li:has(.prj-link:hover) .skl-desc,
+.prj-widget li:has(.prj-link:focus-visible) .prj-top,
+.prj-widget li:has(.prj-link:focus-visible) .skl-desc {
+  transform: translateX(2px);
+}
+
+.prj-widget .skl-desc {
+  margin-top: 1px;
+  transition: transform .15s ease;
+}
+
+/* tags: plain "#hashtag" text, labels not buttons */
+.prj-widget .prj-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-left: auto;
+}
+
+.prj-widget .prj-tag {
+  --tag: var(--accent-highlight);
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.prj-widget .prj-tag::before {
+  content: "#";
+  margin-right: 1px;
+  font-weight: 700;
+  color: var(--tag);
+}
+
+.prj-widget .prj-tag[data-cat="wp"]  { --tag: var(--quote-color, var(--accent-color)); }
+.prj-widget .prj-tag[data-cat="dev"] { --tag: var(--typed-color, var(--accent-color)); }
+
+/* Live / Repo: small quiet links on the name row, above the stretched row link */
+.prj-widget .prj-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
+  margin-left: auto;
+  font-size: var(--fs-xs);
+}
+
+.prj-widget .prj-ext {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 40%));
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .12s ease;
+}
+
+.prj-widget .prj-ext i { font-size: 10px; }
+
+.prj-widget .prj-ext:hover,
+.prj-widget .prj-ext:focus-visible {
+  color: var(--grp);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+/* very short screens: names, tags and links only (descriptions are in the Projects window) */
+@media (min-width: 769px) and (max-height: 760px) {
+  .prj-widget .skl-desc { display: none; }
+  html .desk-right .prj-widget .skl-list li { margin-bottom: 5px !important; }
+  html .desk-right .prj-widget .prj-group { margin-bottom: 7px !important; }
+}
+
+/*--------------------------------------------------------------
+# Colour Paper + Ink Paper: Experience and Skills are cards (theme-palette.css). Projects was left out, so it sat
+# 14px further left than the other two, ran past their edge and came out tiny. It gets the same card here, and the
+# three cards are widened and shifted by their padding, so the text column is identical in every theme.
+--------------------------------------------------------------*/
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget {
+  background: color-mix(in srgb, var(--background-color) 90%, transparent);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--cky-text);
+}
+
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-desc {
+  color: var(--cky-text-soft);
+  opacity: 1;
+}
+
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .prj-group {
+  --grp: color-mix(in srgb, var(--grp-base) 85%, var(--default-color));   /* darker on paper for contrast */
+  --cky-rail-gap: color-mix(in srgb, var(--background-color) 90%, transparent);
+}
+
+html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot {
+  box-shadow: none;
+  opacity: 1;
+}
+
+@media (min-width: 769px) {
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget {
+    left: calc(var(--desk-pad, 28px) - 14px) !important;
+    width: calc(clamp(260px, 26vw, 330px) + 28px) !important;
+  }
+
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { top: calc(var(--desk-top, 28px) - 12px) !important; }   /* the shared anchor (--desk-top) minus the 12px card padding: headings sit exactly where they do in the other themes, at every width */
+
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget {
+    right: calc(var(--desk-pad, 28px) - 14px) !important;
+    width: calc(clamp(240px, 25vw, 380px) + 28px) !important;
+  }
+}
+
+@media (min-width: 1700px) {
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.exp-widget,
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.prj-widget { width: 358px !important; }
+  html:is([data-theme=colorpaper],[data-theme=inkpaper]) .desk-right > .cky-widget.skl-widget { width: 408px !important; }
+}
+
+/*--------------------------------------------------------------
+# Profile photo tint (theme-aware)
+# Every profile photo (sidebar, hero, About, Resume, and the Notch avatar in
+# notch.css) gets the same tint: the active theme's accent mixed into
+# its surface, laid over the photo with the "color" blend mode. The photo keeps
+# its light and dark detail and takes on the theme's hue, so a theme or
+# light/dark switch retints every photo. No colours are hardcoded.
+# Sidebar and Resume already had a tint layer (::after) that only showed on
+# hover; it is now always on and gets a little stronger on hover / focus.
+# --photo-tint-amount: 0 turns the tint off, 1 is full strength.
+--------------------------------------------------------------*/
+:root,
+body {
+  --photo-tint: color-mix(in srgb, var(--accent-highlight) 70%, var(--surface-raised-color, var(--surface-color)));
+  --photo-tint-amount: .5;
+}
+
+/* Sidebar + Resume: existing tint layer, now resting at the shared amount */
+html body .sidebar-avatar .profile-image::after,
+html body .resume .resume-side .profile-img a::after {
+  background-color: var(--photo-tint);
+  opacity: var(--photo-tint-amount);
+}
+
+html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after,
+html body .resume .resume-side .profile-img a:is(:hover, :focus-visible)::after {
+  opacity: calc(var(--photo-tint-amount) + .2);
+}
+
+/* About: round photo (the wrapper clips to the circle) */
+html body .about .profile-header .profile-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--photo-tint);
+  mix-blend-mode: color;
+  opacity: var(--photo-tint-amount);
+  pointer-events: none;
+}
+
+/* Hero: the photo is a bare <img>, so the tint sits on its container with the same radius */
+html body .hero .hero-visual .profile-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 30px;
+  background-color: var(--photo-tint);
+  mix-blend-mode: color;
+  opacity: var(--photo-tint-amount);
+  pointer-events: none;}
