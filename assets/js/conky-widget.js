@@ -1,20 +1,20 @@
 /* ==========================================================================
-   conky.js  (DESKTOP ONLY)
+   conky-expand.js  (DESKTOP ONLY)
    Click-to-expand for the Conky widgets. No dependencies, no new windows.
-   Load AFTER linux-mint.js:  <script src="assets/js/conky.js"></script>
+   Load AFTER app.js:  <script src="assets/js/conky-expand.js"></script>
 
-   - Uses linux-mint.js's own ANDROID_MQ to decide desktop vs Android. In the Android
+   - Uses app.js's own ANDROID_MQ to decide desktop vs Android. In the Android
      view it adds no class, no attributes and no behavior.
    - Adds nothing to <html>/<body> and does nothing until the page has loaded.
    - Expanded content is read from the page's own Resume / Portfolio DOM
      (single source of truth), nothing is duplicated here.
-   - Never calls stopPropagation: linux-mint.js handles [data-app] and <a> clicks on
+   - Never calls stopPropagation: app.js handles [data-app] and <a> clicks on
      `document`, so real controls are simply skipped by the widget handler.
    ========================================================================== */
 (function () {
   'use strict';
 
-  /* Same query linux-mint.js uses (ANDROID_MQ). Keep in sync if you change it there. */
+  /* Same query app.js uses (ANDROID_MQ). Keep in sync if you change it there. */
   var ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
 
   /* Optional extra Environment rows. Your site does not state browsers anywhere,
@@ -172,7 +172,7 @@
 
   /* ------------------------------- geometry ------------------------------- */
 
-  function taskbarSpace() {               /* same formula as linux-mint.js */
+  function taskbarSpace() {               /* same formula as app.js */
     var p = document.getElementById('top-panel');
     if (!p) return 56;
     var r = p.getBoundingClientRect();
@@ -188,12 +188,12 @@
 
   function toggleOf(el) { return el.querySelector('[data-cx-toggle]'); }
 
-  /* Projects is placed by linux-mint.js (inline top under Experience, shrunk with transform:scale), not pinned to a corner.
+  /* Projects is placed by app.js (inline top under Experience, shrunk with transform:scale), not pinned to a corner.
      Before it expands, measure where its text really is on screen and pin the full-size card to that spot. */
   function pinInPlace(el) {
     if (!el.classList.contains('prj-widget')) return;
     var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    var k = el.offsetHeight ? r.height / el.offsetHeight : 1;                      /* linux-mint.js fit scale */
+    var k = el.offsetHeight ? r.height / el.offsetHeight : 1;                      /* app.js fit scale */
     var t = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.borderTopWidth) || 0);
     var l = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
     el.__cxPin = { top: el.style.top, left: el.style.left };
@@ -222,7 +222,7 @@
     if (on) current = el; else if (current === el) current = null;
     window.setTimeout(function () {
       el.classList.remove('cx-animating', 'cx-instant');
-      /* After a collapse, ask linux-mint.js to re-fit (scale + position) against the compact widgets.
+      /* After a collapse, ask app.js to re-fit (scale + position) against the compact widgets.
          Without this, anything that measured the page while a widget was expanded stays shrunk. */
       if (!on && !refitting && !el.classList.contains('is-expanded')) refit();
     }, instant ? 30 : 400);
@@ -307,7 +307,7 @@
     return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   }
 
-  /* One handler for everything. The widgets are pointer-events:none in linux-mint.css, so clicks are matched by
+  /* One handler for everything. The widgets are pointer-events:none in hyprland.css, so clicks are matched by
      position (title row) instead of by event target. */
   document.addEventListener('click', function (e) {
     if (mq.matches) return;
@@ -334,7 +334,7 @@
     if (e.key === 'Escape' && current) collapse(true);
   });
 
-  /* linux-mint.js re-fits (scale + Conky position) on resize / theme change by measuring the widgets.
+  /* app.js re-fits (scale + Conky position) on resize / theme change by measuring the widgets.
      Collapse first, synchronously, so it always measures the compact version. */
   window.addEventListener('resize', function () { if (!refitting) collapse(false, true); }, true);
   document.addEventListener('click', function (e) {
@@ -344,7 +344,7 @@
 
   if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
 
-  /* Wait for the page (and linux-mint.js's boot) to finish before touching anything. */
+  /* Wait for the page (and app.js's boot) to finish before touching anything. */
   function init() { try { sync(); } catch (e) { /* never break the page */ } }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
 })();

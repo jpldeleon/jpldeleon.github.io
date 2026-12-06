@@ -114,9 +114,9 @@
   <link href="assets/css/app.css" rel="stylesheet" />
   <link href="assets/css/quick-message.css" rel="stylesheet" />
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
-  <link href="assets/css/desktop.css" rel="stylesheet" />
+  <link href="assets/css/hyprland.css" rel="stylesheet" />
   <link href="assets/css/notifications.css" rel="stylesheet" />
-  <link href="assets/css/dotfiles.css" rel="stylesheet" />
+  <link href="assets/css/wall.css" rel="stylesheet" />
   <link href="assets/css/resume-viewer.css" rel="stylesheet" />
   <!-- Projects window -->
   <link href="assets/css/portfolio.css" rel="stylesheet" />
@@ -125,7 +125,7 @@
   <!-- Shared position for every top-panel applet (load last) -->
   <link href="assets/css/panel-applets.css" rel="stylesheet" />
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
-  <link href="assets/css/taskbar.css" rel="stylesheet" />
+  <link href="assets/css/bot-notch.css" rel="stylesheet" />
   <link href="assets/css/hub.css" rel="stylesheet" />
   <link href="assets/css/window-frame.css" rel="stylesheet" />
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
@@ -614,7 +614,7 @@
 # 1) Menu button sits in the middle, right before the open apps.
 # 2) Open apps are icons only (the name stays for screen readers).
 # 3) Theme (and volume) popovers open UPWARD again. panel-applets.css placed
-#    them with an ID selector, which beat taskbar.css, so they opened below
+#    them with an ID selector, which beat bot-notch.css, so they opened below
 #    the bar, off the screen.
 --------------------------------------------------------------*/
     .top-panel.taskbar .panel-center {
@@ -722,7 +722,7 @@
     }
   </style>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search (load last) -->
-  <link href="assets/css/android.css" rel="stylesheet" />
+  <link href="assets/css/lineageos.css" rel="stylesheet" />
   <style id="start-panel-css">
     /* Closed start menu: the hero inside it is forced visible/clickable by the rule below, so an invisible card
        kept sitting above the windows (z-index 998 vs the window layer) and swallowed clicks on parts of the
@@ -913,14 +913,14 @@
   <!-- Extended theme palette: per-theme hues applied to tags, icons, status, links (must load LAST, after every inline <style>) -->
   <link href="assets/css/theme-palette.css" rel="stylesheet" />
   <!-- Hero applet Mint redesign (must load after theme-palette.css) -->
-  <link href="assets/css/hero-applet-mint.css" rel="stylesheet" />
-  <!-- Expandable Conky widgets (desktop only; must load after theme-palette.css and hero-applet-mint.css) -->
-  <link href="assets/css/conky-expand.css" rel="stylesheet" />
+  <link href="assets/css/hero.css" rel="stylesheet" />
+  <!-- Expandable Conky widgets (desktop only; must load after theme-palette.css and hero.css) -->
+  <link href="assets/css/conky-widget.css" rel="stylesheet" />
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
-  <link href="assets/css/dynamic-island.css" rel="stylesheet" />
+  <link href="assets/css/top-notch.css" rel="stylesheet" />
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
-  <link href="assets/css/desktop-frame.css" rel="stylesheet" />
-  <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.css and dynamic-island.css) -->
+  <link href="assets/css/hyprland-frame.css" rel="stylesheet" />
+  <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.css and top-notch.css) -->
   <link href="assets/css/waybar.css" rel="stylesheet" />
   <link href="assets/css/window-frame.css" rel="stylesheet">
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
@@ -1157,8 +1157,8 @@
   <!-- Hyprland Notch (desktop only): attached to the top edge, expands downward in place.
        Holds every contact detail and URL of the former contact window.
        Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
-       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/dynamic-island.css,
-       behaviour: assets/js/dynamic-island.js (element id and .di-* hooks unchanged) -->
+       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.css,
+       behaviour: assets/js/top-notch.js (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
       <span class="di-photo">
@@ -1886,7 +1886,7 @@
   <!-- Window manager JS (must load after main.js) -->
   <script src="assets/js/app.js"></script>
   <script src="assets/js/notifications.js"></script>
-  <script src="assets/js/dotfiles.js"></script>
+  <script src="assets/js/wall.js"></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
   <script src="assets/js/toolbox.js"></script>
   <script src="assets/js/resume-viewer.js"></script>
@@ -1895,9 +1895,9 @@
   <!-- Ambient space scene -->
   <script src="assets/js/space-scene.js"></script>
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
-  <script src="assets/js/conky-expand.js"></script>
+  <script src="assets/js/conky-widget.js"></script>
   <!-- Dynamic Island (desktop only) -->
-  <script src="assets/js/dynamic-island.js"></script>
+  <script src="assets/js/top-notch.js"></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/clock.js"></script>
   <script src="assets/js/waybar.js"></script>
@@ -1934,9 +1934,9 @@
       });
     })();
   </script>
-  <script src="assets/js/android.js" defer></script>
+  <script src="assets/js/lineageos.js" defer></script>
   <script src="assets/js/quick-message.js" defer></script>
-  <script src="assets/js/jpt-chat.js" defer></script>
+  <script src="assets/js/chatbot.js" defer></script>
   <script>
     /* live Manila time in the hero card */
     (function () {

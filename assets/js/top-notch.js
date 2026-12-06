@@ -1,7 +1,7 @@
 /**
  * Dynamic Island (desktop only)
  * Expands and collapses the #dyn-island element in place. Markup is in index.html,
- * styles are in assets/css/dynamic-island.css.
+ * styles are in assets/css/top-notch.css.
  *
  * - Clicking the island (anywhere that is not a shortcut) or its chevron toggles it.
  *   The chevron (.di-toggle) is the visible expand button in the collapsed notch and the
@@ -28,7 +28,7 @@
 
   /* Collapsed notch: the short name is replaced by a compact Fastfetch x CAVA bar visualizer (purely visual): 10 bars, mirrored around the centre.
      The bars live inside .di-name-short, so they follow the same show / hide transition as the name did, and the
-     name text stays in the DOM for assistive tech (CSS hides it visually). Styles: dynamic-island.css, "collapsed visualizer". */
+     name text stays in the DOM for assistive tech (CSS hides it visually). Styles: top-notch.css, "collapsed visualizer". */
   if (nameShort && !nameShort.querySelector('.di-viz')) {
     const viz = document.createElement('span');
     viz.className = 'di-viz';
@@ -50,8 +50,8 @@
     new MutationObserver(adoptMessage).observe(island, { childList: true, subtree: true });
   }
 
-  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js and the query at the top of android.css
-     (and the last block of dynamic-island.css). The island never exists on that layout. */
+  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js and the query at the top of lineageos.css
+     (and the last block of top-notch.css). The island never exists on that layout. */
   const ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
   const phoneLayout = window.matchMedia(ANDROID_MQ);
 

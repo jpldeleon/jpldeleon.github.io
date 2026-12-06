@@ -1,7 +1,7 @@
 /*!
- * jpt-chat.js - "Ask Jampol", a chat box for jpldeleon.github.io
+ * chatbot.js - "Ask Jampol", a chat box for jpldeleon.github.io
  * Mission: let visitors get to know Jampol (the answers are written in his first-person voice). Zero dependencies. No backend: answers come from the KNOWLEDGE BASE below.
- * Embed: <script src="assets/js/jpt-chat.js" defer></script> before </body>
+ * Embed: <script src="assets/js/chatbot.js" defer></script> before </body>
  */
 (() => {
   'use strict';
@@ -1345,7 +1345,7 @@
   const isOpen = () => root.classList.contains('open');
 
   /* ───────────── phone: Android-style chat head ─────────────
-   * window.adrBubbles comes from android.js (the app-bubbles block). On <=768px this chat registers there as a sheet:
+   * window.adrBubbles comes from lineageos.js (the app-bubbles block). On <=768px this chat registers there as a sheet:
    * it opens under the bubble row, folds into a round astronaut head that stacks with the project heads, shows a red dot when a
    * reply arrives while folded, and closes when its head is dragged to the X. */
   const win = $('#jpt-win'), mqp = matchMedia('(max-width:768px)');
@@ -1534,7 +1534,7 @@
   const menuBtn = document.getElementById('taskbar-menu-btn');
   const closeMenu = () => { if (menu && menuBtn && menu.classList.contains('open')) menuBtn.click(); };
   /* every form[data-ask] (the phone layout's bottom search bar) opens this chat */
-  /* Bound once per form, and retried: android.js builds its bar on its own schedule, so a form that did not exist
+  /* Bound once per form, and retried: lineageos.js builds its bar on its own schedule, so a form that did not exist
      yet when this script ran used to stay dead (the Ask bar looked late or ignored the first taps). */
   const askBound = new WeakSet();
   const hookAsk = askForm => {
@@ -1565,7 +1565,7 @@
 
   /* ───────────── taskbar search bar: the far left of the taskbar, before the social links ─────────────
    * Click or focus it and the chat opens above it. Type a question and press Enter to ask it. The bar stays
-   * the input while the chat is open. Hidden on the phone layout (see taskbar.css), which has its own bottom bar. */
+   * the input while the chat is open. Hidden on the phone layout (see bot-notch.css), which has its own bottom bar. */
   const mountSearch = () => {
     if (document.getElementById('taskbar-ask')) return;
     const bar = document.getElementById('top-panel') || document.querySelector('.top-panel, .taskbar');

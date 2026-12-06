@@ -193,9 +193,9 @@
 }
 
 /* Conky widgets (Experience, Skills, Projects): --desk-top is the distance from the top edge that their text and
-   their expanded cards are pinned to (desktop.css, conky-expand.css). Derive it from the bar's measured bottom edge,
+   their expanded cards are pinned to (hyprland.css, conky-widget.css). Derive it from the bar's measured bottom edge,
    so the widgets never sit under the bar at any resolution. 24px = the expanded card's 12px top padding
-   + a 12px gap, so the card edge itself stays clear of the chips. This also replaces desktop.css's old
+   + a 12px gap, so the card edge itself stays clear of the chips. This also replaces hyprland.css's old
    "+52px below the Notch" rule for narrow desktops, because the bar now spans the whole top edge. */
 @media (min-width: 769px) {
   :root { --desk-top: max(var(--desk-pad, 28px), calc(var(--wb-bottom) + 24px)); }

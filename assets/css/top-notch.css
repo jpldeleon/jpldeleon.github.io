@@ -1,5 +1,5 @@
 .di{/* theme-driven tokens */
-  /* the shared Notch/perimeter surface (defined in desktop-frame.css; same expression as the fallback) */
+  /* the shared Notch/perimeter surface (defined in hyprland-frame.css; same expression as the fallback) */
   --di-bg: var(--shell-surface, var(--surface-raised-color, var(--surface-color)));
   --di-fg: var(--default-color);
   --di-muted: var(--muted-color, color-mix(in srgb, var(--default-color), transparent 35%));
@@ -34,7 +34,7 @@
   --di-h-open: calc(var(--di-pad-t) + var(--di-grid-h) + var(--di-pad-b));
   --di-r-open: 26px;
 
-  /* Width the two Conky columns leave free at the top (same widths as desktop.css) */
+  /* Width the two Conky columns leave free at the top (same widths as hyprland.css) */
   --di-side: max(clamp(260px, 26vw, 330px), clamp(240px, 25vw, 380px));
   --di-avail: calc(100vw - 2 * (var(--di-side) + var(--desk-pad, 28px) + 12px));
   --di-w-open: min(548px, var(--di-avail));
@@ -46,7 +46,7 @@
   --di-av: 30px;
   --di-r: 20px;
   --di-ear: 14px;             /* radius of the lower flare */
-  --di-rail-i: var(--frame-inset, 4px);   /* perimeter line: distance from the screen edge (desktop-frame.css) */
+  --di-rail-i: var(--frame-inset, 4px);   /* perimeter line: distance from the screen edge (hyprland-frame.css) */
   --di-rail-l: var(--frame-line, 1.5px);  /* perimeter line: thickness */
 
   position: fixed;

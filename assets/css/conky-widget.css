@@ -81,7 +81,7 @@
     left: auto !important;
   }
 
-  /* Projects: placed by app.js (under Experience, scaled), so it is NOT pinned to a corner. conky-expand.js
+  /* Projects: placed by app.js (under Experience, scaled), so it is NOT pinned to a corner. conky-widget.js
      measures where its text is on screen and writes top/left inline just before it opens; here we only stop
      translate/right/bottom from fighting that and cap the height so it grows downward and clears the taskbar. */
   .desk-right > .cky-widget.prj-widget.cx.is-expanded {
@@ -173,7 +173,7 @@
 
 /*--------------------------------------------------------------
 # One type system for the three widgets (Experience, Projects, Skills) and their expanded details.
-# Pinned with !important for the same reason desktop.css pins its sizes: theme files load later
+# Pinned with !important for the same reason hyprland.css pins its sizes: theme files load later
 # and used to change weight, case and size per theme. Colours are untouched (still theme / group driven).
 #   widget title ........ 12px / 700, uppercase
 #   section label ....... 11px / 700, uppercase, wide tracking   (job, project group, skill category)

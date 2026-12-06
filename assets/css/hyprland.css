@@ -13,7 +13,7 @@
   /* space reserved at the top */
   --desk-pad: 28px;
   /* Conky / Experience / Skills / Projects: one distance from the left, right and top of the screen
-     (the perimeter frame sits just outside it, see desktop-frame.css) */
+     (the perimeter frame sits just outside it, see hyprland-frame.css) */
   --desk-top: var(--desk-pad);}.top-panel{position: fixed;
   top: var(--panel-gap);
   left: 12px;
@@ -2160,7 +2160,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
 
 /*--------------------------------------------------------------
 # DESKTOP FIT (laptops: mdpi 1366x768, hiDPI scaled ~960-1280px, touch laptops)
-# Desktop view now starts at 769px (android.css owns everything below / touch portrait tablets).
+# Desktop view now starts at 769px (lineageos.css owns everything below / touch portrait tablets).
 # - --hero-span = width the hero (+About) occupy from the left edge, so the right column never collides.
 # - right column (Experience + Skills) never runs under the taskbar: it is capped to the free height,
 #   gets tighter spacing on short screens, and fades out instead of overlapping the dock.
@@ -2618,7 +2618,7 @@ html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot
 /*--------------------------------------------------------------
 # Profile photo tint (theme-aware)
 # Every profile photo (sidebar, hero, About, Resume, and the Notch avatar in
-# dynamic-island.css) gets the same tint: the active theme's accent mixed into
+# top-notch.css) gets the same tint: the active theme's accent mixed into
 # its surface, laid over the photo with the "color" blend mode. The photo keeps
 # its light and dark detail and takes on the theme's hue, so a theme or
 # light/dark switch retints every photo. No colours are hardcoded.

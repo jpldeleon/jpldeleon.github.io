@@ -2,7 +2,7 @@
  * toolbox.js: the tools catalog, styled after the Linux Mint Update Manager.
  *   desktop -> a compact taskbar applet: an icon beside the theme button opens a popover above the taskbar
  *   icons   -> Font Awesome (brand icon where one exists, a look-alike solid icon otherwise; t.i / t.f)
- *   phone   -> a bubble sheet (android.js / adrBubbles), opened from the icon in the notification shade
+ *   phone   -> a bubble sheet (lineageos.js / adrBubbles), opened from the icon in the notification shade
  * Public API (unchanged): window.ToolboxManager = { open, close, toggle, tools }
  * Any element with [data-toolbox-open] opens it.
  */
@@ -50,7 +50,7 @@
   const SHORT = {'SEO & Analytics':'SEO','Web Development & CMS':'Web & CMS','AI & AI-assisted Workflow':'AI','Creative & Media':'Creative'};
   const ORDER = new Map(TOOLS.map((t, i) => [t, i]));
 
-  /* same query as android.css / android.js ("ANDROID MODE") */
+  /* same query as lineageos.css / lineageos.js ("ANDROID MODE") */
   const PHONE = window.matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');
   const SHEET_ID = 'toolbox';
 

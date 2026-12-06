@@ -1,5 +1,5 @@
 /*!
- * android.js: phone layout (<= 768px). Builds the Android-style home screen on top of the existing desktop page:
+ * lineageos.js: phone layout (<= 768px). Builds the Android-style home screen on top of the existing desktop page:
  * status bar + swipe-down notification shade with quick-settings tiles, a contrast slider and the Tools tile, a scrolling home (hero applet, About me applet,
  * conky-style Experience + Skills), a floating icon dock above the "Ask Jampol" search.
  * It reuses the page's own pieces (theme dots, copy buttons, data-app windows, #restart button); it adds no dependencies.
@@ -208,7 +208,7 @@
   }
 
   /* ───────── conky cards (Experience, Skills): tap the title row to expand / collapse ─────────
-     Same details as the desktop widgets (conky.js), read from the Resume window's own DOM, nothing duplicated.
+     Same details as the desktop widgets (conky-widget.js), read from the Resume window's own DOM, nothing duplicated.
      The cloned widgets are rebuilt with the home, so this runs after every renderHome(). */
   const flat = n => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
   const cxMore = inner => `<div class="cx-more"><div class="cx-more-inner">${inner}</div></div>`;
@@ -744,8 +744,8 @@
 
 /* ═════════════ app bubbles (Project / Certificate / Resume / Projects windows) ═════════════ */
 /*!
- * lineageos-bubbles.js: phone layout (<= 768px). Android 16 style "app bubbles" for the Project, Certificate,
- * Resume and Projects windows. It does not touch linux-mint.js: it watches #wm-layer and decorates those windows.
+ * lineageos-bubble.js: phone layout (<= 768px). Android 16 style "app bubbles" for the Project, Certificate,
+ * Resume and Projects windows. It does not touch app.js: it watches #wm-layer and decorates those windows.
  *
  *   window open     -> every project/certificate has a round bubble; they sit in a row at the top, centred, with the open
  *                      one filled and a small pointer on the sheet. A "+" bubble opens the Projects list.
@@ -753,7 +753,7 @@
  *   tap other one   -> switch (only one sheet is open at a time)
  *   drag a bubble   -> the X target appears at the bottom; drop on it to close that window (floating stack: closes every head in it)
  *   swipe the title bar down -> same as tapping the open bubble
- * Load after linux-mint.js and android.js:  <script src="assets/js/lineageos-bubbles.js" defer></script>
+ * Load after app.js and lineageos.js:  <script src="assets/js/lineageos-bubble.js" defer></script>
  */
 (() => {
   'use strict';
@@ -836,7 +836,7 @@
     }
   };
 
-  /* the sheet: below the bubble row, above the dock. Applied through CSS variables so linux-mint.js's own sizing can't undo it. */
+  /* the sheet: below the bubble row, above the dock. Applied through CSS variables so app.js's own sizing can't undo it. */
   const fit = rec => {
     const el = rec.el;
     if (!mq.matches || !el.isConnected) return;
@@ -890,7 +890,7 @@
     layout(); fit(rec);
     const el = rec.el;
     el.classList.remove('adr-bubbled'); rec.bub.classList.remove('unread');
-    el.dispatchEvent(new Event('pointerdown'));         // linux-mint.js focuses a window on pointerdown: raises it above the others
+    el.dispatchEvent(new Event('pointerdown'));         // app.js focuses a window on pointerdown: raises it above the others
     if (instant || still()) return;
     const r = el.getBoundingClientRect();
     el.style.transformOrigin = (rec.tx + rec.ts / 2 - r.left) + 'px ' + (rec.ty + rec.ts / 2 - r.top) + 'px';
@@ -1033,7 +1033,7 @@
     recs.forEach(x => { if (x !== rec && !x.collapsed && mq.matches) collapse(x); });   // opening a new one folds the old one away
     fit(rec); layout();
 
-    if (!o.close) new MutationObserver(() => fit(rec)).observe(el, { attributes: true, attributeFilter: ['style'] });   // linux-mint.js resized it
+    if (!o.close) new MutationObserver(() => fit(rec)).observe(el, { attributes: true, attributeFilter: ['style'] });   // app.js resized it
     else {                                                                                                              // custom sheet: refit when the keyboard comes and goes
       el.addEventListener('focusin', () => fit(rec));
       el.addEventListener('focusout', () => setTimeout(() => fit(rec), 80));

@@ -11,7 +11,7 @@
    * ===================================================================== */
 
   /* Apps (Resume, Portfolio). Hobbies & Interests is no longer a window:
-     it is a tab of the clock applet (#clock-popover, assets/js/dotfiles.js).
+     it is a tab of the clock applet (#clock-popover, assets/js/wall.js).
      `adopt` = an existing <section> on the page that is moved
      into the window (so your current Resume/Portfolio markup is reused as-is).
      `url` = optional iframe fallback if that section isn't on the page. */
@@ -89,7 +89,7 @@
   const EASE = 'cubic-bezier(.2, 0, 0, 1)';
   const POP = 'cubic-bezier(.05, .7, .1, 1)';
   const EXIT = 'cubic-bezier(.3, 0, .8, .15)';
-  /* ANDROID MODE: must stay identical to the query at the top of android.css.
+  /* ANDROID MODE: must stay identical to the query at the top of lineageos.css.
      Phones, phones in landscape and touch-only tablets in portrait. Everything else (laptops, touch laptops, tablets in landscape) is desktop. */
   const ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
   const isMobile = () => window.matchMedia(ANDROID_MQ).matches;
@@ -196,7 +196,7 @@
 
   /* Vertical space to keep clear along the bottom edge for the taskbar */
   function taskbarSpace() {
-    if (isMobile()) return 122;   // phones: keep the floating icon dock + search bar (android.js) clear
+    if (isMobile()) return 122;   // phones: keep the floating icon dock + search bar (lineageos.js) clear
     if (!panel) return 56;
     const r = panel.getBoundingClientRect();
     if (!r.height) return 56;
@@ -282,7 +282,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   /* Restart: close every window, reset the About card, then reveal the desktop again */
   let restarting = false;
   /* Boot screen shown on Restart: LineageOS-style on phones, Linux Mint-style on desktop.
-     Colours come from the theme variables (see "Boot sequence" in desktop.css). */
+     Colours come from the theme variables (see "Boot sequence" in hyprland.css). */
   const BOOT_LINEAGE = '<svg class="boot-logo" viewBox="0 0 24 24" aria-hidden="true">' +
     '<defs><linearGradient id="boot-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0" gradientTransform="translate(-24 0)"><stop offset="0" class="bg-a"/><stop offset=".4" class="bg-a"/><stop offset=".5" class="bg-b"/><stop offset=".6" class="bg-a"/><stop offset="1" class="bg-a"/><animateTransform attributeName="gradientTransform" type="translate" from="-24 0" to="24 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs>' +
     '<path d="M21.64526 12.05735a2.40391 2.40391 0 0 0-1.80293.7993l-.13823-.0541a17.80096 17.80096 0 0 0-2.86666-.8594 4.80782 4.80782 0 0 0-9.61565 0h-.13221a17.74687 17.74687 0 0 0-2.7645.83537l-.13822.05409a2.40391 2.40391 0 1 0 .5589 1.06974 16.599 16.599 0 0 1 2.5782-.77526 4.80782 4.80782 0 0 0 9.35722 0 16.55693 16.55693 0 0 1 2.5782.76925 2.40391 2.40391 0 1 0 2.38588-1.839zM2.41397 15.6632a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm9.61565 0a3.60587 3.60587 0 1 1 3.60586-3.60586 3.60587 3.60587 0 0 1-3.60586 3.60586zm9.61564 0a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm-7.81271-3.60586a1.80293 1.80293 0 1 1-1.80293-1.80294 1.80293 1.80293 0 0 1 1.80293 1.80294z"/>' +
@@ -1450,8 +1450,8 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       return k;
     };
     const fit = () => {
-      /* An expanded Conky widget (conky-expand.js) keeps its own size and scrolls itself. Measuring now would see the
-         tall expanded content and shrink everything; conky-expand.js fires a resize after it collapses to re-fit. */
+      /* An expanded Conky widget (conky-widget.js) keeps its own size and scrolls itself. Measuring now would see the
+         tall expanded content and shrink everything; conky-widget.js fires a resize after it collapses to re-fit. */
       if (col.querySelector('.cky-widget.is-expanded')) return;
       reset(exp); reset(skl); reset(prj);
       root.style.removeProperty('--conky-left');

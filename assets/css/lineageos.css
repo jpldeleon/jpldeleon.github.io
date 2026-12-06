@@ -53,7 +53,7 @@
 #adr-bubbles.dragging .adr-bub{transition:width .25s ease,height .25s ease,transform .16s ease,opacity .18s ease,background .2s,color .2s}
 
 /* ---- "there is more" guide ---- */
-/* dock: a compact scroll bar under the icons, only shown while they overflow (android.js .adr-dockbar) */
+/* dock: a compact scroll bar under the icons, only shown while they overflow (lineageos.js .adr-dockbar) */
 .adr-dockbar{display:none;position:absolute;left:50%;bottom:3px;width:44px;height:3px;margin-left:-22px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--f) 18%,transparent);pointer-events:none;opacity:.9}
 .adr-dockbar.on{display:block}
 .adr-dockbar i{display:block;height:100%;width:40%;border-radius:2px;background:var(--a);transition:transform .08s linear}
@@ -151,7 +151,7 @@
 .adr-bub .adr-art{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1}
 .adr-bub .adr-art svg{display:block;width:100%;height:100%;fill:currentColor}
 /* Android hero: the avatar is cloned into .adr-hero (not .hero-applet), so the badge rules in
-   hero-applet-mint.css never reach it. Same badge, sized and placed relative to the avatar box. */
+   hero.css never reach it. Same badge, sized and placed relative to the avatar box. */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   .adr-hero .sidebar-avatar{position:relative}
   .adr-hero .sidebar-avatar .avatar-badge{position:absolute;right:6%;bottom:6%;left:auto;top:auto;z-index:4;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0;border-radius:50%;background-color:var(--heading-color);color:var(--surface-sunken-color,var(--background-color,#111));font-size:12px;line-height:1;box-shadow:0 0 0 2px var(--surface-color,var(--background-color,#272e33));pointer-events:none}
@@ -163,7 +163,7 @@
    1) only the Ask PILL was delayed (.5s) while Resume / Projects / Email / Phone beside it showed at once, so the
       pill seemed to arrive late. The whole bar row now fades in together with the dock, same timing.
    2) the earlier fix swapped those animations for others and swapped them back, which replays a CSS animation.
-   Now nothing is swapped: android.js sets html.adr-wait until the icon fonts are in, which only PAUSES the existing
+   Now nothing is swapped: lineageos.js sets html.adr-wait until the icon fonts are in, which only PAUSES the existing
    fades (still invisible, no layout shift); removing it lets them run once. */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   .adr-bar{animation:adr-fade .5s var(--lx-ease,ease) .5s backwards}

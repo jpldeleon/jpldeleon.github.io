@@ -177,7 +177,7 @@
 /*--------------------------------------------------------------
 # Theme-aware icons
 # Every icon uses --accent-color: the same tint as the Menu (start) button
-# logo and the icons on the right side of the panel (see desktop.css), so
+# logo and the icons on the right side of the panel (see hyprland.css), so
 # all of them follow the active theme together. No glow.
 --------------------------------------------------------------*/
 .top-panel.taskbar .taskbar-item i,

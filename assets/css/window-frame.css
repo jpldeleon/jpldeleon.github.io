@@ -1,6 +1,6 @@
 /* ==========================================================================
    window-frame.css: shared window design system (desktop + Android)
-   Load LAST (after waybar.css / desktop-frame.css / theme-palette.css).
+   Load LAST (after waybar.css / hyprland-frame.css / theme-palette.css).
 
    Anatomy
      outer frame  = --surface-color            (titlebar is part of it, no divider)
@@ -141,8 +141,8 @@ html:root body .qm-window.qm-window .qm-content {
       (keyed on the existing mobile classes: .adr-sheet / .um-sheet / .qm-sheet / .hb-sheet)
    ========================================================================== */
 
-/* Everything in 4a and 4c is wrapped in the SAME mobile query android.css uses, because
-   android.js adds .adr-sheet on desktop too: unscoped, it would hide the desktop buttons. */
+/* Everything in 4a and 4c is wrapped in the SAME mobile query lineageos.css uses, because
+   lineageos.js adds .adr-sheet on desktop too: unscoped, it would hide the desktop buttons. */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   /* 4a. windows opened as sheets (resume, projects, certificates, ...) */
   html:root body .wm-window.wm-window.wm-window.adr-sheet {
@@ -319,7 +319,7 @@ html:root body .taskbar-pills.taskbar-pills::after {
 }
 
 /* ==========================================================================
-   9. "Ask Jampol" chatbot (jpt-chat.js): same frame values as the windows
+   9. "Ask Jampol" chatbot (chatbot.js): same frame values as the windows
       Frame --surface-color, 16px top / 6px bottom corners, title centred on the whole window,
       conversation = recessed 12px viewport on --background-color, 8px frame thickness.
       The chat injects its own <style> at runtime; these selectors are stronger, so they win.
