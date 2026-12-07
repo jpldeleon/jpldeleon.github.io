@@ -252,3 +252,37 @@ html.adr-wait #adr-top,html.adr-wait .adr-nav{animation-play-state:paused}
     display:none!important;
   }
 }
+
+/* Android notification shade: collapsed CAVA alignment + expanded-only curved ears.
+   Append this to the END of assets/css/lineageos.css.
+   No JavaScript or notification interactions are changed. */
+
+/* Keep the ten CAVA bars centred in the actual collapsed notch, independent
+   of inherited section sizing/padding or the shade's animated width. */
+#adr-top .adr-shade:not(.open) .adr-viz {
+  left: 50%;
+  right: auto;
+  width: var(--adr-cava-w, 48px);
+  height: var(--adr-notch-h);
+  padding: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+#adr-top .adr-shade:not(.open) .adr-viz i {
+  flex: 0 0 3px;
+}
+
+/* The curved frame ears must not show beside the collapsed notch.
+   Restore the same pseudo-elements only while the panel is expanded. */
+#adr-top .adr-shade:not(.open)::before,
+#adr-top .adr-shade:not(.open)::after {
+  content: none !important;
+}
+#adr-top .adr-shade.open::before,
+#adr-top .adr-shade.open::after {
+  content: "" !important;
+}
+
