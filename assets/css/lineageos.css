@@ -123,22 +123,24 @@
    with the desktop notch's own springs, Waybar pills beside it, and a compact five-icon bottom notch. Surfaces use --shell-surface from
    hyprland-frame.css, so every theme follows. All of it lives in the phone query; desktop is untouched. No borders, lines or shadows. ═════ */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
-:root{--adr-cava-w:48px;--adr-notch-w:calc(var(--adr-cava-w) + 36px);--adr-nav-h:42px;--adr-notch-h:36px;--adr-tile-h:46px;--adr-tiles-gap:6px;--adr-ear:14px;--adr-panel-w:min(340px,calc(100vw - 24px));
+:root{--adr-cava-w:48px;--adr-notch-w:calc(var(--adr-cava-w) + 36px);--adr-nav-h:42px;--adr-notch-h:30px;--adr-tile-h:46px;--adr-tiles-gap:6px;--adr-ear:14px;--adr-panel-w:min(340px,calc(100vw - 24px));
   --adr-spring:cubic-bezier(.2,1.2,.3,1);--adr-ease-c:cubic-bezier(.32,.72,0,1)}
 @supports (transition-timing-function:linear(0,1)){:root{--adr-spring:linear(0,.063,.211,.394,.578,.742,.873,.97,1.033,1.068,1.082,1.082,1.072,1.057,1.041,1.027,1.015,1.005,.999,.995,.993,.993,.994,.995,.996,.997,1)}}
 
 /* frame, and the notch "ears": the same three-layer masks as the desktop notches (top-notch.css / bot-notch.css), so every notch edge curves into
    the frame line. The id selectors and !important beat this file's rule that strips mask images inside the phone layer. */
 .adr-frame{position:fixed;inset:var(--frame-inset,4px);z-index:1;box-sizing:border-box;border:var(--frame-line,1.5px) solid var(--shell-surface);border-radius:var(--frame-radius,16px);box-shadow:0 0 0 100vmax var(--shell-surface);pointer-events:none}
-#adr-top .adr-shade::before,#adr-top .adr-shade::after{--i:var(--frame-inset,4px);--l:calc(var(--frame-line,1.5px) - .5px);content:"";position:absolute;top:0;width:var(--adr-ear);height:calc(var(--i) + var(--l) + var(--adr-ear));background-color:inherit;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--adr-ear) calc(var(--adr-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);mask-size:var(--adr-ear) calc(var(--adr-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l)}
-#adr-top .adr-shade::before{right:calc(100% - .5px);-webkit-mask-image:radial-gradient(circle at 0 100%,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 0 0,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;mask-image:radial-gradient(circle at 0 100%,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 0 0,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;-webkit-mask-position:0 calc(var(--i) + var(--l) - 1px),calc(var(--adr-ear) - var(--i)) 0,0 var(--i);mask-position:0 calc(var(--i) + var(--l) - 1px),calc(var(--adr-ear) - var(--i)) 0,0 var(--i)}
-#adr-top .adr-shade::after{left:calc(100% - .5px);-webkit-mask-image:radial-gradient(circle at 100% 100%,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 100% 0,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;mask-image:radial-gradient(circle at 100% 100%,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 100% 0,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;-webkit-mask-position:0 calc(var(--i) + var(--l) - 1px),0 0,0 var(--i);mask-position:0 calc(var(--i) + var(--l) - 1px),0 0,0 var(--i)}
+#adr-top .adr-shade::before,#adr-top .adr-shade::after{content:"";position:absolute;top:calc(var(--frame-inset,4px) + var(--frame-line,1.5px));width:var(--adr-ear);height:var(--adr-ear);background:none;pointer-events:none}
+/* Each ear is a transparent quarter disc whose outer shadow fills the corner between the frame line and the notch side: a concave curve that
+   starts tangent to the frame line and ends tangent to the notch edge. The shadow runs under the frame strip and the notch (same surface), so no seam. */
+#adr-top .adr-shade::before{right:100%;border-top-right-radius:var(--adr-ear);box-shadow:var(--adr-ear) calc(var(--adr-ear) * -1) 0 var(--adr-ear) var(--shell-surface)}
+#adr-top .adr-shade::after{left:100%;border-top-left-radius:var(--adr-ear);box-shadow:calc(var(--adr-ear) * -1) calc(var(--adr-ear) * -1) 0 var(--adr-ear) var(--shell-surface)}
 #adr .adr-nav::before,#adr .adr-nav::after{--i:var(--frame-inset,4px);--l:var(--frame-line,1.5px);content:"";position:absolute;bottom:0;width:var(--adr-ear);height:calc(var(--i) + var(--l) + var(--adr-ear));background-color:inherit;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--adr-ear) calc(var(--adr-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);mask-size:var(--adr-ear) calc(var(--adr-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l)}
 #adr .adr-nav::before{right:100%;-webkit-mask-image:radial-gradient(circle at 0 0,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;mask-image:radial-gradient(circle at 0 0,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;-webkit-mask-position:0 0,calc(var(--adr-ear) - var(--i)) calc(var(--adr-ear) + var(--l) - 1px),0 var(--adr-ear);mask-position:0 0,calc(var(--adr-ear) - var(--i)) calc(var(--adr-ear) + var(--l) - 1px),0 var(--adr-ear)}
 #adr .adr-nav::after{left:100%;-webkit-mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--adr-ear) - .5px),#000 var(--adr-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000)!important;-webkit-mask-position:0 0,0 calc(var(--adr-ear) + var(--l) - 1px),0 var(--adr-ear);mask-position:0 0,0 calc(var(--adr-ear) + var(--l) - 1px),0 var(--adr-ear)}
 
 /* top notch: ONE element that morphs in place (width, height, radius), the desktop notch's timings */
-.adr-shade{--sw:var(--adr-notch-w);--sh:var(--adr-notch-h);--sr:14px;position:fixed;top:0;left:0;right:0;margin:0 auto;z-index:2;box-sizing:border-box;width:min(var(--sw),calc(100vw - 16px));height:var(--sh);background-color:var(--shell-surface);border-radius:0 0 var(--sr) var(--sr);color:var(--f);pointer-events:none;transform-origin:50% 0;transition:width .44s var(--adr-ease-c) .03s,height .36s var(--adr-ease-c),border-radius .4s var(--adr-ease-c),transform .5s var(--adr-spring),background-color .2s ease}
+.adr-shade{--sw:var(--adr-notch-w);--sh:var(--adr-notch-h);--sr:10px;position:fixed;top:0;left:0;right:0;margin:0 auto;z-index:2;box-sizing:border-box;width:min(var(--sw),calc(100vw - 16px));height:var(--sh);background-color:var(--shell-surface);border-radius:0 0 var(--sr) var(--sr);color:var(--f);pointer-events:none;transform-origin:50% 0;transition:width .44s var(--adr-ease-c) .03s,height .36s var(--adr-ease-c),border-radius .4s var(--adr-ease-c),transform .5s var(--adr-spring),background-color .2s ease}
 .adr-shade.open{--sw:var(--adr-panel-w);--sh:var(--adr-open-h,360px);--sr:26px;pointer-events:auto;transition:width .5s var(--adr-spring),height .62s var(--adr-spring),border-radius .62s var(--adr-spring),transform .5s var(--adr-spring),background-color .2s ease}
 .adr-shade:not(.open):has(~ .adr-status:active){transform:scale(.97);transition:transform .12s ease-out,width .44s var(--adr-ease-c),height .36s var(--adr-ease-c),border-radius .4s var(--adr-ease-c)}
 .adr-sh-in{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
@@ -153,36 +155,24 @@
 .adr-status.shade-open{pointer-events:none}
 .adr-status:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
 
-/* Waybar pills, one row beside the notch: Notifications, Active Window | notch | Clock. All three share one height and one vertical
-   centre (inside the visible part of the notch, under the frame line, like the CAVA bars) and the same surface as the desktop chips.
-   The Active Window pill is the desktop #wb-windows chip, moved here by waybar.js; its icons are drawn by that script. */
-:root{--adr-pill-h:22px;--adr-wb-edge:18px;--adr-wb-gap:8px}
-.adr-wb{position:fixed;top:calc(var(--frame-inset,4px) + var(--frame-line,1.5px) + 4px);z-index:1;display:flex;align-items:center;gap:4px;pointer-events:none;transition:opacity .15s ease}
-.adr-wb-l{left:var(--adr-wb-edge);right:calc(50% + var(--adr-notch-w) / 2 + var(--adr-wb-gap))}
-.adr-wb-r{right:var(--adr-wb-edge);left:calc(50% + var(--adr-notch-w) / 2 + var(--adr-wb-gap));justify-content:flex-end}
+/* Guard: some other stylesheet gives this element overflow:clip and a 120px height (found with getComputedStyle). Clip hides the ears, which sit
+   outside the box; the height must follow the notch variable. Id + !important beat it; transitions still run on !important values. */
+#adr-top .adr-shade{overflow:visible!important;min-height:0!important}
+#adr-top .adr-shade:not(.open){height:var(--adr-notch-h)!important}
+/* Waybar pills sit outside the notch: Notifications icons on the left; wifi + battery and the Clock (rightmost) on the right.
+   Same height, centred in the visible part of the notch (under the frame line), like the CAVA bars. */
+:root{--adr-pill-h:20px;--adr-wb-edge:18px}
+.adr-wb{position:fixed;top:calc(var(--frame-inset,4px) + var(--frame-line,1.5px) + (var(--adr-notch-h) - var(--frame-inset,4px) - var(--frame-line,1.5px) - var(--adr-pill-h)) / 2);z-index:1;display:flex;align-items:center;gap:4px;pointer-events:none;transition:opacity .15s ease}
+.adr-wb-l{left:var(--adr-wb-edge)}
+.adr-wb-r{right:var(--adr-wb-edge)}
 #adr-top:has(.adr-shade.open) .adr-wb{opacity:0}
-.adr-pill,.adr-wb .wb-windows{display:inline-flex;align-items:center;gap:6px;height:var(--adr-pill-h);margin:0;padding:0 9px;border:0;border-radius:999px;background:color-mix(in srgb,var(--f) 11%,var(--shell-surface));color:var(--f);font:700 11px/1 var(--mono);white-space:nowrap}
+.adr-pill{display:inline-flex;align-items:center;gap:6px;height:var(--adr-pill-h);padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--f) 11%,var(--shell-surface));color:var(--f);font:700 11px/1 var(--mono);white-space:nowrap}
 .adr-pill i{font-size:11px}
-/* Notifications (leftmost): bell + count, taps open the panel */
-.adr-nicons{flex:none;gap:5px;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.adr-nicons{gap:6px}
+.adr-nicons:empty{display:none}
 .adr-nicons i{color:var(--a)}
-.adr-ncount{font-weight:700;font-variant-numeric:tabular-nums}
-.adr-nicons:focus-visible{outline:2px solid var(--a);outline-offset:1px}
-#adr-top:has(.adr-shade.open) .adr-nicons{pointer-events:none}
-/* Active Window: next to the notch, icons only, the open sheet lit and the rest dimmed */
-.adr-wb .wb-windows{flex:0 1 auto;min-width:0;margin-left:auto;gap:7px;padding:0 8px;overflow:hidden;pointer-events:none}
-.adr-wb .wb-win{flex:none;display:grid;place-items:center;width:14px}
-.adr-wb .wb-win i{font-size:12px;color:var(--wb-c,var(--a))}
-.adr-wb .wb-windows.has-active .wb-win:not(.is-active){opacity:.45}
-.adr-wb .wb-win-more,.adr-wb .wb-win-empty{flex:none;color:var(--dim)}
-.adr-wb .wb-win-more{font-size:10px;font-variant-numeric:tabular-nums}
-.adr-wb .wb-win-empty i{font-size:12px}
-/* Clock (rightmost): wifi + battery, then the time */
-.adr-clock{flex:none;gap:7px}
-.adr-sys{display:inline-flex;align-items:center;gap:5px}
 .adr-sys i:nth-child(1){color:var(--pal-cyan,var(--a))}
 .adr-sys i:nth-child(2){color:var(--pal-green,var(--a))}
-.adr-time{font-variant-numeric:tabular-nums}
 
 /* quick settings: compact rounded rectangles, two rows of two */
 .adr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--adr-tiles-gap);padding-bottom:8px}
@@ -243,8 +233,7 @@ html.desk-reveal #adr .adr-nav{animation:adr-fade .6s var(--lx-ease,ease) .5s ba
 html.adr-wait #adr-top,html.adr-wait .adr-nav{animation-play-state:paused}
 
 @media (max-height:740px),(max-width:375px){:root{--adr-tile-h:44px}}
-@media (max-height:620px),(max-width:340px){:root{--adr-nav-h:38px;--adr-tile-h:40px}.adr-tile small{display:none}.adr-tile .ic{width:26px;height:26px;font-size:12px}.adr-nv{height:26px;font-size:15px}}
-@media (max-width:340px){.adr-sys,.adr-wb .wb-win-more{display:none}}
+@media (max-height:620px),(max-width:340px){:root{--adr-nav-h:38px;--adr-tile-h:40px}.adr-tile small{display:none}.adr-tile .ic{width:26px;height:26px;font-size:12px}.adr-nicons{display:none}.adr-nv{height:26px;font-size:15px}}
 @media (max-height:500px){:root{--adr-nav-h:36px;--adr-tile-h:36px;--adr-panel-w:min(380px,calc(100vw - 24px))}}
 @media (prefers-reduced-motion:reduce){.adr-nav,html.desk-reveal #adr .adr-nav{animation:none}.adr-shade,.adr-shade.open,.adr-sh-pane,.adr-shade.open .adr-sh-pane,.adr-viz,.adr-wb,.adr-tile{transition-duration:.01s;transition-delay:0s}}
 }

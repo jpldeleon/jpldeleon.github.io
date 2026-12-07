@@ -1,7 +1,6 @@
 /*!
  * lineageos.js: phone layout (<= 768px). Builds the Android-style home screen on top of the existing desktop page:
- * a compact top notch (CAVA only) that expands into a Quick Settings panel (2x2 tiles, notifications, Debian / CAVA / Tools strip), Waybar pills
- * beside it (Notifications, Active Window, Clock), a scrolling home
+ * a compact top notch (CAVA only) that expands into a Quick Settings panel (2x2 tiles, notifications, Debian / CAVA / Tools strip), a scrolling home
  * (hero applet, About me applet, conky-style Experience + Skills + Projects, all folded at first), and a five-icon bottom notch, all inside one connected frame.
  * It reuses the page's own pieces (theme dots, copy buttons, data-app windows, #restart button); it adds no dependencies.
  */
@@ -31,8 +30,8 @@
   top.innerHTML = `
     <div class="adr-frame" aria-hidden="true"></div>
     <div class="adr-scrim" id="adr-scrim"></div>
-    <div class="adr-wb adr-wb-l"><button type="button" class="adr-pill adr-nicons" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><b class="adr-ncount" hidden></b></button></div>
-    <div class="adr-wb adr-wb-r"><span class="adr-pill adr-clock"><span class="adr-sys" aria-hidden="true"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span><span class="adr-time"></span></span></div>
+    <div class="adr-wb adr-wb-l"><span class="adr-pill adr-nicons"></span></div>
+    <div class="adr-wb adr-wb-r"><span class="adr-pill adr-sys"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span><span class="adr-pill adr-time"></span></div>
     <div class="adr-heads adr-n" id="adr-heads" role="status"></div>
     <section class="adr-shade" id="adr-shade" aria-label="Quick settings and notifications">
       <span class="adr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -484,9 +483,7 @@
     if (shadeOpen) fitShade();
     hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
-    const nic = $('.adr-nicons', top), cnt = $('.adr-ncount', nic);               // Notifications pill: bell + how many are in the panel
-    cnt.textContent = events.length > 9 ? '9+' : String(events.length); cnt.hidden = !events.length;
-    nic.setAttribute('aria-label', events.length ? `Notifications, ${events.length}` : 'Notifications');
+    $('.adr-nicons', top).innerHTML = events.slice(0, 2).map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
     $('[data-tile="theme"] small', shade).textContent = themeName();
     /* quick tile state: Theme is always lit; Hobbies, Restart and Tools are momentary */
     $$('.adr-tile[data-tile]', shade).forEach(b => {
@@ -552,7 +549,6 @@
   });
   status.addEventListener('pointercancel', () => { drag = null; });
   status.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setShade(true); } });
-  $('.adr-nicons', top).addEventListener('click', () => setShade(true));        // the Notifications pill opens the same panel as the notch
 
   /* close: swipe up anywhere on the panel (the notification list keeps its own scrolling first) or on the dimmed screen (the scrim) */
   const closeSwipe = el => {
