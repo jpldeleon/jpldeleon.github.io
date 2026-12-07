@@ -3,7 +3,7 @@
    Load LAST (after waybar.css / hyprland-frame.css / theme-palette.css).
 
    Anatomy
-     outer frame  = --surface-color            (titlebar is part of it, no divider)
+     outer frame  = --shell-surface            (titlebar is part of it, no divider)
      inner viewport = --background-color      (recessed, 12px radius, all four corners)
    Outer radius: 16px top corners, 6px bottom corners.
    Only theme tokens are used (surface / background / heading / default / --sh-rgb),
@@ -25,11 +25,11 @@
 .qm-sheet,
 .um-sheet,
 .hb-sheet {
-  --wm-frame: var(--surface-color);
-  --wm-frame-idle: color-mix(in srgb, var(--surface-color) 72%, var(--background-color));
+  --wm-frame: var(--shell-surface);
+  --wm-frame-idle: color-mix(in srgb, var(--shell-surface) 78%, var(--background-color));
   --wm-view: var(--background-color);
   --wm-ink: var(--heading-color, var(--default-color));
-  --wm-ink-idle: color-mix(in srgb, var(--default-color) 62%, var(--surface-color));
+  --wm-ink-idle: color-mix(in srgb, var(--default-color) 62%, var(--shell-surface));
 }
 
 /* ==========================================================================
@@ -129,7 +129,7 @@ html:root body .qm-window.qm-window .qm-content {
   background: var(--wm-view);
 }
 .qm-window,
-.qm-sheet { --qm-tint: var(--background-color); --qm-bar: var(--surface-color); }
+.qm-sheet { --qm-tint: var(--background-color); --qm-bar: var(--shell-surface); }
 
 /* resize grips sit on the frame, never over the rounded viewport corners */
 .wm-window .wm-resize[data-dir="s"],
@@ -244,32 +244,26 @@ html:root body .qm-window.qm-window .qm-content {
 }
 
 /* ==========================================================================
-   6. APPLETS (desktop): thin frame only, no titlebar
-      Outer shell = --surface-color (16px top / 6px bottom corners). A recessed
+   6. TOP-BAR APPLETS (desktop): theme, clock and hobbies popovers (they open below the waybar)
+      Outer shell = --shell-surface (16px top / 6px bottom corners). A recessed
       --background-color panel (12px corners) sits inside it, leaving a thin even ring of frame.
       The panel is a pseudo-element behind the applet's own content, so no markup or layout changes.
+      The four bottom applets (toolbox, notifications, hero, chat) are notch extensions: see bot-notch.css.
    ========================================================================== */
 @media (min-width: 769px) {
-  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #notif-pop, #hobbies-popover, #clock-popover),
-  html:root body #um-pop,
-  html:root body .app-menu.app-menu.app-menu,
-  html:root body .hero-sidebar.hero-applet.hero-applet.hero-applet:not(.app-menu *) {
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #hobbies-popover, #clock-popover) {
     --applet-ring: 4px;
     box-sizing: border-box;
     isolation: isolate;
     border: 0 !important;
     outline: 0 !important;
     border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom) !important;
-    background: var(--surface-color) !important;
+    background: var(--shell-surface) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    box-shadow: 0 8px 24px rgba(var(--sh-rgb, 0, 0, 0), .28) !important;
-    /* no overflow clipping: the hero applet needs overflow:visible (its button row sits outside the card box) */
+    box-shadow: none !important;
   }
-  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #notif-pop, #hobbies-popover, #clock-popover)::before,
-  html:root body #um-pop::before,
-  html:root body .app-menu.app-menu.app-menu::before,
-  html:root body .hero-sidebar.hero-applet.hero-applet.hero-applet:not(.app-menu *)::before {
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #hobbies-popover, #clock-popover)::before {
     content: "";
     position: absolute;
     inset: var(--applet-ring);
@@ -278,9 +272,7 @@ html:root body .qm-window.qm-window .qm-content {
     background: var(--background-color);
     pointer-events: none;
   }
-  /* the notification popover had zero padding; keep its rows off the ring */
-  html:root body .notif-popover.panel-popover.panel-popover { padding: var(--applet-ring, 4px); }
-  /* the hero card nested inside the Start menu stays unframed (the menu already carries the frame),
+  /* the hero card nested inside the Start menu stays unframed (the menu already carries the surface),
      and the button row (Resume / Projects) is lifted above it so it can never be covered */
   html:root body .app-menu.app-menu .hero-sidebar.hero-applet {
     background: transparent !important;
@@ -296,7 +288,7 @@ html:root body .qm-window.qm-window .qm-content {
 html:root body .taskbar-pills .taskbar-pill.taskbar-pill {
   border: 0 !important;
   outline: 0 !important;
-  background: color-mix(in srgb, var(--surface-color), var(--background-color) 10%) !important;
+  background: var(--shell-surface) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: 0 6px 18px rgba(var(--sh-rgb, 0, 0, 0), .28) !important;
@@ -304,7 +296,7 @@ html:root body .taskbar-pills .taskbar-pill.taskbar-pill {
 /* the little caret under the stack: same solid colour, its two border lines removed */
 html:root body .taskbar-pills.taskbar-pills::after {
   border: 0 !important;
-  background: color-mix(in srgb, var(--surface-color), var(--background-color) 10%) !important;
+  background: var(--shell-surface) !important;
 }
 
 /* ==========================================================================
@@ -326,7 +318,7 @@ html:root body .taskbar-pills.taskbar-pills::after {
    ========================================================================== */
 html:root body .jpt .jpt-win.jpt-win {
   --wm-ctrl-w: 96px;
-  background: var(--surface-color);
+  background: var(--shell-surface);
   border: 0;
   border-radius: var(--wm-r-top) var(--wm-r-top) var(--wm-r-bottom) var(--wm-r-bottom);
   box-shadow: 0 10px 28px rgba(var(--sh-rgb, 0, 0, 0), .30);

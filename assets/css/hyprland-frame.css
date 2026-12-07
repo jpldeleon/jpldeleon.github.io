@@ -1,6 +1,10 @@
-:root,body{/* The Notch's surface, defined once and shared by the Notch and this frame.
-     Declared on body as well as :root so it resolves against whichever element
-     carries the active theme's variables. */
+:root,body{/* The shell surface, defined once and shared by the frame, both notches, windows, applets and toasts.
+     Light themes: darker than the desktop (the theme's sunken tone pulled a little toward black).
+     Dark themes: lighter than the desktop (the theme's raised tone). Declared on body as well as :root
+     so it resolves against whichever element carries the active theme's variables. */
+  --shell-surface: color-mix(in srgb, var(--surface-sunken-color, var(--background-color)) 86%, #000);}
+:root:is(:not([data-theme]), [data-theme=everforest], [data-theme=aurora], [data-theme=gruvbox], [data-theme=draculapro], [data-theme=nordfrost], [data-theme=matte]),
+:root:is(:not([data-theme]), [data-theme=everforest], [data-theme=aurora], [data-theme=gruvbox], [data-theme=draculapro], [data-theme=nordfrost], [data-theme=matte]) body{
   --shell-surface: var(--surface-raised-color, var(--surface-color));}:root{--frame-inset: 4px;
   --frame-line: 1.5px;
   --frame-radius: 16px;}body::after{content: "";

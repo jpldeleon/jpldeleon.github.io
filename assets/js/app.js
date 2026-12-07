@@ -1314,6 +1314,32 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   /* Start panel: on desktop the hero card (profile + About) lives INSIDE the Mint start menu, above the
      search bar and the app launchers. One panel, opened from the Mint button, and open on first load
      (it grows out of the button). In android mode the hero goes back to being page content. */
+  /* =====================================================================
+   * 8c. BOTTOM NOTCH APPLETS: only one of Toolbox, Notifications, Hero and Chat
+   *     is open at a time. Each keeps its own open/close mechanism; this watches
+   *     them and asks the others to close through their own controls.
+   * ===================================================================== */
+  function initNotchApplets() {
+    const $id = id => document.getElementById(id);
+    const applets = {
+      toolbox: { open: () => !!($id('um-pop') && $id('um-pop').classList.contains('open')), close: () => window.ToolboxManager && window.ToolboxManager.close() },
+      notif:   { open: () => !!($id('notif-pop') && !$id('notif-pop').hidden), close: () => { const b = $id('panel-bell-btn'); if (b) b.click(); } },
+      hero:    { open: () => !!($id('app-menu') && $id('app-menu').classList.contains('open')), close: () => { const b = $id('taskbar-menu-btn'); if (b) b.click(); } },
+      chat:    { open: () => !!document.querySelector('.jpt.open:not(.jpt-closing)'), close: () => window.jptClose && window.jptClose() }
+    };
+    let was = new Set();
+    const sync = () => {
+      const now = Object.keys(applets).filter(k => applets[k].open());
+      const fresh = now.filter(k => !was.has(k));
+      if (fresh.length) {
+        const keep = fresh[fresh.length - 1];
+        now.forEach(k => { if (k !== keep) applets[k].close(); });
+        was = new Set([keep]);
+      } else was = new Set(now);
+    };
+    new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  }
+
   function initStartPanel() {
     const hero = document.getElementById('hero'), menu = document.getElementById('app-menu'),
       btn = document.getElementById('taskbar-menu-btn');
@@ -1539,6 +1565,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     initAbout();
     initHeroReserve();
     initStartPanel();
+    initNotchApplets();
     initRightColumn();
     desktopMode = !isMobile();
     const h = location.hash;                       // shareable deep links: /#resume, /#portfolio

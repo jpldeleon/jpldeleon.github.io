@@ -1460,12 +1460,12 @@
   };
   if (vv) { vv.addEventListener('resize', syncVV); vv.addEventListener('scroll', syncVV); syncVV(); }
 
-  /* sit the box just above the taskbar (measured, so it follows the taskbar's real height) */
+  /* sit the box on the notch's top edge (measured, so it follows the taskbar's real height) */
   const place = () => {
     const tb = document.getElementById('top-panel');
     if (!tb || !isOpen()) return;
     const t = tb.getBoundingClientRect(), r = root.getBoundingClientRect();
-    if (t.height && t.top > r.top) root.style.setProperty('--jpt-bot', Math.round(r.bottom - t.top + 8) + 'px');
+    if (t.height && t.top > r.top) root.style.setProperty('--jpt-bot', Math.round(r.bottom - t.top) + 'px');   // flush on the notch's top edge
     /* line the box's left edge up with the search bar, kept inside the screen */
     if (searchForm && root.classList.contains('jpt-tb')) {
       const s = searchForm.getBoundingClientRect(), w = Math.min(560, innerWidth - 32);
@@ -1478,13 +1478,19 @@
   addEventListener('resize', place);
   if (vv) vv.addEventListener('resize', place);
 
+  let closeT = 0;
   function toggle(open) {
     const B = bub();
     if (!open && B && B.has('chat')) { closeHead(); return; }
     if (open && B && mqp.matches) { openHead(); return; }
     if (!open && tbInput && document.activeElement === tbInput) tbInput.blur();
     if (open) root.classList.toggle('jpt-tb', useTb());
-    root.classList.toggle('open', open);
+    clearTimeout(closeT);
+    root.classList.remove('jpt-closing');
+    if (!open && isOpen() && !mqp.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('jpt-closing');                    // play the notch retract, then hide
+      closeT = setTimeout(() => root.classList.remove('open', 'jpt-closing'), 300);   // = --bn-t-c in bot-notch.css (.28s) + a hair
+    } else root.classList.toggle('open', open);
     if (!open) setMenu(false);
     if (open) { place(); boot(); setTimeout(() => { if (!menuOpen()) focusIn(); }, 30); }
   }
@@ -1626,6 +1632,7 @@
     input.value = ''; syncSend(); toggle(false);
   };
   window.jptOpen = () => toggle(true);
+  window.jptClose = () => toggle(false);
 })();
 
 /* Desktop only: the Ask Jampol chat acts like a window.

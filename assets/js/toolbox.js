@@ -179,10 +179,10 @@
     paintDetail(ui.detail);
   }
 
-  function place() {           // open upward from the taskbar, flush with its left end, same 8px gap as the theme applet
+  function place() {           // open upward from the bottom notch, flush with its left end and its top edge
     const bar = document.getElementById('top-panel'), r = bar ? bar.getBoundingClientRect() : null, w = pop.offsetWidth;
     pop.style.left = Math.max(8, Math.min(r ? r.left : 8, innerWidth - w - 8)) + 'px';
-    pop.style.bottom = (r ? Math.max(8, innerHeight - r.top + 8) : 64) + 'px';
+    pop.style.bottom = (r ? Math.max(0, innerHeight - r.top) : 46) + 'px';   // flush on the notch's top edge
   }
 
   function setExpanded(on) {

@@ -1,1 +1,493 @@
-!function(){"use strict";var t=document.getElementById("space-scene");if(t){var e=document.getElementById("space-back"),a=document.getElementById("space-front"),r=document.getElementById("space-astronaut"),n=r.querySelector("img"),i=document.getElementById("space-tint-flood"),o=document.getElementById("space-tint-mix"),d=e.getContext("2d"),l=a.getContext("2d"),c=window.matchMedia("(max-width: 991px)"),s=2*Math.PI,h=window.matchMedia("(prefers-reduced-motion: reduce)"),u=document.querySelector(".desktop-background");if(u){var f=parseInt(getComputedStyle(u).zIndex,10);isNaN(f)||(t.style.zIndex=Math.min(f,1))}var p=[255,255,255],m=[8,10,14],g=document.createElement("canvas").getContext("2d"),v=["--accent-color","--accent-highlight","--quote-color","--typed-color","--heading-color","--nav-hover-color"],M=[],y=[],x=[200,200,200],b=[200,200,200],S="",w=!0;o&&(o.setAttribute("k2",.6),o.setAttribute("k3",.4)),et(),new MutationObserver(function(){et(),setTimeout(et,120)}).observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme","class","style"]}),new MutationObserver(function(){et(),setTimeout(et,120)}).observe(document.body,{attributes:!0,attributeFilter:["data-theme","class"]}),setInterval(et,600);var C=0,P=0,I=1,k=1,E=0,F=0,T=0,L=0,B=0,R=0,W=0,q=0,A=!1,G=!1;window.addEventListener("resize",nt),window.addEventListener("orientationchange",function(){setTimeout(nt,200)}),c.addEventListener&&c.addEventListener("change",rt),setInterval(rt,1e3),n.complete?ot():n.addEventListener("load",ot),n.addEventListener("error",function(){r.classList.remove("is-ready")});var H=[];!function(){for(var t=Q(Math.round(window.innerWidth*window.innerHeight/9500),70,260),e=0;e<t;e++){var a=Math.random(),r=a<.16?0:a<.94?1:2;H.push({x:Math.random(),y:Math.random(),kind:r,r:0===r?K(.5,.8):1===r?K(.5,1.2):K(1.1,1.6),base:0===r?K(.18,.34):K(.4,.85),per:K(5,14),ph:K(0,s),ci:1+(Math.random()*(v.length-1)|0),cm:Math.random()<.35?K(.25,.6):.04})}}();var O=[{x:.13,y:.24,r:.046,ci:0,a:.2,ring:!0,tilt:-.38,dr:140,ph:.4},{x:.84,y:.27,r:.028,ci:3,a:.17,ring:!1,tilt:0,dr:120,ph:2.1},{x:.74,y:.8,r:.064,ci:2,a:.12,ring:!1,tilt:0,dr:170,ph:4},{x:.21,y:.79,r:.021,ci:4,a:.19,ring:!0,tilt:.22,dr:110,ph:5.3},{x:.52,y:.09,r:.1,ci:1,a:.065,ring:!1,tilt:0,dr:190,ph:1.3,soft:!0}],z=[];!function(){for(var t=0;t<10;t++){var e=Math.random()<.5?-1:1;z.push({a:K(.5,.82),e:K(.42,.75),phi:e*K(.55,1.25),chi:K(-.55,.55),psi:t/10*Math.PI+K(-.2,.2),per:K(40,100),dir:Math.random()<.5?-1:1,th0:K(0,s),r:K(2.6,4.6),cper:K(4,8),coff:K(0,v.length),gper:K(3.5,7),gph:K(0,s)})}}();var N={on:!1,t:0,dur:1.7,x:0,y:0,len:0,wait:K(14,26)},V=30*Math.PI/180,Z=-Math.cos(V),X=Math.sin(V),Y=h.matches?20:0,j=0,D=0,J=performance.now();at(),rt(),requestAnimationFrame(function t(e){requestAnimationFrame(t);var a=Math.min((e-J)/1e3,.1);J=e,h.matches||(Y+=a),function(t){var e,a,n=1-Math.exp(-t/.7),o=0;for(e=0;e<y.length;e++)for(a=0;a<3;a++){var d=M[e][a]-y[e][a];y[e][a]+=d*n,o=Math.max(o,Math.abs(d))}for(a=0;a<3;a++){var l=x[a]-b[a];b[a]+=l*n,o=Math.max(o,Math.abs(l))}if(w){i&&i.setAttribute("flood-color",_($(y[1],y[0],.45),1));var c=$(y[1],y[0],.4);r.style.setProperty("--astro-glow",_(c,.55)),r.style.setProperty("--astro-glow-soft",_(c,.3)),o<.3&&(w=!1)}}(a),function(t){h.matches||(N.on?(N.t+=t,N.t>=N.dur&&(N.on=!1,N.wait=K(35,80))):(N.wait-=t,N.wait<=0&&(N.on=!0,N.t=0,N.dur=K(1.5,2.1),N.x=C*K(.55,1),N.y=P*K(0,.22)-10,N.len=Math.min(C,1400)*K(.45,.7))))}(a),function(t){var e=1-Math.exp(-t/.5);W+=(B-W)*e,q+=(R-q)*e;var a=.6*dt(83,1.1)+.4*dt(131,4.2),n=.6*dt(67,.3)+.4*dt(109,2.7),i=dt(97,5.1),o=dt(11,0)*F*.008,d=a*T,l=n*L+o,c=70*i,s=4.5*dt(71,.8),h=6.5*dt(89,2.2),u=6*dt(127,3.6);j=W+d,D=q+l,r.style.transform="translate3d("+(j-E/2).toFixed(2)+"px,"+(D-F/2).toFixed(2)+"px,0) perspective(1100px) translateZ("+c.toFixed(1)+"px) rotateX("+h.toFixed(2)+"deg) rotateY("+u.toFixed(2)+"deg) rotateZ("+s.toFixed(2)+"deg) scale("+1..toFixed(3)+")"}(a),d.clearRect(0,0,C,P),l.clearRect(0,0,C,P),function(t){for(var e=Math.min(C,P),a=0;a<O.length;a++){var r,n=O[a],i=y[n.ci],o=n.r*e,d=n.x*C+5*Math.sin(Y*s/n.dr+n.ph),l=n.y*P+4*Math.cos(Y*s/(1.3*n.dr)+n.ph);n.soft?((r=t.createRadialGradient(d,l,0,d,l,o)).addColorStop(0,_(i,n.a)),r.addColorStop(1,_(i,0)),t.fillStyle=r,t.beginPath(),t.arc(d,l,o,0,s),t.fill()):(n.ring&&(t.strokeStyle=_($(i,b,.35),.55*n.a),t.lineWidth=1.1,t.beginPath(),t.ellipse(d,l,1.75*o,.42*o,n.tilt,Math.PI,s),t.stroke()),(r=t.createRadialGradient(d-.4*o,l-.4*o,.08*o,d,l,o)).addColorStop(0,_($(i,p,.35),n.a)),r.addColorStop(.6,_(i,n.a)),r.addColorStop(1,_($(i,m,.6),.85*n.a)),t.fillStyle=r,t.beginPath(),t.arc(d,l,o,0,s),t.fill(),n.ring&&(t.strokeStyle=_($(i,b,.35),.8*n.a),t.lineWidth=1.1,t.beginPath(),t.ellipse(d,l,1.75*o,.42*o,n.tilt,0,Math.PI),t.stroke()))}}(d),function(t){for(var e=h.matches?0:1,a=0;a<H.length;a++){var r=H[a],n=r.x*C,i=r.y*P,o=r.base;if(0!==r.kind){var d=.5+.5*Math.sin(Y*s/r.per+r.ph);o=r.base*(.3+.7*(e?d*d*(3-2*d):.8))}var l=$(b,y[r.ci],r.cm);if(t.fillStyle=_(l,o),t.beginPath(),t.arc(n,i,r.r,0,s),t.fill(),2===r.kind){var c=2.6+2*r.r;t.strokeStyle=_(l,.55*o),t.lineWidth=.6,t.beginPath(),t.moveTo(n-c,i),t.lineTo(n+c,i),t.moveTo(n,i-c),t.lineTo(n,i+c),t.stroke()}}}(d),function(t){if(N.on){var e=N.t/N.dur,a=e*(2-e),r=N.x+Z*N.len*a,n=N.y+X*N.len*a,i=Math.sin(Math.PI*e),o=70+90*Math.sin(Math.PI*e),d=$(b,y[1],.3),l=t.createLinearGradient(r,n,r-Z*o,n-X*o);l.addColorStop(0,_(d,.9*i)),l.addColorStop(1,_(d,0)),t.strokeStyle=l,t.lineWidth=1.4,t.lineCap="round",t.beginPath(),t.moveTo(r,n),t.lineTo(r-Z*o,n-X*o),t.stroke(),t.fillStyle=_($(d,p,.5),i),t.beginPath(),t.arc(r,n,1.3,0,s),t.fill()}}(d),function(){if(document.querySelector(".qm-overlay:not(.is-minimized),.qm-sheet"))return;for(var t=y.length,e=Math.min(.46*C,1/0),a=0;a<z.length;a++){var r=z[a],n=1*Math.min(r.a*F,e),i=n*r.e,o=r.th0+r.dir*Y*s/r.per,c=n*Math.cos(o),h=i*Math.sin(o),u=h*Math.cos(r.phi),f=h*Math.sin(r.phi),p=c*Math.cos(r.chi)+f*Math.sin(r.chi),m=-c*Math.sin(r.chi)+f*Math.cos(r.chi),g=p*Math.cos(r.psi)-u*Math.sin(r.psi),v=p*Math.sin(r.psi)+u*Math.cos(r.psi),M=1400/(1400-m),x=j+g*M,b=D+v*M,S=1*(.6+.4*Q((m/(.6*n)+1)/2,0,1)),w=r.r*M*1*(G?.9:1),P=Y/r.cper+r.coff,I=Math.floor(P),k=P-I,E=$(y[(I%t+t)%t],y[((I+1)%t+t)%t],U(k)),T=.8+.2*Math.sin(Y*s/r.gper+r.gph);lt(m>0?l:d,x,b,w,E,S,T)}}()})}function K(t,e){return t+Math.random()*(e-t)}function Q(t,e,a){return t<e?e:t>a?a:t}function U(t){return(t=Q(t,0,1))*t*(3-2*t)}function $(t,e,a){return[t[0]+(e[0]-t[0])*a,t[1]+(e[1]-t[1])*a,t[2]+(e[2]-t[2])*a]}function _(t,e){return"rgba("+(t[0]+.5|0)+","+(t[1]+.5|0)+","+(t[2]+.5|0)+","+e.toFixed(3)+")"}function tt(t,e){if(!t)return e;g.fillStyle="#000",g.fillStyle=t;var a=g.fillStyle;if("#"===a.charAt(0))return[parseInt(a.substr(1,2),16),parseInt(a.substr(3,2),16),parseInt(a.substr(5,2),16)];var r=a.match(/[\d.]+/g);return r?[+r[0],+r[1],+r[2]]:e}function et(){var t=getComputedStyle(document.documentElement),e="",a=v.map(function(a){var r=t.getPropertyValue(a).trim();return e+=r+"|",r}),r=t.getPropertyValue("--default-color").trim();if((e+=r)!==S){var n=""===S;S=e;for(var i=tt(a[0],[131,192,146]),o=0;o<v.length;o++)M[o]=tt(a[o],i);x=tt(r,[211,198,170]),n&&(y=M.map(function(t){return t.slice()}),b=x.slice()),w=!0}}function at(){I=Math.min(window.devicePixelRatio||1,2),C=window.innerWidth,P=window.innerHeight,[e,a].forEach(function(t){t.width=Math.round(C*I),t.height=Math.round(P*I)}),d.setTransform(I,0,0,I,0,0),l.setTransform(I,0,0,I,0,0)}function rt(){if(G=c.matches,(E=(F=P*(G?.26:.38))*k)>.7*C&&(F=(E=.7*C)/k),r.style.width=E.toFixed(1)+"px",r.style.height=F.toFixed(1)+"px",G){T=.05*C,L=Math.max(8,.014*P);var t=document.querySelector(".linux-dock"),e=t?t.getBoundingClientRect():null,a=e&&e.height>0?e.top:P-90;B=C/2,R=a-26-L-F/2*1.14}else T=Math.min(.06*C,110),L=.045*P,B=C/2,R=P/2+14;A||(W=B,q=R,A=!0)}function nt(){at(),rt()}function it(t,e){t>0&&e>0&&(k=t/e,rt()),r.classList.add("is-ready")}function ot(){n.naturalWidth>0&&n.naturalHeight>0?it(n.naturalWidth,n.naturalHeight):fetch(n.currentSrc||n.src).then(function(t){return t.text()}).then(function(t){var e=t.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);it(e?+e[1]:1,e?+e[2]:1)}).catch(function(){it(1,1)})}function dt(t,e){return Math.sin(Y*s/t+e)}function lt(t,e,a,r,n,i,o){var d=3.6*r,l=t.createRadialGradient(e,a,.4*r,e,a,d);l.addColorStop(0,_(n,.45*i*o)),l.addColorStop(.45,_(n,.16*i*o)),l.addColorStop(1,_(n,0)),t.globalCompositeOperation="lighter",t.fillStyle=l,t.beginPath(),t.arc(e,a,d,0,s),t.fill(),t.globalCompositeOperation="source-over";var c=t.createRadialGradient(e-.35*r,a-.35*r,0,e,a,r);c.addColorStop(0,_($(n,p,.25),i)),c.addColorStop(.55,_(n,i)),c.addColorStop(1,_($(n,m,.45),i)),t.fillStyle=c,t.beginPath(),t.arc(e,a,r,0,s),t.fill()}}();
+/*
+ * Space scene: nebula haze + cosmic dust + sparse stars behind the desktop,
+ * with the floating astronaut and its orbiting orbs on top.
+ *
+ * Everything is coloured from the active theme's CSS variables (re-read live),
+ * so any palette, dark or light, gets the same composition with its own colours.
+ * The nebula is a procedural noise texture (no gradients) that is baked once per
+ * size and only re-tinted while the theme colours are easing toward a new palette.
+ */
+!function () {
+  "use strict";
+
+  var scene = document.getElementById("space-scene");
+  if (!scene) return;
+
+  var backCv = document.getElementById("space-back"),
+    frontCv = document.getElementById("space-front"),
+    astro = document.getElementById("space-astronaut"),
+    img = astro.querySelector("img"),
+    tintFlood = document.getElementById("space-tint-flood"),
+    tintMix = document.getElementById("space-tint-mix"),
+    back = backCv.getContext("2d"),
+    front = frontCv.getContext("2d"),
+    mqMobile = window.matchMedia("(max-width: 991px)"),
+    mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)"),
+    TAU = 2 * Math.PI;
+
+  /* Keep the scene beneath the desktop background layer. */
+  var desktopBg = document.querySelector(".desktop-background");
+  if (desktopBg) {
+    var bgZ = parseInt(getComputedStyle(desktopBg).zIndex, 10);
+    isNaN(bgZ) || (scene.style.zIndex = Math.min(bgZ, 1));
+  }
+
+  /* ---------- helpers ---------- */
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function mix(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function rgba(c, a) {
+    return "rgba(" + (c[0] + .5 | 0) + "," + (c[1] + .5 | 0) + "," + (c[2] + .5 | 0) + "," + a.toFixed(3) + ")";
+  }
+
+  /* ---------- theme palette (read live from CSS variables) ---------- */
+  var WHITE = [255, 255, 255], DARK = [8, 10, 14],
+    colorProbe = document.createElement("canvas").getContext("2d"),
+    THEME_VARS = ["--accent-color", "--accent-highlight", "--quote-color", "--typed-color", "--heading-color", "--nav-hover-color"],
+    target = [], cur = [],              // palette colours: target / eased current
+    textTarget = [200, 200, 200],       // --default-color: always contrasts with the page
+    textCur = [200, 200, 200],
+    themeSig = "", recolor = true,
+    lift = 1;                           // opacity compensation, eases with the palette
+
+  function parseColor(str, fallback) {
+    if (!str) return fallback;
+    colorProbe.fillStyle = "#000";
+    colorProbe.fillStyle = str;
+    var v = colorProbe.fillStyle;
+    if (v.charAt(0) === "#")
+      return [parseInt(v.substr(1, 2), 16), parseInt(v.substr(3, 2), 16), parseInt(v.substr(5, 2), 16)];
+    var m = v.match(/[\d.]+/g);
+    return m ? [+m[0], +m[1], +m[2]] : fallback;
+  }
+
+  function readTheme() {
+    var cs = getComputedStyle(document.documentElement), sig = "",
+      vals = THEME_VARS.map(function (n) { var v = cs.getPropertyValue(n).trim(); sig += v + "|"; return v; }),
+      text = cs.getPropertyValue("--default-color").trim();
+    sig += text;
+    if (sig === themeSig) return;
+    var first = themeSig === "";
+    themeSig = sig;
+    var base = parseColor(vals[0], [131, 192, 146]);
+    for (var i = 0; i < THEME_VARS.length; i++) target[i] = parseColor(vals[i], base);
+    textTarget = parseColor(text, [211, 198, 170]);
+    if (first) {
+      cur = target.map(function (c) { return c.slice(); });
+      textCur = textTarget.slice();
+    }
+    recolor = true;
+  }
+
+  function watchTheme() { readTheme(); setTimeout(readTheme, 120); }
+  tintMix && (tintMix.setAttribute("k2", .6), tintMix.setAttribute("k3", .4));
+  readTheme();
+  new MutationObserver(watchTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+  new MutationObserver(watchTheme).observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  setInterval(readTheme, 600);
+
+  /* ---------- layout state ---------- */
+  var vw = 0, vh = 0, dpr = 1, aspect = 1,
+    astW = 0, astH = 0, parX = 0, parY = 0,
+    homeX = 0, homeY = 0, posX = 0, posY = 0, posInit = false,
+    mobile = false, ax = 0, ay = 0,
+    clock = mqReduce.matches ? 20 : 0;
+
+  function setupCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    [backCv, frontCv].forEach(function (c) {
+      c.width = Math.round(vw * dpr);
+      c.height = Math.round(vh * dpr);
+    });
+    back.setTransform(dpr, 0, 0, dpr, 0, 0);
+    front.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function layout() {
+    mobile = mqMobile.matches;
+    astH = vh * (mobile ? .26 : .38);
+    astW = astH * aspect;
+    if (astW > .7 * vw) { astW = .7 * vw; astH = astW / aspect; }
+    astro.style.width = astW.toFixed(1) + "px";
+    astro.style.height = astH.toFixed(1) + "px";
+    if (mobile) {
+      parX = .05 * vw;
+      parY = Math.max(8, .014 * vh);
+      var dock = document.querySelector(".linux-dock"),
+        rect = dock ? dock.getBoundingClientRect() : null,
+        top = rect && rect.height > 0 ? rect.top : vh - 90;
+      homeX = vw / 2;
+      homeY = top - 26 - parY - astH / 2 * 1.14;
+    } else {
+      parX = Math.min(.06 * vw, 110);
+      parY = .045 * vh;
+      homeX = vw / 2;
+      homeY = vh / 2 + 14;
+    }
+    posInit || (posX = homeX, posY = homeY, posInit = true);
+  }
+
+  function onResize() {
+    setupCanvas();
+    layout();
+    clearTimeout(nebula.timer);
+    nebula.timer = setTimeout(buildNebula, 150);
+  }
+
+  function astroReady(w, h) {
+    w > 0 && h > 0 && (aspect = w / h, layout());
+    astro.classList.add("is-ready");
+  }
+
+  function measureAstro() {
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) astroReady(img.naturalWidth, img.naturalHeight);
+    else fetch(img.currentSrc || img.src)
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var m = t.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+        astroReady(m ? +m[1] : 1, m ? +m[2] : 1);
+      })
+      .catch(function () { astroReady(1, 1); });
+  }
+
+  /* ---------- shared composition: heavier toward edges/corners, clear centre ---------- */
+  function edgeWeight(u, v) {
+    var dx = u - .5, dy = v - .5;
+    return smooth((Math.sqrt(dx * dx + dy * dy) * 2 - .32) / .85);
+  }
+
+  /* ---------- nebula: procedural noise, baked small and upscaled ---------- */
+  var nebula = { cv: document.createElement("canvas"), ctx: null, img: null, w: 0, h: 0, layers: [], dirty: true, timer: 0, seed: Math.random() * 1e9 | 0 };
+  nebula.ctx = nebula.cv.getContext("2d");
+
+  function hash(ix, iy, s) {
+    var h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(s, 1274126177) | 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y, s) {
+    var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    fx = fx * fx * (3 - 2 * fx);
+    fy = fy * fy * (3 - 2 * fy);
+    var a = hash(ix, iy, s), b = hash(ix + 1, iy, s), c = hash(ix, iy + 1, s), d = hash(ix + 1, iy + 1, s);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  }
+  function fbm(x, y, s, oct) {
+    var v = 0, amp = .5, f = 1, norm = 0;
+    for (var i = 0; i < oct; i++) {
+      v += amp * vnoise(x * f, y * f, s + i * 17);
+      norm += amp; amp *= .5; f *= 2.03;
+    }
+    return v / norm;
+  }
+
+  /* Each layer is a soft, domain-warped cloud mask (0..1) shaped by the edge weight. */
+  var LAYER_SCALE = [1.7, 2.5, 3.3];
+
+  function buildNebula() {
+    var nw = Math.max(64, Math.round(Math.min(vw, 1920) / 6)),
+      nh = Math.max(40, Math.round(nw * vh / vw)),
+      n = nw * nh, asp = vw / vh, s = nebula.seed;
+    nebula.cv.width = nw;
+    nebula.cv.height = nh;
+    nebula.w = nw;
+    nebula.h = nh;
+    nebula.img = nebula.ctx.createImageData(nw, nh);
+    nebula.layers = [];
+    for (var li = 0; li < 3; li++) {
+      var L = new Float32Array(n), sc = LAYER_SCALE[li],
+        ox = hash(li, 1, s) * 90, oy = hash(li, 2, s) * 90, ls = s + li * 1009;
+      for (var y = 0; y < nh; y++) {
+        var v = y / nh;
+        for (var x = 0; x < nw; x++) {
+          var u = x / nw, px = u * asp * sc + ox, py = v * sc + oy,
+            wx = fbm(px, py, ls + 11, 3), wy = fbm(px, py, ls + 23, 3),
+            d = fbm(px + (wx - .5) * 1.7, py + (wy - .5) * 1.7, ls + 7, 5),
+            cloud = smooth((d - .44) / .34),
+            detail = clamp(.5 + 1.1 * fbm(px * 3.1, py * 3.1, ls + 31, 3), 0, 1.15),
+            wob = fbm(u * asp * 1.3 + ox, v * 1.3 + oy, ls + 53, 3),
+            e = clamp((.04 + .96 * edgeWeight(u, v)) * (.5 + 1.0 * wob), 0, 1);
+          L[y * nw + x] = cloud * detail * e;
+        }
+      }
+      nebula.layers.push(L);
+    }
+    nebula.dirty = true;
+    placeDust();
+  }
+
+  /* Colourise the cached masks from the current (eased) palette. */
+  var GAIN = [.15, .11, .10];
+  function tintNebula() {
+    if (!nebula.img) return;
+    var c0 = cur[0], c1 = cur[3], c2 = mix(textCur, cur[1], .35),   // two accents + a text-toned dust lane
+      cs = [c0, c1, c2], data = nebula.img.data,
+      A = nebula.layers[0], B = nebula.layers[1], C = nebula.layers[2],
+      g0 = GAIN[0] * lift, g1 = GAIN[1] * lift, g2 = GAIN[2] * lift,
+      n = nebula.w * nebula.h;
+    for (var i = 0, o = 0; i < n; i++, o += 4) {
+      var a0 = A[i] * g0, a1 = B[i] * g1, a2 = C[i] * g2, s = a0 + a1 + a2;
+      if (s < .0004) { data[o + 3] = 0; continue; }
+      data[o] = (a0 * cs[0][0] + a1 * cs[1][0] + a2 * cs[2][0]) / s;
+      data[o + 1] = (a0 * cs[0][1] + a1 * cs[1][1] + a2 * cs[2][1]) / s;
+      data[o + 2] = (a0 * cs[0][2] + a1 * cs[1][2] + a2 * cs[2][2]) / s;
+      var alpha = 1 - (1 - a0) * (1 - a1) * (1 - a2),
+        dither = (Math.imul(i, 2654435761) >>> 24) / 255 - .5;   // fixed per-pixel dither, avoids banding
+      data[o + 3] = clamp(Math.round(alpha * 255 + dither), 0, 255);
+    }
+    nebula.ctx.putImageData(nebula.img, 0, 0);
+    nebula.dirty = false;
+  }
+
+  function drawNebula() {
+    if (!nebula.w) return;
+    nebula.dirty && tintNebula();
+    var ph = clock * TAU, ov = 12,
+      dx = Math.sin(ph / 170) * 8, dy = Math.cos(ph / 210) * 6;   // barely perceptible drift
+    back.imageSmoothingEnabled = true;
+    back.imageSmoothingQuality = "high";
+    back.drawImage(nebula.cv, -ov + dx, -ov + dy, vw + 2 * ov, vh + 2 * ov);
+  }
+
+  /* ---------- dust + stars (edge-weighted, tiny, sparse) ---------- */
+  var specks = [], dustPlaced = false;
+  !function () {
+    var area = window.innerWidth * window.innerHeight,
+      dustN = clamp(Math.round(area / 2400), 220, 900),
+      starN = clamp(Math.round(area / 36000), 14, 48);
+    function place(o) {
+      for (; ;) {
+        var u = Math.random(), v = Math.random();
+        if (Math.random() < .12 + .88 * edgeWeight(u, v)) { o.x = u; o.y = v; return o; }
+      }
+    }
+    for (var i = 0; i < dustN + starN; i++) {
+      var star = i >= dustN, near = Math.random() < .3;   // near dust: a touch larger, brighter, swaying more
+      specks.push(place({
+        kind: star ? 1 : 0,
+        r: star ? rand(.5, .95) : near ? rand(.55, .9) : rand(.3, .6),
+        base: star ? rand(.35, .7) : near ? rand(.2, .4) : rand(.12, .28),
+        per: rand(6, 16), ph: rand(0, TAU),
+        sw: star ? 0 : near ? rand(8, 20) : rand(3, 9),            // sway amplitude (px)
+        sp: rand(60, 150), sph: rand(0, TAU), sa: rand(0, TAU),    // sway period / phase / direction
+        ci: 1 + (Math.random() * (THEME_VARS.length - 1) | 0),
+        cm: Math.random() < .35 ? rand(.25, .6) : .04
+      }));
+    }
+  }();
+
+  /* Once the nebula exists, settle most dust into the denser cloud regions (the rest stays ambient). */
+  function placeDust() {
+    if (dustPlaced || !nebula.w) return;
+    dustPlaced = true;
+    var L = nebula.layers, nw = nebula.w, nh = nebula.h;
+    for (var i = 0; i < specks.length; i++) {
+      var s = specks[i];
+      if (s.kind || Math.random() < .25) continue;
+      for (var tries = 0; tries < 14; tries++) {
+        var u = Math.random(), v = Math.random(),
+          k = Math.min(nh - 1, v * nh | 0) * nw + Math.min(nw - 1, u * nw | 0),
+          dens = clamp((L[0][k] + L[1][k] + L[2][k]) * 2.2, 0, 1);
+        if (Math.random() < (.12 + .88 * edgeWeight(u, v)) * (.3 + .7 * dens)) { s.x = u; s.y = v; break; }
+      }
+    }
+  }
+
+  function drawSpecks() {
+    var twinkle = mqReduce.matches ? 0 : 1;
+    for (var i = 0; i < specks.length; i++) {
+      var s = specks[i], a = s.base, px = s.x * vw, py = s.y * vh;
+      if (s.kind) {
+        var d = .5 + .5 * Math.sin(clock * TAU / s.per + s.ph);
+        a = s.base * (.3 + .7 * (twinkle ? smooth(d) : .8));
+      } else {
+        var sway = Math.sin(clock * TAU / s.sp + s.sph) * s.sw;   // slow drift, stays in its region
+        px += Math.cos(s.sa) * sway;
+        py += Math.sin(s.sa) * sway;
+      }
+      back.fillStyle = rgba(mix(textCur, cur[s.ci], s.cm), Math.min(a * lift, .9));
+      back.beginPath();
+      back.arc(px, py, s.r, 0, TAU);
+      back.fill();
+    }
+  }
+
+  /* ---------- meteor shower: thin fading streaks, a few at a time, every minute or so ---------- */
+  var meteors = [], shower = { wait: rand(8, 14), left: 0, gap: 0, ang: 0 };
+
+  function updateMeteors(dt) {
+    if (mqReduce.matches) return;
+    if (shower.left > 0) {
+      shower.gap -= dt;
+      if (shower.gap <= 0 && meteors.length < 4) {
+        var ang = shower.ang + rand(-.05, .05);
+        meteors.push({
+          t: 0, dur: rand(.9, 1.6),
+          x: vw * rand(.4, 1.05), y: vh * rand(-.04, .32),
+          dx: -Math.cos(ang), dy: Math.sin(ang),
+          len: Math.min(vw, 1400) * rand(.28, .5), tail: rand(70, 130), peak: rand(.35, .6)
+        });
+        shower.left--;
+        shower.gap = rand(.3, 1.2);
+      }
+    } else if ((shower.wait -= dt) <= 0) {
+      shower.left = 4 + (Math.random() * 5 | 0);
+      shower.gap = 0;
+      shower.ang = rand(26, 34) * Math.PI / 180;      // shared radiant for the whole shower
+      shower.wait = rand(45, 90);
+    }
+    for (var i = meteors.length - 1; i >= 0; i--)
+      (meteors[i].t += dt) >= meteors[i].dur && meteors.splice(i, 1);
+  }
+
+  function drawMeteors() {
+    var SEG = 12, col = mix(textCur, cur[1], .3);
+    back.lineCap = "round";
+    for (var i = 0; i < meteors.length; i++) {
+      var m = meteors[i], e = m.t / m.dur, p = e * (2 - e),
+        hx = m.x + m.dx * m.len * p, hy = m.y + m.dy * m.len * p,
+        fade = Math.sin(Math.PI * e), L = m.tail * (.6 + .4 * fade);
+      for (var k = 0; k < SEG; k++) {
+        var s0 = k / SEG, s1 = (k + 1) / SEG;
+        back.strokeStyle = rgba(col, Math.min(m.peak * fade * Math.pow(1 - s0, 1.6) * lift, .8));
+        back.lineWidth = 1.3 * (1 - .6 * s0);
+        back.beginPath();
+        back.moveTo(hx - m.dx * L * s0, hy - m.dy * L * s0);
+        back.lineTo(hx - m.dx * L * s1, hy - m.dy * L * s1);
+        back.stroke();
+      }
+      back.fillStyle = rgba(mix(col, WHITE, .0), Math.min(.7 * fade * lift, .85));
+      back.beginPath(); back.arc(hx, hy, 1.1, 0, TAU); back.fill();
+    }
+  }
+
+  /* ---------- astronaut orbs (unchanged behaviour) ---------- */
+  var orbs = [];
+  !function () {
+    for (var i = 0; i < 10; i++) {
+      var side = Math.random() < .5 ? -1 : 1;
+      orbs.push({
+        a: rand(.5, .82), e: rand(.42, .75), phi: side * rand(.55, 1.25), chi: rand(-.55, .55),
+        psi: i / 10 * Math.PI + rand(-.2, .2), per: rand(40, 100), dir: Math.random() < .5 ? -1 : 1,
+        th0: rand(0, TAU), r: rand(2.6, 4.6), cper: rand(4, 8), coff: rand(0, THEME_VARS.length),
+        gper: rand(3.5, 7), gph: rand(0, TAU)
+      });
+    }
+  }();
+
+  function drawOrb(ctx, x, y, r, col, alpha, tw) {
+    var halo = 3.6 * r, g = ctx.createRadialGradient(x, y, .4 * r, x, y, halo);
+    g.addColorStop(0, rgba(col, .45 * alpha * tw));
+    g.addColorStop(.45, rgba(col, .16 * alpha * tw));
+    g.addColorStop(1, rgba(col, 0));
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, halo, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    var b = ctx.createRadialGradient(x - .35 * r, y - .35 * r, 0, x, y, r);
+    b.addColorStop(0, rgba(mix(col, WHITE, .25), alpha));
+    b.addColorStop(.55, rgba(col, alpha));
+    b.addColorStop(1, rgba(mix(col, DARK, .45), alpha));
+    ctx.fillStyle = b;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  }
+
+  function drawOrbs() {
+    if (document.querySelector(".qm-overlay:not(.is-minimized),.qm-sheet")) return;
+    var nc = cur.length, maxR = .46 * vw;
+    for (var i = 0; i < orbs.length; i++) {
+      var o = orbs[i], n = Math.min(o.a * astH, maxR), m = n * o.e,
+        ang = o.th0 + o.dir * clock * TAU / o.per,
+        c = n * Math.cos(ang), h = m * Math.sin(ang),
+        u = h * Math.cos(o.phi), f = h * Math.sin(o.phi),
+        p = c * Math.cos(o.chi) + f * Math.sin(o.chi),
+        z = -c * Math.sin(o.chi) + f * Math.cos(o.chi),
+        gx = p * Math.cos(o.psi) - u * Math.sin(o.psi),
+        gy = p * Math.sin(o.psi) + u * Math.cos(o.psi),
+        persp = 1400 / (1400 - z),
+        alpha = .6 + .4 * clamp((z / (.6 * n) + 1) / 2, 0, 1),
+        rad = o.r * persp * (mobile ? .9 : 1),
+        cp = clock / o.cper + o.coff, ci = Math.floor(cp), cf = cp - ci,
+        col = mix(cur[(ci % nc + nc) % nc], cur[((ci + 1) % nc + nc) % nc], smooth(cf)),
+        tw = .8 + .2 * Math.sin(clock * TAU / o.gper + o.gph);
+      drawOrb(z > 0 ? front : back, ax + gx * persp, ay + gy * persp, rad, col, alpha, tw);
+    }
+  }
+
+  /* ---------- per-frame updates ---------- */
+  function wave(period, phase) { return Math.sin(clock * TAU / period + phase); }
+
+  function easePalette(dt) {
+    var k = 1 - Math.exp(-dt / .7), maxDiff = 0, i, j, d;
+    for (i = 0; i < cur.length; i++)
+      for (j = 0; j < 3; j++) {
+        d = target[i][j] - cur[i][j];
+        cur[i][j] += d * k;
+        maxDiff = Math.max(maxDiff, Math.abs(d));
+      }
+    for (j = 0; j < 3; j++) {
+      d = textTarget[j] - textCur[j];
+      textCur[j] += d * k;
+      maxDiff = Math.max(maxDiff, Math.abs(d));
+    }
+    if (!recolor) return;
+    tintFlood && tintFlood.setAttribute("flood-color", rgba(mix(cur[1], cur[0], .45), 1));
+    var glow = mix(cur[1], cur[0], .4);
+    astro.style.setProperty("--astro-glow", rgba(glow, .55));
+    astro.style.setProperty("--astro-glow-soft", rgba(glow, .3));
+    // opacity follows the text colour's lightness: slightly lower on bright-on-dark palettes, higher on dark-on-light ones
+    lift = .8 + .6 * (1 - (.299 * textCur[0] + .587 * textCur[1] + .114 * textCur[2]) / 255);
+    nebula.dirty = true;
+    maxDiff < .3 && (recolor = false);
+  }
+
+  function moveAstronaut(dt) {
+    var k = 1 - Math.exp(-dt / .5);
+    posX += (homeX - posX) * k;
+    posY += (homeY - posY) * k;
+    var a = .6 * wave(83, 1.1) + .4 * wave(131, 4.2),
+      b = .6 * wave(67, .3) + .4 * wave(109, 2.7),
+      depth = 70 * wave(97, 5.1),
+      bob = wave(11, 0) * astH * .008,
+      rz = 4.5 * wave(71, .8), rx = 6.5 * wave(89, 2.2), ry = 6 * wave(127, 3.6);
+    ax = posX + a * parX;
+    ay = posY + b * parY + bob;
+    astro.style.transform = "translate3d(" + (ax - astW / 2).toFixed(2) + "px," + (ay - astH / 2).toFixed(2) +
+      "px,0) perspective(1100px) translateZ(" + depth.toFixed(1) + "px) rotateX(" + rx.toFixed(2) +
+      "deg) rotateY(" + ry.toFixed(2) + "deg) rotateZ(" + rz.toFixed(2) + "deg) scale(1.000)";
+  }
+
+  /* ---------- boot ---------- */
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", function () { setTimeout(onResize, 200); });
+  mqMobile.addEventListener && mqMobile.addEventListener("change", layout);
+  setInterval(layout, 1e3);
+  img.complete ? measureAstro() : img.addEventListener("load", measureAstro);
+  img.addEventListener("error", function () { astro.classList.remove("is-ready"); });
+
+  setupCanvas();
+  layout();
+  buildNebula();
+
+  var last = performance.now();
+  requestAnimationFrame(function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - last) / 1e3, .1);
+    last = now;
+    mqReduce.matches || (clock += dt);
+    easePalette(dt);
+    moveAstronaut(dt);
+    updateMeteors(dt);
+    back.clearRect(0, 0, vw, vh);
+    front.clearRect(0, 0, vw, vh);
+    drawNebula();
+    drawSpecks();
+    drawMeteors();
+    drawOrbs();
+  });
+}();
