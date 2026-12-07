@@ -2,7 +2,9 @@
    - moves the existing theme applet, restart button, clock applet and the Hobbies Easter egg into the bar on desktop and
      back to their taskbar spots on phones (same nodes, so their listeners and ids keep working)
    - sizes the chips from the collapsed Hyprland Notch (read only, the Notch is never changed)
-   - theme name, contrast, network, battery and the open-windows icons (static) */
+   - theme name, contrast, network, battery and the open-windows icons (static)
+   - Android layout: the same open-windows chip is moved into the phone top bar (#adr-top .adr-wb-l, built by lineageos.js),
+     shows up to 2 icons + "+N", and marks the window that is open as a sheet. Desktop behaviour is unchanged. */
 (function () {
   'use strict';
   var bar = document.getElementById('waybar');
@@ -12,6 +14,11 @@
   var mq = window.matchMedia('(min-width: 769px)');
   function $(id) { return document.getElementById(id); }
   function onMq(fn) { mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn); }
+
+  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js, top-notch.js and the query at the top of lineageos.css */
+  var ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
+  var droid = window.matchMedia(ANDROID_MQ);
+  function onDroid(fn) { droid.addEventListener ? droid.addEventListener('change', fn) : droid.addListener(fn); }
 
   /* ---------- 1) relocate existing applets ---------- */
   var moves = [];
@@ -104,7 +111,13 @@
   var winBox = $('wb-windows');
   var apps = $('taskbar-apps');
   var PAL = ['--pal-blue', '--pal-orange', '--pal-green', '--pal-purple', '--pal-cyan', '--pal-yellow', '--pal-red'];
-  var assigned = {}, nextColor = 0, MAX_ICONS = 6, winRaf = 0, winSig = null;
+  var assigned = {}, nextColor = 0, winRaf = 0, winSig = null;
+  function maxIcons() { return droid.matches ? 2 : 6; }       /* the phone pill is narrow: 2 icons, then "+N" */
+  /* Android: the window that is open as a sheet (the others are folded into bubbles) */
+  function activeKey() {
+    var w = document.querySelector('.wm-window.adr-sheet:not(.adr-bubbled):not(.is-minimized)');
+    return w ? (w.getAttribute('data-wm-app') || '') : '';
+  }
   function nameOf(it) {
     var l = it.querySelector('.taskbar-label');
     return ((l && l.textContent) || it.getAttribute('aria-label') || it.getAttribute('title') || it.textContent || '').trim();
@@ -117,14 +130,20 @@
     if (!winBox) return;
     var items = apps ? apps.querySelectorAll('.taskbar-item') : [];
     var keys = Array.prototype.map.call(items, function (it) { return keyOf(it) + '|' + (it.querySelector('i') ? it.querySelector('i').className : ''); });
-    var sig = keys.join(',');
+    var MAX_ICONS = maxIcons();
+    var sig = keys.join(',') + '#' + MAX_ICONS;
     if (sig !== winSig) {                           /* window set changed: rebuild the icons */
       winSig = sig;
       while (winBox.firstChild) winBox.removeChild(winBox.firstChild);
       if (!items.length) {
         var e = document.createElement('span');
         e.className = 'wb-win-empty';
-        e.textContent = 'No active windows';
+        if (droid.matches) {                            /* too narrow for the sentence: a dimmed window icon, same meaning */
+          var ei = document.createElement('i');
+          ei.className = 'fa-solid fa-window-maximize';
+          ei.setAttribute('aria-hidden', 'true');
+          e.appendChild(ei);
+        } else e.textContent = 'No active windows';
         winBox.appendChild(e);
       }
       Array.prototype.forEach.call(items, function (it, i) {
@@ -135,6 +154,7 @@
         var s = document.createElement('span');
         s.className = 'wb-win';
         s.style.setProperty('--wb-c', 'var(' + PAL[assigned[k]] + ')');
+        s.setAttribute('data-k', k);
         var ic = document.createElement('i');
         ic.className = src ? src.className : 'fa-solid fa-window-maximize';
         ic.setAttribute('aria-hidden', 'true');
@@ -150,8 +170,33 @@
     }
     var names = Array.prototype.map.call(items, nameOf);
     winBox.setAttribute('aria-label', items.length ? 'Active windows: ' + names.join(', ') : 'No active windows');
+
+    /* Android only: light the window that is open, dim the rest, and name it in the tooltip */
+    var act = droid.matches ? activeKey() : '', actName = '';
+    Array.prototype.forEach.call(winBox.querySelectorAll('.wb-win'), function (w) {
+      var on = !!act && w.getAttribute('data-k') === act;
+      w.classList.toggle('is-active', on);
+    });
+    Array.prototype.forEach.call(items, function (it) { if (act && keyOf(it) === act) actName = nameOf(it); });
+    winBox.classList.toggle('has-active', !!actName);
+    if (droid.matches) winBox.title = actName || (items.length ? names.join(', ') : 'No active windows');
+    else winBox.removeAttribute('title');
   }
   function renderSoon() { if (!winRaf) winRaf = requestAnimationFrame(renderWindows); }
+
+  /* ---------- 6b) Android: the same chip moves into the phone top bar ----------
+     lineageos.js builds #adr-top (with .adr-wb-l) on every layout and only shows it on phones. The chip keeps its node, id and
+     renderer, and goes back to its spot in the desktop bar (marker comment) when the layout changes. */
+  var winHome = null;
+  function placeWindows() {
+    if (!winBox || !winHome || !winHome.parentNode) return;
+    var slot = droid.matches ? document.querySelector('#adr-top .adr-wb-l') : null;
+    if (slot) {
+      if (winBox.parentNode !== slot) slot.appendChild(winBox);
+    } else if (winBox.parentNode !== winHome.parentNode) {
+      winHome.parentNode.insertBefore(winBox, winHome.nextSibling);
+    }
+  }
 
   /* ---------- 7) Toolbox lives on the bottom taskbar only ----------
      toolbox.js builds its own applet; if it (or anything with "toolbox" in its id / class) ends up inside the bar,
@@ -217,8 +262,23 @@
       }).catch(function () { });
     }
 
+    if (winBox && winBox.parentNode) {
+      winHome = document.createComment('waybar-home:windows');
+      winBox.parentNode.insertBefore(winHome, winBox);
+    }
+    placeWindows();
     renderWindows();
     if (apps) new MutationObserver(renderSoon).observe(apps, { childList: true, subtree: true });
+    var wmWatched = false;                                      /* Android: a sheet folding into / out of its bubble changes the active window */
+    function watchWindows() {
+      var wmLayer = document.getElementById('wm-layer');
+      if (wmWatched || !wmLayer) return;
+      wmWatched = true;
+      new MutationObserver(function () { if (droid.matches) renderSoon(); }).observe(wmLayer, { attributes: true, attributeFilter: ['class'], subtree: true });
+    }
+    watchWindows();
+    window.addEventListener('load', watchWindows);
+    onDroid(function () { placeWindows(); winSig = null; renderSoon(); });
 
     measure();
     window.addEventListener('resize', function () { measureSoon(60); renderSoon(); });

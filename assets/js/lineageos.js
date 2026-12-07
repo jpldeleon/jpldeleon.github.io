@@ -1,7 +1,8 @@
 /*!
  * lineageos.js: phone layout (<= 768px). Builds the Android-style home screen on top of the existing desktop page:
- * status bar + swipe-down notification shade with quick-settings tiles, a contrast slider and the Tools tile, a scrolling home (hero applet, About me applet,
- * conky-style Experience + Skills), a floating icon dock above the "Ask Jampol" search.
+ * a compact top notch (CAVA only) that expands into a Quick Settings panel (2x2 tiles, notifications, Debian / CAVA / Tools strip), Waybar pills
+ * beside it (Notifications, Active Window, Clock), a scrolling home
+ * (hero applet, About me applet, conky-style Experience + Skills + Projects, all folded at first), and a five-icon bottom notch, all inside one connected frame.
  * It reuses the page's own pieces (theme dots, copy buttons, data-app windows, #restart button); it adds no dependencies.
  */
 (() => {
@@ -12,50 +13,39 @@
   const THEMES = [['everforest', 'Everforest'], ['monokai', 'Monokai Pro Sun'], ['aurora', 'Nord Aurora'], ['miasma', 'Miasma'], ['nordfrost', 'Nord Frost'], ['kanagawadragon', 'Kanagawa Dragon'], ['draculapro', 'Dracula Pro Nosferatu'], ['flexoki', 'Flexoki'], ['gruvbox', 'Gruvbox'], ['colorpaper', 'Color Paper'], ['matte', 'Matte'], ['inkpaper', 'Ink Paper']];
   const theme = () => document.documentElement.getAttribute('data-theme') || 'everforest';
   const themeName = () => (THEMES.find(t => t[0] === theme()) || THEMES[0])[1];
-  const PROJECTS = [
-    ['auditkit', 'AuditKit', 'fa-solid fa-magnifying-glass-chart'],
-    ['nothingtechblob', 'NothingTechBlob', 'fa-solid fa-mobile-screen'],
-    ['badlands-ink', 'Badlands Ink', 'fa-solid fa-pen-nib'],
-    ['johnoffthewall', 'John Off the Wall', 'fa-solid fa-fire-flame-curved'],
-    ['pixellog', 'PixelLog', 'fa-brands fa-mintbit'],
-    ['jamporudex', 'JamporuDEX', 'fa-brands fa-leanpub'],
-    ['route196', 'Route 196', 'fa-solid fa-shield'],
-    ['superbdan', 'SuperbDan Audit', 'fa-solid fa-clipboard-check']
-  ];
 
   /* ───────── markup ───────── */
   const home = document.createElement('div');
   home.id = 'adr'; home.className = 'adr-layer';
   home.innerHTML = `
     <div class="adr-home" id="adr-home"></div>
-    <nav class="adr-dock" aria-label="Apps and projects">
-      ${PROJECTS.map(p => `<a href="${p[0]}/" data-app="project:${p[0]}" aria-label="${esc(p[1])}" title="${esc(p[1])}"><i class="${p[2]}"></i></a>`).join('')}
-    </nav>
-    <div class="adr-dockbar" aria-hidden="true"><i></i></div>
-    <div class="adr-bar">
-      <button type="button" class="adr-app" data-app="resume" aria-label="Resume"><i class="fa-solid fa-timeline" aria-hidden="true"></i><span>Resume</span></button>
-      <button type="button" class="adr-app" data-app="portfolio" aria-label="Projects"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Projects</span></button>
-      <form class="adr-search" data-ask role="search" action="#" autocomplete="off">
-        <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i><span class="adr-ask-lab">Ask</span>
-        <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
-        <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-      </form>
-      <button type="button" class="adr-app" data-copy="email" aria-label="Copy email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></button>
-      <button type="button" class="adr-app" data-copy="phone" aria-label="Copy phone number"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Phone</span></button>
-    </div>`;
+    <nav class="adr-nav" aria-label="Navigation">
+      <button type="button" class="adr-nv" data-app="resume" aria-label="Resume viewer" title="Resume viewer"><i class="fa-solid fa-timeline" aria-hidden="true"></i></button>
+      <button type="button" class="adr-nv" data-app="portfolio" aria-label="Projects" title="Projects"><i class="fa-solid fa-flask" aria-hidden="true"></i></button>
+      <button type="button" class="adr-nv" data-copy="phone" aria-label="Copy phone number" title="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></button>
+      <button type="button" class="adr-nv" data-copy="email" aria-label="Copy email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></button>
+    </nav>`;
 
   const top = document.createElement('div');
   top.id = 'adr-top'; top.className = 'adr-layer';
   top.innerHTML = `
+    <div class="adr-frame" aria-hidden="true"></div>
     <div class="adr-scrim" id="adr-scrim"></div>
-    <span class="adr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <div class="adr-heads adr-glass adr-n" id="adr-heads" role="status"></div>
-    <section class="adr-shade" id="adr-shade" inert aria-label="Notifications and quick settings">
+    <div class="adr-wb adr-wb-l"><button type="button" class="adr-pill adr-nicons" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><b class="adr-ncount" hidden></b></button></div>
+    <div class="adr-wb adr-wb-r"><span class="adr-pill adr-clock"><span class="adr-sys" aria-hidden="true"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span><span class="adr-time"></span></span></div>
+    <div class="adr-heads adr-n" id="adr-heads" role="status"></div>
+    <section class="adr-shade" id="adr-shade" aria-label="Quick settings and notifications">
+      <span class="adr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="adr-sh-in"><div class="adr-sh-pane" inert>
       <div class="adr-tiles">
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
-        <button class="adr-tile" data-toolbox-open type="button" aria-label="Tools"><span class="ic"><i class="fa-solid fa-toolbox"></i></span><span class="tx"><b>Tools</b></span></button>
+        <form class="adr-tile adr-search" data-ask role="search" action="#" autocomplete="off">
+          <span class="ic"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><span class="tx"><b class="adr-ask-lab">Chat</b></span>
+          <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
+          <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
         <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
-        <div class="adr-mon" role="group" aria-label="System monitor"><span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img" title="CPU"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span><span aria-label="RAM" class="hob-gauge" data-stat="ram" role="img" title="RAM"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span><span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img" title="Storage"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span></div>
+        <div class="adr-tile adr-mon" role="group" aria-label="System monitor"><span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img" title="CPU"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span><span aria-label="RAM" class="hob-gauge" data-stat="ram" role="img" title="RAM"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span><span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img" title="Storage"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span></div>
       </div>
       <div class="adr-cs" role="group" aria-label="Contrast">
         <i class="adr-cs-ic fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
@@ -69,16 +59,16 @@
       <div class="adr-nhead"><span class="adr-lab">Notifications</span><button class="adr-clear" type="button">CLEAR ALL</button></div>
       <div class="adr-list" role="log" aria-live="polite"></div>
       <div class="adr-foot">
-        <div class="adr-grab" tabindex="0" role="button" aria-label="Close notification shade"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <button class="adr-deb" data-tile="hobbies" type="button" aria-label="Hobbies &amp; Interests"><i class="fa-brands fa-android" data-art="thesvg:lineageos/mono" aria-hidden="true"></i></button>
-      </div>
+        <a class="adr-deb" href="https://johnoffthewall.github.io/" target="_blank" rel="noopener noreferrer" aria-label="John Off the Wall (opens in a new tab)" title="John Off the Wall"><i class="fa-brands fa-debian" aria-hidden="true"></i></a>
+        <div class="adr-grab" tabindex="0" role="button" aria-label="Close quick settings"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <button class="adr-tools" data-toolbox-open type="button" aria-label="Tools" title="Tools"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></button>
+      </div></div>
     </section>
-    <div class="adr-status" id="adr-status"><span class="adr-time"></span><span class="adr-date" aria-hidden="true"></span><span class="adr-nicons"></span>
-      <span class="adr-sys"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-signal"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>`;
+    <div class="adr-status" id="adr-status" role="button" tabindex="0" aria-label="Open quick settings" aria-expanded="false"></div>`;
 
   document.body.append(home, top);
 
-  /* First load: the status bar, dock and Ask bar fade in through the CSS animations in lineageos.css. The icon fonts
+  /* First load: the top notch and bottom notch fade in through the CSS animations in lineageos.css. The icon fonts
      (Solid and Brands are separate files) can arrive after that fade, so icons popped in one by one. html.adr-wait
      only PAUSES those existing fades until the fonts are in; it never swaps one animation for another (swapping
      replays them, which was the "loads again" bug). The timeout means a failed font can never keep them hidden. */
@@ -94,37 +84,11 @@
     ]).catch(() => {}).then(() => { clearTimeout(t); go(); });
   })();
 
-  /* ───────── dock "there is more" guide: a compact scroll bar under the dock, only while the icons overflow ───────── */
-  (() => {
-    const dock = $('.adr-dock', home), bar = $('.adr-dockbar', home), thumb = bar && bar.firstElementChild;
-    if (!dock || !bar || !thumb) return;
-    let nudged = false;
-    const upd = () => {
-      const over = dock.scrollWidth - dock.clientWidth;
-      const on = over > 2;
-      bar.classList.toggle('on', on);
-      if (!on) return;
-      const w = Math.max(18, dock.clientWidth / dock.scrollWidth * 100);     // thumb width in %: smaller = more icons off screen
-      const x = dock.scrollLeft / over * (100 - w);
-      thumb.style.width = w + '%'; thumb.style.transform = 'translateX(' + (x / w * 100) + '%)';
-      bar.classList.toggle('at-start', dock.scrollLeft < 2);
-      bar.classList.toggle('at-end', dock.scrollLeft > over - 2);
-      if (!nudged && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && dock.animate) {                          // one small nudge so people notice the dock scrolls
-        nudged = true;
-        setTimeout(() => { if (dock.scrollLeft < 2) dock.scrollTo({ left: 28, behavior: 'smooth' }); setTimeout(() => { if (dock.scrollLeft < 40) dock.scrollTo({ left: 0, behavior: 'smooth' }); }, 650); }, 1800);
-      }
-    };
-    dock.addEventListener('scroll', upd, { passive: true });
-    window.addEventListener('resize', upd);
-    window.addEventListener('orientationchange', upd);
-    if (window.ResizeObserver) new ResizeObserver(upd).observe(dock);
-    upd(); setTimeout(upd, 600); setTimeout(upd, 2500);                         // icon fonts load late
-  })();
 
   const scrim = $('#adr-scrim', top), shade = $('#adr-shade'), list = $('.adr-list', shade), heads = $('#adr-heads'), scroller = $('#adr-home');
 
   /* ───────── home (read from the page, so it stays in sync with it) ───────── */
-  let aboutCollapsed = false;
+  let aboutCollapsed = true;                                         // About me, Experience, Skills and Projects all start folded
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function typer(el, items) {
@@ -192,7 +156,7 @@
         </button>
         <div class="adr-about-body" id="adr-about-body">${about}</div>
       </section>
-      <div class="adr-conky">${clone('#exp-widget')}${clone('#skills')}</div>`;
+      <div class="adr-conky">${clone('#exp-widget')}${clone('#skills')}${clone('#prj-widget')}</div>`;
     if (html === lastHomeHtml) return;                 // nothing changed (init runs 3x): do not rebuild, so the widgets never re-pop
     lastHomeHtml = html;
     scroller.innerHTML = html;
@@ -234,8 +198,8 @@
     }
   }
 
-  const conkyOff = new Set();                                          // collapsed cards ('exp' / 'skl'), kept across home rebuilds like About me
-  const conkyKey = card => card.classList.contains('exp-widget') ? 'exp' : 'skl';
+  const conkyOff = new Set(['exp', 'skl', 'prj']);                     // collapsed cards, kept across home rebuilds like About me; all start collapsed
+  const conkyKey = card => card.classList.contains('exp-widget') ? 'exp' : card.classList.contains('prj-widget') ? 'prj' : 'skl';
 
   function setupConky() {
     $$('.adr-conky .cky-widget', scroller).forEach(card => {
@@ -300,12 +264,11 @@
   let hobTab = null, shadeOpen = false, headsT = 0;
   const when = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'now' : m + 'm'; };
 
-  /* heads-up pill: keeps its normal size, but starts at the top edge of the status bar (over it, like Android's
-     compact heads-up) instead of dropping below it */
+  /* heads-up pill: sits just under the top notch */
   function showHeads(icon, title, ms) {
     heads.innerHTML = `<i class="fa-solid ${icon}"></i><span>${esc(title)}</span>`;
     const sb = $('#adr-status', top), r = sb ? sb.getBoundingClientRect() : null;
-    heads.style.top = (r ? Math.max(0, Math.round(r.top) + 4) : 4) + 'px';
+    heads.style.top = (r ? Math.round(r.bottom) + 6 : 34) + 'px';
     heads.style.zIndex = '60';
     heads.classList.add('show'); clearTimeout(headsT);
     headsT = setTimeout(() => heads.classList.remove('show'), ms);
@@ -317,7 +280,7 @@
     events.unshift(n); render();
     if (!shadeOpen) showHeads(icon, title, 2600);           // heads-up pill in the status bar
   }
-  const card = (icon, app, title, body, x, cls) => `<div class="adr-n${cls ? ' ' + cls : ''}"><div class="t"><i class="fa-solid ${icon}"></i>${app}</div><h4>${title}</h4>${body}${x ? `<button class="x" type="button" data-dismiss="${x}" aria-label="Dismiss">✕</button>` : ''}</div>`;
+  const row = (icon, title, ts, text) => `<div class="adr-n"${text ? ` title="${esc(text)}"` : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i><span class="nt">${esc(title)}</span><time>${when(ts)}</time></div>`;
 
   /* Font Awesome icon for a hobby, picked from keywords in its name (first match wins) */
   const HOB_ICONS = [
@@ -514,13 +477,16 @@
   }
 
   function render() {
-    const html = events.map(e => card(e.icon, 'Portfolio · ' + when(e.ts), esc(e.title), e.text ? `<p>${esc(e.text)}</p>` : '')).join('');
+    const html = events.map(e => row(e.icon, e.title, e.ts, e.text)).join('');
     const keep = list.scrollTop;
     list.innerHTML = html || '<div class="adr-empty">No notifications</div>';
     list.scrollTop = keep;
+    if (shadeOpen) fitShade();
     hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
-    $('.adr-nicons', top).innerHTML = events.slice(0, 3).map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
+    const nic = $('.adr-nicons', top), cnt = $('.adr-ncount', nic);               // Notifications pill: bell + how many are in the panel
+    cnt.textContent = events.length > 9 ? '9+' : String(events.length); cnt.hidden = !events.length;
+    nic.setAttribute('aria-label', events.length ? `Notifications, ${events.length}` : 'Notifications');
     $('[data-tile="theme"] small', shade).textContent = themeName();
     /* quick tile state: Theme is always lit; Hobbies, Restart and Tools are momentary */
     $$('.adr-tile[data-tile]', shade).forEach(b => {
@@ -556,73 +522,56 @@
     showHeads(n.icon, n.title, 3200);
   });
 
-  /* ───────── shade: swipe DOWN from the status bar (or from anywhere when the home is at the top) to open, swipe UP anywhere to close ───────── */
+  /* ───────── top notch = the panel. Collapsed it is a small notch (CAVA only); tap it or swipe down on it and it morphs in place
+     (width, height, radius, same springs as the desktop notch) into the Quick Settings panel. CAVA / swipe up / tap outside / Esc close it. ───────── */
+  const pane = $('.adr-sh-pane', shade), status = $('#adr-status', top);
+  const fitShade = () => {                                   // open height = half the screen, whatever the number of notifications; only the list scrolls
+    const prev = list.style.display;
+    pane.style.height = 'auto'; list.style.display = 'none';
+    const controls = pane.offsetHeight;                      // everything except the list (tiles, contrast, header, footer)
+    list.style.display = prev; pane.style.height = '';
+    const h = Math.max(Math.round(innerHeight / 2), controls + 72);   // on very short screens keep the controls plus a couple of rows
+    shade.style.setProperty('--adr-open-h', Math.min(h, Math.round(innerHeight * .92)) + 'px');
+  };
+  window.addEventListener('resize', () => { if (shadeOpen) fitShade(); });
   function setShade(open) {
-    shadeOpen = open; shade.classList.remove('drag'); shade.style.transform = '';
-    shade.classList.toggle('open', open); shade.inert = !open; scrim.classList.toggle('show', open);
-    if (open && window.HobStats && HobStats.refresh) HobStats.refresh();
-    $('#adr-status', top).classList.toggle('shade-open', open);
-    if (open) { heads.classList.remove('show'); render(); }
-    else render();                          // events are kept
+    shadeOpen = open;
+    pane.inert = !open; shade.classList.toggle('open', open); scrim.classList.toggle('show', open);
+    status.classList.toggle('shade-open', open); status.setAttribute('aria-expanded', String(open));
+    if (open) { heads.classList.remove('show'); fitShade(); if (window.HobStats && HobStats.refresh) HobStats.refresh(); }
+    render();                               // events are kept
   }
 
-  /* open: pointer drag that starts on the status bar (the very top of the screen). A plain tap does nothing,
-     except a tap on the CAVA bars (centre of the status bar), which opens or closes the shade. */
-  const status = $('#adr-status', top), viz = $('.adr-viz', top);
+  /* open: tap the notch, or swipe down on it */
   let drag = null;
-  status.addEventListener('pointerdown', ev => {
-    drag = { x: ev.clientX, y: ev.clientY, h: shade.offsetHeight || innerHeight, dy: 0, dx: 0, wasOpen: shadeOpen };
-    status.setPointerCapture(ev.pointerId); shade.classList.add('drag');
-  });
-  status.addEventListener('pointermove', ev => {
+  status.addEventListener('pointerdown', ev => { drag = { x: ev.clientX, y: ev.clientY }; status.setPointerCapture(ev.pointerId); });
+  status.addEventListener('pointerup', ev => {
     if (!drag) return;
-    const dy = ev.clientY - drag.y; drag.dy = dy; drag.dx = ev.clientX - drag.x;
-    const off = drag.wasOpen ? Math.min(0, dy) : Math.min(0, -drag.h + Math.max(0, dy));
-    shade.style.transform = `translateY(${off}px)`;
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; drag = null;
+    if ((Math.abs(dx) < 10 && Math.abs(dy) < 10) || dy > 30) setShade(true);
   });
-  const onViz = d => {                                     // was the press on the CAVA bars (a little padding for a thumb)?
-    const r = viz ? viz.getBoundingClientRect() : null;
-    return !!r && d.x >= r.left - 14 && d.x <= r.right + 14 && d.y >= 0 && d.y <= 40;
-  };
-  const endStatus = ev => {
-    if (!drag) return;
-    const { dy, dx, wasOpen } = drag, d = drag; drag = null;
-    if (ev && ev.type === 'pointerup' && Math.abs(dy) < 8 && Math.abs(dx) < 8 && onViz(d)) { setShade(!wasOpen); return; }   // tap on the bars: toggle
-    if (wasOpen) setShade(dy > -70);                       // swipe up on the bar closes
-    else setShade(dy > 70);                                // swipe down opens
-  };
-  status.addEventListener('pointerup', endStatus);
-  status.addEventListener('pointercancel', endStatus);
+  status.addEventListener('pointercancel', () => { drag = null; });
+  status.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setShade(true); } });
+  $('.adr-nicons', top).addEventListener('click', () => setShade(true));        // the Notifications pill opens the same panel as the notch
 
-  /* close: swipe up anywhere while the shade is open, on the shade itself (the notification list keeps its own scrolling first)
-     or on the dimmed screen below it (the scrim) */
+  /* close: swipe up anywhere on the panel (the notification list keeps its own scrolling first) or on the dimmed screen (the scrim) */
   const closeSwipe = el => {
     let tc = null;
-    el.addEventListener('touchstart', ev => {
-      if (!shadeOpen || ev.touches.length !== 1) { tc = null; return; }
-      tc = { y: ev.touches[0].clientY, live: false, dy: 0 };
-    }, { passive: true });
+    el.addEventListener('touchstart', ev => { tc = shadeOpen && ev.touches.length === 1 ? { y: ev.touches[0].clientY, dy: 0, block: false } : null; }, { passive: true });
     el.addEventListener('touchmove', ev => {
       if (!tc) return;
-      const dy = ev.touches[0].clientY - tc.y; tc.dy = dy;
+      tc.dy = ev.touches[0].clientY - tc.y;
       const inList = ev.target.closest && ev.target.closest('.adr-list');
-      const listCanScrollDown = inList && list.scrollTop + list.clientHeight < list.scrollHeight - 2;
-      if (!tc.live && dy < -10 && !listCanScrollDown) { tc.live = true; shade.classList.add('drag'); }
-      if (tc.live) shade.style.transform = `translateY(${Math.min(0, dy)}px)`;
+      if (inList && list.scrollTop + list.clientHeight < list.scrollHeight - 2) tc.block = true;
     }, { passive: true });
-    const end = () => {
-      if (!tc) return;
-      const was = tc; tc = null;
-      if (was.live) setShade(was.dy > -70);
-    };
-    el.addEventListener('touchend', end);
-    el.addEventListener('touchcancel', end);
+    el.addEventListener('touchend', () => { const was = tc; tc = null; if (was && !was.block && was.dy < -60) setShade(false); });
+    el.addEventListener('touchcancel', () => { tc = null; });
   };
   scrim.style.touchAction = 'none';                        // the scrim is only a swipe / tap target: no native scrolling on it
   closeSwipe(shade); closeSwipe(scrim);
 
   /* open: swipe down from anywhere on the home screen while it sits at the very top (like pulling the shade down on a phone).
-     Sideways drags (the dock), inputs and anything that has scrolled down are left alone. */
+     Sideways drags, inputs and anything that has scrolled down are left alone. */
   scroller.style.overscrollBehaviorY = 'contain';          // no browser pull-to-refresh bounce on the home
   const homeAtTop = t => { for (let n = t; n && n !== home; n = n.parentElement) if (n.scrollTop > 0) return false; return true; };
   let po = null;
@@ -631,7 +580,7 @@
     if (shadeOpen || ev.touches.length !== 1) return;
     const t = ev.target;
     if (!t || !t.closest || !home.contains(t) || t.closest('input, textarea, [contenteditable]') || !homeAtTop(t)) return;
-    po = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, live: false, dy: 0, h: shade.offsetHeight || innerHeight };
+    po = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, live: false, dy: 0 };
   }, { passive: true });
   document.addEventListener('touchmove', ev => {
     if (!po) return;
@@ -640,18 +589,14 @@
     if (!po.live) {
       if (dy < -10 || (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) || !homeAtTop(ev.target)) { po = null; return; }   // scrolling up / sideways / not at the top any more
       if (dy < 12) return;
-      po.live = true; po.y = t.clientY; po.dy = 0; shade.classList.add('drag');                                            // the drag starts from here, so the shade does not jump
-    } else po.dy = dy;
-    shade.style.transform = `translateY(${Math.min(0, -po.h + Math.max(0, po.live ? t.clientY - po.y : dy))}px)`;
+      po.live = true;
+    }
+    po.dy = dy;
     if (ev.cancelable) ev.preventDefault();
   }, { passive: false });
-  const endPull = () => {
-    if (!po) return;
-    const was = po; po = null;
-    if (was.live) setShade(was.dy > 70);
-  };
+  const endPull = () => { const was = po; po = null; if (was && was.live && was.dy > 70) setShade(true); };
   document.addEventListener('touchend', endPull);
-  document.addEventListener('touchcancel', endPull);
+  document.addEventListener('touchcancel', () => { po = null; });
   scrim.addEventListener('click', () => setShade(false));
   $('.adr-grab', shade).addEventListener('click', () => setShade(false));
   $('.adr-grab', shade).addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') setShade(false); });
@@ -706,8 +651,8 @@
   phoneMQ.addEventListener ? phoneMQ.addEventListener('change', applyContrast) : phoneMQ.addListener(applyContrast);
   paintContrast(); applyContrast();
 
-  /* Email / Phone beside the chat box: reuse the page's own copy buttons, same as the hero actions */
-  $('.adr-bar', home).addEventListener('click', ev => {
+  /* Email / Phone in the bottom notch: reuse the page's own copy buttons, same as the hero actions */
+  $('.adr-nav', home).addEventListener('click', ev => {
     const c = ev.target.closest('[data-copy]');
     if (!c) return;
     const b = $(`#hero .js-copy-trigger[data-copy-type="${c.dataset.copy}"]`);
@@ -715,24 +660,23 @@
   });
 
   /* send button: lit up only when there is text */
-  const askForm = $('.adr-search', home), askInput = $('input', askForm);
+  const askForm = $('.adr-search', shade), askInput = $('input', askForm);
   askInput.addEventListener('input', () => askForm.classList.toggle('has-text', !!askInput.value.trim()));
 
-  /* idle: a compact search pill (icon only). Tap it and it grows across the whole bar, the other buttons fold away.
-     It folds back when it loses focus with nothing typed. */
+  /* idle: a square Chat tile. Tap it and it grows across the whole row, the other tiles move below it.
+     It folds back when it loses focus with nothing typed. It stays the page's own [data-ask] form, so Ask Jampol works as before. */
   const bar = askForm.parentElement;
   const syncAsk = () => bar.classList.toggle('is-ask', askForm.contains(document.activeElement) || !!askInput.value.trim());
   askInput.addEventListener('input', syncAsk);
   askForm.addEventListener('focusin', syncAsk);
   askForm.addEventListener('focusout', () => setTimeout(syncAsk, 0));
   askForm.addEventListener('click', ev => { if (!bar.classList.contains('is-ask') || ev.target === askForm) askInput.focus(); });
-  askForm.addEventListener('submit', () => setTimeout(syncAsk, 0));
+  askForm.addEventListener('submit', () => setTimeout(() => { syncAsk(); setShade(false); }, 0));      // the chat opens as its own window bubble, so the panel gets out of the way
 
   /* ───────── clock + start-up ───────── */
   const tick = () => {
     const n = new Date(), t = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
     $('.adr-time', top).textContent = t;
-    $('.adr-date', top).textContent = n.toLocaleDateString([], { month: 'short', day: 'numeric' });   // month + day only, shown while the shade is open
   };
   tick(); setInterval(tick, 15000);
   setInterval(() => { if (shadeOpen) render(); }, 60000);          // keep "2m" ages fresh
@@ -761,16 +705,16 @@
   const still = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const KINDS = /^(?:(?:project|cert):.+|resume|portfolio)$/;
   /* sizes come from the --adr-* CSS variables (lineageos.css "AUTO-FIT"), so short / narrow phones get smaller bubbles automatically */
-  let S = 56, M = 6, TOP = 40, BOTTOM = 130;         // floating chat head: size, edge margin, top limit, space kept for dock + search
+  let S = 56, M = 6, TOP = 40, BOTTOM = 130;         // floating chat head: size, edge margin, top limit, space kept for the bottom notch
   let R = 46, G = 10, ROWTOP = 40;                    // bubble row: size, gap, y
-  let PANEL_TOP = 106, PANEL_BOTTOM = 126;            // sheet sits between the bubble row and the dock
+  let PANEL_TOP = 106, PANEL_BOTTOM = 126;            // sheet sits between the bubble row and the bottom notch
   let XS = 60, XB = 100;                              // close target size + distance from the bottom
   const metrics = () => {
     const cs = getComputedStyle(document.documentElement), v = (n, d) => { const x = parseFloat(cs.getPropertyValue(n)); return x > 0 ? x : d; };
     S = v('--adr-bub', 56); R = v('--adr-bub-row', 46); XS = S + 4;
-    const dockB = v('--adr-dock-b', 62), dockH = v('--adr-dock-h', 52);
-    G = Math.round(R * 0.22); BOTTOM = dockB + dockH + 16; PANEL_BOTTOM = dockB + dockH + 12;
-    PANEL_TOP = ROWTOP + R + 20; XB = dockB + 38;
+    const navH = v('--adr-nav-h', 56);
+    G = Math.round(R * 0.22); BOTTOM = navH + 24; PANEL_BOTTOM = navH + 14;
+    PANEL_TOP = ROWTOP + R + 20; XB = navH + 40;
   };
   metrics();
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -836,7 +780,7 @@
     }
   };
 
-  /* the sheet: below the bubble row, above the dock. Applied through CSS variables so app.js's own sizing can't undo it. */
+  /* the sheet: below the bubble row, above the bottom notch. Applied through CSS variables so app.js's own sizing can't undo it. */
   const fit = rec => {
     const el = rec.el;
     if (!mq.matches || !el.isConnected) return;
@@ -1099,11 +1043,27 @@
     })).observe(layer, { childList: true });
     layer.querySelectorAll('.wm-window').forEach(setup);
 
-    /* tapping that project in the dock / Projects grid while it is folded away opens it */
+    /* tapping that project in the Projects grid while it is folded away opens it */
     document.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('[data-app]');
       const rec = a && recs.get(a.getAttribute('data-app'));
       if (rec && rec.collapsed) expand(rec);
+    }, true);
+
+    /* Messenger-style: while a sheet is open, a tap anywhere outside it (home, notches, top panel, margins) folds it into its
+       bubble. Only the sheet itself and the bubbles are "inside" (tapping a bubble swaps or folds through its own handler).
+       Real controls (notches, panel, anything that opens an app) still do their job on that same tap; a tap on plain
+       content is swallowed, so it only dismisses and doesn't also press whatever sat behind the sheet. */
+    const CONTROLS = '#adr-top, .adr-nav, [data-app], [data-toolbox-open], button, a, input';
+    document.addEventListener('pointerdown', e => {
+      if (!mq.matches || e.button > 0 || !e.target.closest) return;
+      const rec = active();
+      if (!rec || rec.el.contains(e.target) || e.target.closest('#adr-bubbles')) return;
+      collapse(rec);
+      if (e.target.closest(CONTROLS)) return;
+      const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      document.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
     }, true);
 
     window.addEventListener('resize', () => { recs.forEach(fit); layout(); });

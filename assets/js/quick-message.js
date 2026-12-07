@@ -115,12 +115,12 @@
       if (phone) after(phone, b); else actions.appendChild(b);
     }
 
-    // android bar (bottom .adr-bar): Message sits with Email / Phone, same icon-over-label style as its neighbours
-    const bar = document.querySelector('.adr-bar');
+    // android bottom notch (.adr-nav): Message sits between Projects and Phone, icon only like its neighbours
+    const bar = document.querySelector('.adr-nav');
     if (bar && !bar.querySelector('.qm-android-bar')) {
       const phone = bar.querySelector('[data-copy="phone"]');
-      const b = launcher('Send me a message', 'adr-app qm-launch qm-android-bar');
-      if (phone) after(phone, b); else bar.appendChild(b);
+      const b = launcher('Send me a message', 'adr-nv qm-launch qm-android-bar');
+      if (phone) phone.insertAdjacentElement('beforebegin', b); else bar.appendChild(b);
     }
 
     // notch header toggles it (chevron hidden); only forward if nothing else already toggled it
