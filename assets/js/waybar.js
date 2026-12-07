@@ -190,10 +190,9 @@
   var winHome = null;
   function placeWindows() {
     if (!winBox || !winHome || !winHome.parentNode) return;
-    var slot = droid.matches ? document.querySelector('#adr-top .adr-wb-l') : null;
-    if (slot) {
-      if (winBox.parentNode !== slot) slot.appendChild(winBox);
-    } else if (winBox.parentNode !== winHome.parentNode) {
+    /* Active-window status belongs to desktop Waybar only. On phones, keep the same node
+       parked at its desktop home; the mobile header remains reserved for notifications/time. */
+    if (winBox.parentNode !== winHome.parentNode) {
       winHome.parentNode.insertBefore(winBox, winHome.nextSibling);
     }
   }
@@ -269,15 +268,6 @@
     placeWindows();
     renderWindows();
     if (apps) new MutationObserver(renderSoon).observe(apps, { childList: true, subtree: true });
-    var wmWatched = false;                                      /* Android: a sheet folding into / out of its bubble changes the active window */
-    function watchWindows() {
-      var wmLayer = document.getElementById('wm-layer');
-      if (wmWatched || !wmLayer) return;
-      wmWatched = true;
-      new MutationObserver(function () { if (droid.matches) renderSoon(); }).observe(wmLayer, { attributes: true, attributeFilter: ['class'], subtree: true });
-    }
-    watchWindows();
-    window.addEventListener('load', watchWindows);
     onDroid(function () { placeWindows(); winSig = null; renderSoon(); });
 
     measure();
