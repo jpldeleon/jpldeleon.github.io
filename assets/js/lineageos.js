@@ -194,8 +194,34 @@
         return `<div class="cky-block"><div class="cky-row"><span class="cky-label">${ic ? `<i class="${esc(ic.className)}" aria-hidden="true"></i>` : ''}${esc(flat($('h3', c)))}</span><span class="cky-val">${n < 10 ? '0' : ''}${n}</span></div>${cxChips(items)}</div>`;
       }).join('');
       if (blocks) card.insertAdjacentHTML('beforeend', cxMore(blocks));
+    } else if (card.classList.contains('prj-widget')) {
+      $$('.prj-list > li', card).forEach(li => {
+        const link = $('.prj-link', li); if (!link) return;
+        const key = link.getAttribute('data-app') || '';
+        const pc = key ? $(`.pj-card[data-app="${key}"]`) : null;
+        const short = flat($('.skl-desc', li)), long = pc ? flat($('.pj-sub', pc)) : '';
+        const extra = li.getAttribute('data-details') || '';
+        const note = extra || (long && long.toLowerCase() !== short.toLowerCase() ? long : '');
+        const tech = (li.getAttribute('data-tech') || '').split(',').map(t => t.trim()).filter(Boolean);
+        const open = `<a class="cx-open" href="${esc(link.getAttribute('href') || '#')}"${key ? ` data-app="${esc(key)}"` : ''}>Open project</a>`;
+        li.insertAdjacentHTML('beforeend', cxMore((note ? `<p class="cx-note">${esc(note)}</p>` : '') + (tech.length ? cxChips(tech) : '') + open));
+      });
     }
   }
+
+  /* The desktop CSS stretches each project link over its row with .prj-link::after. In this cloned card the row is not a
+     positioned box, so every link stretched over the whole card and the last one painted on top: a tap anywhere opened
+     JamporuDEX. Each row is the containing block here, and the details can grow to their full height. */
+  const cxFix = document.createElement('style');
+  cxFix.textContent = '.adr-conky .prj-list>li{position:relative}' +
+    '.adr-conky .cx.is-expanded{max-height:none!important;overflow:visible!important;transform:none!important}' +
+    '.adr-conky .cx.is-expanded .cx-more{grid-template-rows:1fr;opacity:1;visibility:visible}' +
+    '.adr-conky .cx-more-inner{min-height:0;overflow:hidden}' +
+    '.adr-conky .prj-list>li>.cx-more{grid-column:2;min-width:0;position:relative;z-index:1}' +
+    '.adr-conky .prj-list>li>.cx-more .cx-more-inner{min-width:0}' +
+    '.adr-conky .cx-more .cx-note,.adr-conky .cx-more .cx-open{overflow-wrap:anywhere}' +
+    '.adr-conky .cx-open{position:relative;z-index:2}';
+  document.head.appendChild(cxFix);
 
   const conkyOff = new Set(['exp', 'skl', 'prj']);                     // collapsed cards, kept across home rebuilds like About me; all start collapsed
   const conkyKey = card => card.classList.contains('exp-widget') ? 'exp' : card.classList.contains('prj-widget') ? 'prj' : 'skl';
@@ -241,6 +267,15 @@
     const head = ev.target.closest && ev.target.closest('.adr-conky .cx > .cky-head');
     if (head) { ev.preventDefault(); collapseConky(head.parentElement); }
   });
+
+  scroller.addEventListener('click', ev => {
+    const pl = ev.target.closest && ev.target.closest('.adr-conky .prj-link');
+    const row = pl && pl.closest('li');
+    if (row) {
+      const r = row.getBoundingClientRect();
+      if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) { ev.stopPropagation(); ev.preventDefault(); }
+    }
+  }, true);
 
   scroller.addEventListener('click', ev => {
     if (ev.target.closest('.sidebar-avatar a')) { ev.preventDefault(); return; }
