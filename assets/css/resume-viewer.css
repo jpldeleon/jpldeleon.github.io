@@ -830,8 +830,36 @@ html.dev .rv-h::before {
     opacity: var(--rv-photo-wash, 0.2);
   }
 }
-.adr-sheet .rv .rv-profile::after {
-  width: 84px;
-  height: 84px;
+
+/* Profile photo: circular on desktop too. The tint overlay (::after) is the same size as the photo, so both get the
+   same radius; the tint no longer shows as a square patch around the round avatar. */
+.rv .rv-profile > .rv-photo,
+.rv .rv-profile::after {
+  border-radius: 50%;
+}
+.rv .rv-profile > .rv-photo {
+  object-fit: cover;
+  object-position: center top;
+  background: transparent;
+}
+
+/* Photo tint alignment fix: the photo and its tint overlay (::after) must be the exact same box.
+   Previously .adr-sheet shrank only the overlay to 84px, so it no longer matched the 7.5em photo.
+   Both now share one size variable and identical placement. */
+.rv .rv-profile {
+  --rv-photo-size: 7.5em;
+}
+.adr-sheet .rv .rv-profile {
+  --rv-photo-size: 84px;
+}
+.rv .rv-profile > .rv-photo,
+.rv .rv-profile::after {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: center;
+  width: var(--rv-photo-size);
+  height: var(--rv-photo-size);
+  margin: 0;
+  box-sizing: border-box;
   border-radius: 50%;
 }
