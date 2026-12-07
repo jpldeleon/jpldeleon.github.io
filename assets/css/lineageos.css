@@ -237,13 +237,3 @@ html.adr-wait #adr-top,html.adr-wait .adr-nav{animation-play-state:paused}
 @media (max-height:500px){:root{--adr-nav-h:36px;--adr-tile-h:36px;--adr-panel-w:min(380px,calc(100vw - 24px))}}
 @media (prefers-reduced-motion:reduce){.adr-nav,html.desk-reveal #adr .adr-nav{animation:none}.adr-shade,.adr-shade.open,.adr-sh-pane,.adr-shade.open .adr-sh-pane,.adr-viz,.adr-wb,.adr-tile{transition-duration:.01s;transition-delay:0s}}
 }
-
-/* Final notch geometry guard: keep the collapsed CAVA notch identical at every phone viewport and theme. */
-@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
-  :root{--adr-notch-h:30px;--adr-cava-w:48px;--adr-notch-w:84px;}
-  #adr-top .adr-shade:not(.open){height:30px!important;min-height:30px!important;}
-  #adr-top .adr-viz{height:30px;display:flex;align-items:center;justify-content:center;gap:2px;}
-  #adr-top .adr-viz i{flex:0 0 3px;width:3px;height:14px;transform-origin:50% 50%;}
-  /* Active-window status is a desktop Waybar feature; keep mobile's left status area clean. */
-  #adr-top .adr-wb-l .wb-windows{display:none!important;}
-}
