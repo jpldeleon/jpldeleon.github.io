@@ -157,7 +157,7 @@
 
 /* Guard: some other stylesheet gives this element overflow:clip and a 120px height (found with getComputedStyle). Clip hides the ears, which sit
    outside the box; the height must follow the notch variable. Id + !important beat it; transitions still run on !important values. */
-#adr-top .adr-shade{padding:0!important;margin:0!important;overflow:visible!important;min-height:0!important}
+#adr-top .adr-shade{padding:0!important;overflow:visible!important;min-height:0!important}
 #adr-top .adr-shade:not(.open){height:var(--adr-notch-h)!important}
 /* Waybar pills sit outside the notch: Notifications icons on the left; wifi + battery and the Clock (rightmost) on the right.
    Same height, centred in the visible part of the notch (under the frame line), like the CAVA bars. */
