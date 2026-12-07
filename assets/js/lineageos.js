@@ -483,7 +483,7 @@
     if (shadeOpen) fitShade();
     hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
-    $('.adr-nicons', top).innerHTML = events.slice(0, 2).map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
+    $('.adr-nicons', top).innerHTML = events.map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
     $('[data-tile="theme"] small', shade).textContent = themeName();
     /* quick tile state: Theme is always lit; Hobbies, Restart and Tools are momentary */
     $$('.adr-tile[data-tile]', shade).forEach(b => {

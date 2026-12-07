@@ -213,5 +213,12 @@
   .waybar #panel-theme-btn { width: 104px; }
 }
 
+/* Android shell: a portrait touch tablet (or a phone on its side) can be wider than 768px, but it still gets the Android top bar from lineageos.css,
+   so the Waybar stays out of it. Same two conditions as the Android query; widths up to 768px are already covered by the base rule above. */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+       (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  .waybar { display: none; }
+}
+
 /* Contrast control: filter only while it is not at 100% (root filters leave fixed positioning alone) */
 html.wb-contrast-on { filter: contrast(var(--ui-contrast, 1)); }

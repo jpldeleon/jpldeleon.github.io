@@ -19,6 +19,8 @@
   var ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
   var droid = window.matchMedia(ANDROID_MQ);
   function onDroid(fn) { droid.addEventListener ? droid.addEventListener('change', fn) : droid.addListener(fn); }
+  /* the Waybar belongs to the desktop shell only: a portrait touch tablet wider than 768px gets the Android shell, so it is not "desktop" here */
+  function desk() { return mq.matches && !droid.matches; }
 
   /* ---------- 1) relocate existing applets ---------- */
   var moves = [];
@@ -30,7 +32,7 @@
     moves.push({ node: node, slot: slot, marker: marker });
   }
   function place() {
-    var desktop = mq.matches;
+    var desktop = desk();
     moves.forEach(function (m) {
       if (desktop) {
         if (m.node.parentNode !== m.slot) m.slot.appendChild(m.node);
@@ -44,7 +46,7 @@
   var island = $('dyn-island');
   var measureTimer = 0, lastSig = '';
   function measure() {
-    if (!mq.matches || !island) return;
+    if (!desk() || !island) return;
     var st = island.getAttribute('data-state');
     if (st && st !== 'collapsed') return;
     /* never measure mid-transition: the Notch reports in-between sizes while it grows or shrinks, and those
@@ -80,7 +82,7 @@
     return 100;
   }
   function applyContrast(v, save) {
-    var on = v !== 100 && mq.matches;           /* desktop only */
+    var on = v !== 100 && desk();               /* desktop only */
     root.style.setProperty('--ui-contrast', String(v / 100));
     root.classList.toggle('wb-contrast-on', on);
     if (range) { range.value = v; range.setAttribute('aria-valuetext', v + '%'); range.title = 'Contrast ' + v + '% (double-click or press Reset for 100%)'; }
@@ -279,7 +281,9 @@
       /* no ResizeObserver: it fired on every frame of the collapse and re-measured the half-shrunk Notch */
       island.addEventListener('transitionend', function (e) { if (e.target === island) measureSoon(60); });
     }
-    onMq(function () { place(); applyContrast(readContrast(), false); measureSoon(0); });
+    var relayout = function () { place(); applyContrast(readContrast(), false); measureSoon(0); };
+    onMq(relayout);
+    onDroid(relayout);
   }
 
   if (document.readyState === 'complete') init();
