@@ -684,7 +684,7 @@
 
 /* ═════════════ app bubbles (Project / Certificate / Resume / Projects windows) ═════════════ */
 /*!
- * lineageos-bubble.js: phone layout (<= 768px). Android 16 style "app bubbles" for the Project, Certificate,
+ * lineageos-bubble.js: phone layout (phones, phones in landscape, touch tablets in portrait). Android 16 style "app bubbles" for the Project, Certificate,
  * Resume and Projects windows. It does not touch app.js: it watches #wm-layer and decorates those windows.
  *
  *   window open     -> every project/certificate has a round bubble; they sit in a row at the top, centred, with the open
@@ -697,7 +697,7 @@
  */
 (() => {
   'use strict';
-  const mq = window.matchMedia('(max-width:768px)');
+  const mq = window.matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');   // same query as app.js ANDROID_MQ and lineageos.css (phones, phones in landscape, touch tablets in portrait)
   const still = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const KINDS = /^(?:(?:project|cert):.+|resume|portfolio)$/;
   /* sizes come from the --adr-* CSS variables (lineageos.css "AUTO-FIT"), so short / narrow phones get smaller bubbles automatically */
