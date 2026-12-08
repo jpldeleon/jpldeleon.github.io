@@ -1200,7 +1200,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     }
     document.getElementById('panel-clock').addEventListener('click', tickClock);
     tickClock();
-    setInterval(() => { if (!pop.hidden) tickClock(); }, 1000);
+    setInterval(() => { if (!document.hidden && !pop.hidden) tickClock(); }, 15000);
   }
 
   /* =====================================================================
