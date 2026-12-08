@@ -87,7 +87,6 @@
   readTheme();
   new MutationObserver(watchTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
   new MutationObserver(watchTheme).observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class"] });
-  setInterval(readTheme, 600);
 
   /* ---------- layout state ---------- */
   var vw = 0, vh = 0, dpr = 1, aspect = 1,
