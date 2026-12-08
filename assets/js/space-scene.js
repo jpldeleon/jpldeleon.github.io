@@ -131,9 +131,15 @@
     posInit || (posX = homeX, posY = homeY, posInit = true);
   }
 
+  var nebulaIdle = 0, initialNebulaPending = true;
+
   function onResize() {
     setupCanvas();
     layout();
+    if (initialNebulaPending) {
+      initialNebulaPending = false;
+      if (nebulaIdle && "cancelIdleCallback" in window) window.cancelIdleCallback(nebulaIdle);
+    }
     clearTimeout(nebula.timer);
     nebula.timer = setTimeout(buildNebula, 150);
   }
@@ -471,7 +477,20 @@
 
   setupCanvas();
   layout();
-  buildNebula();
+  if ("requestIdleCallback" in window) {
+    nebulaIdle = window.requestIdleCallback(function () {
+      if (!initialNebulaPending) return;
+      initialNebulaPending = false;
+      nebulaIdle = 0;
+      buildNebula();
+    }, { timeout: 1200 });
+  } else {
+    setTimeout(function () {
+      if (!initialNebulaPending) return;
+      initialNebulaPending = false;
+      buildNebula();
+    }, 200);
+  }
 
   var last = performance.now();
   requestAnimationFrame(function frame(now) {
