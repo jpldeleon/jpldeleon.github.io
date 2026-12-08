@@ -108,19 +108,23 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
 
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" /></noscript>
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet" />
   <!-- Window manager CSS (must load after main.css) -->
   <link href="assets/css/app.css" rel="stylesheet" />
-  <link href="assets/css/quick-message.css" rel="stylesheet" />
+  <link href="assets/css/quick-message.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/quick-message.css" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
   <link href="assets/css/hyprland.css" rel="stylesheet" />
   <link href="assets/css/notifications.css" rel="stylesheet" />
   <link href="assets/css/wall.css" rel="stylesheet" />
-  <link href="assets/css/resume-viewer.css" rel="stylesheet" />
+  <link href="assets/css/resume-viewer.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/resume-viewer.css" rel="stylesheet" /></noscript>
   <!-- Projects window -->
-  <link href="assets/css/portfolio.css" rel="stylesheet" />
+  <link href="assets/css/portfolio.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/portfolio.css" rel="stylesheet" /></noscript>
   <!-- Ambient space scene (astronaut, orbs, stars) -->
   <link href="assets/css/space-scene.css" rel="stylesheet" />
   <!-- Shared position for every top-panel applet (load last) -->
@@ -920,7 +924,8 @@
   <link href="assets/css/hyprland-frame.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.css and top-notch.css) -->
   <link href="assets/css/waybar.css" rel="stylesheet" />
-  <link href="assets/css/window-frame.css" rel="stylesheet">
+  <link href="assets/css/window-frame.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.css" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <link href="assets/css/lineageos.css?v=3" rel="stylesheet" />
@@ -1881,7 +1886,8 @@
   <!-- Vendor JS Files -->
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <link rel="stylesheet" href="assets/css/toolbox.css">
+  <link rel="stylesheet" href="assets/css/toolbox.css" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link rel="stylesheet" href="assets/css/toolbox.css"></noscript>
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
   <!-- Window manager JS (must load after main.js) -->
