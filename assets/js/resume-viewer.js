@@ -39,11 +39,6 @@
       },
       !0,
     );
-    const a = () =>
-      document.querySelectorAll(e).forEach((e) => r(e.getAttribute("href")).catch(() => {}));
-    "requestIdleCallback" in window
-      ? requestIdleCallback(a, { timeout: 3e3 })
-      : setTimeout(a, 1500);
   })();
   var e = document.getElementById("resume");
   if (e && e.classList.contains("rv")) {
