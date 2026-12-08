@@ -471,7 +471,7 @@
   window.addEventListener("resize", onResize);
   window.addEventListener("orientationchange", function () { setTimeout(onResize, 200); });
   mqMobile.addEventListener && mqMobile.addEventListener("change", layout);
-  setInterval(layout, 1e3);
+  var layoutTimer = 0, animationFrame = 0;
   img.complete ? measureAstro() : img.addEventListener("load", measureAstro);
   img.addEventListener("error", function () { astro.classList.remove("is-ready"); });
 
@@ -493,8 +493,8 @@
   }
 
   var last = performance.now();
-  requestAnimationFrame(function frame(now) {
-    requestAnimationFrame(frame);
+  function frame(now) {
+    animationFrame = requestAnimationFrame(frame);
     var dt = Math.min((now - last) / 1e3, .1);
     last = now;
     mqReduce.matches || (clock += dt);
@@ -507,5 +507,25 @@
     drawSpecks();
     drawMeteors();
     drawOrbs();
+  }
+
+  function pauseScene() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    if (layoutTimer) clearInterval(layoutTimer);
+    layoutTimer = 0;
+  }
+
+  function resumeScene() {
+    if (document.hidden) return;
+    last = performance.now();
+    if (!animationFrame) animationFrame = requestAnimationFrame(frame);
+    if (!layoutTimer) layoutTimer = setInterval(layout, 1e3);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pauseScene();
+    else resumeScene();
   });
+  resumeScene();
 }();
