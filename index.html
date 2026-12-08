@@ -1944,7 +1944,28 @@
   </script>
   <script src="assets/js/lineageos.js?v=2" defer></script>
   <script src="assets/js/quick-message.js" defer></script>
-  <script src="assets/js/chatbot.js" defer></script>
+  <script>
+    (() => {
+      let requested = false;
+      const loadChatbot = () => {
+        if (requested) return;
+        requested = true;
+        const script = document.createElement('script');
+        script.src = 'assets/js/chatbot.js';
+        script.async = true;
+        document.body.appendChild(script);
+      };
+
+      document.addEventListener('desktop:booted', loadChatbot, { once: true });
+      window.addEventListener('load', () => {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadChatbot, { timeout: 2500 });
+        } else {
+          window.setTimeout(loadChatbot, 1000);
+        }
+      }, { once: true });
+    })();
+  </script>
   <script>
     /* live Manila time in the hero card */
     (function () {
