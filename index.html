@@ -104,6 +104,7 @@
     rel="stylesheet" />
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com" rel="preconnect" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
 
@@ -127,7 +128,6 @@
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
   <link href="assets/css/bot-notch.css" rel="stylesheet" />
   <link href="assets/css/hub.css" rel="stylesheet" />
-  <link href="assets/css/window-frame.css" rel="stylesheet" />
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
   <style id="hero-applet-css">
     /*--------------------------------------------------------------
@@ -1772,7 +1772,7 @@
           <div class="rv-canvas">
             <img
               alt="Curriculum vitae of John Paul De Leon: professional summary, core skills, professional experience, education and certifications."
-              class="rv-page" height="1870" src="assets/johnpauldeleon_resume.webp" width="1445" />
+              class="rv-page" decoding="async" height="1870" loading="lazy" src="assets/johnpauldeleon_resume.webp" width="1445" />
           </div>
         </div>
       </div><!-- /.rv-content -->
