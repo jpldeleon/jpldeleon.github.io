@@ -1270,11 +1270,13 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       }
       const tb = taskbarSpace(), inset = bottomInset();
       let reserve = tb;
+      // Read the natural layout height before changing classes or styles. Transform does
+      // not affect offsetHeight, so clearing the previous scale can happen after this read.
+      const h = conky ? conky.offsetHeight : 0;
       if (conky) {
         conky.classList.remove('is-clipped');
         conky.style.transform = '';
         root.style.setProperty('--conky-bottom', inset + 'px');
-        const h = conky.offsetHeight;
         if (h) {
           const avail = window.innerHeight - inset - TOP_SAFE;
           const k = clamp(avail / h, MIN_K, 1);
