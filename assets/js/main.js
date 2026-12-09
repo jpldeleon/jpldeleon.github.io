@@ -167,7 +167,7 @@
       f() && !r.contains(t.target) && t.target !== a && b();
     }),
     window.addEventListener("resize", scheduleMenuPosition),
-    window.addEventListener("scroll", scheduleMenuPosition),
+    window.addEventListener("scroll", scheduleMenuPosition, { passive: true }),
     document.addEventListener("keydown", function (t) {
       t.key === "Escape" && f() && b();
     }));
