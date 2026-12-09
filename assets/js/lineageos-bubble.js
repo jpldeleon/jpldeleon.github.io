@@ -140,6 +140,7 @@
             sy: e.clientY,
             ox: t.offsetLeft,
             oy: t.offsetTop,
+            size: t.offsetWidth,
             moved: !1,
             near: !1,
             row: !!p(),
@@ -150,7 +151,7 @@
           if (!s || e.pointerId !== s.id) return;
           const a = e.clientX - s.sx,
             r = e.clientY - s.sy,
-            l = t.offsetWidth;
+            l = s.size;
           if (!s.moved) {
             if (Math.hypot(a, r) < 8) return;
             ((s.moved = !0),
