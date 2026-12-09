@@ -139,9 +139,17 @@
       });
     }
   }
+  let launcherFrame = 0;
+  function scheduleInstallLaunchers() {
+    if (launcherFrame) return;
+    launcherFrame = requestAnimationFrame(() => {
+      launcherFrame = 0;
+      installLaunchers();
+    });
+  }
   function observe() {
     installLaunchers();
-    new MutationObserver(installLaunchers).observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(scheduleInstallLaunchers).observe(document.documentElement, { childList: true, subtree: true });
   }
 
   function loaderMarkup() {
