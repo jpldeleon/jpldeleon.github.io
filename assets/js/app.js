@@ -914,7 +914,6 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     refreshTaskbar();
   }
 
-  window.matchMedia(ANDROID_MQ).addEventListener('change', () => syncMode());
   window.addEventListener('load', () => { syncMode(); });
 
   window.matchMedia(ANDROID_MQ).addEventListener('change', () => {
