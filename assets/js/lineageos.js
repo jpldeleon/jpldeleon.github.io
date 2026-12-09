@@ -533,7 +533,7 @@
      outbound links, restart) with "notif:added", so the phone shade shows exactly what the desktop bell does */
   const N_ICONS = {
     theme: 'fa-palette', phone: 'fa-phone', email: 'fa-envelope', resume: 'fa-download', link: 'fa-arrow-up-right-from-square',
-    social: 'fa-share-nodes', project: 'fa-window-maximize', restart: 'fa-rotate-right'
+    social: 'fa-share-nodes', project: 'fa-window-maximize', restart: 'fa-rotate-right', message: 'fa-paper-plane'
   };
   let leftFor = null;                      // an outbound link opened another tab: show its notification again on return
   document.addEventListener('notif:added', e => {
