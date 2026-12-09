@@ -1361,6 +1361,7 @@
     boot();
   }
   function closeHead() {
+    if (typer) typer.skip();
     const B = bub();
     if (B && B.has('chat')) B.remove('chat');
     win.classList.remove('adr-sheet', 'adr-bubbled');
@@ -1480,6 +1481,7 @@
 
   let closeT = 0;
   function toggle(open) {
+    if (!open && typer) typer.skip();
     const B = bub();
     if (!open && B && B.has('chat')) { closeHead(); return; }
     if (open && B && mqp.matches) { openHead(); return; }
