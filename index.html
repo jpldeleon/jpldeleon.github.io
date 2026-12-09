@@ -1977,7 +1977,9 @@
       } catch (e) { return; }
       function tick() { el.textContent = fmt.format(new Date()); }
       tick();
-      setInterval(tick, 15000);
+      setInterval(() => { if (!document.hidden) tick(); }, 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+      window.addEventListener('focus', tick);
     })();
   </script>
   <script>
