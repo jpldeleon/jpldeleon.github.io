@@ -133,15 +133,20 @@
 
   var nebulaIdle = 0, initialNebulaPending = true;
 
+  var resizeFrame = 0;
   function onResize() {
-    setupCanvas();
-    layout();
-    if (initialNebulaPending) {
-      initialNebulaPending = false;
-      if (nebulaIdle && "cancelIdleCallback" in window) window.cancelIdleCallback(nebulaIdle);
-    }
-    clearTimeout(nebula.timer);
-    nebula.timer = setTimeout(buildNebula, 150);
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(function () {
+      resizeFrame = 0;
+      setupCanvas();
+      layout();
+      if (initialNebulaPending) {
+        initialNebulaPending = false;
+        if (nebulaIdle && "cancelIdleCallback" in window) window.cancelIdleCallback(nebulaIdle);
+      }
+      clearTimeout(nebula.timer);
+      nebula.timer = setTimeout(buildNebula, 150);
+    });
   }
 
   function astroReady(w, h) {
