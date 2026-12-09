@@ -565,7 +565,14 @@
     const h = Math.max(Math.round(innerHeight / 2), controls + 72);   // on very short screens keep the controls plus a couple of rows
     shade.style.setProperty('--adr-open-h', Math.min(h, Math.round(innerHeight * .92)) + 'px');
   };
-  window.addEventListener('resize', () => { if (shadeOpen) fitShade(); });
+  let shadeFitFrame = 0;
+  window.addEventListener('resize', () => {
+    if (!shadeOpen || shadeFitFrame) return;
+    shadeFitFrame = requestAnimationFrame(() => {
+      shadeFitFrame = 0;
+      if (shadeOpen) fitShade();
+    });
+  });
   function setShade(open) {
     shadeOpen = open;
     pane.inert = !open; shade.classList.toggle('open', open); scrim.classList.toggle('show', open);
