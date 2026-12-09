@@ -7,7 +7,7 @@
   if (!t || !e) return;
   window.__notifCenterReady = !0;
   const n = "notif-center-v1",
-    o = { theme: 1, phone: 1, email: 1, resume: 1, link: 1, social: 1, project: 1, restart: 1 },
+    o = { theme: 1, phone: 1, email: 1, resume: 1, link: 1, social: 1, project: 1, restart: 1, message: 1 },
     i = {
       everforest: "Everforest",
       aurora: "Aurora",
@@ -214,6 +214,7 @@
       social: "fa-share-nodes",
       project: "fa-window-maximize",
       restart: "fa-rotate-right",
+      message: "fa-paper-plane",
     },
     M = window.matchMedia ? matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)') : { matches: !1 };
   let O = null;
@@ -440,6 +441,9 @@
       const t = $();
       t !== K.from && ((K = null), F("theme", "Theme changed to " + (i[t] || t), t, { quiet: !0 }));
     }).observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] }),
+    document.addEventListener("quick-message:sent", () => {
+      F("message", "Message sent", "quick-message", { quiet: !0 });
+    }),
     document.addEventListener("copy:result", (t) => {
       const e = t.detail || {},
         n = "phone" === e.type || "email" === e.type ? e.type : "link",
