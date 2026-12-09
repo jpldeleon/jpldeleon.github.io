@@ -215,7 +215,7 @@
       project: "fa-window-maximize",
       restart: "fa-rotate-right",
     },
-    M = window.matchMedia ? matchMedia("(max-width: 768px)") : { matches: !1 };
+    M = window.matchMedia ? matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)') : { matches: !1 };
   let O = null;
   function N() {
     if (!O) return;
