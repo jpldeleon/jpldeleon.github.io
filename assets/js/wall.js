@@ -99,7 +99,7 @@
     });
   }
   refreshStats();
-  setInterval(function () { if (!document.hidden) refreshStats(); }, 2500);   /* also drives the gauges in the phone shade */
+  setInterval(function () { if (!document.hidden) refreshStats(); }, 5000);   /* also drives the gauges in the phone shade */
 
   /* ---------- open / close (independent of the clock and the other applets) ---------- */
   var btn = document.getElementById('panel-hobbies-btn');
