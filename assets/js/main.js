@@ -143,6 +143,14 @@
   function f() {
     return r && r.classList.contains("open");
   }
+  let menuFrame = 0;
+  function scheduleMenuPosition() {
+    if (menuFrame) return;
+    menuFrame = requestAnimationFrame(function () {
+      menuFrame = 0;
+      f() && p();
+    });
+  }
   a &&
     r &&
     (a.addEventListener("click", function (t) {
@@ -158,12 +166,8 @@
     document.addEventListener("click", function (t) {
       f() && !r.contains(t.target) && t.target !== a && b();
     }),
-    window.addEventListener("resize", function () {
-      f() && p();
-    }),
-    window.addEventListener("scroll", function () {
-      f() && p();
-    }),
+    window.addEventListener("resize", scheduleMenuPosition),
+    window.addEventListener("scroll", scheduleMenuPosition),
     document.addEventListener("keydown", function (t) {
       t.key === "Escape" && f() && b();
     }));
