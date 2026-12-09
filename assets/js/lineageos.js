@@ -709,7 +709,10 @@
     const n = new Date(), t = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
     $('.adr-time', top).textContent = t;
   };
-  tick(); setInterval(tick, 15000);
+  tick();
+  setInterval(() => { if (!document.hidden) tick(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  window.addEventListener('focus', tick);
   setInterval(() => { if (shadeOpen) render(); }, 60000);          // keep "2m" ages fresh
   const init = () => { renderHome(); render(); };
   init();
