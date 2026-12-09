@@ -445,6 +445,7 @@
       setBusy(button, false, 'Try Again');
       return;
     }
+    document.dispatchEvent(new CustomEvent('quick-message:sent'));
     form.innerHTML = '<div class="qm-success"><div class="qm-success-head"><span class="qm-success-mark"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span><span class="qm-tag" data-state="sent" aria-hidden="true">SENT</span></div><h2>Message sent.</h2><p>Thanks for reaching out. I’ll get back to you as soon as I can.</p><p class="qm-note-line">Your paper plane landed safely.</p><button type="button" class="qm-submit qm-done">Done</button></div>';
     const done = form.querySelector('.qm-done');
     done.addEventListener('click', close);
