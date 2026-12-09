@@ -1459,7 +1459,7 @@
     root.style.setProperty('--jpt-top', Math.round(vv.offsetTop) + 'px');
     root.style.setProperty('--jpt-vh', Math.round(vv.height) + 'px');
   };
-  if (vv) { vv.addEventListener('resize', syncVV); vv.addEventListener('scroll', syncVV); syncVV(); }
+  if (vv) syncVV();
 
   /* sit the box on the notch's top edge (measured, so it follows the taskbar's real height) */
   const place = () => {
@@ -1476,8 +1476,20 @@
   /* taskbar mode is on when the taskbar search bar exists and we are not on the phone layout */
   const useTb = () => !!searchForm && searchForm.isConnected && !mqp.matches;
   const focusIn = () => (root.classList.contains('jpt-tb') && tbInput ? tbInput : input).focus();
-  addEventListener('resize', place);
-  if (vv) vv.addEventListener('resize', place);
+  let viewportFrame = 0;
+  const scheduleViewportSync = () => {
+    if (viewportFrame) return;
+    viewportFrame = requestAnimationFrame(() => {
+      viewportFrame = 0;
+      syncVV();
+      place();
+    });
+  };
+  addEventListener('resize', scheduleViewportSync);
+  if (vv) {
+    vv.addEventListener('resize', scheduleViewportSync);
+    vv.addEventListener('scroll', scheduleViewportSync);
+  }
 
   let closeT = 0;
   function toggle(open) {
