@@ -1111,8 +1111,18 @@
       setTimeout(() => document.removeEventListener('click', swallow, true), 450);
     }, true);
 
-    window.addEventListener('resize', () => { recs.forEach(fit); layout(); });
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => recs.forEach(fit));
+    let bubbleResizeFrame = 0, bubbleResizeLayout = false;
+    const scheduleBubbleResize = withLayout => {
+      bubbleResizeLayout = bubbleResizeLayout || withLayout;
+      if (bubbleResizeFrame) return;
+      bubbleResizeFrame = requestAnimationFrame(() => {
+        bubbleResizeFrame = 0;
+        recs.forEach(fit);
+        if (bubbleResizeLayout) { bubbleResizeLayout = false; layout(); }
+      });
+    };
+    window.addEventListener('resize', () => scheduleBubbleResize(true));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => scheduleBubbleResize(false));
     const sync = () => { if (!mq.matches) recs.forEach(r => expand(r, true)); layout(); };   // back on desktop: every window opens normally
     mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
   };
