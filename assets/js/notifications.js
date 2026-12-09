@@ -273,7 +273,15 @@
       sessionStorage.setItem(n, JSON.stringify(R));
     } catch (t) {}
   }
-  (window.addEventListener("resize", N),
+  let pillPositionFrame = 0;
+  function schedulePillPosition() {
+    if (pillPositionFrame) return;
+    pillPositionFrame = requestAnimationFrame(() => {
+      pillPositionFrame = 0;
+      N();
+    });
+  }
+  (window.addEventListener("resize", schedulePillPosition),
     document.addEventListener("keydown", (t) => {
       "Escape" === t.key && O && O.querySelectorAll(".taskbar-pill").forEach(B);
     }));
