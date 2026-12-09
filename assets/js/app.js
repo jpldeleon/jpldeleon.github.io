@@ -621,7 +621,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
           if (d.readyState !== 'loading') { clearInterval(poll); reveal(); }
         }
       } catch (e) { clearInterval(poll); reveal(); }
-    }, 30);
+    }, 60);
     f.addEventListener('load', () => {
       clearInterval(poll); reveal();
       try { bindShots(f.contentDocument, w); } catch (e) { /* cross-origin */ }
