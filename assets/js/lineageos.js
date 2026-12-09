@@ -935,7 +935,7 @@
 
   /* ───────── resume sheet: one continuous scroll, chips jump to a section, name joins the summary ───────── */
   const resumeSheet = el => {
-    let lock = 0;
+    let lock = 0, spyFrame = 0;
     const views = () => [...el.querySelectorAll('.rv-view')];
     const mark = name => {
       el.querySelectorAll('.rv-item').forEach(it => {
@@ -967,12 +967,16 @@
     }, true);
     el.addEventListener('scroll', e => {                  // scroll-spy keeps the highlighted chip in step
       const sc = e.target;
-      if (!mq.matches || Date.now() < lock || !sc.classList || !sc.classList.contains('rv-scroll')) return;
-      const vs = views(), base = sc.getBoundingClientRect().top + 24;
-      let cur = null;
-      vs.forEach(v => { if (v.getBoundingClientRect().top <= base) cur = v; });
-      if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) cur = vs[vs.length - 1];
-      if (cur) mark(cur.id.replace('rv-view-', ''));
+      if (!mq.matches || !sc.classList || !sc.classList.contains('rv-scroll') || spyFrame) return;
+      spyFrame = requestAnimationFrame(() => {
+        spyFrame = 0;
+        if (!mq.matches || Date.now() < lock || !sc.isConnected) return;
+        const vs = views(), base = sc.getBoundingClientRect().top + 24;
+        let cur = null;
+        vs.forEach(v => { if (v.getBoundingClientRect().top <= base) cur = v; });
+        if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) cur = vs[vs.length - 1];
+        if (cur) mark(cur.id.replace('rv-view-', ''));
+      });
     }, true);
 
     const prep = () => {                                  // idempotent: runs until the viewer's markup is in the window
