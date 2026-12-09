@@ -891,13 +891,13 @@
     let d = null;
     b.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
-      d = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: b.offsetLeft, oy: b.offsetTop, moved: false, near: false, row: !!active(), fol: [] };
-      if (!d.row) recs.forEach(o => { if (o !== rec && o.collapsed && o.bub) d.fol.push([o.bub, o.bub.offsetLeft, o.bub.offsetTop]); });   // the heads behind: where they were
+      d = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: b.offsetLeft, oy: b.offsetTop, sz: b.offsetWidth, moved: false, near: false, row: !!active(), fol: [] };
+      if (!d.row) recs.forEach(o => { if (o !== rec && o.collapsed && o.bub) d.fol.push([o.bub, o.bub.offsetLeft, o.bub.offsetTop, o.bub.offsetWidth, o.bub.offsetHeight]); });   // the heads behind: where they were
       b.setPointerCapture(e.pointerId);
     });
     b.addEventListener('pointermove', e => {
       if (!d || e.pointerId !== d.id) return;
-      const dx = e.clientX - d.sx, dy = e.clientY - d.sy, sz = b.offsetWidth;
+      const dx = e.clientX - d.sx, dy = e.clientY - d.sy, sz = d.sz;
       if (!d.moved) {
         if (Math.hypot(dx, dy) < 8) return;
         d.moved = true; dragging = true; host.classList.add('dragging'); b.classList.add('drag'); b.classList.remove('tipon'); xt.classList.add('show');
@@ -909,8 +909,8 @@
       if (d.near) { x = tx - sz / 2; y = ty - sz / 2; } // magnet
       b.style.left = x + 'px'; b.style.top = y + 'px';
       d.fol.forEach(f => {                              // the heads behind move by exactly the same distance, so the stack stays together
-        f[0].style.left = clamp(f[1] + (x - d.ox), -24, vw() - f[0].offsetWidth + 24) + 'px';
-        f[0].style.top = clamp(f[2] + (y - d.oy), 0, vh() - f[0].offsetHeight) + 'px';
+        f[0].style.left = clamp(f[1] + (x - d.ox), -24, vw() - f[3] + 24) + 'px';
+        f[0].style.top = clamp(f[2] + (y - d.oy), 0, vh() - f[4]) + 'px';
       });
     });
     const up = (e, cancelled) => {
