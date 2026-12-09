@@ -45,8 +45,8 @@
       }));
   }
   function r(t) {
-    var e = n.offsetWidth || 220,
-      i = n.offsetHeight || 138,
+    var e = 220,
+      i = 137.5,
       r = t.clientX + 16,
       a = t.clientY + 16;
     (r + e > window.innerWidth - 8 && (r = t.clientX - e - 16),
