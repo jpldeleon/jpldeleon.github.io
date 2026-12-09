@@ -1180,7 +1180,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         clock.title = 'Clock and hobbies';
       };
       tick();
-      setInterval(tick, 15000);
+      setInterval(() => { if (!document.hidden) tick(); }, 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+      window.addEventListener('focus', tick);
     }
     initClockApplet();
   }
@@ -1199,7 +1201,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     }
     document.getElementById('panel-clock').addEventListener('click', tickClock);
     tickClock();
-    setInterval(() => { if (!document.hidden && !pop.hidden) tickClock(); }, 15000);
+    setInterval(() => { if (!document.hidden && !pop.hidden) tickClock(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !pop.hidden) tickClock(); });
+    window.addEventListener('focus', () => { if (!document.hidden && !pop.hidden) tickClock(); });
   }
 
   /* =====================================================================
