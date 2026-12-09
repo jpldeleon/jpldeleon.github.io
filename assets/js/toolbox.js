@@ -327,7 +327,7 @@
 
   /* the taskbar can be built after this script runs: try for a few seconds, and again after boot / restart */
   let tries = 0;
-  const iv = setInterval(() => { if (mountButton() || ++tries > 80) clearInterval(iv); }, 250);
+  const iv = setInterval(() => { if (mountButton() || ++tries > 40) clearInterval(iv); }, 500);
   ['desktop:booted', 'desktop:restart'].forEach(ev => document.addEventListener(ev, () => { closePop(); setTimeout(mountButton, 200); }));
 
   window.ToolboxManager = {open, close, toggle, tools: TOOLS};
