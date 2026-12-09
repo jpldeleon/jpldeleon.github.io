@@ -1287,10 +1287,13 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
       }
       root.style.setProperty('--hero-reserve', reserve + 'px');
     };
-    window.addEventListener('resize', fit);
-    window.addEventListener('load', fit);
+    // load / fonts.ready / resize often land in the same frame: coalesce them into one fit() so layout is read once, not 3x
+    let fitRaf = 0;
+    const fitSoon = () => { if (fitRaf) return; fitRaf = requestAnimationFrame(() => { fitRaf = 0; fit(); }); };
+    window.addEventListener('resize', fitSoon);
+    window.addEventListener('load', fitSoon);
     document.addEventListener('desktop:booted', fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
     fit();
   }
 

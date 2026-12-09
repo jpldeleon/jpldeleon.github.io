@@ -126,7 +126,7 @@
 
   let lastHomeHtml = '', homeShown = false;
   function renderHome() {
-    const keep = scroller.scrollTop;
+    const keep = homeShown ? scroller.scrollTop : 0;   // first render: nothing to preserve, and reading scrollTop here forces a layout
     const photo = $('#hero .photo-original');
     const items = (($('#hero .typed') || {}).dataset || {}).typedItems;
     const aboutBody = $('#about-body');
@@ -161,7 +161,7 @@
     scroller.innerHTML = html;
     setupConky();
     typer($('.adr-typed', scroller), items ? items.split(',').filter(Boolean) : ['On-Page SEO']);
-    scroller.scrollTop = keep;
+    if (keep) scroller.scrollTop = keep;               // skip the write when at the top: setting scrollTop forces a layout
     if (!homeShown) {                                  // first render: wait for the images (astronaut) to decode, then fade everything in together
       homeShown = true;
       const imgs = Array.from(scroller.querySelectorAll('img')).map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
@@ -512,9 +512,10 @@
 
   function render() {
     const html = events.map(e => row(e.icon, e.title, e.ts, e.text)).join('');
-    const keep = list.scrollTop;
+    const keep = render.done ? list.scrollTop : 0;      // first render: nothing to preserve, and the read would force a layout
+    render.done = true;
     list.innerHTML = html || '<div class="adr-empty">No notifications</div>';
-    list.scrollTop = keep;
+    if (keep) list.scrollTop = keep;
     if (shadeOpen) fitShade();
     hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';

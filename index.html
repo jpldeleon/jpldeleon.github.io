@@ -39,12 +39,30 @@
 </script>
 
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TD2D97YJ2P"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-TD2D97YJ2P');
+  /* Load gtag.js after the page has loaded and the browser is idle, so its ~180 KiB stays off the critical path.
+     Events pushed before it arrives (e.g. copy_contact_click) are queued in dataLayer and replayed. */
+  (function () {
+    var started = false;
+    function load() {
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TD2D97YJ2P';
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+      else setTimeout(load, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
 </script>
 
   <script>
@@ -101,12 +119,19 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet" /></noscript>
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com" rel="preconnect" crossorigin />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"></noscript>
+  <!-- Font Awesome ships font-display:block; override to swap (must stay after the Font Awesome stylesheet above) -->
+  <style id="fa-font-display">
+    @font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:900;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-solid-900.woff2) format("woff2")}
+    @font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-regular-400.woff2) format("woff2")}
+    @font-face{font-family:"Font Awesome 7 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-brands-400.woff2) format("woff2")}
+  </style>
 
 
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
@@ -932,7 +957,11 @@
   <noscript><link href="assets/css/window-frame.css" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
-  <link href="assets/css/lineageos.css?v=3" rel="stylesheet" />
+  <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
+       the rest of lineageos.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
+       Keep these three rules before the link so the phone rules inside lineageos.css still override them. -->
+  <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
+  <link href="assets/css/lineageos.css?v=3" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {

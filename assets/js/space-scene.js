@@ -82,7 +82,13 @@
     recolor = true;
   }
 
-  function watchTheme() { readTheme(); setTimeout(readTheme, 120); }
+  /* The observers below also fire on every --hero-reserve / class write on <html> (fit(), desk-pre...). Coalesce those into one read per
+     frame plus one settled re-read 120ms after the last change, instead of two getComputedStyle() passes per mutation. */
+  var wtRaf = 0, wtTimer = 0;
+  function watchTheme() {
+    if (!wtRaf) wtRaf = requestAnimationFrame(function () { wtRaf = 0; readTheme(); });
+    clearTimeout(wtTimer); wtTimer = setTimeout(readTheme, 120);
+  }
   tintMix && (tintMix.setAttribute("k2", .6), tintMix.setAttribute("k3", .4));
   readTheme();
   new MutationObserver(watchTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
