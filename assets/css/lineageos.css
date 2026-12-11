@@ -1817,9 +1817,11 @@
     }
   }
 }
+/* Fade-ins start at 0.01, not 0: Chrome ignores text painted at opacity 0 for LCP, and a compositor-only fade never repaints it,
+   so LCP used to land on the typewriter span seconds later instead of the intro paragraph. 1% is not visible. */
 @keyframes adr-fade {
   from {
-    opacity: 0;
+    opacity: 0.01;
   }
 }
 @keyframes adr-show {
@@ -1831,7 +1833,7 @@
   (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
   #adr-home:not(.adr-in) {
-    opacity: 0;
+    opacity: 0.01;
     animation: adr-show 0.45s var(--lx-ease, ease) 1.8s forwards;
   }
   #adr-home.adr-in {

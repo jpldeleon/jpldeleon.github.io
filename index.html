@@ -138,6 +138,9 @@
   <noscript><link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" /></noscript>
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet" />
+  <!-- Lightbox skin (split from main.css). Non-blocking, but keep it right here: its position in the document keeps the cascade order. -->
+  <link href="assets/css/lightbox.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/lightbox.css" rel="stylesheet" /></noscript>
   <!-- Window manager CSS (must load after main.css) -->
   <link href="assets/css/app.css" rel="stylesheet" />
   <link href="assets/css/quick-message.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
