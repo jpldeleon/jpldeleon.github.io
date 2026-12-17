@@ -264,7 +264,7 @@
     }
     const isMobile = mobileMQ.matches;
     if (isMobile) { openMobileBubble(); return; }
-    const root = document.createElement('div');   // not <section>: main.css gives every section an opaque background + 60px padding, which hid the space scene
+    const root = document.createElement('div');   // not <section>: main.min.css gives every section an opaque background + 60px padding, which hid the space scene
     root.className = isMobile ? 'qm-overlay qm-mobile' : 'qm-overlay qm-desktop';
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', 'Quick Message');

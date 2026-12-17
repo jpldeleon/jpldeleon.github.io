@@ -77,7 +77,7 @@
     document.documentElement.classList.add('desk-pre');
     window.__deskFailsafe = setTimeout(function () { document.documentElement.classList.remove('desk-pre'); }, 5000);
   </script>
-  <!-- First paint: #hero is a raw fixed left sidebar (main.css) until app.js turns it into the hero applet card.
+  <!-- First paint: #hero is a raw fixed left sidebar (main.min.css) until app.js turns it into the hero applet card.
        Keep it invisible until then (desk-pre is removed right after initHeroApplet runs, or by the 5s failsafe). -->
   <style id="hero-first-paint">
     html.desk-pre:not(.desk-restart) #hero {
@@ -136,34 +136,34 @@
 
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" /></noscript>
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=2" rel="stylesheet" />
-  <!-- Lightbox skin (split from main.css). Non-blocking, but keep it right here: its position in the document keeps the cascade order. -->
-  <link href="assets/css/lightbox.css?v=1" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/lightbox.css?v=1" rel="stylesheet" /></noscript>
-  <!-- Window manager CSS (must load after main.css) -->
-  <link href="assets/css/app.css" rel="stylesheet" />
-  <link href="assets/css/quick-message.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/quick-message.css" rel="stylesheet" /></noscript>
+  <!-- main.min.css File -->
+  <link href="assets/css/main.min.css?v=2" rel="stylesheet" />
+  <!-- Lightbox skin (split from main.min.css). Non-blocking, but keep it right here: its position in the document keeps the cascade order. -->
+  <link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" /></noscript>
+  <!-- Window manager CSS (must load after main.min.css) -->
+  <link href="assets/css/app.min.css" rel="stylesheet" />
+  <link href="assets/css/quick-message.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/quick-message.min.css" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
-  <link href="assets/css/hyprland.css" rel="stylesheet" />
-  <link href="assets/css/notifications.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-<noscript><link href="assets/css/notifications.css" rel="stylesheet" /></noscript>
-  <link href="assets/css/wall.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/wall.css" rel="stylesheet" /></noscript>
-  <link href="assets/css/resume-viewer.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/resume-viewer.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/hyprland.min.css" rel="stylesheet" />
+  <link href="assets/css/notifications.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+<noscript><link href="assets/css/notifications.min.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/wall.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/wall.min.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/resume-viewer.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/resume-viewer.min.css" rel="stylesheet" /></noscript>
   <!-- Projects window -->
-  <link href="assets/css/portfolio.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/portfolio.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/portfolio.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/portfolio.min.css" rel="stylesheet" /></noscript>
   <!-- Ambient space scene (astronaut, orbs, stars) -->
-  <link href="assets/css/space-scene.css" rel="stylesheet" />
+  <link href="assets/css/space-scene.min.css" rel="stylesheet" />
   <!-- Shared position for every top-panel applet (load last) -->
-  <link href="assets/css/panel-applets.css" rel="stylesheet" />
+  <link href="assets/css/panel-applets.min.css" rel="stylesheet" />
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
-  <link href="assets/css/bot-notch.css" rel="stylesheet" />
-  <link href="assets/css/hub.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/hub.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/bot-notch.min.css" rel="stylesheet" />
+  <link href="assets/css/hub.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/hub.min.css" rel="stylesheet" /></noscript>
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
   <style id="hero-applet-css">
     /*--------------------------------------------------------------
@@ -649,8 +649,8 @@
 # Taskbar tweaks (load last)
 # 1) Menu button sits in the middle, right before the open apps.
 # 2) Open apps are icons only (the name stays for screen readers).
-# 3) Theme (and volume) popovers open UPWARD again. panel-applets.css placed
-#    them with an ID selector, which beat bot-notch.css, so they opened below
+# 3) Theme (and volume) popovers open UPWARD again. panel-applets.min.css placed
+#    them with an ID selector, which beat bot-notch.min.css, so they opened below
 #    the bar, off the screen.
 --------------------------------------------------------------*/
     .top-panel.taskbar .panel-center {
@@ -945,26 +945,26 @@
     }
   </style>
   <!-- Extended theme palette: per-theme hues applied to tags, icons, status, links (must load LAST, after every inline <style>) -->
-  <link href="assets/css/theme-palette.css" rel="stylesheet" />
-  <!-- Hero applet Mint redesign (must load after theme-palette.css) -->
-  <link href="assets/css/hero.css" rel="stylesheet" />
-  <!-- Expandable Conky widgets (desktop only; must load after theme-palette.css and hero.css) -->
-  <link href="assets/css/conky-widget.css" rel="stylesheet" />
+  <link href="assets/css/theme-palette.min.css" rel="stylesheet" />
+  <!-- Hero applet Mint redesign (must load after theme-palette.min.css) -->
+  <link href="assets/css/hero.min.css" rel="stylesheet" />
+  <!-- Expandable Conky widgets (desktop only; must load after theme-palette.min.css and hero.min.css) -->
+  <link href="assets/css/conky-widget.min.css" rel="stylesheet" />
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
-  <link href="assets/css/top-notch.css" rel="stylesheet" />
+  <link href="assets/css/top-notch.min.css" rel="stylesheet" />
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
-  <link href="assets/css/hyprland-frame.css" rel="stylesheet" />
-  <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.css and top-notch.css) -->
-  <link href="assets/css/waybar.css" rel="stylesheet" />
-  <link href="assets/css/window-frame.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="assets/css/window-frame.css" rel="stylesheet"></noscript>
+  <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
+  <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css) -->
+  <link href="assets/css/waybar.min.css" rel="stylesheet" />
+  <link href="assets/css/window-frame.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.min.css" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
-       the rest of lineageos.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
-       Keep these three rules before the link so the phone rules inside lineageos.css still override them. -->
+       the rest of lineageos.min.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
+       Keep these three rules before the link so the phone rules inside lineageos.min.css still override them. -->
   <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
-  <link href="assets/css/lineageos.css?v=4" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
+  <link href="assets/css/lineageos.min.css?v=4" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1198,8 +1198,8 @@
   <!-- Hyprland Notch (desktop only): attached to the top edge, expands downward in place.
        Holds every contact detail and URL of the former contact window.
        Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
-       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.css,
-       behaviour: assets/js/top-notch.js (element id and .di-* hooks unchanged) -->
+       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css,
+       behaviour: assets/js/min/top-notch.min.js (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
       <span class="di-photo">
@@ -1823,7 +1823,7 @@
       </div><!-- /.rv-content -->
     </section><!-- /Resume Section -->
     <!-- Projects window: simple card grid. Rendered inside the Projects window by app.js.
-         Each card opens that project (or certificate) in its own window. Behaviour: assets/js/portfolio.js -->
+         Each card opens that project (or certificate) in its own window. Behaviour: assets/js/min/portfolio.min.js -->
     <section aria-label="Projects" class="pj" id="portfolio">
       <header class="pj-head">
         <div>
@@ -1926,28 +1926,28 @@
   <!-- Vendor JS Files -->
   <script src="assets/vendor/typed.js/typed.umd.js" defer></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js" defer></script>
-  <link rel="stylesheet" href="assets/css/toolbox.css" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link rel="stylesheet" href="assets/css/toolbox.css"></noscript>
+  <link rel="stylesheet" href="assets/css/toolbox.min.css" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link rel="stylesheet" href="assets/css/toolbox.min.css"></noscript>
   <!-- Main JS File -->
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/min/main.min.js" defer></script>
   <!-- Window manager JS (must load after main.js) -->
-  <script src="assets/js/app.js" defer></script>
-  <script src="assets/js/notifications.js" defer></script>
-  <script src="assets/js/wall.js" defer></script>
+  <script src="assets/js/min/app.min.js" defer></script>
+  <script src="assets/js/min/notifications.min.js" defer></script>
+  <script src="assets/js/min/wall.min.js" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
-  <script src="assets/js/toolbox.js" defer></script>
-  <script src="assets/js/resume-viewer.js" defer></script>
+  <script src="assets/js/min/toolbox.min.js" defer></script>
+  <script src="assets/js/min/resume-viewer.min.js" defer></script>
   <!-- Projects window filters -->
-  <script src="assets/js/portfolio.js" defer></script>
+  <script src="assets/js/min/portfolio.min.js" defer></script>
   <!-- Ambient space scene -->
-  <script src="assets/js/space-scene.js" defer></script>
+  <script src="assets/js/min/space-scene.min.js" defer></script>
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
-  <script src="assets/js/conky-widget.js" defer></script>
+  <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
-  <script src="assets/js/top-notch.js" defer></script>
+  <script src="assets/js/min/top-notch.min.js" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
-  <script src="assets/js/clock.js" defer></script>
-  <script src="assets/js/waybar.js" defer></script>
+  <script src="assets/js/min/clock.min.js" defer></script>
+  <script src="assets/js/min/waybar.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>
     (function () {
@@ -1981,8 +1981,8 @@
       });
     })();
   </script>
-  <script src="assets/js/lineageos.js?v=2" defer></script>
-  <script src="assets/js/quick-message.js" defer></script>
+  <script src="assets/js/min/lineageos.min.js?v=2?v=2" defer></script>
+  <script src="assets/js/min/quick-message.min.js" defer></script>
   <script>
     (() => {
       let requested = false;
@@ -1990,7 +1990,7 @@
         if (requested) return;
         requested = true;
         const script = document.createElement('script');
-        script.src = 'assets/js/chatbot.js';
+        script.src = 'assets/js/min/chatbot.min.js';
         script.async = true;
         document.body.appendChild(script);
       };

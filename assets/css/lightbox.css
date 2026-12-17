@@ -1,6 +1,6 @@
-/* Lightbox (GLightbox) skin, split out of main.css so it no longer blocks first paint.
-   Loaded non-blocking from index.html; its <link> sits right after main.css so the cascade order is unchanged
-   (hyprland.css / theme-palette.css still come after it). Only needed once a lightbox is opened. */
+/* Lightbox (GLightbox) skin, split out of main.min.css so it no longer blocks first paint.
+   Loaded non-blocking from index.html; its <link> sits right after main.min.css so the cascade order is unchanged
+   (hyprland.min.css / theme-palette.min.css still come after it). Only needed once a lightbox is opened. */
 .goverlay {
   background: rgba(10, 10, 14, 0.85) !important;
   backdrop-filter: blur(4px);

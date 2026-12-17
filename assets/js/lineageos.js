@@ -40,7 +40,7 @@
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
         <form class="adr-tile adr-search" data-ask role="search" action="#" autocomplete="off">
           <span class="ic"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><span class="tx"><b class="adr-ask-lab">Chat</b></span>
-          <input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
+<input type="text" id="lineageos-chat-input" name="lineageos-chat-question" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
           <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
         </form>
         <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
@@ -67,7 +67,7 @@
 
   document.body.append(home, top);
 
-  /* First load: the top notch and bottom notch fade in through the CSS animations in lineageos.css. The icon fonts
+  /* First load: the top notch and bottom notch fade in through the CSS animations in lineageos.min.css. The icon fonts
      (Solid and Brands are separate files) can arrive after that fade, so icons popped in one by one. html.adr-wait
      only PAUSES those existing fades until the fonts are in; it never swaps one animation for another (swapping
      replays them, which was the "loads again" bug). The timeout means a failed font can never keep them hidden. */
@@ -743,10 +743,10 @@
  */
 (() => {
   'use strict';
-  const mq = window.matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');   // same query as app.js ANDROID_MQ and lineageos.css (phones, phones in landscape, touch tablets in portrait)
+  const mq = window.matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');   // same query as app.js ANDROID_MQ and lineageos.min.css (phones, phones in landscape, touch tablets in portrait)
   const still = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const KINDS = /^(?:(?:project|cert):.+|resume|portfolio)$/;
-  /* sizes come from the --adr-* CSS variables (lineageos.css "AUTO-FIT"), so short / narrow phones get smaller bubbles automatically */
+  /* sizes come from the --adr-* CSS variables (lineageos.min.css "AUTO-FIT"), so short / narrow phones get smaller bubbles automatically */
   let S = 56, M = 6, TOP = 40, BOTTOM = 130;         // floating chat head: size, edge margin, top limit, space kept for the bottom notch
   let R = 46, G = 10, ROWTOP = 40;                    // bubble row: size, gap, y
   let PANEL_TOP = 106, PANEL_BOTTOM = 126;            // sheet sits between the bubble row and the bottom notch

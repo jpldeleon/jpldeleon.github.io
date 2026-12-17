@@ -307,7 +307,7 @@
     return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   }
 
-  /* One handler for everything. The widgets are pointer-events:none in hyprland.css, so clicks are matched by
+  /* One handler for everything. The widgets are pointer-events:none in hyprland.min.css, so clicks are matched by
      position (title row) instead of by event target. */
   document.addEventListener('click', function (e) {
     if (mq.matches) return;

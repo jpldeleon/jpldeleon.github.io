@@ -1,7 +1,7 @@
 /*!
  * chatbot.js - "Ask Jampol", a chat box for jpldeleon.github.io
  * Mission: let visitors get to know Jampol (the answers are written in his first-person voice). Zero dependencies. No backend: answers come from the KNOWLEDGE BASE below.
- * Embed: <script src="assets/js/chatbot.js" defer></script> before </body>
+ * Embed: <script src="assets/js/min/chatbot.min.js" defer></script> before </body>
  */
 (() => {
   'use strict';
@@ -1068,10 +1068,10 @@
    * The chat is a search bar on the taskbar (built below, #taskbar-ask) plus any form[data-ask] (the phone layout's bottom bar).
    * Focusing or submitting the taskbar bar opens this chat box right above it.
    * window.jptOpen() opens it from anywhere else. */
-  const ICON = (() => {
-    try { const src = document.currentScript && document.currentScript.src; if (src) return new URL('../img/astrobot.webp', src).href; } catch (e) {}
-    return 'assets/img/astrobot.webp';
-  })();
+  const ICON = new URL(
+  'assets/img/astrobot.webp',
+  window.location.href
+).href;
 
   const css = `
 /* Palette hierarchy (all from the site's theme variables, so every theme and light/dark variant follows):
@@ -1232,7 +1232,7 @@
       <div class="jpt-comp">
         <div class="jpt-in">
           <button class="jpt-ib jpt-plus" type="button" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask me anything" aria-label="Ask Jampol a question">
+<input type="text" id="jpt-chat-input" name="jpt-chat-question" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask me anything" aria-label="Ask Jampol a question">
           <button class="jpt-ib jpt-send" type="button" aria-label="Send" title="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
         </div>
       </div>
@@ -1503,7 +1503,7 @@
     root.classList.remove('jpt-closing');
     if (!open && isOpen() && !mqp.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('jpt-closing');                    // play the notch retract, then hide
-      closeT = setTimeout(() => root.classList.remove('open', 'jpt-closing'), 300);   // = --bn-t-c in bot-notch.css (.28s) + a hair
+      closeT = setTimeout(() => root.classList.remove('open', 'jpt-closing'), 300);   // = --bn-t-c in bot-notch.min.css (.28s) + a hair
     } else root.classList.toggle('open', open);
     if (!open) setMenu(false);
     if (open) { place(); boot(); setTimeout(() => { if (!menuOpen()) focusIn(); }, 30); }
@@ -1585,7 +1585,7 @@
 
   /* ───────────── taskbar search bar: the far left of the taskbar, before the social links ─────────────
    * Click or focus it and the chat opens above it. Type a question and press Enter to ask it. The bar stays
-   * the input while the chat is open. Hidden on the phone layout (see bot-notch.css), which has its own bottom bar. */
+   * the input while the chat is open. Hidden on the phone layout (see bot-notch.min.css), which has its own bottom bar. */
   const mountSearch = () => {
     if (document.getElementById('taskbar-ask')) return;
     const bar = document.getElementById('top-panel') || document.querySelector('.top-panel, .taskbar');
@@ -1593,7 +1593,7 @@
     const f = document.createElement('form');
     f.id = 'taskbar-ask'; f.className = 'taskbar-search'; f.setAttribute('role', 'search'); f.setAttribute('autocomplete', 'off');
     f.innerHTML = '<button type="button" class="taskbar-plus" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
-      '<input type="text" placeholder="Ask Jampol" aria-label="Ask Jampol a question" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input type="text" id="jpt-taskbar-input" name="jpt-taskbar-question" placeholder="Ask Jampol" aria-label="Ask Jampol a question" autocomplete="off" autocapitalize="off" spellcheck="false">' +
       '<button type="submit" class="taskbar-send" aria-label="Send" title="Send" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>';
     const social = bar.querySelector('.panel-connect');
     const mb = bar.querySelector('.taskbar-menu, #taskbar-menu-btn');
@@ -1652,7 +1652,7 @@
 /* Desktop only: the Ask Jampol chat acts like a window.
    Focus / click inside it (its window, topic menu or the taskbar search field) brings it to the front.
    A click or focus anywhere else (another window, the desktop, the taskbar) sends it behind the windows.
-   CSS side: window-frame.css section 10 (.jpt-behind). Android uses its own bubble/sheet logic and is skipped. */
+   CSS side: window-frame.min.css section 10 (.jpt-behind). Android uses its own bubble/sheet logic and is skipped. */
 (function () {
   'use strict';
   var mq = window.matchMedia('(min-width: 769px)');

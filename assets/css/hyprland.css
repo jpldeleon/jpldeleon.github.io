@@ -13,7 +13,7 @@
   /* space reserved at the top */
   --desk-pad: 28px;
   /* Conky / Experience / Skills / Projects: one distance from the left, right and top of the screen
-     (the perimeter frame sits just outside it, see hyprland-frame.css) */
+     (the perimeter frame sits just outside it, see hyprland-frame.min.css) */
   --desk-top: var(--desk-pad);}.top-panel{position: fixed;
   top: var(--panel-gap);
   left: 12px;
@@ -1666,7 +1666,7 @@ textarea {
 # About pane: compact type and spacing so the whole text fits without scrolling
 # (JetBrains Mono is wide). It only scrolls as a last resort on very short screens.
 --------------------------------------------------------------*/
-/* The About card is a <section>: cancel main.css's `section { padding: 60px 0 }`,
+/* The About card is a <section>: cancel main.min.css's `section { padding: 60px 0 }`,
    which was the empty space above "About me" and below the text. */
 .ab-term {
   padding: 0;
@@ -2023,7 +2023,7 @@ textarea {
 # Each tile previews its theme: background, surface bar, text line,
 # accent dot and highlight dot. The active tile gets a ring + check.
 # Buttons keep .theme-dot / data-theme-choice so main.js and the
-# Android tile work unchanged. Colours come from --t-* in main.css.
+# Android tile work unchanged. Colours come from --t-* in main.min.css.
 --------------------------------------------------------------*/
 #panel-theme-pop.panel-popover {
   width: min(300px, calc(100vw - 16px));
@@ -2160,7 +2160,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
 
 /*--------------------------------------------------------------
 # DESKTOP FIT (laptops: mdpi 1366x768, hiDPI scaled ~960-1280px, touch laptops)
-# Desktop view now starts at 769px (lineageos.css owns everything below / touch portrait tablets).
+# Desktop view now starts at 769px (lineageos.min.css owns everything below / touch portrait tablets).
 # - --hero-span = width the hero (+About) occupy from the left edge, so the right column never collides.
 # - right column (Experience + Skills) never runs under the taskbar: it is capped to the free height,
 #   gets tighter spacing on short screens, and fades out instead of overlapping the dock.
@@ -2309,7 +2309,7 @@ html body .panel-popover .theme-dots .theme-dot.active {
 
 /*--------------------------------------------------------------
 # Experience + Skills: ONE format for every theme (the Everforest look).
-# Pinned with !important so theme files (theme-palette.css, main.css ...) loaded after this one cannot change
+# Pinned with !important so theme files (theme-palette.min.css, main.min.css ...) loaded after this one cannot change
 # the size, spacing, width or description style per theme. Desktop only.
 --------------------------------------------------------------*/
 @media (not ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px)))) {
@@ -2564,7 +2564,7 @@ html .desk-right .prj-widget .skl-list li:last-child { margin-bottom: 0 !importa
 }
 
 /*--------------------------------------------------------------
-# Colour Paper + Ink Paper: Experience and Skills are cards (theme-palette.css). Projects was left out, so it sat
+# Colour Paper + Ink Paper: Experience and Skills are cards (theme-palette.min.css). Projects was left out, so it sat
 # 14px further left than the other two, ran past their edge and came out tiny. It gets the same card here, and the
 # three cards are widened and shifted by their padding, so the text column is identical in every theme.
 --------------------------------------------------------------*/
@@ -2618,7 +2618,7 @@ html:is([data-theme=colorpaper],[data-theme=inkpaper]) body .prj-widget .skl-dot
 /*--------------------------------------------------------------
 # Profile photo tint (theme-aware)
 # Every profile photo (sidebar, hero, About, Resume, and the Notch avatar in
-# top-notch.css) gets the same tint: the active theme's accent mixed into
+# top-notch.min.css) gets the same tint: the active theme's accent mixed into
 # its surface, laid over the photo with the "color" blend mode. The photo keeps
 # its light and dark detail and takes on the theme's hue, so a theme or
 # light/dark switch retints every photo. No colours are hardcoded.

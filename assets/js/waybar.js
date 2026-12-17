@@ -15,7 +15,7 @@
   function $(id) { return document.getElementById(id); }
   function onMq(fn) { mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn); }
 
-  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js, top-notch.js and the query at the top of lineageos.css */
+  /* ANDROID MODE: must stay identical to ANDROID_MQ in app.js, top-notch.js and the query at the top of lineageos.min.css */
   var ANDROID_MQ = '(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)';
   var droid = window.matchMedia(ANDROID_MQ);
   function onDroid(fn) { droid.addEventListener ? droid.addEventListener('change', fn) : droid.addListener(fn); }

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   window-frame.css: shared window design system (desktop + Android)
-   Load LAST (after waybar.css / hyprland-frame.css / theme-palette.css).
+   window-frame.min.css: shared window design system (desktop + Android)
+   Load LAST (after waybar.min.css / hyprland-frame.min.css / theme-palette.min.css).
 
    Anatomy
      outer frame  = --shell-surface            (titlebar is part of it, no divider)
@@ -141,7 +141,7 @@ html:root body .qm-window.qm-window .qm-content {
       (keyed on the existing mobile classes: .adr-sheet / .um-sheet / .qm-sheet / .hb-sheet)
    ========================================================================== */
 
-/* Everything in 4a and 4c is wrapped in the SAME mobile query lineageos.css uses, because
+/* Everything in 4a and 4c is wrapped in the SAME mobile query lineageos.min.css uses, because
    lineageos.js adds .adr-sheet on desktop too: unscoped, it would hide the desktop buttons. */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   /* 4a. windows opened as sheets (resume, projects, certificates, ...) */
@@ -248,7 +248,7 @@ html:root body .qm-window.qm-window .qm-content {
       Outer shell = --shell-surface (16px top / 6px bottom corners). A recessed
       --background-color panel (12px corners) sits inside it, leaving a thin even ring of frame.
       The panel is a pseudo-element behind the applet's own content, so no markup or layout changes.
-      The four bottom applets (toolbox, notifications, hero, chat) are notch extensions: see bot-notch.css.
+      The four bottom applets (toolbox, notifications, hero, chat) are notch extensions: see bot-notch.min.css.
    ========================================================================== */
 @media (min-width: 769px) {
   html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #hobbies-popover, #clock-popover) {

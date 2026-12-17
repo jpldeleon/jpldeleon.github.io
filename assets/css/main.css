@@ -1768,7 +1768,7 @@ section {
   color: var(--nav-hover-color);
 }
 .typed-cursor,
-Map to active/hover color .typed {
+.typed {
   color: var(--default-color);
   font-family: "JetBrains Mono", monospace;
 }

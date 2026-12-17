@@ -50,7 +50,7 @@
   const SHORT = {'SEO & Analytics':'SEO','Web Development & CMS':'Web & CMS','AI & AI-assisted Workflow':'AI','Creative & Media':'Creative'};
   const ORDER = new Map(TOOLS.map((t, i) => [t, i]));
 
-  /* same query as lineageos.css / lineageos.js ("ANDROID MODE") */
+  /* same query as lineageos.min.css / lineageos.js ("ANDROID MODE") */
   const PHONE = window.matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');
   const SHEET_ID = 'toolbox';
 

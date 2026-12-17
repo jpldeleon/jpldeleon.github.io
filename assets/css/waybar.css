@@ -4,7 +4,7 @@
 # The theme applet, restart button and clock applet are the existing
 # elements, moved here by waybar.js; below 769px they go back to the taskbar
 # and this bar is hidden. Flat and matte: solid theme surfaces only, no
-# gradients, borders, dividers or outlines. Load after theme-palette.css.
+# gradients, borders, dividers or outlines. Load after theme-palette.min.css.
 --------------------------------------------------------------*/
 :root {
   --wb-h: 38px;              /* waybar.js sets this to the collapsed Notch height */
@@ -193,9 +193,9 @@
 }
 
 /* Conky widgets (Experience, Skills, Projects): --desk-top is the distance from the top edge that their text and
-   their expanded cards are pinned to (hyprland.css, conky-widget.css). Derive it from the bar's measured bottom edge,
+   their expanded cards are pinned to (hyprland.min.css, conky-widget.min.css). Derive it from the bar's measured bottom edge,
    so the widgets never sit under the bar at any resolution. 24px = the expanded card's 12px top padding
-   + a 12px gap, so the card edge itself stays clear of the chips. This also replaces hyprland.css's old
+   + a 12px gap, so the card edge itself stays clear of the chips. This also replaces hyprland.min.css's old
    "+52px below the Notch" rule for narrow desktops, because the bar now spans the whole top edge. */
 @media (min-width: 769px) {
   :root { --desk-top: max(var(--desk-pad, 28px), calc(var(--wb-bottom) + 24px)); }
@@ -213,7 +213,7 @@
   .waybar #panel-theme-btn { width: 104px; }
 }
 
-/* Android shell: a portrait touch tablet (or a phone on its side) can be wider than 768px, but it still gets the Android top bar from lineageos.css,
+/* Android shell: a portrait touch tablet (or a phone on its side) can be wider than 768px, but it still gets the Android top bar from lineageos.min.css,
    so the Waybar stays out of it. Same two conditions as the Android query; widths up to 768px are already covered by the base rule above. */
 @media (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
        (hover: none) and (pointer: coarse) and (max-height: 500px) {

@@ -173,7 +173,7 @@
 
 /*--------------------------------------------------------------
 # One type system for the three widgets (Experience, Projects, Skills) and their expanded details.
-# Pinned with !important for the same reason hyprland.css pins its sizes: theme files load later
+# Pinned with !important for the same reason hyprland.min.css pins its sizes: theme files load later
 # and used to change weight, case and size per theme. Colours are untouched (still theme / group driven).
 #   widget title ........ 12px / 700, uppercase
 #   section label ....... 11px / 700, uppercase, wide tracking   (job, project group, skill category)

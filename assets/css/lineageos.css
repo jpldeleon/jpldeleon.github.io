@@ -2431,7 +2431,7 @@
   fill: currentColor;
 }
 /* Android hero: the avatar is cloned into .adr-hero (not .hero-applet), so the badge rules in
-   hero.css never reach it. Same badge, sized and placed relative to the avatar box. */
+   hero.min.css never reach it. Same badge, sized and placed relative to the avatar box. */
 @media (max-width: 768px),
   (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
@@ -2468,7 +2468,7 @@
 
 /* ═════ Portrait Hyprland shell (Ax-Shell inspired): one connected frame, a top notch (CAVA only) that morphs into a compact Quick Settings panel
    with the desktop notch's own springs, Waybar pills beside it, and a compact five-icon bottom notch. Surfaces use --shell-surface from
-   hyprland-frame.css, so every theme follows. All of it lives in the phone query; desktop is untouched. No borders, lines or shadows. ═════ */
+   hyprland-frame.min.css, so every theme follows. All of it lives in the phone query; desktop is untouched. No borders, lines or shadows. ═════ */
 @media (max-width: 768px),
   (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
@@ -2519,7 +2519,7 @@
     }
   }
 
-  /* frame, and the notch "ears": the same three-layer masks as the desktop notches (top-notch.css / bot-notch.css), so every notch edge curves into
+  /* frame, and the notch "ears": the same three-layer masks as the desktop notches (top-notch.min.css / bot-notch.min.css), so every notch edge curves into
    the frame line. The id selectors and !important beat this file's rule that strips mask images inside the phone layer. */
   .adr-frame {
     position: fixed;
@@ -3328,7 +3328,7 @@
 }
 
 /* Android notification shade: collapsed CAVA alignment + expanded-only curved ears.
-   Append this to the END of assets/css/lineageos.css.
+   Append this to the END of assets/css/lineageos.min.css.
    No JavaScript or notification interactions are changed. */
 
 /* Keep the ten CAVA bars centred in the actual collapsed notch, independent
