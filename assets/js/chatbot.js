@@ -1069,8 +1069,8 @@
    * Focusing or submitting the taskbar bar opens this chat box right above it.
    * window.jptOpen() opens it from anywhere else. */
   const ICON = (() => {
-    try { const src = document.currentScript && document.currentScript.src; if (src) return new URL('../img/astrobot.svg', src).href; } catch (e) {}
-    return 'assets/img/astrobot.svg';
+    try { const src = document.currentScript && document.currentScript.src; if (src) return new URL('../img/astrobot.webp', src).href; } catch (e) {}
+    return 'assets/img/astrobot.webp';
   })();
 
   const css = `
