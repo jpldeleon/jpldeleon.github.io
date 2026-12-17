@@ -195,8 +195,8 @@
     [
       `I'm a beginner in AI and still learning its practical applications.`,
       ``,
-      `• **Using now:** prompt and context engineering, and AI-assisted coding for my portfolio`,
-      `• **Exploring:** LLM API integration and local models with Ollama`,
+      `• **Using now:** prompt and context engineering, and AI-assisted coding with Claude Code and OpenAI Codex for my portfolio`,
+      `• **Exploring:** agentic engineering (coding agents with human review and testing), LLM API integration and local models with Ollama`,
       `• **Learning next:** RAG, embeddings and semantic search, and AI agents`,
       `• **Interested in:** AI for SEO workflows, automation and useful tools, always AI-assisted and human-checked`,
       ``,
