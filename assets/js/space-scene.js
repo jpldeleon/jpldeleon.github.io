@@ -113,13 +113,16 @@
     front.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  var lastAstW = "", lastAstH = "";
   function layout() {
     mobile = mqMobile.matches;
     astH = vh * (mobile ? .26 : .38);
     astW = astH * aspect;
     if (astW > .7 * vw) { astW = .7 * vw; astH = astW / aspect; }
-    astro.style.width = astW.toFixed(1) + "px";
-    astro.style.height = astH.toFixed(1) + "px";
+    var wpx = astW.toFixed(1) + "px", hpx = astH.toFixed(1) + "px";
+    /* layout() also runs from a 1s interval: skip unchanged writes so the dock read below does not force a reflow every second. */
+    if (wpx !== lastAstW) { astro.style.width = wpx; lastAstW = wpx; }
+    if (hpx !== lastAstH) { astro.style.height = hpx; lastAstH = hpx; }
     if (mobile) {
       parX = .05 * vw;
       parY = Math.max(8, .014 * vh);
@@ -205,36 +208,60 @@
   /* Each layer is a soft, domain-warped cloud mask (0..1) shaped by the edge weight. */
   var LAYER_SCALE = [1.7, 2.5, 3.3];
 
+  /* The noise bake is ~60k pixels x 3 layers of fbm: done in one go it is a single long task (blocks input and counts towards TBT).
+     It now runs in ~8ms slices, and the previous nebula (if any) keeps drawing until the new one is complete. A newer call
+     (e.g. after a resize) supersedes any build still in progress. */
+  var nebulaBuildId = 0;
+  function nextSlice(fn) {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout: 150 });
+    else setTimeout(fn, 16);
+  }
+
   function buildNebula() {
-    var nw = Math.max(64, Math.round(Math.min(vw, 1920) / 6)),
+    var id = ++nebulaBuildId,
+      nw = Math.max(64, Math.round(Math.min(vw, 1920) / 6)),
       nh = Math.max(40, Math.round(nw * vh / vw)),
-      n = nw * nh, asp = vw / vh, s = nebula.seed;
-    nebula.cv.width = nw;
-    nebula.cv.height = nh;
-    nebula.w = nw;
-    nebula.h = nh;
-    nebula.img = nebula.ctx.createImageData(nw, nh);
-    nebula.layers = [];
-    for (var li = 0; li < 3; li++) {
-      var L = new Float32Array(n), sc = LAYER_SCALE[li],
-        ox = hash(li, 1, s) * 90, oy = hash(li, 2, s) * 90, ls = s + li * 1009;
-      for (var y = 0; y < nh; y++) {
-        var v = y / nh;
-        for (var x = 0; x < nw; x++) {
-          var u = x / nw, px = u * asp * sc + ox, py = v * sc + oy,
-            wx = fbm(px, py, ls + 11, 3), wy = fbm(px, py, ls + 23, 3),
-            d = fbm(px + (wx - .5) * 1.7, py + (wy - .5) * 1.7, ls + 7, 5),
-            cloud = smooth((d - .44) / .34),
-            detail = clamp(.5 + 1.1 * fbm(px * 3.1, py * 3.1, ls + 31, 3), 0, 1.15),
-            wob = fbm(u * asp * 1.3 + ox, v * 1.3 + oy, ls + 53, 3),
-            e = clamp((.04 + .96 * edgeWeight(u, v)) * (.5 + 1.0 * wob), 0, 1);
-          L[y * nw + x] = cloud * detail * e;
-        }
-      }
-      nebula.layers.push(L);
+      n = nw * nh, asp = vw / vh, s = nebula.seed,
+      layers = [], li = 0, y = 0, L, sc, ox, oy, ls;
+
+    function startLayer() {
+      L = new Float32Array(n); sc = LAYER_SCALE[li];
+      ox = hash(li, 1, s) * 90; oy = hash(li, 2, s) * 90; ls = s + li * 1009;
     }
-    nebula.dirty = true;
-    placeDust();
+    startLayer();
+
+    function step() {
+      if (id !== nebulaBuildId) return;            // superseded
+      var t0 = performance.now();
+      while (li < 3) {
+        for (; y < nh;) {
+          var v = y / nh;
+          for (var x = 0; x < nw; x++) {
+            var u = x / nw, px = u * asp * sc + ox, py = v * sc + oy,
+              wx = fbm(px, py, ls + 11, 3), wy = fbm(px, py, ls + 23, 3),
+              d = fbm(px + (wx - .5) * 1.7, py + (wy - .5) * 1.7, ls + 7, 5),
+              cloud = smooth((d - .44) / .34),
+              detail = clamp(.5 + 1.1 * fbm(px * 3.1, py * 3.1, ls + 31, 3), 0, 1.15),
+              wob = fbm(u * asp * 1.3 + ox, v * 1.3 + oy, ls + 53, 3),
+              e = clamp((.04 + .96 * edgeWeight(u, v)) * (.5 + 1.0 * wob), 0, 1);
+            L[y * nw + x] = cloud * detail * e;
+          }
+          y++;
+          if (performance.now() - t0 > 8) { nextSlice(step); return; }
+        }
+        layers.push(L); li++; y = 0;
+        if (li < 3) startLayer();
+      }
+      nebula.cv.width = nw;
+      nebula.cv.height = nh;
+      nebula.w = nw;
+      nebula.h = nh;
+      nebula.img = nebula.ctx.createImageData(nw, nh);
+      nebula.layers = layers;
+      nebula.dirty = true;
+      placeDust();
+    }
+    step();
   }
 
   /* Colourise the cached masks from the current (eased) palette. */
@@ -413,8 +440,16 @@
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
   }
 
+  /* The selector scans the whole document, so re-check a few times a second instead of on every frame. */
+  var qmAt = -1e3, qmOpen = false;
+  function quickMessageOpen() {
+    var t = performance.now();
+    if (t - qmAt > 250) { qmAt = t; qmOpen = !!document.querySelector(".qm-overlay:not(.is-minimized),.qm-sheet"); }
+    return qmOpen;
+  }
+
   function drawOrbs() {
-    if (document.querySelector(".qm-overlay:not(.is-minimized),.qm-sheet")) return;
+    if (quickMessageOpen()) return;
     var nc = cur.length, maxR = .46 * vw;
     for (var i = 0; i < orbs.length; i++) {
       var o = orbs[i], n = Math.min(o.a * astH, maxR), m = n * o.e,
@@ -504,8 +539,10 @@
   }
 
   var last = performance.now();
+  var MIN_FRAME_MS = 1000 / 30 - 2;   // ambient motion is very slow: 30fps looks identical and halves the per-second work
   function frame(now) {
     animationFrame = requestAnimationFrame(frame);
+    if (now - last < MIN_FRAME_MS) return;
     var dt = Math.min((now - last) / 1e3, .1);
     last = now;
     mqReduce.matches || (clock += dt);
