@@ -9,26 +9,41 @@ A personal portfolio and interactive resume for an **SEO & Web Specialist** (Tec
 
 ---
 
+## 👋 About me
+
+I'm John Paul De Leon, an SEO & Web Specialist based in Metro Manila. I started with more than five years of Off-Page SEO work, then got curious about what happens on the site itself and moved toward Technical and On-Page SEO.
+
+I work mostly on WordPress and WooCommerce projects, and I can read and edit a site's HTML, CSS and JavaScript. That helps me trace problems to their cause and fix them, not just report them.
+
+- **Core:** Technical SEO, On-Page SEO, Off-Page SEO, WordPress, web development
+- **Exploring:** AEO / GEO and AI search
+
 ## ✨ Features
 
-- **Linux Mint-inspired desktop (desktop view):** the resume is laid out like a Linux Mint desktop, with a taskbar and windowed apps for Resume, Projects and Contact & Socials.
-- **LineageOS-inspired mobile view:** on phones the layout switches to an Android/LineageOS-style interface instead of shrinking the desktop.
+- **Linux desktop view:** a Hyprland-inspired layout with a Waybar, a top notch, a taskbar and app windows.
+- **Android-style mobile view:** on phones the layout switches to a LineageOS-inspired interface with Quick Settings.
+- **System Information window:** the project's overview, technology, infrastructure and PageSpeed Insights results.
+- **Quick message:** send me a message from the site, powered by a Cloudflare Worker and Resend.
 - **Simple chatbot:** a built-in chatbot visitors can use to ask about me and my work.
-- **Theme toggle:** switch between color themes such as Everforest, Gruvbox, Monokai Pro, Dracula Pro, Nord Frost, Kanagawa Dragon and Flexoki.
+- **Theme toggle:** switch between color themes such as Everforest, Gruvbox, Monokai Pro, Dracula Pro, Nord Frost, Kanagawa Dragon, Flexoki and more.
 - **Resume view:** professional summary, work history, skills, a tools section (icons and names), education and certifications, with a one-click PDF download.
 - **Filterable projects:** browse by category (SEO, WordPress, Web Dev, Certificates) and open each project to see what it does and how it was built.
 - **Responsive and SEO-ready:** semantic HTML, canonical URL, Open Graph and Twitter Card metadata.
 
 ## 🧰 Built with
 
-- HTML, CSS and JavaScript (no build step)
-- Bootstrap (the starting point for the layout)
+- HTML5, CSS3 and JavaScript
+- Bootstrap 5 (the starting point for the layout)
+- Font Awesome, GLightbox and Typed.js
+- esbuild and Lightning CSS for minification
+- Cloudflare Workers and Resend for the quick message
+- Google Analytics 4 and Google Search Console
 - GitHub Pages for hosting
 - AI-assisted development with OpenAI Codex and Claude Code
 
 ## 🌱 How it was built
 
-This site started from **Bootstrap**. From there I vibe coded it into something more playful: a Linux Mint-style desktop for large screens, a LineageOS-style interface for mobile, a simple chatbot and a theme toggle. I used AI coding agents (OpenAI Codex and Claude Code) by describing what I wanted, testing what came back, and iterating until it worked. The content, design direction and final decisions are mine. The AI sped up the building.
+This site started from **Bootstrap**. From there I vibe coded it into something more playful: a Linux desktop-style interface for large screens, a LineageOS-style interface for mobile, a simple chatbot and a theme toggle. I used AI coding agents (OpenAI Codex and Claude Code) by describing what I wanted, testing what came back, and iterating until it worked. The content, design direction and final decisions are mine. The AI sped up the building.
 
 ## 📁 Featured projects
 

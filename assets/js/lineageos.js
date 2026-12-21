@@ -36,6 +36,7 @@
     <section class="adr-shade" id="adr-shade" aria-label="Quick settings and notifications">
       <span class="adr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <div class="adr-sh-in"><div class="adr-sh-pane" inert>
+      <div class="adr-qs-head" aria-hidden="true"><b></b><span></span></div>
       <div class="adr-tiles">
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
         <form class="adr-tile adr-search" data-ask role="search" action="#" autocomplete="off">
@@ -44,7 +45,7 @@
           <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
         </form>
         <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
-        <div class="adr-tile adr-mon" role="group" aria-label="System monitor"><span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img" title="CPU"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span><span aria-label="RAM" class="hob-gauge" data-stat="ram" role="img" title="RAM"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span><span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img" title="Storage"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span></div>
+        <button class="adr-tile" data-tile="sysinfo" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-desktop"></i></span><span class="tx"><b>System</b><small>Information</small></span></button>
       </div>
       <div class="adr-cs" role="group" aria-label="Contrast">
         <i class="adr-cs-ic fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
@@ -578,6 +579,7 @@
     shadeOpen = open;
     pane.inert = !open; shade.classList.toggle('open', open); scrim.classList.toggle('show', open);
     status.classList.toggle('shade-open', open); status.setAttribute('aria-expanded', String(open));
+    if (open) { const now = new Date(); $('.adr-qs-head b', shade).textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); $('.adr-qs-head span', shade).textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
     if (open) { heads.classList.remove('show'); fitShade(); if (window.HobStats && HobStats.refresh) HobStats.refresh(); }
     render();                               // events are kept
   }
@@ -654,6 +656,7 @@
           if (window.InkTheme && InkTheme.active()) InkTheme.queue(() => setShade(false)); else setShade(false);
         }
       }
+      else if (k === 'sysinfo') { setShade(false); if (window.SysInfo) SysInfo.open(); }
       else if (k === 'hobbies') { setShade(false); openHobbies(); }
       else if (k === 'restart') { setShade(false); closeWindows(); resetContrast(); const r = $('#panel-restart-btn'); if (r) r.click(); else location.reload(); }
       return;

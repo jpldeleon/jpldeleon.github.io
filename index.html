@@ -956,6 +956,8 @@
   <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css) -->
   <link href="assets/css/waybar.min.css" rel="stylesheet" />
+  <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
   <link href="assets/css/window-frame.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/window-frame.min.css" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
@@ -964,7 +966,7 @@
        the rest of lineageos.min.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
        Keep these three rules before the link so the phone rules inside lineageos.min.css still override them. -->
   <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
-  <link href="assets/css/lineageos.min.css?v=4" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
+  <link href="assets/css/lineageos.min.css?v=5" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1020,6 +1022,9 @@
     <div class="wb-side wb-right">
       <div class="wb-slot" data-wb-slot="hobbies"></div>
       <div class="wb-slot" data-wb-slot="restart"></div>
+      <div class="wb-chip">
+        <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
+      </div>
       <div class="wb-chip wb-status">
         <span class="wb-net" id="wb-net" role="status"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
         <span class="wb-bat" id="wb-bat" role="status"><i aria-hidden="true" class="wb-bat-ico fa-solid fa-battery-three-quarters"></i></span>
@@ -1948,6 +1953,7 @@
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
   <script src="assets/js/min/waybar.min.js" defer></script>
+  <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>
     (function () {
@@ -1981,7 +1987,7 @@
       });
     })();
   </script>
-  <script src="assets/js/min/lineageos.min.js?v=2" defer></script>
+  <script src="assets/js/min/lineageos.min.js?v=3" defer></script>
   <script src="assets/js/min/quick-message.min.js" defer></script>
   <script>
     (() => {

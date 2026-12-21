@@ -3348,3 +3348,17 @@
 #adr-top .adr-shade:not(.open) .adr-viz i {
   flex: 0 0 3px;
 }
+/* Android-style Quick Settings (expanded notch only): clock row, brightness-style slider, pill tiles */
+@media (max-width: 768px),
+  (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+  (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  #adr-top .adr-shade .adr-qs-head { display: flex; align-items: baseline; gap: 8px; padding: 0 6px 8px; order: -3; }
+  #adr-top .adr-shade .adr-qs-head b { font-size: 24px; font-weight: 500; line-height: 1; }
+  #adr-top .adr-shade .adr-qs-head span { font-size: 12px; color: var(--dim); }
+  #adr-top .adr-shade .adr-cs { order: -2; margin: 0 2px 8px; }
+  #adr-top .adr-shade .adr-cs-bar { height: 22px; margin-top: -11px; border-radius: 11px; }
+  #adr-top .adr-shade .adr-tiles { order: -1; }
+  #adr-top .adr-shade .adr-tile { border-radius: 999px; }
+  #adr-top .adr-shade .adr-tile .ic { border-radius: 50%; }
+}
+@media (max-height: 500px) { #adr-top .adr-shade .adr-qs-head { display: none; } }
