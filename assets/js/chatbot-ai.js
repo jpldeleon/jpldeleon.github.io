@@ -125,6 +125,10 @@
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
+    if (button.classList.contains('jpt-send')) {
+      ask(input.value);
+      return true;
+    }
     const key = button.dataset.q;
     const query = TOPICS[key] || key || button.dataset.label || button.textContent.trim();
     ask(query, button.dataset.label || (TOPICS[key] ? button.textContent.trim() : ''));
