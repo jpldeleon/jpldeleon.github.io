@@ -114,7 +114,7 @@ async function handleChat(request, env, headers) {
     }
     const result = await response.json();
     const reply = typeof result.output_text === "string" ? result.output_text.trim() :
-      (result.output || []).flatMap((item) => item.content || []).filter((part) => part.type === "output_text").map((part) => part.text).join("\\n").trim();
+      (result.output || []).flatMap((item) => item.content || []).filter((part) => part.type === "output_text").map((part) => part.text).join("\n").trim();
     if (!reply) return json({ ok: false, error: "empty_response" }, 502, headers);
     return json({ ok: true, reply }, 200, headers);
   } catch {
