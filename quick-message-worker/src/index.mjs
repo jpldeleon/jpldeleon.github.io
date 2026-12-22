@@ -87,34 +87,46 @@ async function handleChat(request, env, headers) {
     role: item && item.role === "assistant" ? "assistant" : "user",
     content: clean(item && item.content).slice(0, 1500),
   })).filter((item) => item.content);
-  if (!env.OPENAI_API_KEY) return json({ ok: false, error: "not_configured" }, 500, headers);
+  if (!env.GEMINI_API_KEY) return json({ ok: false, error: "not_configured" }, 500, headers);
   if (env.RATE_LIMITER) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const { success } = await env.RATE_LIMITER.limit({ key: "chat:" + ip });
     if (!success) return json({ ok: false, error: "rate_limited" }, 429, headers);
   }
   try {
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
-        "Content-Type": "application/json",
+    const contents = [
+      ...safeHistory.map((item) => ({
+        role: item.role === "assistant" ? "model" : "user",
+        parts: [{ text: item.content }],
+      })),
+      { role: "user", parts: [{ text: message }] },
+    ];
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": env.GEMINI_API_KEY,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: CHAT_INSTRUCTIONS }] },
+          contents,
+          generationConfig: { maxOutputTokens: 500 },
+        }),
       },
-      body: JSON.stringify({
-        model: "gpt-4.1-mini",
-        instructions: CHAT_INSTRUCTIONS,
-        input: [...safeHistory, { role: "user", content: message }],
-        max_output_tokens: 500,
-        store: false,
-      }),
-    });
+    );
     if (!response.ok) {
       const status = response.status;
       return json({ ok: false, error: status === 429 ? "rate_limited" : "upstream_error" }, status === 429 ? 429 : 502, headers);
     }
     const result = await response.json();
-    const reply = typeof result.output_text === "string" ? result.output_text.trim() :
-      (result.output || []).flatMap((item) => item.content || []).filter((part) => part.type === "output_text").map((part) => part.text).join("\n").trim();
+    const reply = (result.candidates || [])
+      .flatMap((candidate) => candidate.content?.parts || [])
+      .filter((part) => typeof part.text === "string")
+      .map((part) => part.text)
+      .join("\\n")
+      .trim();
     if (!reply) return json({ ok: false, error: "empty_response" }, 502, headers);
     return json({ ok: true, reply }, 200, headers);
   } catch {
