@@ -205,8 +205,6 @@
     register($('panel-restart-btn'), 'restart');
     var clock = $('wb-clock');
     register(clock && clock.closest('.panel-menu'), 'clock');
-    var hobbies = $('panel-hobbies-btn');
-    register(hobbies && hobbies.closest('.panel-menu'), 'hobbies');
     place();
 
     if (themeBtn) {

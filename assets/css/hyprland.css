@@ -163,12 +163,7 @@
     0 0 0 0 var(--band-2),
     0 0 0 0 var(--band-3),
     var(--shadow-extra);
-  transition: box-shadow 0.35s var(--lx-ease);}.sidebar-avatar:hover,.sidebar-avatar:focus-within{box-shadow:
-    0 0 0 calc(var(--band-size) * 1) var(--band-1),
-    0 0 0 calc(var(--band-size) * 2) var(--band-2),
-    0 0 0 calc(var(--band-size) * 3) var(--band-3),
-    0 0 0 calc(var(--band-size) * 4) var(--band-4),
-    var(--shadow-extra);}@media (prefers-reduced-motion: reduce){.sidebar-avatar{transition: none;}}:root{--lx-hover: color-mix(in srgb, var(--accent-highlight), transparent 84%);
+  transition: box-shadow 0.35s var(--lx-ease);}@media (prefers-reduced-motion: reduce){.sidebar-avatar{transition: none;}}:root{--lx-hover: color-mix(in srgb, var(--accent-highlight), transparent 84%);
   --lx-active: color-mix(in srgb, var(--accent-highlight), transparent 72%);}.hero-sidebar .sidebar-contact-item,.portfolio .portfolio-filters li,.wm-project-card{transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;}.hero-sidebar .sidebar-contact-item:hover,.wm-project-card:hover{transform: none;
   box-shadow: none;
   background: var(--lx-hover);
@@ -2624,10 +2619,6 @@ body {
 html body .sidebar-avatar .profile-image::after {
   background-color: var(--photo-tint);
   opacity: var(--photo-tint-amount);
-}
-
-html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after {
-  opacity: calc(var(--photo-tint-amount) + .2);
 }
 
 /* About: round photo (the wrapper clips to the circle) */

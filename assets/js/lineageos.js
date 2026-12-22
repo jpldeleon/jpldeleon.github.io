@@ -55,7 +55,6 @@
       <div class="adr-nhead"><span class="adr-lab">Notifications</span><button class="adr-clear" type="button">CLEAR ALL</button></div>
       <div class="adr-list" role="log" aria-live="polite"></div>
       <div class="adr-foot">
-        <a class="adr-deb" href="https://johnoffthewall.github.io/" target="_blank" rel="noopener noreferrer" aria-label="John Off the Wall (opens in a new tab)" title="John Off the Wall"><i class="fa-brands fa-debian" aria-hidden="true"></i></a>
         <div class="adr-grab" tabindex="0" role="button" aria-label="Close quick settings"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       </div></div>
     </section>
@@ -291,7 +290,7 @@
 
   /* ───────── notifications ───────── */
   const events = [];                       // everything notifications.js reports
-  let hobTab = null, shadeOpen = false, headsT = 0;
+  let shadeOpen = false, headsT = 0;
   const when = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'now' : m + 'm'; };
 
   /* heads-up pill: sits just under the top notch */
@@ -311,200 +310,6 @@
     if (!shadeOpen) showHeads(icon, title, 2600);           // heads-up pill in the status bar
   }
   const row = (icon, title, ts, text) => `<div class="adr-n"${text ? ` title="${esc(text)}"` : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i><span class="nt">${esc(title)}</span><time>${when(ts)}</time></div>`;
-
-  /* Font Awesome icon for a hobby, picked from keywords in its name (first match wins) */
-  const HOB_ICONS = [
-    [/linux|ubuntu|mint|arch\b|distro/i, 'fa-brands fa-linux'],
-    [/android|lineage/i, 'fa-brands fa-android'],
-    [/rom|firmware|flash|chip|embedded|arduino|raspberry/i, 'fa-solid fa-microchip'],
-    [/hardware|pc build|\bpc\b|computer|troubleshoot|repair/i, 'fa-solid fa-computer'],
-    [/open[- ]?source|foss|free (&|and) /i, 'fa-solid fa-code-branch'],
-    [/llm|\bai\b|artificial|machine learning|model/i, 'fa-solid fa-robot'],
-    [/ui\/?ux|design|ui\b|ux\b|graphic|art\b|draw|sketch/i, 'fa-solid fa-pen-ruler'],
-    [/web|site|internet|browser|wordpress/i, 'fa-solid fa-globe'],
-    [/cod(e|ing)|program|script|develop|learn/i, 'fa-solid fa-code'],
-    [/news|emerging|trend|article|blog/i, 'fa-solid fa-newspaper'],
-    [/desktop|custom|theme|rice|dotfile/i, 'fa-solid fa-desktop'],
-    [/mobile|phone|smartphone|gadget/i, 'fa-solid fa-mobile-screen'],
-    [/terminal|shell|cli\b|command/i, 'fa-solid fa-terminal'],
-    [/server|self-?host|homelab|cloud/i, 'fa-solid fa-server'],
-    [/network|wi-?fi|router/i, 'fa-solid fa-network-wired'],
-    [/secur|privacy|vpn/i, 'fa-solid fa-shield-halved'],
-    [/guitar/i, 'fa-solid fa-guitar'],
-    [/music|song|playlist|band|listen/i, 'fa-solid fa-music'],
-    [/game|gaming|esport|console/i, 'fa-solid fa-gamepad'],
-    [/chess/i, 'fa-solid fa-chess'],
-    [/movie|film|cinema|series|show|anime|watch/i, 'fa-solid fa-film'],
-    [/book|read|novel|manga|comic/i, 'fa-solid fa-book-open'],
-    [/photo|camera|video|film making|edit/i, 'fa-solid fa-camera'],
-    [/travel|trip|explor|adventure|hik|road/i, 'fa-solid fa-earth-asia'],
-    [/cook|food|bak|coffee|tea\b/i, 'fa-solid fa-utensils'],
-    [/gym|fitness|workout|exercise|lift/i, 'fa-solid fa-dumbbell'],
-    [/run|jog|cycl|bike|swim|sport|basketball|football|badminton/i, 'fa-solid fa-person-running'],
-    [/3d|print|maker|diy|build/i, 'fa-solid fa-cube'],
-    [/space|astronom|science|physics/i, 'fa-solid fa-rocket'],
-    [/car|motor|drive/i, 'fa-solid fa-car-side'],
-    [/pet|dog|cat\b/i, 'fa-solid fa-paw']
-  ];
-  const hobIcon = function (t) {
-    for (let i = 0; i < HOB_ICONS.length; i++) if (HOB_ICONS[i][0].test(t)) return HOB_ICONS[i][1];
-    return 'fa-solid fa-circle-dot';
-  };
-
-  /* Non-Font-Awesome icons: brand logos from thesvg.org ('thesvg:slug/variant'), plus Material Design Icons and a few leftover
-     Simple Icons from Iconify. thesvg.org first, its jsDelivr mirror second.
-     The SVG is fetched once, cached, and drawn inline so it takes the badge's theme colour. If a name does not
-     exist or the network fails, the Font Awesome icon above stays, so a badge is never empty. First match wins. */
-  const HOB_ART = [
-    [/linux/i, 'thesvg:linux/mono'],
-    [/custom rom|rom\b|firmware/i, 'thesvg:lineageos/mono'],
-    [/android|mobile tech/i, 'thesvg:android/mono'],
-    [/pc hardware|hardware/i, 'mdi:expansion-card'],
-    [/open[- ]?source|foss/i, 'thesvg:open-source-initiative/mono'],
-    [/llm|\bai\b|ai tools|ai engineer/i, 'thesvg:ollama/mono'],
-    [/web build|web dev/i, 'mdi:web'],
-    [/coding|software dev/i, 'mdi:code-braces'],
-    [/tech news|emerging/i, 'mdi:newspaper-variant-outline'],
-    [/ui\/?ux/i, 'thesvg:figma/mono'],
-    [/photoshop/i, 'thesvg:photoshop/default'],
-    [/lightroom/i, 'thesvg:lightroom-classic/default'],
-    [/davinci/i, 'thesvg:davinci-resolve/mono'],
-    [/graphic design/i, 'mdi:vector-curve'],
-    [/photograph/i, 'mdi:camera-outline'],
-    [/seo/i, 'thesvg:google-search-console/mono'],
-    [/web developer/i, 'mdi:web'],
-    [/data scien/i, 'mdi:chart-scatter-plot'],
-    [/dota/i, 'thesvg:dota-2/mono'],
-    [/counter-?strike/i, 'thesvg:counter-strike/mono'],
-    [/call of duty/i, 'simple-icons:callofduty'],
-    [/pubg/i, 'thesvg:pubg/mono'],
-    [/nba/i, 'mdi:basketball'],
-    [/need for speed/i, 'simple-icons:ea'],
-    [/left 4 dead/i, 'mdi:biohazard'],
-    [/red alert/i, 'mdi:radioactive'],
-    [/battle realms/i, 'mdi:sword-cross'],
-    [/mat online/i, 'mdi:car-sports'],
-    [/linkin park|metallica|saosin|blink|chemical romance|silverstein|yellowcard|guns n|the used|green day/i, 'mdi:guitar-electric'],
-    [/marvel/i, 'simple-icons:marvelstudios'],
-    [/ghibli/i, 'mdi:movie-open-star-outline'],
-    [/the office|big bang|how i met|brooklyn|friends|modern family|young sheldon/i, 'mdi:television-classic'],
-    [/life of pi/i, 'mdi:ferry'],
-    [/travel|exploring/i, 'mdi:airplane'],
-    [/motorcycle|motorbike/i, 'mdi:motorbike'],
-    [/dream cars|cars and driving/i, 'mdi:car-sports'],
-    [/bikepacking|cycling/i, 'mdi:bicycle'],
-    [/hiking|nature/i, 'mdi:hiking'],
-    [/food|cuisine/i, 'mdi:silverware-fork-knife'],
-    [/camping/i, 'mdi:tent'],
-    [/skydiv/i, 'mdi:parachute'],
-    [/snowboard/i, 'mdi:snowboard'],
-    [/skiing/i, 'mdi:ski'],
-    [/longboard|skate/i, 'mdi:skateboarding'],
-    [/wingsuit|hang glid|paraglid/i, 'mdi:paragliding'],
-    [/surf/i, 'mdi:surfing'],
-    [/home by the sea|home by/i, 'mdi:home-lake'],
-    [/off-grid/i, 'mdi:solar-power'],
-    [/dream motorcycles/i, 'mdi:motorbike']
-  ];
-  const ART_URLS = n => {
-    if (n.indexOf('thesvg:') === 0) { const p = n.slice(7); return ['https://thesvg.org/icons/' + p + '.svg', 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/' + p + '.svg']; }
-    return ['https://api.iconify.design/' + n.replace(':', '/') + '.svg'];
-  };
-  const artFetch = n => ART_URLS(n).reduce((p, u) => p.catch(() => fetch(u).then(r => r.ok ? r.text() : Promise.reject())), Promise.reject());
-  const art = new Map();                              // iconify name -> cleaned inline <svg> markup, or false when it failed
-  const artName = t => { for (let i = 0; i < HOB_ART.length; i++) if (HOB_ART[i][0].test(t)) return HOB_ART[i][1]; return ''; };
-  /* the SVG is drawn inline (not as a CSS mask), so it always fills the badge and follows the text colour */
-  const cleanSvg = svg => {
-    if (!/^\s*<svg[\s>]/i.test(svg)) return '';
-    return svg.replace(/<\?xml[^>]*>/g, '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<title>[\s\S]*?<\/title>/gi, '').replace(/\son\w+="[^"]*"/gi, '')
-      .replace(/^\s*<svg([^>]*)>/i, (m, at) => '<svg' + at.replace(/\s(width|height|style|class)="[^"]*"/gi, '') + (/\sfill=/i.test(at) ? '' : ' fill="currentColor"') + ' aria-hidden="true" focusable="false">');
-  };
-  const hobGlyph = t => {
-    const n = artName(t), svg = n && art.get(n);
-    if (svg) return `<span class="adr-art">${svg}</span>`;
-    return `<i class="${hobIcon(t)}"${n && art.get(n) !== false ? ` data-art="${n}"` : ''}></i>`;
-  };
-  function hydrateArt(root) {
-    $$('[data-art]', root).forEach(el => {
-      const n = el.dataset.art; el.removeAttribute('data-art');
-      const done = svg => {
-        if (!svg || !el.isConnected) return;
-        const sp = document.createElement('span'); sp.className = 'adr-art'; sp.innerHTML = svg; el.replaceWith(sp);
-      };
-      if (art.has(n)) { done(art.get(n)); return; }
-      artFetch(n).then(t => {
-        const svg = cleanSvg(t); if (!svg) throw 0;
-        art.set(n, svg); done(svg);
-      }).catch(() => { art.set(n, false); });
-    });
-  }
-  const artCss = document.createElement('style');
-  artCss.textContent = '.adr-hob .lg .adr-art{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1}.adr-hob .lg .adr-art svg{display:block;width:100%;height:100%;fill:currentColor}';
-  document.head.appendChild(artCss);
-
-  /* ───────── Hobbies & Interests: a bubble sheet, same format as the Tools / Projects sheets ───────── */
-  const HOB_ID = 'hobbies';
-  let hobSheet = null;
-  /* categories come from the desktop applet's own buttons (names, icons), so nothing is duplicated:
-     4 text pills (.df-pill) in a 2x2 grid and 6 icon-only buttons (.df-ico) in one row */
-  const hobCats = sel => $$('#dotfiles ' + sel).map(b => {
-    const ic = b.querySelector('i');
-    return { id: b.id.replace('df-tab-', ''), name: b.getAttribute('aria-label') || txt(b), icon: ic ? ic.className : '' };
-  });
-  const hobNav = (pills, icos) => `<div class="hb-nav" role="tablist" aria-label="Categories">
-      <div class="hb-pills">${pills.map(c => `<button type="button" role="tab" class="hb-pill" aria-selected="false" data-hob="${c.id}">${esc(c.name)}</button>`).join('')}</div>
-      <div class="hb-icons">${icos.map(c => `<button type="button" role="tab" class="hb-ico" aria-selected="false" aria-label="${esc(c.name)}" data-hob="${c.id}"><i class="${c.icon}" aria-hidden="true"></i></button>`).join('')}</div>
-    </div>`;
-  function hobBody(id, name) {
-    const pane = $('#df-pane-' + id);
-    const desc = pane ? txt($('.df-desc', pane)) : '';
-    const rows = pane ? $$('.df-list li', pane).map(li => txt(li)).filter(Boolean) : [];
-    return `<h3 class="hb-title">${esc(name)}</h3>` + (desc ? `<p class="hb-desc">${esc(desc)}</p>` : '') +
-      (rows.length ? `<ul class="hb-list">${rows.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '');
-  }
-  /* the LineageOS mark for the chat head: fetched once through the existing art loader (1.5 s at most), Android mark as the fallback */
-  const LIN = 'thesvg:lineageos/mono';
-  const lineageSvg = () => art.get(LIN) ? Promise.resolve(art.get(LIN)) : Promise.race([
-    artFetch(LIN).then(t => { const s = cleanSvg(t); if (!s) throw 0; art.set(LIN, s); return s; }),
-    new Promise(r => setTimeout(() => r(false), 1500))
-  ]).catch(() => false);
-  let hobOpening = false;
-  function openHobbies() {
-    const B = window.adrBubbles; if (!B || hobOpening) return;
-    if (hobSheet && hobSheet.isConnected) { if (B.isCollapsed(HOB_ID)) B.open(HOB_ID); return; }   // already open: just bring it back
-    hobOpening = true;
-    const pills = hobCats('.df-pill'), icos = hobCats('.df-ico');
-    hobTab = null;                                                                                   // nothing is pinned: it opens collapsed
-    const el = document.createElement('div');
-    el.className = 'hb-sheet adr-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hobbies & Interests');
-    el.innerHTML = `<div class="hb-swipe" aria-hidden="true"></div>
-      <div class="hb-head"><i class="fa-brands fa-android" data-art="thesvg:lineageos/mono" aria-hidden="true"></i><h2>${esc(txt($('.hob-title')) || 'John Off the Wall')}</h2><p>${esc(txt($('.hob-tagline')) || 'The stuff I geek out over.')}</p></div>
-      <div class="hb-body">${hobNav(pills, icos)}<div class="hb-view"><div class="hb-view-inner"><div class="hb-pane"></div></div></div></div>`;
-    lineageSvg().then(svg => {
-      hobOpening = false;
-      document.body.appendChild(el); hobSheet = el;
-      hydrateArt(el);                                                                                // header mark (falls back to the Android mark)
-      el.addEventListener('click', ev => { const b = ev.target.closest('[data-hob]'); if (b) pickHob(b.dataset.hob); });
-      B.add({
-        id: HOB_ID, el, kind: 'hobbies', icon: 'fa-brands fa-android', iconHTML: svg ? `<span class="adr-art" aria-hidden="true">${svg}</span>` : '',
-        title: 'Hobbies & Interests', bar: $('.hb-swipe', el),
-        close: () => { B.remove(HOB_ID); el.remove(); if (hobSheet === el) hobSheet = null; }
-      });
-    });
-  }
-  /* tapping a category expands it in place and swaps the content; tapping the open one collapses it */
-  function pickHob(id) {
-    if (!hobSheet) return;
-    hobTab = hobTab === id ? null : id;
-    $$('[data-hob]', hobSheet).forEach(b => b.setAttribute('aria-selected', String(b.dataset.hob === hobTab)));
-    const view = $('.hb-view', hobSheet), pane = $('.hb-pane', hobSheet);
-    if (hobTab) {
-      const b = $(`[data-hob="${hobTab}"]`, hobSheet);
-      pane.innerHTML = hobBody(hobTab, b.getAttribute('aria-label') || txt(b));
-      $('.hb-body', hobSheet).scrollTop = 0;
-    }
-    view.classList.toggle('is-open', !!hobTab);
-  }
 
   function render() {
     const html = events.map(e => row(e.icon, e.title, e.ts, e.text)).join('');
@@ -638,7 +443,7 @@
   $('.adr-grab', shade).addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') setShade(false); });
 
   shade.addEventListener('click', ev => {
-    const t = ev.target.closest('.adr-tile[data-tile], .adr-deb[data-tile]');
+    const t = ev.target.closest('.adr-tile[data-tile]');
     if (t) {
       const k = t.dataset.tile;
       if (k === 'theme') {
@@ -653,7 +458,6 @@
       }
       else if (k === 'chat') { setShade(false); if (window.jptOpen) jptOpen(); }
       else if (k === 'sysinfo') { setShade(false); if (window.SysInfo) SysInfo.open(); }
-      else if (k === 'hobbies') { setShade(false); openHobbies(); }
       else if (k === 'restart') { setShade(false); closeWindows(); resetContrast(); const r = $('#panel-restart-btn'); if (r) r.click(); else location.reload(); }
       return;
     }

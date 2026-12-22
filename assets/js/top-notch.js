@@ -82,7 +82,7 @@
      The quick Message buttons (.qm-notch-mini collapsed, .qm-notch-expanded open) belong to the
      quick-message module and carry no .di-act, so they are listed here too; without this the click
      bubbled up and also expanded / collapsed the notch. */
-  const SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded';
+  const SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded, .di-photo';
   island.addEventListener('click', function (e) {
     if (e.target.closest(SHORTCUT)) return;
     setOpen(!open);

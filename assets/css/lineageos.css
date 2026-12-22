@@ -194,28 +194,6 @@
     object-fit: cover;
     object-position: 50% 0;
   }
-  .adr-hero .orbit-sys {
-    --os: 0.8;
-    --rk: 0.62;
-  }
-  .adr-hero .orbit-sys .tw {
-    --rk: 0.62;
-  }
-  .adr-hero .orbit-sys .orb:nth-child(1) {
-    --R: 88;
-  }
-  .adr-hero .orbit-sys .orb:nth-child(2) {
-    --R: 92;
-  }
-  .adr-hero .orbit-sys .orb:nth-child(3) {
-    --R: 90;
-  }
-  .adr-hero .orbit-sys .orb:nth-child(4) {
-    --R: 93;
-  }
-  .adr-hero .orbit-sys .orb:nth-child(5) {
-    --R: 87;
-  }
   .adr-hero h1 {
     margin: 0;
     font: 700 24px/1.15 var(--mono);
@@ -511,65 +489,6 @@
     background: color-mix(in srgb, var(--f) 10%, transparent);
     border: 1px solid var(--line);
     position: relative;
-  }
-  .adr-hobdesc {
-    margin: 0 4px 8px !important;
-    font-size: 12px !important;
-    line-height: 1.45;
-  }
-  .adr-hob {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-height: 34vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-  }
-  .adr-hob::-webkit-scrollbar {
-    display: none;
-  }
-  .adr-hob li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 8px 14px 8px 10px;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--f) 8%, transparent);
-    font-size: 13px;
-    color: var(--f);
-    transition: background 0.15s;
-  }
-  .adr-hob li:first-child {
-    border-radius: 18px 18px 4px 4px;
-  }
-  .adr-hob li:last-child {
-    border-radius: 4px 4px 18px 18px;
-  }
-  .adr-hob li:only-child {
-    border-radius: 18px;
-  }
-  .adr-hob li:active {
-    background: color-mix(in srgb, var(--a) 16%, transparent);
-  }
-  .adr-hob .lg {
-    flex: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    background: color-mix(in srgb, var(--a) 24%, transparent);
-    color: var(--a);
-  }
-  .adr-hob .tx {
-    min-width: 0;
-    line-height: 1.3;
   }
   .adr-grab {
     padding: 10px 0 6px;
@@ -1502,23 +1421,7 @@
   .adr-cs-reset:not(:disabled):active {
     transform: scale(0.9);
   }
-  .hb-sheet .um-m-list {
-    gap: 10px;
-  }
-  .hb-sheet .adr-hobdesc {
-    flex: none;
-    margin: 0 4px !important;
-    font-size: 12px !important;
-    line-height: 1.45;
-    color: var(--dim);
-  }
-  .hb-sheet .adr-hob {
-    flex: none;
-    max-height: none;
-    overflow: visible;
-  }
-  .um-sheet.adr-layer,
-  .hb-sheet.adr-layer {
+  .um-sheet.adr-layer {
     position: fixed;
     top: var(--adr-top, 106px);
     height: var(--adr-h, calc(100dvh - 232px));
@@ -2203,218 +2106,6 @@
 .adr-brace-guard {
 }
 
-/* ---- Hobbies bubble: same design as the desktop applet (solid tones, 2x2 pills, icon row, expanding content). No title bar. ---- */
-.hb-sheet {
-  --hs1: color-mix(in srgb, var(--f) 8%, var(--bg));
-  --hs2: color-mix(in srgb, var(--f) 14%, var(--bg));
-  --hs-muted: color-mix(in srgb, var(--f) 62%, var(--bg));
-}
-.hb-sheet .hb-swipe {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 64px;
-  z-index: 1;
-  touch-action: none;
-}
-.hb-sheet .hb-head {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 20px 16px 10px;
-  text-align: center;
-}
-.hb-sheet .hb-head i {
-  font-size: 30px;
-  line-height: 1;
-  color: var(--pal-red, var(--a));
-}
-.hb-sheet .hb-head h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-}
-.hb-sheet .hb-head p {
-  margin: -1px 0 0;
-  font-size: 12px;
-  line-height: 1.3;
-  color: var(--hs-muted);
-}
-.hb-sheet .hb-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 4px 16px 16px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.hb-sheet .hb-nav {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.hb-sheet .hb-pills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.hb-sheet .hb-pill {
-  height: 42px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--hs1);
-  color: var(--f);
-  font: inherit;
-  font-size: 13px;
-  text-align: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background 0.16s,
-    color 0.16s;
-}
-.hb-sheet .hb-icons {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-.hb-sheet .hb-ico {
-  position: relative;
-  flex: 1 1 0;
-  max-width: 50px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  color: var(--hs-muted);
-  font-size: 17px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background 0.16s,
-    color 0.16s;
-}
-.hb-sheet .hb-pill:active,
-.hb-sheet .hb-ico:active {
-  background: var(--hs2);
-}
-.hb-sheet .hb-pill[aria-selected="true"],
-.hb-sheet .hb-ico[aria-selected="true"] {
-  background: var(--a);
-  color: var(--on-accent-color, var(--bg));
-}
-.hb-sheet .hb-pill[aria-selected="true"] {
-  font-weight: 700;
-}
-.hb-sheet .hb-ico[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.hb-sheet .hb-pill:focus-visible,
-.hb-sheet .hb-ico:focus-visible {
-  outline: 2px solid var(--a);
-  outline-offset: 2px;
-}
-.hb-sheet .hb-view {
-  flex: none;
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-top: 0;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.24s ease,
-    margin-top 0.24s ease,
-    visibility 0s 0.24s;
-}
-.hb-sheet .hb-view.is-open {
-  grid-template-rows: 1fr;
-  margin-top: 12px;
-  visibility: visible;
-  transition:
-    grid-template-rows 0.24s ease,
-    margin-top 0.24s ease,
-    visibility 0s;
-}
-.hb-sheet .hb-view-inner {
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--hs1);
-}
-.hb-sheet .hb-pane {
-  padding: 16px 18px;
-}
-.hb-sheet .hb-title {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--a);
-}
-.hb-sheet .hb-desc {
-  margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--f);
-}
-.hb-sheet .hb-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hb-sheet .hb-list li {
-  padding: 4px 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: color-mix(in srgb, var(--f) 88%, var(--bg));
-}
-@media (prefers-reduced-motion: reduce) {
-  .hb-sheet .hb-view,
-  .hb-sheet .hb-view.is-open,
-  .hb-sheet .hb-pill,
-  .hb-sheet .hb-ico {
-    transition: none;
-  }
-}
-
-/* LineageOS mark (inline SVG from the existing art loader) in the Hobbies bubble header */
-.hb-sheet .hb-head .adr-art {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1em;
-  height: 1em;
-  line-height: 1;
-}
-.hb-sheet .hb-head .adr-art svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
-}
-.hb-sheet .hb-head .adr-art {
-  font-size: 30px;
-  color: var(--pal-red, var(--a));
-}
-
 /* LineageOS mark inside the chat head */
 .adr-bub .adr-art {
   display: inline-flex;
@@ -2437,32 +2128,6 @@
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
   .adr-hero .sidebar-avatar {
     position: relative;
-  }
-  .adr-hero .sidebar-avatar .avatar-badge {
-    position: absolute;
-    right: 6%;
-    bottom: 6%;
-    left: auto;
-    top: auto;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    border-radius: 50%;
-    background-color: var(--heading-color);
-    color: var(--surface-sunken-color, var(--background-color, #111));
-    font-size: 12px;
-    line-height: 1;
-    box-shadow: 0 0 0 2px var(--surface-color, var(--background-color, #272e33));
-    pointer-events: none;
-  }
-  .adr-hero .sidebar-avatar .avatar-badge i {
-    display: block;
-    font-size: 12px;
-    line-height: 1;
   }
 }
 
@@ -3052,7 +2717,7 @@
     border: 0;
   }
 
-  /* bottom strip: Debian link and CAVA, grouped and centred; icons only, no background */
+  /* bottom strip: CAVA only, centred; no background */
   .adr-foot {
     flex: none;
     display: flex;
@@ -3063,38 +2728,9 @@
     margin-top: 4px;
     padding: 2px 2px 0;
   }
-  .adr-foot::after {
-    content: "";
-    width: 28px;   /* mirrors the Debian link, so CAVA stays centred */
-  }
   .adr-foot .adr-grab {
     flex: none;
     padding: 8px 4px;
-  }
-  .adr-deb {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    font-size: 15px;
-    text-decoration: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .adr-deb {
-    color: var(--pal-red, var(--a));
-  }
-  .adr-deb:active {
-    transform: scale(0.9);
-  }
-  .adr-deb:focus-visible {
-    outline: 2px solid var(--a);
-    outline-offset: 2px;
   }
 
   /* bottom notch: compact, five navigation icons (Resume, Projects, Message, Phone, Email); no applets, nothing expands */

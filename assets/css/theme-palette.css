@@ -859,18 +859,6 @@ html.dev .rv-h::before {
 .df-list li:hover {
   box-shadow: inset 2px 0 0 var(--cat, var(--accent-highlight));
 }
-.adr-hob li:nth-child(4n + 1) {
-  --a: var(--series-1);
-}
-.adr-hob li:nth-child(4n + 2) {
-  --a: var(--series-2);
-}
-.adr-hob li:nth-child(4n + 3) {
-  --a: var(--series-3);
-}
-.adr-hob li:nth-child(4n) {
-  --a: var(--series-4);
-}
 .adr-dock > :nth-child(6n + 1) {
   --a: var(--series-1);
 }
@@ -915,18 +903,6 @@ html.dev .rv-h::before {
 }
 .adr-hero h1 span {
   color: var(--pal-orange);
-}
-.orbit-sys .tw:nth-child(6) {
-  --c: var(--pal-blue);
-}
-.orbit-sys .tw:nth-child(9) {
-  --c: var(--pal-purple);
-}
-.orbit-sys .tw:nth-child(12) {
-  --c: var(--pal-orange);
-}
-.orbit-sys .tw:nth-child(16) {
-  --c: var(--pal-cyan);
 }
 @media (max-width: 768px) {
   .adr-sheet .pj-card {
@@ -1206,3 +1182,14 @@ html:is([data-theme="colorpaper"], [data-theme="inkpaper"], [data-theme="matte"]
   .hero-sidebar.hero-applet {
   box-shadow: none !important;
 }
+/* Profile photos: hover only retints the photo and its border; click target for the triple tap */
+.sidebar-avatar, .di-photo, .rv-photo { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html body .sidebar-avatar .profile-image:is(:hover, :focus-visible) { border-color: var(--pal-blue, var(--accent-color)); }
+html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after,
+html body .di .di-photo:hover::after,
+html body .rv .rv-profile:has(.rv-photo:hover)::after { background-color: var(--pal-blue, var(--accent-color)); opacity: .65; }
+/* Hobbies panel: centred modal, fixed size and position */
+html body dialog#hobbies-popover.hobbies-popover { position: fixed; inset: 0; margin: auto; width: min(340px, calc(100vw - 24px)); height: fit-content; max-height: min(600px, calc(100dvh - 32px)); }
+#hobbies-popover[open] { display: flex; flex-direction: column; }
+#hobbies-popover::backdrop { background: transparent; }
+.hob-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--hob-1); color: inherit; }

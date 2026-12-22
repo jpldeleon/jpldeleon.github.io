@@ -23,8 +23,7 @@
 .wm-window,
 .qm-window,
 .qm-sheet,
-.um-sheet,
-.hb-sheet {
+.um-sheet {
   --wm-frame: var(--shell-surface);
   --wm-frame-idle: color-mix(in srgb, var(--shell-surface) 78%, var(--background-color));
   --wm-view: var(--background-color);
@@ -197,8 +196,7 @@ html:root body .qm-window.qm-window .qm-content {
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   /* 4c. standalone mobile sheets built in JS (Messages, Quick Message, Hobbies) */
   html:root body .um-sheet.adr-layer.adr-layer,
-  html:root body .qm-sheet.adr-layer.adr-layer,
-  html:root body .hb-sheet.adr-layer.adr-layer {
+  html:root body .qm-sheet.adr-layer.adr-layer {
     box-sizing: border-box;
     max-width: 100vw;
     border: 0 !important;
@@ -251,7 +249,7 @@ html:root body .qm-window.qm-window .qm-content {
       The four bottom applets (toolbox, notifications, hero, chat) are notch extensions: see bot-notch.min.css.
    ========================================================================== */
 @media (min-width: 769px) {
-  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #hobbies-popover, #clock-popover) {
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #clock-popover) {
     --applet-ring: 4px;
     box-sizing: border-box;
     isolation: isolate;
@@ -263,7 +261,7 @@ html:root body .qm-window.qm-window .qm-content {
     backdrop-filter: none !important;
     box-shadow: none !important;
   }
-  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #hobbies-popover, #clock-popover)::before {
+  html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #clock-popover)::before {
     content: "";
     position: absolute;
     inset: var(--applet-ring);
@@ -374,3 +372,20 @@ html:root body .jpt .jpt-win .jpt-in { border-radius: var(--wm-r-view); }
 @media (min-width: 769px) {
   html:root body .jpt.jpt-behind:not(.adr-on) { z-index: 850; }
 }
+/* ---- one shadow for every window and applet ---- */
+:root{--elev:0 12px 32px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.28)}
+html:root body .wm-window.wm-window.wm-window:not(.is-maximized),
+html:root body .wm-window.wm-window.wm-window.is-focused:not(.is-maximized),
+html:root body .qm-window.qm-window.qm-window,
+html:root body :is(.qm-sheet,.um-sheet).adr-layer.adr-layer,
+html:root body .jpt .jpt-win.jpt-win,
+html:root body dialog.si.si,
+html:root body dialog#hobbies-popover.hobbies-popover,
+html:root body .panel-popover.panel-popover.panel-popover:is(#panel-theme-pop,#clock-popover,#notif-pop),
+html:root body #um-pop.open,
+html:root body .app-menu.app-menu.open,
+html:root body .conky .cx.cx.is-expanded,
+html:root body #adr #adr-top .adr-shade.open,
+html:root body #adr :is(.adr-hero,.adr-about,.adr-conky>*){box-shadow:var(--elev)!important}
+/* desktop conky widgets have no panel behind them, so the shadow goes on their text */
+@media (min-width:992px){html:root body .conky>*{text-shadow:0 2px 6px rgba(0,0,0,.55)}}

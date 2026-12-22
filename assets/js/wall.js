@@ -101,27 +101,44 @@
   refreshStats();
   setInterval(function () { if (!document.hidden) refreshStats(); }, 5000);   /* also drives the gauges in the phone shade */
 
-  /* ---------- open / close (independent of the clock and the other applets) ---------- */
-  var btn = document.getElementById('panel-hobbies-btn');
+  /* ---------- open: triple click / triple tap on any profile photo; close: button or Escape ---------- */
   var pop = document.getElementById('hobbies-popover');
-  if (!btn || !pop) return;
+  if (!pop || !pop.showModal) return;
+  var PHOTO = '.sidebar-avatar, .di-photo, .rv-photo';
+  var taps = 0, last = 0, lastPhoto = null;
 
-  function setOpen(open, focus) {
-    pop.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!focus) return;
-    if (open) { if (rover) rover.focus({ preventScroll: true }); }
-    else btn.focus({ preventScroll: true });
-  }
-  btn.addEventListener('click', function (e) {
-    /* detail 0 = opened from the keyboard: move focus into the applet; a mouse click leaves focus alone */
-    setOpen(pop.hidden, e.detail === 0 && pop.hidden);
-  });
   document.addEventListener('click', function (e) {
-    if (pop.hidden || pop.contains(e.target) || btn.contains(e.target)) return;
-    setOpen(false, false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !pop.hidden) { setOpen(false, true); }
+    var photo = e.target.closest(PHOTO);
+    if (!photo) { taps = 0; return; }
+    e.preventDefault();
+    var now = Date.now();
+    taps = photo === lastPhoto && now - last < 500 ? taps + 1 : 1;
+    last = now;
+    lastPhoto = photo;
+    if (taps === 3) { taps = 0; openHobbies(); }
+  }, true);
+  pop.querySelector('.hob-close').addEventListener('click', function () { pop.close(); });
+
+  function openHobbies() {
+    if (pop.open) return;
+    /* collapse the hero applet (it lives in the start menu), through the menu's own button */
+    var menu = document.getElementById('app-menu'), btn = document.getElementById('taskbar-menu-btn');
+    if (menu && btn && menu.classList.contains('open')) btn.click();
+    pop.showModal();
+    pop.focus();   /* showModal() focuses the close button; keep focus on the window itself (no ring) */
+  }
+  pop.tabIndex = -1;
+
+  /* click / tap outside closes. A backdrop click targets the dialog itself, so compare with its box;
+     the press must start outside too, so a drag that ends outside does not close it. */
+  function outside(e) {
+    var r = pop.getBoundingClientRect();
+    return e.target === pop && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  }
+  var pressedOutside = false;
+  pop.addEventListener('pointerdown', function (e) { pressedOutside = outside(e); });
+  pop.addEventListener('click', function (e) {
+    if (pressedOutside && outside(e)) pop.close();
+    pressedOutside = false;
   });
 })();

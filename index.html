@@ -137,7 +137,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" /></noscript>
   <!-- main.min.css File -->
-  <link href="assets/css/main.min.css?v=2" rel="stylesheet" />
+  <link href="assets/css/main.min.css?v=10" rel="stylesheet" />
   <!-- Lightbox skin (split from main.min.css). Non-blocking, but keep it right here: its position in the document keeps the cascade order. -->
   <link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" /></noscript>
@@ -146,13 +146,13 @@
   <link href="assets/css/quick-message.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/quick-message.min.css" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
-  <link href="assets/css/hyprland.min.css" rel="stylesheet" />
+  <link href="assets/css/hyprland.min.css?v=10" rel="stylesheet" />
   <link href="assets/css/notifications.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
 <noscript><link href="assets/css/notifications.min.css" rel="stylesheet" /></noscript>
-  <link href="assets/css/wall.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/wall.min.css" rel="stylesheet" /></noscript>
-  <link href="assets/css/resume-viewer.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/resume-viewer.min.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/wall.min.css?v=11" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/wall.min.css?v=11" rel="stylesheet" /></noscript>
+  <link href="assets/css/resume-viewer.min.css?v=10" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/resume-viewer.min.css?v=10" rel="stylesheet" /></noscript>
   <!-- Projects window -->
   <link href="assets/css/portfolio.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/portfolio.min.css" rel="stylesheet" /></noscript>
@@ -914,28 +914,28 @@
     }
   </style>
   <!-- Extended theme palette: per-theme hues applied to tags, icons, status, links (must load LAST, after every inline <style>) -->
-  <link href="assets/css/theme-palette.min.css" rel="stylesheet" />
+  <link href="assets/css/theme-palette.min.css?v=12" rel="stylesheet" />
   <!-- Hero applet Mint redesign (must load after theme-palette.min.css) -->
-  <link href="assets/css/hero.min.css" rel="stylesheet" />
+  <link href="assets/css/hero.min.css?v=10" rel="stylesheet" />
   <!-- Expandable Conky widgets (desktop only; must load after theme-palette.min.css and hero.min.css) -->
   <link href="assets/css/conky-widget.min.css" rel="stylesheet" />
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
-  <link href="assets/css/top-notch.min.css?v=2" rel="stylesheet" />
+  <link href="assets/css/top-notch.min.css?v=10" rel="stylesheet" />
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
   <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css) -->
-  <link href="assets/css/waybar.min.css" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=10" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
-  <link href="assets/css/window-frame.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="assets/css/window-frame.min.css" rel="stylesheet"></noscript>
+  <link href="assets/css/window-frame.min.css?v=11" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.min.css?v=11" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
        the rest of lineageos.min.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
        Keep these three rules before the link so the phone rules inside lineageos.min.css still override them. -->
   <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
-  <link href="assets/css/lineageos.min.css?v=5" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
+  <link href="assets/css/lineageos.min.css?v=11" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -989,7 +989,6 @@
     </div>
     <div aria-hidden="true" class="wb-gap"></div>
     <div class="wb-side wb-right">
-      <div class="wb-slot" data-wb-slot="hobbies"></div>
       <div class="wb-slot" data-wb-slot="restart"></div>
       <div class="wb-chip">
         <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
@@ -1100,56 +1099,6 @@
           <div aria-live="polite" class="visually-hidden notif-announce"></div>
         </div>
       </div>
-      <!-- Hobbies & Interests: standalone Waybar Easter egg (Debian logo, no chip, no label) -->
-      <div class="panel-menu panel-hobbies-menu">
-        <button aria-controls="hobbies-popover" aria-expanded="false" aria-haspopup="dialog" aria-label="Hobbies and interests" class="wb-egg" id="panel-hobbies-btn" type="button"><i aria-hidden="true" class="fa-brands fa-debian"></i></button>
-        <div aria-label="Hobbies and interests" class="panel-popover hobbies-popover" hidden id="hobbies-popover" role="dialog">
-          <header class="hob-head">
-            <a aria-label="John Off the Wall (opens in a new tab)" class="hob-logo" href="https://johnoffthewall.github.io/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-debian"></i></a>
-            <h2 class="hob-title"><a aria-label="John Off the Wall (opens in a new tab)" href="https://johnoffthewall.github.io/" rel="noopener noreferrer" target="_blank">John Off the Wall</a></h2>
-            <p class="hob-tagline">The stuff I geek out over.</p>
-          </header>
-          <div class="hob-body" id="hub-hobbies">
-              <div class="hob-sys" id="hob-sys">
-                <span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span>
-                <span aria-label="Memory" class="hob-gauge" data-stat="ram" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span>
-                <span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span>
-              </div>
-              <section aria-label="Hobbies and interests" class="dotfiles" id="dotfiles">
-                <div class="df-wrap">
-                  <div aria-label="Categories" class="df-nav" role="tablist">
-                    <div class="df-pills">
-                      <button aria-controls="df-pane-tech" aria-selected="false" class="df-file df-pill" id="df-tab-tech" role="tab" tabindex="-1" type="button">Tech</button>
-                      <button aria-controls="df-pane-creative" aria-selected="false" class="df-file df-pill" id="df-tab-creative" role="tab" tabindex="-1" type="button">Creative</button>
-                      <button aria-controls="df-pane-career" aria-selected="false" class="df-file df-pill" id="df-tab-career" role="tab" tabindex="-1" type="button">Career</button>
-                      <button aria-controls="df-pane-personal" aria-selected="false" class="df-file df-pill" id="df-tab-personal" role="tab" tabindex="-1" type="button">The Big Picture</button>
-                    </div>
-                    <div class="df-icons">
-                      <button aria-controls="df-pane-adventures" aria-selected="false" class="df-file df-ico" aria-label="Out &amp; About" id="df-tab-adventures" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-person-hiking"></i></button>
-                      <button aria-controls="df-pane-gaming" aria-selected="false" class="df-file df-ico" aria-label="Gaming" id="df-tab-gaming" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-gamepad"></i></button>
-                      <button aria-controls="df-pane-music" aria-selected="false" class="df-file df-ico" aria-label="Music" id="df-tab-music" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-music"></i></button>
-                      <button aria-controls="df-pane-dogs" aria-selected="false" class="df-file df-ico" aria-label="Dogs" id="df-tab-dogs" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-dog"></i></button>
-                      <button aria-controls="df-pane-watchlist" aria-selected="false" class="df-file df-ico" aria-label="On My Watchlist" id="df-tab-watchlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-film"></i></button>
-                      <button aria-controls="df-pane-bucketlist" aria-selected="false" class="df-file df-ico" aria-label="Someday, Somehow" id="df-tab-bucketlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-star"></i></button>
-                    </div>
-                  </div>
-                  <div class="df-view" id="df-view"><div class="df-view-inner">
-                  <div aria-labelledby="df-tab-tech" class="df-pane" hidden id="df-pane-tech" role="tabpanel" tabindex="0"><p class="df-desc">I like taking things apart, tweaking them, and seeing what I can make them do, especially Linux, Android, and anything open source.</p><ul class="df-list"><li>Linux &amp; desktop customization</li><li>Android &amp; mobile technology</li><li>Custom ROMs &amp; firmware</li><li>PC hardware &amp; troubleshooting</li><li>Free &amp; open-source software</li><li>Local LLMs &amp; AI tools</li><li>Web building &amp; experimentation</li><li>Coding &amp; learning</li><li>Tech news &amp; emerging technology</li><li>UI/UX design</li></ul></div>
-                  <div aria-labelledby="df-tab-creative" class="df-pane" hidden id="df-pane-creative" role="tabpanel" tabindex="0"><p class="df-desc">Sometimes I like getting creative, whether it&#x27;s editing photos, putting videos together, or messing around with designs.</p><ul class="df-list"><li>Photoshop</li><li>Lightroom</li><li>DaVinci Resolve</li><li>Graphic design</li><li>Photography</li></ul></div>
-                  <div aria-labelledby="df-tab-adventures" class="df-pane" hidden id="df-pane-adventures" role="tabpanel" tabindex="0"><p class="df-desc">There&#x27;s a big world outside the screen. I&#x27;d love to spend more time exploring it, finding new places, and taking the scenic route.</p><ul class="df-list"><li>Travel and exploring places</li><li>Motorcycles</li><li>Cars and driving</li><li>Cycling</li><li>Hiking and nature</li><li>Food trips and local cuisine</li></ul></div>
-                  <div aria-labelledby="df-tab-gaming" class="df-pane" hidden id="df-pane-gaming" role="tabpanel" tabindex="0"><p class="df-desc">From old-school RTS games to shooters and racing games, there&#x27;s always room for a little gaming nostalgia.</p><ul class="df-list"><li>Dota 1</li><li>NBA 2K</li><li>MAT Online</li><li>Counter-Strike</li><li>Red Alert</li><li>Battle Realms</li><li>Call of Duty</li><li>PUBG</li><li>Left 4 Dead</li><li>Need for Speed</li></ul></div>
-                  <div aria-labelledby="df-tab-music" class="df-pane" hidden id="df-pane-music" role="tabpanel" tabindex="0"><p class="df-desc">Mostly guitars, loud drums, catchy hooks, and songs that bring back memories. Alternative rock, punk, emo, nu metal, you name it.</p><ul class="df-list"><li>Linkin Park</li><li>Metallica</li><li>Saosin</li><li>blink-182</li><li>My Chemical Romance</li><li>Silverstein</li><li>Yellowcard</li><li>Guns N&#x27; Roses</li><li>The Used</li><li>Green Day</li></ul></div>
-                  <div aria-labelledby="df-tab-dogs" class="df-pane" hidden id="df-pane-dogs" role="tabpanel" tabindex="0"><p class="df-desc">Bucky and Loki. Two very good reasons why there&#x27;s never a dull moment around here.</p></div>
-                  <div aria-labelledby="df-tab-watchlist" class="df-pane" hidden id="df-pane-watchlist" role="tabpanel" tabindex="0"><p class="df-desc">I&#x27;m always up for a good sitcom, superhero universe, or Studio Ghibli creation. And if you ask me for my all-time favorite movie, it&#x27;s Life of Pi.</p><ul class="df-list"><li>The Office</li><li>The Big Bang Theory</li><li>How I Met Your Mother</li><li>Brooklyn Nine-Nine</li><li>Friends</li><li>Modern Family</li><li>Young Sheldon</li><li>Marvel Cinematic Universe</li><li>Studio Ghibli creations</li><li>Pirates of the Caribbean franchise</li><li>Harry Potter franchise</li><li>Life of Pi (all-time favorite)</li></ul></div>
-                  <div aria-labelledby="df-tab-bucketlist" class="df-pane" hidden id="df-pane-bucketlist" role="tabpanel" tabindex="0"><p class="df-desc">A long list of things I&#x27;d love to try at least once. The more adventurous, the better.</p><ul class="df-list"><li>Solo camping</li><li>Bikepacking</li><li>Skydiving</li><li>Skiing</li><li>Snowboarding</li><li>Downhill longboarding</li><li>Wingsuit flying</li><li>Hang gliding</li><li>Paragliding</li><li>Surfing</li></ul></div>
-                  <div aria-labelledby="df-tab-career" class="df-pane" hidden id="df-pane-career" role="tabpanel" tabindex="0"><p class="df-desc">Still figuring things out, learning new skills, and working toward a future in tech. There&#x27;s a lot I&#x27;d love to build and explore.</p><ul class="df-list"><li>SEO &amp; Web Specialist</li><li>Software Developer</li><li>Data Scientist</li><li>AI Engineer</li></ul></div>
-                  <div aria-labelledby="df-tab-personal" class="df-pane" hidden id="df-pane-personal" role="tabpanel" tabindex="0"><p class="df-desc">The dream? A little more freedom, a place close to nature, and a life with fewer things tying me down.</p><ul class="df-list"><li>A home by the sea, lake, river, or surrounded by nature</li><li>Off-grid living</li><li>Dream cars</li><li>Dream motorcycles</li></ul></div>
-                  </div></div>
-                </div>
-              </section>
-          </div>
-        </div>
-      </div>
       <!-- Legacy clock menu kept hidden: main.js still owns #panel-clock / #clock-popover / #cp-time / #cal-date -->
       <div class="panel-menu panel-clock-menu" hidden>
         <button aria-controls="clock-popover" aria-expanded="false" aria-haspopup="dialog" class="panel-btn panel-clock" id="panel-clock" tabindex="-1" title="Clock" type="button"></button>
@@ -1172,8 +1121,8 @@
   <!-- Hyprland Notch (desktop only): attached to the top edge, expands downward in place.
        Holds every contact detail and URL of the former contact window.
        Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
-       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css,
-       behaviour: assets/js/min/top-notch.min.js (element id and .di-* hooks unchanged) -->
+       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css?v=10,
+       behaviour: assets/js/min/top-notch.min.js?v=10 (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
       <span class="di-photo">
@@ -1246,12 +1195,6 @@
           <img alt="John Paul De Leon" class="photo-original" fetchpriority="high"
             src="assets/img/profile/jp_profile_1.webp" />
         </a>
-        <span aria-hidden="true" class="avatar-badge" title="Debian"><i class="fa-brands fa-debian"></i></span>
-        <span aria-hidden="true" class="orbit-sys"><span class="orb"></span><span class="orb"></span><span
-            class="orb"></span><span class="orb"></span><span class="orb"></span><span class="tw"></span><span
-            class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span><span
-            class="tw"></span><span class="tw"></span><span class="tw"></span><span class="tw"></span><span
-            class="tw"></span><span class="tw"></span><span class="tw"></span></span>
       </div>
       <div class="sidebar-header-block">
         <h1>John Paul <span class="accent-text">De Leon</span></h1>
@@ -1907,7 +1850,7 @@
   <!-- Window manager JS (must load after main.js) -->
   <script src="assets/js/min/app.min.js?v=3" defer></script>
   <script src="assets/js/min/notifications.min.js" defer></script>
-  <script src="assets/js/min/wall.min.js" defer></script>
+  <script src="assets/js/min/wall.min.js?v=11" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
   <script src="assets/js/min/toolbox.min.js" defer></script>
   <script src="assets/js/min/resume-viewer.min.js" defer></script>
@@ -1918,10 +1861,10 @@
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
   <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
-  <script src="assets/js/min/top-notch.min.js" defer></script>
+  <script src="assets/js/min/top-notch.min.js?v=10" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
-  <script src="assets/js/min/waybar.min.js" defer></script>
+  <script src="assets/js/min/waybar.min.js?v=10" defer></script>
   <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>
@@ -1935,7 +1878,7 @@
       });
     })();
   </script>
-  <script src="assets/js/min/lineageos.min.js?v=4" defer></script>
+  <script src="assets/js/min/lineageos.min.js?v=10" defer></script>
   <script src="assets/js/min/quick-message.min.js?v=2" defer></script>
   <script>
     (() => {
@@ -2005,6 +1948,54 @@ document.addEventListener('click', (event) => {
 </script>
 
 
+<!-- Hobbies & Interests: triple-click or triple-tap a profile photo -->
+  <dialog aria-label="Hobbies and interests" class="hobbies-popover" id="hobbies-popover">
+          <button aria-label="Close" class="hob-close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+          <header class="hob-head">
+            <a aria-label="John Off the Wall (opens in a new tab)" class="hob-logo" href="https://johnoffthewall.github.io/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-debian"></i></a>
+            <h2 class="hob-title"><a aria-label="John Off the Wall (opens in a new tab)" href="https://johnoffthewall.github.io/" rel="noopener noreferrer" target="_blank">John Off the Wall</a></h2>
+            <p class="hob-tagline">The stuff I geek out over.</p>
+          </header>
+          <div class="hob-body" id="hub-hobbies">
+              <div class="hob-sys" id="hob-sys">
+                <span aria-label="CPU" class="hob-gauge" data-stat="cpu" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-microchip"></i></span></span>
+                <span aria-label="Memory" class="hob-gauge" data-stat="ram" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-memory"></i></span></span>
+                <span aria-label="Storage" class="hob-gauge" data-stat="disk" role="img"><svg aria-hidden="true" class="hob-ring" focusable="false" viewBox="0 0 44 44"><circle class="hob-track" cx="22" cy="22" r="19"/><circle class="hob-arc" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="hob-core"><i aria-hidden="true" class="fa-solid fa-hard-drive"></i></span></span>
+              </div>
+              <section aria-label="Hobbies and interests" class="dotfiles" id="dotfiles">
+                <div class="df-wrap">
+                  <div aria-label="Categories" class="df-nav" role="tablist">
+                    <div class="df-pills">
+                      <button aria-controls="df-pane-tech" aria-selected="false" class="df-file df-pill" id="df-tab-tech" role="tab" tabindex="-1" type="button">Tech</button>
+                      <button aria-controls="df-pane-creative" aria-selected="false" class="df-file df-pill" id="df-tab-creative" role="tab" tabindex="-1" type="button">Creative</button>
+                      <button aria-controls="df-pane-career" aria-selected="false" class="df-file df-pill" id="df-tab-career" role="tab" tabindex="-1" type="button">Career</button>
+                      <button aria-controls="df-pane-personal" aria-selected="false" class="df-file df-pill" id="df-tab-personal" role="tab" tabindex="-1" type="button">The Big Picture</button>
+                    </div>
+                    <div class="df-icons">
+                      <button aria-controls="df-pane-adventures" aria-selected="false" class="df-file df-ico" aria-label="Out &amp; About" id="df-tab-adventures" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-person-hiking"></i></button>
+                      <button aria-controls="df-pane-gaming" aria-selected="false" class="df-file df-ico" aria-label="Gaming" id="df-tab-gaming" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-gamepad"></i></button>
+                      <button aria-controls="df-pane-music" aria-selected="false" class="df-file df-ico" aria-label="Music" id="df-tab-music" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-music"></i></button>
+                      <button aria-controls="df-pane-dogs" aria-selected="false" class="df-file df-ico" aria-label="Dogs" id="df-tab-dogs" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-dog"></i></button>
+                      <button aria-controls="df-pane-watchlist" aria-selected="false" class="df-file df-ico" aria-label="On My Watchlist" id="df-tab-watchlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-film"></i></button>
+                      <button aria-controls="df-pane-bucketlist" aria-selected="false" class="df-file df-ico" aria-label="Someday, Somehow" id="df-tab-bucketlist" role="tab" tabindex="-1" type="button"><i aria-hidden="true" class="fa-solid fa-star"></i></button>
+                    </div>
+                  </div>
+                  <div class="df-view" id="df-view"><div class="df-view-inner">
+                  <div aria-labelledby="df-tab-tech" class="df-pane" hidden id="df-pane-tech" role="tabpanel" tabindex="0"><p class="df-desc">I like taking things apart, tweaking them, and seeing what I can make them do, especially Linux, Android, and anything open source.</p><ul class="df-list"><li>Linux &amp; desktop customization</li><li>Android &amp; mobile technology</li><li>Custom ROMs &amp; firmware</li><li>PC hardware &amp; troubleshooting</li><li>Free &amp; open-source software</li><li>Local LLMs &amp; AI tools</li><li>Web building &amp; experimentation</li><li>Coding &amp; learning</li><li>Tech news &amp; emerging technology</li><li>UI/UX design</li></ul></div>
+                  <div aria-labelledby="df-tab-creative" class="df-pane" hidden id="df-pane-creative" role="tabpanel" tabindex="0"><p class="df-desc">Sometimes I like getting creative, whether it&#x27;s editing photos, putting videos together, or messing around with designs.</p><ul class="df-list"><li>Photoshop</li><li>Lightroom</li><li>DaVinci Resolve</li><li>Graphic design</li><li>Photography</li></ul></div>
+                  <div aria-labelledby="df-tab-adventures" class="df-pane" hidden id="df-pane-adventures" role="tabpanel" tabindex="0"><p class="df-desc">There&#x27;s a big world outside the screen. I&#x27;d love to spend more time exploring it, finding new places, and taking the scenic route.</p><ul class="df-list"><li>Travel and exploring places</li><li>Motorcycles</li><li>Cars and driving</li><li>Cycling</li><li>Hiking and nature</li><li>Food trips and local cuisine</li></ul></div>
+                  <div aria-labelledby="df-tab-gaming" class="df-pane" hidden id="df-pane-gaming" role="tabpanel" tabindex="0"><p class="df-desc">From old-school RTS games to shooters and racing games, there&#x27;s always room for a little gaming nostalgia.</p><ul class="df-list"><li>Dota 1</li><li>NBA 2K</li><li>MAT Online</li><li>Counter-Strike</li><li>Red Alert</li><li>Battle Realms</li><li>Call of Duty</li><li>PUBG</li><li>Left 4 Dead</li><li>Need for Speed</li></ul></div>
+                  <div aria-labelledby="df-tab-music" class="df-pane" hidden id="df-pane-music" role="tabpanel" tabindex="0"><p class="df-desc">Mostly guitars, loud drums, catchy hooks, and songs that bring back memories. Alternative rock, punk, emo, nu metal, you name it.</p><ul class="df-list"><li>Linkin Park</li><li>Metallica</li><li>Saosin</li><li>blink-182</li><li>My Chemical Romance</li><li>Silverstein</li><li>Yellowcard</li><li>Guns N&#x27; Roses</li><li>The Used</li><li>Green Day</li></ul></div>
+                  <div aria-labelledby="df-tab-dogs" class="df-pane" hidden id="df-pane-dogs" role="tabpanel" tabindex="0"><p class="df-desc">Bucky and Loki. Two very good reasons why there&#x27;s never a dull moment around here.</p></div>
+                  <div aria-labelledby="df-tab-watchlist" class="df-pane" hidden id="df-pane-watchlist" role="tabpanel" tabindex="0"><p class="df-desc">I&#x27;m always up for a good sitcom, superhero universe, or Studio Ghibli creation. And if you ask me for my all-time favorite movie, it&#x27;s Life of Pi.</p><ul class="df-list"><li>The Office</li><li>The Big Bang Theory</li><li>How I Met Your Mother</li><li>Brooklyn Nine-Nine</li><li>Friends</li><li>Modern Family</li><li>Young Sheldon</li><li>Marvel Cinematic Universe</li><li>Studio Ghibli creations</li><li>Pirates of the Caribbean franchise</li><li>Harry Potter franchise</li><li>Life of Pi (all-time favorite)</li></ul></div>
+                  <div aria-labelledby="df-tab-bucketlist" class="df-pane" hidden id="df-pane-bucketlist" role="tabpanel" tabindex="0"><p class="df-desc">A long list of things I&#x27;d love to try at least once. The more adventurous, the better.</p><ul class="df-list"><li>Solo camping</li><li>Bikepacking</li><li>Skydiving</li><li>Skiing</li><li>Snowboarding</li><li>Downhill longboarding</li><li>Wingsuit flying</li><li>Hang gliding</li><li>Paragliding</li><li>Surfing</li></ul></div>
+                  <div aria-labelledby="df-tab-career" class="df-pane" hidden id="df-pane-career" role="tabpanel" tabindex="0"><p class="df-desc">Still figuring things out, learning new skills, and working toward a future in tech. There&#x27;s a lot I&#x27;d love to build and explore.</p><ul class="df-list"><li>SEO &amp; Web Specialist</li><li>Software Developer</li><li>Data Scientist</li><li>AI Engineer</li></ul></div>
+                  <div aria-labelledby="df-tab-personal" class="df-pane" hidden id="df-pane-personal" role="tabpanel" tabindex="0"><p class="df-desc">The dream? A little more freedom, a place close to nature, and a life with fewer things tying me down.</p><ul class="df-list"><li>A home by the sea, lake, river, or surrounded by nature</li><li>Off-grid living</li><li>Dream cars</li><li>Dream motorcycles</li></ul></div>
+                  </div></div>
+                </div>
+              </section>
+          </div>
+        </dialog>
 </body>
 
 </html>

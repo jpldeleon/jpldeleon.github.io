@@ -12,7 +12,7 @@
   padding:0;overflow:hidden;border:0;border-radius:18px;
   background:var(--hob-s);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
   color:var(--default-color);font-size:var(--fs-sm,12px);line-height:1.4}
-#hobbies-popover.hobbies-popover:not([hidden]){display:flex;flex-direction:column}
+#hobbies-popover.hobbies-popover[open]{display:flex;flex-direction:column}
 
 /* header: centred Debian mark + title */
 .hob-head{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 14px 12px;text-align:center}
@@ -75,12 +75,8 @@
 .df-desc{margin:0 0 10px;font-size:var(--fs-sm,12px);line-height:1.5;text-align:center;color:var(--default-color)}
 .df-list{margin:0;padding:0;list-style:none}
 .df-list li{padding:3px 0;font-size:var(--fs-sm,12px);line-height:1.4;color:color-mix(in srgb,var(--default-color) 88%,var(--hob-s))}
-
-/* phones and narrow windows: the applet opens as a bottom sheet above the taskbar */
-@media (max-width:768px){
-  #hobbies-popover.hobbies-popover.panel-popover{position:fixed;top:auto;left:8px;right:8px;bottom:calc(var(--panel-h,56px) + 8px);width:auto;max-width:none;max-height:min(540px,calc(100dvh - var(--panel-h,56px) - 24px));z-index:6000}
-}
 @media (prefers-reduced-motion:reduce){
   .df-file{transition:none}
   .df-view,.df-view.is-open,.hob-arc{transition:none}
 }
+#hobbies-popover.hobbies-popover:focus,#hobbies-popover.hobbies-popover:focus-visible{outline:none}
