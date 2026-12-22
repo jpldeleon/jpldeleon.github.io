@@ -1946,6 +1946,12 @@
         const script = document.createElement('script');
         script.src = 'assets/js/min/chatbot.min.js';
         script.async = true;
+        script.onload = () => {
+          const ai = document.createElement('script');
+          ai.src = 'assets/js/chatbot-ai.js';
+          ai.async = true;
+          document.body.appendChild(ai);
+        };
         document.body.appendChild(script);
       };
 

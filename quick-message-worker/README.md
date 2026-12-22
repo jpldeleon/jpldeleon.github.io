@@ -47,3 +47,28 @@ A `200` plus an email arriving with the right Reply-To confirms delivery. This c
 
 - Server-side checks: JSON only, 16 KB cap, name 1-80, email format, message 10-4000, newline stripping in header fields, HTML-escaped email body.
 - Spam protection here is the honeypot, the origin allow-list and the optional rate limit. Add Cloudflare Turnstile later if bots get through.
+
+
+## Ask Jampol AI endpoint
+
+The same Worker also serves the portfolio chatbot at `POST /chat`. It uses the Gemini API; the API key stays in a Cloudflare Worker secret and is never sent to GitHub Pages.
+
+1. Create a Gemini API key in Google AI Studio and confirm your project has free-tier access for the selected model.
+2. From `quick-message-worker/`, save it as a Worker secret:
+   ```sh
+   npx wrangler secret put GEMINI_API_KEY
+   ```
+3. Deploy the updated Worker:
+   ```sh
+   npx wrangler deploy
+   ```
+4. The frontend calls `https://quick-message.jpldeleon-paul.workers.dev/chat`.
+
+The chatbot is portfolio-only. Its verified profile instructions are maintained in `src/index.mjs` under `CHAT_INSTRUCTIONS`. Update that profile text when the portfolio facts change.
+
+The endpoint accepts a JSON body with `message` (up to 1,500 characters) and up to 10 previous `history` messages. It caps request size and model output, keeps the API key server-side, validates the allowed origin, and returns a concise error code for failed requests. The existing Quick Message email endpoint remains at the Worker root and is unchanged.
+
+For local testing, send a POST to `$WORKER_URL/chat` with an Origin header of `https://jpldeleon.github.io` and JSON such as:
+```json
+{"message":"What are your strongest skills?","history":[]}
+```
