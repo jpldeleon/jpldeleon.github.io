@@ -39,11 +39,7 @@
       <div class="adr-qs-head" aria-hidden="true"><b></b><span></span></div>
       <div class="adr-tiles">
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
-        <form class="adr-tile adr-search" data-ask role="search" action="#" autocomplete="off">
-          <span class="ic"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><span class="tx"><b class="adr-ask-lab">Chat</b></span>
-<input type="text" id="lineageos-chat-input" name="lineageos-chat-question" placeholder="Ask Jampol" aria-label="Ask Jampol" autocomplete="off" spellcheck="false">
-          <button class="adr-send" type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-        </form>
+        <button class="adr-tile" data-tile="chat" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><span class="tx"><b>Chat</b></span></button>
         <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
         <button class="adr-tile" data-tile="sysinfo" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-desktop"></i></span><span class="tx"><b>System</b><small>Information</small></span></button>
       </div>
@@ -655,6 +651,7 @@
           if (window.InkTheme && InkTheme.active()) InkTheme.queue(() => setShade(false)); else setShade(false);
         }
       }
+      else if (k === 'chat') { setShade(false); if (window.jptOpen) jptOpen(); }
       else if (k === 'sysinfo') { setShade(false); if (window.SysInfo) SysInfo.open(); }
       else if (k === 'hobbies') { setShade(false); openHobbies(); }
       else if (k === 'restart') { setShade(false); closeWindows(); resetContrast(); const r = $('#panel-restart-btn'); if (r) r.click(); else location.reload(); }
@@ -699,20 +696,6 @@
     const b = $(`#hero .js-copy-trigger[data-copy-type="${c.dataset.copy}"]`);
     if (b) b.click();
   });
-
-  /* send button: lit up only when there is text */
-  const askForm = $('.adr-search', shade), askInput = $('input', askForm);
-  askInput.addEventListener('input', () => askForm.classList.toggle('has-text', !!askInput.value.trim()));
-
-  /* idle: a square Chat tile. Tap it and it grows across the whole row, the other tiles move below it.
-     It folds back when it loses focus with nothing typed. It stays the page's own [data-ask] form, so Ask Jampol works as before. */
-  const bar = askForm.parentElement;
-  const syncAsk = () => bar.classList.toggle('is-ask', askForm.contains(document.activeElement) || !!askInput.value.trim());
-  askInput.addEventListener('input', syncAsk);
-  askForm.addEventListener('focusin', syncAsk);
-  askForm.addEventListener('focusout', () => setTimeout(syncAsk, 0));
-  askForm.addEventListener('click', ev => { if (!bar.classList.contains('is-ask') || ev.target === askForm) askInput.focus(); });
-  askForm.addEventListener('submit', () => setTimeout(() => { syncAsk(); setShade(false); }, 0));      // the chat opens as its own window bubble, so the panel gets out of the way
 
   /* ───────── clock + start-up ───────── */
   const tick = () => {

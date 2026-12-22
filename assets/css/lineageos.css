@@ -2971,63 +2971,6 @@
     color: inherit;
     opacity: 0.8;
   }
-  /* Chat: the page's own Ask form as a tile; tapped, it grows across the row and shows the input */
-  .adr-search input {
-    position: absolute;
-    width: 0;
-    height: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .adr-search .adr-send {
-    display: none;
-  }
-  .adr-tiles.is-ask .adr-search {
-    grid-column: 1/-1;
-    order: -1;
-    cursor: text;
-  }
-  .adr-tiles.is-ask .adr-search .tx {
-    display: none;
-  }
-  .adr-tiles.is-ask .adr-search input {
-    position: static;
-    flex: 1;
-    width: auto;
-    height: 100%;
-    opacity: 1;
-    pointer-events: auto;
-    background: none;
-    outline: 0;
-    color: var(--f);
-    font: inherit;
-    font-size: 16px;
-  }
-  .adr-tiles.is-ask .adr-search input::placeholder {
-    color: var(--dim);
-  }
-  .adr-tiles.is-ask .adr-search .adr-send {
-    display: grid;
-    flex: none;
-    width: 30px;
-    height: 30px;
-    border: 0;
-    border-radius: 10px;
-    place-items: center;
-    background: var(--a);
-    color: var(--on-accent-color, var(--bg));
-    font-size: 13px;
-    cursor: pointer;
-    opacity: 0.45;
-    transition: opacity 0.15s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .adr-search.has-text .adr-send {
-    opacity: 1;
-  }
   /* System monitor: three gauges in one tile */
   .adr-mon {
     justify-content: center;

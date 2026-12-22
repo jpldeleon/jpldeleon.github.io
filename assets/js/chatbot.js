@@ -1065,7 +1065,7 @@
   }
 
   /* ───────────────────────── UI ─────────────────────────
-   * The chat opens from a taskbar button (built below, #taskbar-ask) plus any form[data-ask] (the phone layout's bottom bar).
+   * The chat opens from a taskbar button (built below, #taskbar-ask) and, on phones, from the Chat tile in the shade.
    * Focusing or submitting the taskbar bar opens this chat box right above it.
    * window.jptOpen() opens it from anywhere else. */
   const ICON = new URL(
@@ -1092,7 +1092,7 @@
 
 /* taskbar mode (desktop): the applet rises from the taskbar launcher */
 .jpt.jpt-tb{justify-content:flex-start;padding-left:var(--jpt-left,16px);pointer-events:none}
-.jpt.jpt-tb .jpt-win{pointer-events:auto;transform-origin:bottom left;animation-name:jpt-rise}
+.jpt.jpt-tb .jpt-win{pointer-events:auto;transform-origin:bottom right;animation-name:jpt-rise}
 @keyframes jpt-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* header: avatar, name, existing controls */
@@ -1464,10 +1464,10 @@
     if (!tb || !isOpen()) return;
     const t = tb.getBoundingClientRect(), r = root.getBoundingClientRect();
     if (t.height && t.top > r.top) root.style.setProperty('--jpt-bot', Math.round(r.bottom - t.top) + 'px');   // flush on the notch's top edge
-    /* line the box's left edge up with the launcher, kept inside the screen */
+    /* line the box's right edge up with the launcher, kept inside the screen */
     if (launcher && root.classList.contains('jpt-tb')) {
       const s = launcher.getBoundingClientRect(), w = Math.min(560, innerWidth - 32);
-      root.style.setProperty('--jpt-left', Math.round(Math.max(16, Math.min(s.left, innerWidth - w - 16))) + 'px');
+      root.style.setProperty('--jpt-left', Math.round(Math.max(16, Math.min(s.right - w, innerWidth - w - 16))) + 'px');
     }
   };
   /* taskbar mode is on when the taskbar launcher exists and we are not on the phone layout */
@@ -1545,46 +1545,12 @@
     } else if (ev.key === 'l' && ev.ctrlKey) { ev.preventDefault(); clearChat(); }
   });
 
-  /* ───────────── form[data-ask] hookup (phone bottom bar) ───────────── */
-  const menu = document.getElementById('app-menu');
-  const menuBtn = document.getElementById('taskbar-menu-btn');
-  const closeMenu = () => { if (menu && menuBtn && menu.classList.contains('open')) menuBtn.click(); };
-  /* every form[data-ask] (the phone layout's bottom search bar) opens this chat */
-  /* Bound once per form, and retried: lineageos.js builds its bar on its own schedule, so a form that did not exist
-     yet when this script ran used to stay dead (the Ask bar looked late or ignored the first taps). */
-  const askBound = new WeakSet();
-  const hookAsk = askForm => {
-    if (askBound.has(askForm)) return;
-    const askInput = askForm.querySelector('input');
-    if (!askInput) return;
-    askBound.add(askForm);
-    askForm.addEventListener('submit', ev => {
-      ev.preventDefault();
-      const q = askInput.value.trim();
-      askInput.value = '';
-      askInput.blur();
-      closeMenu();
-      toggle(true);
-      if (q) run(q);
-    });
-    /* typing in the bar must not trigger any menu / desktop shortcuts */
-    askInput.addEventListener('keydown', ev => {
-      ev.stopPropagation();
-      if (ev.key === 'Escape') { askInput.blur(); closeMenu(); }
-    });
-  };
-  const hookAllAsk = () => document.querySelectorAll('form[data-ask]').forEach(hookAsk);
-  hookAllAsk();
-  document.addEventListener('DOMContentLoaded', hookAllAsk);
-  document.addEventListener('desktop:booted', hookAllAsk);
-  { let n = 0; const t = setInterval(() => { hookAllAsk(); if (++n > 20) clearInterval(t); }, 250); }
-
   /* ───────────── taskbar launcher: the astronaut button ─────────────
    * Opens and closes the chat above it. Hidden on the phone layout (see bot-notch.min.css), which has its own bar. */
   const mountLauncher = () => {
     if (launcher && launcher.isConnected) return;
-    const left = document.querySelector('.top-panel.taskbar .panel-left');
-    if (!left) return;
+    const bell = document.querySelector('.top-panel.taskbar .panel-notif-menu');
+    if (!bell) return;
     const ref = document.querySelector('#panel-theme-pop') && document.querySelector('#panel-theme-pop').closest('.panel-menu').querySelector('button');
     const wrap = document.createElement('div');
     wrap.className = 'panel-menu jpt-menu-slot';
@@ -1595,7 +1561,7 @@
     b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', String(isOpen()));
     b.innerHTML = '<i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>';
     b.addEventListener('click', () => toggle(!isOpen() || root.classList.contains('jpt-closing')));
-    wrap.append(b); left.append(wrap);
+    wrap.append(b); bell.before(wrap);
     launcher = b;
   };
   new MutationObserver(() => {
