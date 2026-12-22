@@ -42,7 +42,7 @@
 
 /* header: avatar, name, existing controls */
 .jpt-bar{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;flex:none}
-.jpt-ico{display:block;width:32px;height:32px;flex:none;object-fit:contain;filter:url(#jpt-tint);user-select:none;-webkit-user-drag:none}
+.jpt-ico{display:block;width:30px;height:30px;flex:none;object-fit:contain;filter:url(#jpt-tint);user-select:none;-webkit-user-drag:none}
 .jpt-ttl{flex:1;min-width:0;display:flex;align-items:center;line-height:1.25}
 .jpt-ttl b{font-weight:600;font-size:15px;color:var(--hd)}
 .jpt-ib{background:none;border:0;padding:0;color:var(--dim);width:32px;height:32px;display:grid;place-items:center;border-radius:8px;cursor:pointer;flex:none;transition:background-color .15s ease,color .15s ease}
@@ -104,7 +104,13 @@
 
 .jpt-caret{display:inline-block;width:.5em;height:1em;margin-left:1px;vertical-align:text-bottom;background:var(--ac);animation:jpt-blink 1s steps(1) infinite}
 @keyframes jpt-blink{50%{opacity:0}}
-.jpt-dots:after{content:"";animation:jpt-d 1s steps(4) infinite}
+.jpt-wait{display:flex;align-items:center;gap:8px;color:var(--dim)}
+.jpt-wait .jpt-ico{animation:jpt-float 1.6s ease-in-out infinite}
+.jpt-hop{display:inline-flex;gap:3px}
+.jpt-hop b{width:5px;height:5px;border-radius:50%;background:var(--ac);animation:jpt-hop 1s ease-in-out infinite}
+.jpt-hop b:nth-child(2){animation-delay:.15s}.jpt-hop b:nth-child(3){animation-delay:.3s}
+@keyframes jpt-float{0%,100%{transform:translateY(2px) rotate(-12deg)}50%{transform:translateY(-3px) rotate(12deg)}}
+@keyframes jpt-hop{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 @keyframes jpt-d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
 /* phone (<=768px): same surfaces inside the Android bubble sheet. Flat, no borders, no shadows. */
@@ -124,7 +130,7 @@
 .jpt.adr-on .jpt-in .jpt-ib{width:40px;height:40px;border-radius:50%}
 }
 @media (max-width:480px){.jpt{padding:10px 10px var(--jpt-bot,64px)}.jpt-in input{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.jpt-win,.jpt-menu,.jpt-dots:after,.jpt-caret,.jpt-plus svg{animation:none!important;transition:none!important}.jpt *{scroll-behavior:auto!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.jpt-win,.jpt-menu,.jpt-wait .jpt-ico,.jpt-hop b,.jpt-caret,.jpt-plus svg{animation:none!important;transition:none!important}.jpt *{scroll-behavior:auto!important;transition:none!important}}
 `;
 
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -164,7 +170,6 @@
     <ul class="jpt-menu" id="jpt-menu" role="menu" aria-label="Topics" hidden></ul>
     <section class="jpt-win" id="jpt-win" role="dialog" aria-label="Ask Jampol">
       <div class="jpt-bar">
-        <img class="jpt-ico" src="${ICON}" alt="" width="36" height="36" draggable="false">
         <div class="jpt-ttl"><b>Ask Jampol</b></div>
         <button class="jpt-ib jpt-clr" type="button" aria-label="Clear chat" title="Clear chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button>
         <button class="jpt-ib jpt-x" type="button" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -194,8 +199,6 @@
   document.addEventListener('click', ev => {
     if (ev.target.closest('[data-theme-choice]')) { requestAnimationFrame(tint); setTimeout(tint, 150); }
   });
-  root.querySelector('.jpt-ico').addEventListener('error', ev => { ev.target.style.display = 'none'; });
-
   const $ = s => root.querySelector(s);
   const out = $('.jpt-out'), input = $('.jpt-in input'), chips = $('.jpt-chips');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -451,6 +454,20 @@
     if (open) { place(); boot(); setTimeout(() => { if (!menuOpen()) focusIn(); }, 30); }
   }
 
+  /* shown until the answer arrives: a floating astrobot, hopping dots and a line that changes while you wait */
+  const WAITING = ['Thinking', 'Floating through my memory', 'Asking mission control', 'Checking with Bucky and Loki', 'Signal from space is slow', 'Almost back on Earth'];
+  function showThinking() {
+    const row = print('<span class="jpt-wait"><img class="jpt-ico" src="' + ICON + '" alt="" draggable="false"><span></span><span class="jpt-hop" aria-hidden="true"><b></b><b></b><b></b></span></span>', 's');
+    const label = row.querySelector('.jpt-wait > span');
+    let n = 0;
+    label.textContent = WAITING[0];
+    const timer = setInterval(() => {
+      if (!row.isConnected) return clearInterval(timer);      // chat was cleared
+      label.textContent = WAITING[n = Math.min(n + 1, WAITING.length - 1)];
+    }, 2500);
+    return { stop() { clearInterval(timer); row.remove(); } };
+  }
+
   function run(q, shown) {
     q = q.trim();
     if (!q) return;
@@ -461,9 +478,8 @@
     if (n === 'clear' || n === 'cls') { clearChat(); return; }
     if (['exit', 'quit', 'q', ':q', 'close'].includes(n)) { toggle(false); return; }
     const wait = reduce ? 0 : 220;
-    const dots = wait ? print('<span class="jpt-dots">thinking</span>', 's') : null;
+    const thinking = showThinking();
     setTimeout(async () => {
-  if (dots) dots.remove();
 
   try {
     const response = await fetch(API, {
@@ -489,6 +505,8 @@
   } catch (error) {
     console.error('Jampol error:', error);
     say(fmt('Sorry, I couldn’t answer just now. Please try again, or reach me on [LinkedIn](https://www.linkedin.com/in/jpldl/) or see my [resume](https://jpldeleon.github.io/assets/johnpauldeleon_resume.pdf).'));
+  } finally {
+    thinking.stop();
   }
 }, wait);
   }
