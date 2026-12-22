@@ -142,7 +142,7 @@ export default {
       return json({ ok: false, error: "origin" }, 403);
     }
 
-    const pathname = new URL(request.url).pathname.replace(/\\/+$/, "") || "/";
+    const pathname = new URL(request.url).pathname;
     if (pathname === "/chat") {
       if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, headers);
       return handleChat(request, env, headers);
