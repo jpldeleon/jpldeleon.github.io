@@ -673,3 +673,10 @@
     transition: opacity .15s ease;}.di[data-state="expanded"] .di-quick,.di[data-state="expanded"] .di-chip,.di[data-state="expanded"] .di-name-full,.di[data-state="expanded"] .di-role,.di[data-state="expanded"] .di-avail,.di[data-state="expanded"] .di-loc,.di[data-state="expanded"] .di-eq,.di-name-short,.di-mini{transform: none;
     filter: none;
     transition: opacity .15s ease;}}
+
+/* Expanded, the Notch sits above open windows (#wm-layer is 900). While closing it stays up until it has shrunk. */
+@media (min-width: 769px) {
+  html body .di[data-state="expanded"] { z-index: 5100; }
+  html body .di[data-state="collapsed"] { animation: di-settle .4s step-end; }
+}
+@keyframes di-settle { from { z-index: 5100; } to { z-index: 899; } }

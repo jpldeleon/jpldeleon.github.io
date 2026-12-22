@@ -391,8 +391,9 @@
     });
     bar.addEventListener('pointermove', e => {
       if (!moving) return;
-      const dx = Math.max(8 - rect.left, Math.min(window.innerWidth - 8 - rect.right, e.clientX - sx));
-      const dy = Math.max(8 - rect.top, Math.min(window.innerHeight - 8 - rect.bottom, e.clientY - sy));
+      const a = window.desktopArea ? window.desktopArea() : { left: 8, top: 8, right: window.innerWidth - 8, bottom: window.innerHeight - 8 };
+      const dx = Math.max(a.left - rect.left, Math.min(a.right - rect.right, e.clientX - sx));
+      const dy = Math.max(a.top - rect.top, Math.min(a.bottom - rect.bottom, e.clientY - sy));
       win.style.translate = (tx + dx) + 'px ' + (ty + dy) + 'px';
     });
     const end = e => {

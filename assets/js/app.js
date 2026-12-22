@@ -203,6 +203,24 @@
     return Math.max(0, Math.round(window.innerHeight - r.top)) + 8;
   }
 
+  /* Height of the top edge (Waybar pills and the collapsed Notch), which a maximized window leaves uncovered */
+  let topSpaceSeen = 0;
+  function topSpace() {
+    const bar = document.getElementById('waybar'), notch = document.getElementById('dyn-island');
+    const bottom = el => el ? el.getBoundingClientRect().bottom : 0;
+    const h = Math.max(bottom(bar), notch && notch.dataset.state !== 'expanded' ? bottom(notch) : 0);
+    if (h) topSpaceSeen = Math.ceil(h);
+    return topSpaceSeen;
+  }
+
+  /* The desktop inside the frame: below the top bar, above the taskbar, between the side borders.
+     Desktop windows are dragged, resized and maximized within it. */
+  const FRAME = 5;
+  function desktopArea() {
+    return { left: FRAME, top: topSpace(), right: window.innerWidth - FRAME, bottom: window.innerHeight - taskbarSpace() };
+  }
+  window.desktopArea = desktopArea;   // quick-message.js keeps its window inside the same box
+
   /* =====================================================================
    * 4. GEOMETRY
    * ===================================================================== */
@@ -210,7 +228,7 @@
     const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = TOP_INSET;
     /* phones: a floating window with a visible margin, never edge-to-edge */
     if (isMobile()) return mobileRect(w, vw, vh, ds, ts);
-    if (w.state === 'max') return { x: 0, y: ts, w: vw, h: vh - ds - ts };
+    if (w.state === 'max') { const a = desktopArea(); return { x: a.left, y: a.top, w: a.right - a.left, h: a.bottom - a.top }; }
     return w.rect;
   }
 
@@ -335,7 +353,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   }
 
   function initialRect(def) {
-    const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = TOP_INSET;
+    const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = isMobile() ? TOP_INSET : topSpace();
     const left = iconsW(), right = sidebarW();   // centre in the free area between icons and panel
     const w = Math.min(def.size[0], vw - left - right - 24);
     const h = Math.min(def.size[1], vh - ds - ts - 20);
@@ -349,25 +367,22 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     };
   }
 
-  /* While dragging: the window may hang off the edges, but the title bar and
-     the buttons on its right must always stay reachable. */
+  /* While dragging: the whole window stays inside the desktop frame */
   function keepInView(w) {
     if (isMobile() || w.state === 'max') return;
-    const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = TOP_INSET;
-    w.rect.x = clamp(w.rect.x, 150 - w.rect.w, vw - 100);
-    w.rect.y = clamp(w.rect.y, ts, vh - ds);
+    const a = desktopArea(), r = w.rect;
+    r.x = clamp(r.x, a.left, a.right - r.w);
+    r.y = clamp(r.y, a.top, a.bottom - r.h);
   }
 
   /* When the browser is resized: shrink a window that no longer fits and pull
-     it fully back on screen (above the taskbar) so content is never cut off. */
+     it fully back inside the frame so content is never cut off. */
   function fitToViewport(w) {
     if (isMobile() || w.state === 'max') return;
-    const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = TOP_INSET;
-    const r = w.rect;
-    r.w = clamp(r.w, Math.min(MIN_W, vw), vw);
-    r.h = clamp(r.h, Math.min(MIN_H, vh - ds - ts), vh - ds - ts);
-    r.x = clamp(r.x, 0, vw - r.w);
-    r.y = clamp(r.y, ts, vh - ds - r.h);
+    const a = desktopArea(), aw = a.right - a.left, ah = a.bottom - a.top, r = w.rect;
+    r.w = clamp(r.w, Math.min(MIN_W, aw), aw);
+    r.h = clamp(r.h, Math.min(MIN_H, ah), ah);
+    keepInView(w);
   }
 
   /* =====================================================================
@@ -870,20 +885,20 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         layer.classList.add('wm-dragging');
 
         const move = ev => {
-          const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace();
-          const minW = Math.min(MIN_W, vw), minH = Math.min(MIN_H, vh - ds);
+          const a = desktopArea();
+          const minW = Math.min(MIN_W, a.right - a.left), minH = Math.min(MIN_H, a.bottom - a.top);
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
           const r = Object.assign({}, s);
-          if (dir.includes('e')) r.w = clamp(s.w + dx, minW, Math.max(vw - s.x, s.w));
-          if (dir.includes('s')) r.h = clamp(s.h + dy, minH, Math.max(vh - ds - s.y, s.h));
+          if (dir.includes('e')) r.w = clamp(s.w + dx, minW, a.right - s.x);
+          if (dir.includes('s')) r.h = clamp(s.h + dy, minH, a.bottom - s.y);
           if (dir.includes('w')) {
             const right = s.x + s.w;
-            r.x = clamp(s.x + dx, Math.min(0, s.x), right - minW);
+            r.x = clamp(s.x + dx, a.left, right - minW);
             r.w = right - r.x;
           }
           if (dir.includes('n')) {
             const bottom = s.y + s.h;
-            r.y = clamp(s.y + dy, TOP_INSET, bottom - minH);
+            r.y = clamp(s.y + dy, a.top, bottom - minH);
             r.h = bottom - r.y;
           }
           w.rect = r;
