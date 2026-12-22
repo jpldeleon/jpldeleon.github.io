@@ -19,17 +19,121 @@
 # 1200px, centred); it now sits flush on the screen edge, 8px taller so its
 # contents stay exactly where they were. Phones keep the Android layout.
 --------------------------------------------------------------*/ @media (min-width:769px){:root{--bn-h:calc(var(--panel-bar-h,38px) + 8px); /* same height as the collapsed top notch */ --bn-r:20px; /* = --di-r */ --bn-ear:14px; /* = --di-ear */ --bn-out:cubic-bezier(.2,.8,.2,1); /* = --di-out */ /* applet motion: one smooth ease-out to open, a quicker clean ease to close, no overshoot
-       (the clip cannot grow past the applet's own box, so a spring only added dead time) */ --bn-open:cubic-bezier(.22,1,.36,1);--bn-close:cubic-bezier(.4,0,.2,1);--bn-t-o:.44s;--bn-t-c:.28s;--bn-c0:.08s; /* open: when the first content block starts to arrive */ --bn-step:30ms; /* open: gap between content blocks */} html body .top-panel.taskbar{top:auto !important;bottom:0 !important;left:0 !important;right:0 !important;width:min(85vw,1200px) !important;height:var(--bn-h) !important;margin-inline:auto !important;box-sizing:border-box;padding-bottom:8px;border:0 !important;border-radius:var(--bn-r) var(--bn-r) 0 0 !important;background:var(--shell-surface) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;transition:border-radius var(--bn-t-c) var(--bn-close),background-color .2s ease;} /* ears: top-notch's flares flipped vertically, so the notch melts into the frame line */ html body .top-panel.taskbar::before,html body .top-panel.taskbar::after{--i:var(--frame-inset,4px);--l:var(--frame-line,1.5px);content: "";position:absolute;bottom:0;width:var(--bn-ear);height:calc(var(--i) + var(--l) + var(--bn-ear));background-color:inherit;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--bn-ear) calc(var(--bn-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);mask-size:var(--bn-ear) calc(var(--bn-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);} html body .top-panel.taskbar::before{right:100%;-webkit-mask-image:radial-gradient(circle at 0 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);mask-image:radial-gradient(circle at 0 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);-webkit-mask-position:0 0,calc(var(--bn-ear) - var(--i)) calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);mask-position:0 0,calc(var(--bn-ear) - var(--i)) calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);} html body .top-panel.taskbar::after{left:100%;-webkit-mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);-webkit-mask-position:0 0,0 calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);mask-position:0 0,0 calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);} /* an open applet that is flush with a notch end squares that end of the notch (toolbox: left, notifications: right) */ html body:has(#um-pop.open) .top-panel.taskbar{border-top-left-radius:0 !important;} html body .top-panel.taskbar:has(#notif-pop:not([hidden])){border-top-right-radius:0 !important;} /*------------------------------------------------------------
-  # The four applets (Toolbox, Notifications, Hero, Chat)
-  # Flat notch surface, standing directly on the notch's top edge. They grow out of the notch:
-  # the clip (and its top corner radius) opens upward and outward on one smooth ease-out, and
-  # retracts on a quicker ease. Content blocks fade and rise in a light stagger (opacity and
-  # transform only, so it stays on the compositor and never janks).
-  ------------------------------------------------------------*/ html:root body #um-pop,html:root body .top-panel.taskbar #notif-pop.panel-popover,html:root body .app-menu.app-menu.app-menu,html:root body .jpt .jpt-win.jpt-win{background:var(--shell-surface) !important;border:0 !important;outline:0 !important;border-radius:var(--bn-r) var(--bn-r) 0 0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;transform-origin:50% 100% !important;} html:root body #um-pop::before,html:root body .app-menu.app-menu.app-menu::before{content:none !important;} /* the old inner ring panel */ /* geometry: directly on the notch */ /* Notifications: anchored to the notch itself, not to the bell's wrapper. Its right edge is the notch's right
-     end (the notch is 85vw, max 1200px, centred) and its bottom is the notch's top edge, so it joins the
-     notch exactly like the toolbox joins the left end. */ html:root body .top-panel.taskbar #notif-pop.panel-popover{position:fixed !important;top:auto !important;left:auto !important;right:calc(50% - min(85vw,1200px) / 2) !important;bottom:var(--bn-h) !important;margin:0 !important;padding:0 !important;translate:none !important;} html:root body .app-menu.app-menu.app-menu{z-index:5100;} /* CLOSED: a sliver on the notch's top edge, never lowered into the notch */ html:root body #um-pop:not(.open),html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden],html:root body .app-menu.app-menu.app-menu:not(.open){clip-path:inset(100% 8% 0 8% round var(--bn-r) var(--bn-r) 0 0);transform:none !important;opacity:1 !important;visibility:hidden;pointer-events:none;transition:clip-path var(--bn-t-c) var(--bn-close),visibility 0s linear var(--bn-t-c) !important;} /* Notifications toggle the [hidden] attribute (display:none), which cannot be animated on its own.
-     allow-discrete keeps it rendered for the whole retract, and @starting-style (below) gives it the
-     closed clip to grow from when it appears, so it grows and retracts like the other applets. */ html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden]{transition:clip-path var(--bn-t-c) var(--bn-close),visibility 0s linear var(--bn-t-c),display var(--bn-t-c) allow-discrete !important;} /* OPEN */ html:root body #um-pop.open,html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]),html:root body .app-menu.app-menu.app-menu.open{clip-path:inset(0 0 0 0 round var(--bn-r) var(--bn-r) 0 0);transform:none !important;opacity:1 !important;visibility:visible;transition:clip-path var(--bn-t-o) var(--bn-open),visibility 0s !important;} html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]){transition:clip-path var(--bn-t-o) var(--bn-open),visibility 0s,display var(--bn-t-o) allow-discrete !important;} @starting-style{html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]){clip-path:inset(100% 8% 0 8% round var(--bn-r) var(--bn-r) 0 0);}} /* an open applet that is flush with a notch end squares that end of the notch (toolbox: left, notifications: right) */ html body:has(#um-pop.open) .top-panel.taskbar{border-top-left-radius:0 !important;} html body .top-panel.taskbar:has(#notif-pop:not([hidden])){border-top-right-radius:0 !important;} /* chat: its root is display:none when closed, so it uses keyframes; chatbot.js adds .jpt-closing to play the close */ html:root body .jpt.open .jpt-win.jpt-win{animation:bn-emerge var(--bn-t-o) var(--bn-open) both !important;} html:root body .jpt.jpt-closing .jpt-win.jpt-win{animation:bn-retract var(--bn-t-c) var(--bn-close) both !important;pointer-events:none;} @keyframes bn-emerge{from{clip-path:inset(100% 8% 0 8% round var(--bn-r) var(--bn-r) 0 0);} to{clip-path:inset(0 0 0 0 round var(--bn-r) var(--bn-r) 0 0);}} @keyframes bn-retract{from{clip-path:inset(0 0 0 0 round var(--bn-r) var(--bn-r) 0 0);} to{clip-path:inset(100% 8% 0 8% round var(--bn-r) var(--bn-r) 0 0);}} /* content blocks: animations (not transitions), so nothing is left on the children afterwards */ html:root body #um-pop.open > *,html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]) > *,html:root body .app-menu.app-menu.app-menu.open > *,html:root body .jpt.open:not(.jpt-closing) .jpt-win.jpt-win >:not(.jpt-menu){animation:bn-c-fade .26s ease-out calc(var(--bn-c0) + var(--bn-i,0) * var(--bn-step)) backwards,bn-c-rise .4s var(--bn-open) calc(var(--bn-c0) + var(--bn-i,0) * var(--bn-step)) backwards;} html:root body #um-pop:not(.open) > *,html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden] > *,html:root body .app-menu.app-menu.app-menu:not(.open) > *,html:root body .jpt.jpt-closing .jpt-win.jpt-win >:not(.jpt-menu){animation:bn-c-away .14s ease-out forwards;} @keyframes bn-c-fade{from{opacity:0;}} @keyframes bn-c-rise{from{transform:translateY(10px);}} @keyframes bn-c-away{to{opacity:0;transform:translateY(4px);}} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(2){--bn-i:1;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(3){--bn-i:2;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(4){--bn-i:3;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(n+5){--bn-i:4;}} @media (min-width:769px) and (prefers-reduced-motion:reduce){html body .top-panel.taskbar{transition:none;} html:root body #um-pop,html:root body .top-panel.taskbar #notif-pop.panel-popover,html:root body .app-menu.app-menu.app-menu{transition:none !important;} html:root body .jpt.open .jpt-win.jpt-win,html:root body .jpt.jpt-closing .jpt-win.jpt-win{animation:none !important;} html:root body #um-pop > *,html:root body #notif-pop.panel-popover > *,html:root body .app-menu.app-menu.app-menu > *,html:root body .jpt-win.jpt-win > *{animation:none !important;}} /*--------------------------------------------------------------
+       (the clip cannot grow past the applet's own box, so a spring only added dead time) */ --bn-open:cubic-bezier(.22,1,.36,1);--bn-close:cubic-bezier(.4,0,.2,1);--bn-t-o:.44s;--bn-t-c:.28s;--bn-c0:.08s; /* open: when the first content block starts to arrive */ --bn-step:30ms; /* open: gap between content blocks */} html body .top-panel.taskbar{top:auto !important;bottom:0 !important;left:0 !important;right:0 !important;width:min(85vw,1200px) !important;height:var(--bn-h) !important;margin-inline:auto !important;box-sizing:border-box;padding-bottom:8px;border:0 !important;border-radius:var(--bn-r) var(--bn-r) 0 0 !important;background:var(--shell-surface) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;transition:border-radius var(--bn-t-c) var(--bn-close),background-color .2s ease;} /* ears: top-notch's flares flipped vertically, so the notch melts into the frame line */ html body .top-panel.taskbar::before,html body .top-panel.taskbar::after{--i:var(--frame-inset,4px);--l:var(--frame-line,1.5px);content: "";position:absolute;bottom:0;width:var(--bn-ear);height:calc(var(--i) + var(--l) + var(--bn-ear));background-color:inherit;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:var(--bn-ear) calc(var(--bn-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);mask-size:var(--bn-ear) calc(var(--bn-ear) + 1px),var(--i) calc(var(--i) + 1px),100% var(--l);} html body .top-panel.taskbar::before{right:100%;-webkit-mask-image:radial-gradient(circle at 0 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);mask-image:radial-gradient(circle at 0 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 0 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);-webkit-mask-position:0 0,calc(var(--bn-ear) - var(--i)) calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);mask-position:0 0,calc(var(--bn-ear) - var(--i)) calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);} html body .top-panel.taskbar::after{left:100%;-webkit-mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);mask-image:radial-gradient(circle at 100% 0,transparent calc(var(--bn-ear) - .5px),#000 var(--bn-ear)),radial-gradient(circle at 100% 100%,transparent calc(var(--i) - .5px),#000 var(--i)),linear-gradient(#000,#000);-webkit-mask-position:0 0,0 calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);mask-position:0 0,0 calc(var(--bn-ear) + var(--l) - 1px),0 var(--bn-ear);} /*------------------------------------------------------------
+  # The four panels (Hero, Notifications, Chat, Toolbox)
+  # KDE Plasma-style pop-outs: each floats above the notch with one gap, one radius,
+  # one soft theme-aware shadow and one hover fill. They rise out of the notch (clip opens,
+  # translate lifts across the gap) and retract into it. The open clip reaches past the box
+  # (--pop-bleed) so it never cuts the shadow.
+  # Horizontal anchors still come from main.js / toolbox.js / chatbot.js; the gap is added here.
+------------------------------------------------------------*/
+@media (min-width:769px) {
+  html:root {
+    --pop-gap: 10px;
+    --pop-r: 16px;
+    --pop-bleed: 48px;
+    --pop-hover: color-mix(in srgb, var(--accent-highlight) 16%, transparent);
+    --pop-shadow:
+      0 2px 6px rgba(var(--sh-rgb, 0, 0, 0), calc(.14 * var(--sh-a, 1))),
+      0 10px 28px rgba(var(--sh-rgb, 0, 0, 0), calc(.24 * var(--sh-a, 1)));
+    --pop-shut: inset(100% 8% 0 8% round var(--pop-r));
+    --pop-open: inset(calc(var(--pop-bleed) * -1) round calc(var(--pop-r) + var(--pop-bleed)));
+  }
+
+  html:root body #um-pop,
+  html:root body .top-panel.taskbar #notif-pop.panel-popover,
+  html:root body .app-menu.app-menu.app-menu,
+  html:root body .jpt .jpt-win.jpt-win,
+  html:root body .jpt:not(.adr-on) .jpt-menu {
+    background: var(--shell-surface) !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: var(--pop-r) !important;
+    box-shadow: var(--pop-shadow) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html:root body #um-pop,
+  html:root body .top-panel.taskbar #notif-pop.panel-popover,
+  html:root body .app-menu.app-menu.app-menu,
+  html:root body .jpt .jpt-win.jpt-win { transform-origin: 50% 100% !important; }
+
+  /* floating geometry */
+  html:root body #um-pop { margin-bottom: var(--pop-gap); max-height: calc(100dvh - 2 * (var(--bn-h) + var(--pop-gap))); }
+  html:root body .app-menu.app-menu.app-menu {
+    z-index: 5100;
+    margin-bottom: var(--pop-gap);
+    max-height: calc(100dvh - 2 * (var(--bn-h) + var(--pop-gap)));
+  }
+  /* Notifications anchor to the notch (not the bell's wrapper): right edge on the notch's right end */
+  html:root body .top-panel.taskbar #notif-pop.panel-popover {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    right: calc(50% - min(85vw, 1200px) / 2) !important;
+    bottom: calc(var(--bn-h) + var(--pop-gap)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html:root body .jpt:not(.adr-on) { padding-top: calc(var(--bn-h) + var(--pop-gap)); padding-bottom: calc(var(--jpt-bot, var(--bn-h)) + var(--pop-gap)); }
+  html:root body .jpt:not(.adr-on) .jpt-menu { bottom: calc(var(--bn-h) + var(--pop-gap)); }
+
+  /* one hover language inside all four */
+  html:root body .app-menu.app-menu.app-menu { --fill-hover: var(--pop-hover); }
+  html:root body #um-pop :is(.um-row, .um-tab:not([aria-selected="true"])):hover,
+  html:root body #notif-pop .notif-item:hover,
+  html:root body #notif-pop .notif-act:hover:not(:disabled),
+  html:root body .jpt:not(.adr-on) .jpt-win .jpt-bar button:hover,
+  html:root body .jpt:not(.adr-on) .jpt-win .jpt-chips button:hover { background: var(--pop-hover); }
+  html:root body #um-pop .um-row,
+  html:root body #notif-pop .notif-item,
+  html:root body .jpt:not(.adr-on) .jpt-win .jpt-chips button { border-radius: 10px; }
+  html:root body #notif-pop .notif-item { margin: 0 6px; }
+  html:root body #notif-pop .notif-list { padding-bottom: 6px; }
+
+  /* CLOSED: a sliver resting on the notch */
+  html:root body #um-pop:not(.open),
+  html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden],
+  html:root body .app-menu.app-menu.app-menu:not(.open) {
+    clip-path: var(--pop-shut);
+    translate: 0 var(--pop-gap) !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: hidden;
+    pointer-events: none;
+    transition: clip-path var(--bn-t-c) var(--bn-close), translate var(--bn-t-c) var(--bn-close), visibility 0s linear var(--bn-t-c) !important;
+  }
+  /* Notifications toggle [hidden] (display:none): allow-discrete keeps it rendered for the retract,
+     and @starting-style gives it the closed state to grow from */
+  html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden] {
+    transition: clip-path var(--bn-t-c) var(--bn-close), translate var(--bn-t-c) var(--bn-close), visibility 0s linear var(--bn-t-c), display var(--bn-t-c) allow-discrete !important;
+  }
+
+  /* OPEN */
+  html:root body #um-pop.open,
+  html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]),
+  html:root body .app-menu.app-menu.app-menu.open {
+    clip-path: var(--pop-open);
+    translate: 0 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible;
+    transition: clip-path var(--bn-t-o) var(--bn-open), translate var(--bn-t-o) var(--bn-open), visibility 0s !important;
+  }
+  html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]) {
+    transition: clip-path var(--bn-t-o) var(--bn-open), translate var(--bn-t-o) var(--bn-open), visibility 0s, display var(--bn-t-o) allow-discrete !important;
+  }
+  @starting-style {
+    html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]) { clip-path: var(--pop-shut); translate: 0 var(--pop-gap); }
+  }
+
+  /* chat: its root is display:none when closed, so it uses keyframes; chatbot.js adds .jpt-closing for the close */
+  html:root body .jpt.open .jpt-win.jpt-win { animation: bn-emerge var(--bn-t-o) var(--bn-open) both !important; }
+  html:root body .jpt.jpt-closing .jpt-win.jpt-win { animation: bn-retract var(--bn-t-c) var(--bn-close) both !important; pointer-events: none; }
+  @keyframes bn-emerge { from { clip-path: var(--pop-shut); translate: 0 var(--pop-gap); } to { clip-path: var(--pop-open); translate: 0 0; } }
+  @keyframes bn-retract { from { clip-path: var(--pop-open); translate: 0 0; } to { clip-path: var(--pop-shut); translate: 0 var(--pop-gap); } }
+
+  /* content blocks: animations (not transitions), so nothing is left on the children afterwards */ html:root body #um-pop.open > *,html:root body .top-panel.taskbar #notif-pop.panel-popover:not([hidden]) > *,html:root body .app-menu.app-menu.app-menu.open > *,html:root body .jpt.open:not(.jpt-closing) .jpt-win.jpt-win >:not(.jpt-menu){animation:bn-c-fade .26s ease-out calc(var(--bn-c0) + var(--bn-i,0) * var(--bn-step)) backwards,bn-c-rise .4s var(--bn-open) calc(var(--bn-c0) + var(--bn-i,0) * var(--bn-step)) backwards;} html:root body #um-pop:not(.open) > *,html:root body .top-panel.taskbar #notif-pop.panel-popover[hidden] > *,html:root body .app-menu.app-menu.app-menu:not(.open) > *,html:root body .jpt.jpt-closing .jpt-win.jpt-win >:not(.jpt-menu){animation:bn-c-away .14s ease-out forwards;} @keyframes bn-c-fade{from{opacity:0;}} @keyframes bn-c-rise{from{transform:translateY(10px);}} @keyframes bn-c-away{to{opacity:0;transform:translateY(4px);}} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(2){--bn-i:1;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(3){--bn-i:2;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(4){--bn-i:3;} html:root body:is(#um-pop,#notif-pop.panel-popover,.app-menu.app-menu.app-menu,.jpt-win.jpt-win) >:nth-child(n+5){--bn-i:4;}} @media (min-width:769px) and (prefers-reduced-motion:reduce){html body .top-panel.taskbar{transition:none;} html:root body #um-pop,html:root body .top-panel.taskbar #notif-pop.panel-popover,html:root body .app-menu.app-menu.app-menu{transition:none !important;translate:none !important;} html:root body .jpt.open .jpt-win.jpt-win,html:root body .jpt.jpt-closing .jpt-win.jpt-win{animation:none !important;} html:root body #um-pop > *,html:root body #notif-pop.panel-popover > *,html:root body .app-menu.app-menu.app-menu > *,html:root body .jpt-win.jpt-win > *{animation:none !important;}} /*--------------------------------------------------------------
 # Hero (Start menu): no visible scrollbar
 # Scrolling still works (wheel, touch, keyboard); only the bar is hidden. Covers the menu and
 # whichever element inside it scrolls.
@@ -38,4 +142,4 @@
 # box-shadow is already off on the notch; this also kills any drop-shadow filter or text-shadow that
 # another stylesheet may paint around the notch, its flared ears, its contents, and the applets that
 # stand on it, so the notch reads as one flat surface with the frame.
---------------------------------------------------------------*/ @media (min-width:769px){html:root body .top-panel.taskbar.taskbar,html:root body .top-panel.taskbar.taskbar::before,html:root body .top-panel.taskbar.taskbar::after,html:root body .top-panel.taskbar.taskbar *,html:root body #um-pop,html:root body .top-panel.taskbar #notif-pop.panel-popover,html:root body .app-menu.app-menu.app-menu,html:root body .jpt .jpt-win.jpt-win{box-shadow:none !important;text-shadow:none !important;-webkit-filter:none !important;filter:none !important;}}
+--------------------------------------------------------------*/ @media (min-width:769px){html:root body .top-panel.taskbar.taskbar,html:root body .top-panel.taskbar.taskbar::before,html:root body .top-panel.taskbar.taskbar::after,html:root body .top-panel.taskbar.taskbar *{box-shadow:none !important;text-shadow:none !important;-webkit-filter:none !important;filter:none !important;}}

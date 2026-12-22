@@ -281,15 +281,15 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
 
   /* Restart: close every window, reset the About card, then reveal the desktop again */
   let restarting = false;
-  /* Boot screen shown on Restart: LineageOS-style on phones, Hyprland logo on desktop.
+  /* Boot screen shown on Restart: LineageOS-style on phones, KDE Plasma logo on desktop.
      Colours come from the theme variables (see "Boot sequence" in hyprland.min.css). */
   const BOOT_LINEAGE = '<svg class="boot-logo" viewBox="0 0 24 24" aria-hidden="true">' +
     '<defs><linearGradient id="boot-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0" gradientTransform="translate(-24 0)"><stop offset="0" class="bg-a"/><stop offset=".4" class="bg-a"/><stop offset=".5" class="bg-b"/><stop offset=".6" class="bg-a"/><stop offset="1" class="bg-a"/><animateTransform attributeName="gradientTransform" type="translate" from="-24 0" to="24 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs>' +
     '<path d="M21.64526 12.05735a2.40391 2.40391 0 0 0-1.80293.7993l-.13823-.0541a17.80096 17.80096 0 0 0-2.86666-.8594 4.80782 4.80782 0 0 0-9.61565 0h-.13221a17.74687 17.74687 0 0 0-2.7645.83537l-.13822.05409a2.40391 2.40391 0 1 0 .5589 1.06974 16.599 16.599 0 0 1 2.5782-.77526 4.80782 4.80782 0 0 0 9.35722 0 16.55693 16.55693 0 0 1 2.5782.76925 2.40391 2.40391 0 1 0 2.38588-1.839zM2.41397 15.6632a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm9.61565 0a3.60587 3.60587 0 1 1 3.60586-3.60586 3.60587 3.60587 0 0 1-3.60586 3.60586zm9.61564 0a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm-7.81271-3.60586a1.80293 1.80293 0 1 1-1.80293-1.80294 1.80293 1.80293 0 0 1 1.80293 1.80294z"/>' +
     '</svg>';
-  const BOOT_MINT = '<svg class="boot-logo" viewBox="0 0 24 24" aria-hidden="true">' +
+  const BOOT_PLASMA = '<svg class="boot-logo" viewBox="0 0 24 24" aria-hidden="true">' +
     '<defs><linearGradient id="boot-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0" gradientTransform="translate(-24 0)"><stop offset="0" class="bg-a"/><stop offset=".4" class="bg-a"/><stop offset=".5" class="bg-b"/><stop offset=".6" class="bg-a"/><stop offset="1" class="bg-a"/><animateTransform attributeName="gradientTransform" type="translate" from="-24 0" to="24 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs>' +
-    '<path d="M13.0998.001c.071.0753.1162.1116.1476.1576.5693.8424 1.13 1.691 1.7078 2.5277.3326.4816.6866.9486 1.0416 1.4141.3433.451.7058.8869 1.0494 1.3378.3975.5215.8003 1.0402 1.1696 1.5813.473.6933.9496 1.388 1.3588 2.1188.348.6213.626 1.285.8919 1.9477.1882.4691.3144.9646.4491 1.4537.0624.2267.0799.4659.1163.6994.0449.2858.1211.5717.1258.8583.0125.7465.0773 1.4954-.0528 2.2386-.1433.8195-.3832 1.6041-.74 2.3609-.3607.7646-.7978 1.4708-1.3328 2.1241-.4848.5921-1.054 1.0812-1.6697 1.5296-.452.329-.93.6085-1.4387.8306-.4577.1996-.9293.3597-1.4148.4951-1.0961.3052-2.2076.3722-3.3269.2934-.6747-.0474-1.3574-.1301-2-.3729-.5284-.1996-1.0606-.3967-1.5657-.6462-.3988-.1968-.781-.4435-1.131-.7183-.4591-.3604-.9097-.7418-1.3072-1.167-.356-.3808-.6644-.8153-.941-1.2587-.2916-.468-.5486-.9629-.7693-1.4687-.2385-.546-.3925-1.121-.518-1.71-.1953-.9164-.1322-1.8336-.0923-2.748.0229-.525.1615-1.0504.2945-1.5634.14-.541.3094-1.0786.5147-1.5983.2057-.5205.4445-1.0324.718-1.5204.3432-.6124.7218-1.2066 1.1121-1.7905.3543-.5304.7372-1.0423 1.1218-1.5513.3098-.41.6477-.7988.9614-1.206.3172-.4116.6224-.8326.9293-1.2522.3247-.4441.652-.8865.9656-1.3385.3979-.5728.781-1.156 1.1753-1.7314.0563-.0823.1383-.1475.2082-.2206.0139.0078.0278.0157.042.0235.003.0631.0082.1262.0082.1893.0004.9386.0053 1.8771-.006 2.8157-.0019.1376-.0578.2905-.1327.4085-.303.4795-.6127.9553-.9403 1.4184-.3105.4388-.6459.8601-.9703 1.289-.2673.3532-.5336.7068-.8027 1.0587-.1868.2441-.3829.4812-.5654.7286-.2552.3465-.5115.6933-.7496 1.0515-.2873.432-.57.8684-.828 1.3179-.1847.3215-.3302.6662-.4845 1.0041-.0856.1875-.1644.3793-.2267.5754-.1105.3479-.199.7026-.3094 1.0505-.3109.9774-.245 1.983-.1754 2.9764.0353.5044.2178 1.0035.3707 1.4933.2142.6858.5817 1.294.9963 1.88.283.4003.6042.762.9675 1.0822.299.263.6238.5051.9649.71.3882.2332.7924.4553 1.2163.6085.4523.1637.9303.2849 1.4073.3451.5678.0717 1.1464.0563 1.72.0834.5325.025 1.049-.0816 1.5659-.1832.6562-.129 1.2558-.412 1.8386-.7222.6969-.3707 1.2826-.8958 1.7955-1.4875.5244-.605.9646-1.285 1.2448-2.0319.2955-.7878.5418-1.603.5044-2.4688-.0203-.468.0053-.939-.0378-1.4041-.0317-.3426-.129-.6813-.2196-1.016-.1062-.3932-.215-.7878-.3622-1.1667-.1465-.3775-.3336-.7396-.5175-1.1014-.163-.3205-.3323-.6388-.5226-.9432a16.5743 16.5743 0 0 0-.7372-1.0848c-.3939-.5311-.8106-1.0451-1.2088-1.5727-.4662-.6177-.9314-1.2362-1.382-1.8654-.3889-.5425-.7596-1.0982-1.1303-1.6536-.0595-.0891-.107-.2064-.108-.3108-.0082-1.0156-.0053-2.0312-.0046-3.0467 0-.0339.0086-.0681.0206-.1583z"/>' +
+    '<path d="M6 0c-.831 0-1.5.669-1.5 1.5S5.169 3 6 3s1.5-.669 1.5-1.5S6.831 0 6 0m10.5 0-3 3L18 7.5 13.5 12l3 3 4.5-4.5 3-3zM2.25 9A2.245 2.245 0 0 0 0 11.25a2.245 2.245 0 0 0 2.25 2.25 2.245 2.245 0 0 0 2.25-2.25A2.245 2.245 0 0 0 2.25 9M9 18c-1.662 0-3 1.338-3 3s1.338 3 3 3 3-1.338 3-3-1.338-3-3-3"/>' +
     '</svg><div class="boot-bar"><i></i></div>';
 
   function bootSequence(label, fast) {
@@ -297,11 +297,11 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     const ms = still ? 1200 : fast ? 2200 : (mobile ? 3600 : 3400);   // fast = first load: a shorter boot
     const box = document.createElement('div');
     box.id = 'boot-screen';
-    box.className = 'boot-screen ' + (mobile ? 'boot-lineage' : 'boot-mint');
+    box.className = 'boot-screen ' + (mobile ? 'boot-lineage' : 'boot-plasma');
     box.setAttribute('role', 'status');
     box.setAttribute('aria-label', label || 'Restarting');
     box.style.setProperty('--boot-ms', ms + 'ms');
-    box.innerHTML = mobile ? BOOT_LINEAGE : BOOT_MINT;
+    box.innerHTML = mobile ? BOOT_LINEAGE : BOOT_PLASMA;
     if (still) box.querySelectorAll('animateTransform').forEach(a => a.remove());   // no sweep for reduced motion
     document.body.appendChild(box);
     void box.offsetWidth;
@@ -1376,21 +1376,6 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     });
   }
 
-  /* The hero applet is open on first load (desktop). Runs at boot and again on window load, in case another
-     script restores a collapsed state in between; stops caring once the person uses the bell themselves. */
-  function showHeroOnFirstLoad() {
-    const b = document.body, bell = document.getElementById('panel-notif-btn');
-    let touched = false;
-    if (bell) bell.addEventListener('click', () => { touched = true; });
-    const open = () => {
-      if (touched || isMobile() || !b.classList.contains('sidebar-collapsed')) return;
-      b.classList.add('sidebar-noanim');
-      b.classList.remove('sidebar-collapsed');
-      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('sidebar-noanim')));
-    };
-    open();
-    window.addEventListener('load', open);
-  }
 
   /* Open the card; with `show` also scroll it into view and pulse it */
   function flashAbout(show) {

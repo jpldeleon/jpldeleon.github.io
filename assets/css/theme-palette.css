@@ -165,11 +165,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .df-file[aria-selected="true"] {
   color: var(--on-accent-color);
 }
-.df-cta,
-.df-files,
-.df-search {
-  border-color: var(--border-color);
-}
 .rv {
   --rv-line: var(--border-color);
   --rv-line-strong: var(--border-strong-color);
@@ -235,7 +230,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .adr-sheet .pj-tags span {
   background: color-mix(in srgb, var(--tg) 9%, transparent);
 }
-.df-q:focus-visible,
 .taskbar-search input:focus-visible {
   outline: 0;
 }
@@ -479,21 +473,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .notif-act:hover:not(:disabled) {
   color: var(--series-2);
   background: color-mix(in srgb, var(--series-2), transparent 85%);
-}
-.hub-tab:nth-child(3n + 1) {
-  --ht: var(--series-1);
-}
-.hub-tab:nth-child(3n + 2) {
-  --ht: var(--series-2);
-}
-.hub-tab:nth-child(3n) {
-  --ht: var(--series-3);
-}
-.hub-tab[aria-selected="true"] {
-  border-bottom-color: var(--ht, var(--accent-highlight));
-}
-.hub-tab:hover {
-  color: var(--ht, var(--default-color));
 }
 .clock-popover .cp-time::after {
   background: var(--pal-yellow);
@@ -865,18 +844,6 @@ html.dev .rv-h::before {
 }
 .wm-body > section.sc {
   --sc-accent: var(--series-3);
-}
-.dotfiles:focus-within .df-search i {
-  color: var(--series-5);
-}
-.df-arrow:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--series-5), transparent 84%);
-}
-.df-cta-name {
-  color: var(--series-5);
-}
-.df-cta:focus-visible {
-  background: color-mix(in srgb, var(--series-5), transparent 92%);
 }
 .df-file:nth-child(6n + 1) {
   --dfc: var(--series-1);

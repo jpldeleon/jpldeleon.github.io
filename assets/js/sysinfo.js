@@ -109,11 +109,11 @@
   function open() {
     if (!dlg) build();
     if (dlg.open) return;
-    /* logo follows the layout: LineageOS in the Android view, Hyprland on desktop (same query as app.js) */
+    /* logo follows the layout: LineageOS in the Android view, KDE Plasma on desktop (same query as app.js) */
     const phone = matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)').matches;
     const art = dlg.querySelector('.si-art');
     art.classList.toggle('si-lineage', phone);
-    art.setAttribute('aria-label', phone ? 'LineageOS logo' : 'Hyprland logo');
+    art.setAttribute('aria-label', phone ? 'LineageOS logo' : 'KDE Plasma logo');
     dlg.showModal();
     paint();
     go(0, true);

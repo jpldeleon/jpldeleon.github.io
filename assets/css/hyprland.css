@@ -55,7 +55,7 @@
   font: inherit;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;}.panel-btn i{color: var(--accent-color);
-  font-size: 13px;}.panel-btn .mint-ico{display: block;
+  font-size: 13px;}.panel-btn .plasma-ico{display: block;
   flex: none;
   width: 17px;
   height: 17px;
@@ -233,18 +233,12 @@
     margin-bottom: 4px;}.hero-sidebar .sidebar-contact{width: 100%;}.hero-sidebar .sidebar-contact{gap: 8px;
     margin-bottom: 0;}.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{height: 46px;}main,#footer{padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));}.panel-btn{height: 30px;}.panel-connect a{width: 32px;
     height: 30px;}.panel-dropdown{max-height: calc(100dvh - var(--panel-h) - var(--dock-space) - 16px);
-    overflow-y: auto;}.panel-dropdown button{padding: 12px 10px;}.linux-dock{width: max-content;
-    max-width: calc(100% - 16px);
-    justify-content: flex-start;
-    align-items: flex-end;
-    gap: 4px;
-    padding: 6px 8px 10px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));}.wm-window{border-radius: 12px;
+    overflow-y: auto;}.panel-dropdown button{padding: 12px 10px;}.wm-window{border-radius: 12px;
     transition: left .3s var(--lx-ease), width .3s var(--lx-ease);}.wm-titlebar{min-height: 44px;}.wm-title{font-size: var(--fs-base);}.wm-body{overscroll-behavior: contain;}.wm-body>section .container{padding-inline: 14px;}}@media (max-width: 360px){.hero-sidebar .sidebar-contact .sidebar-contact-item,.hero-sidebar .sidebar-cta{font-size: var(--fs-sm);
     gap: 6px;}}@media ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px))) and (prefers-reduced-motion: reduce){.wm-window{transition: none;}}:root{--notif-w: 340px;
   --sidebar-w: 358px;
   /* room the open panel takes on the right: windows centre around it */
-  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}body.sidebar-collapsed{--sidebar-w: 0px;}@media (max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px){#panel-notif-btn{display: none;}}@media (not ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px)))){html,body.index-page{height: 100%;
+  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}@media (max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px){#panel-notif-btn{display: none;}}@media (not ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px)))){html,body.index-page{height: 100%;
     overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}.hero-sidebar{top: calc(var(--panel-h) + 8px);
     left: 10px;
     right: auto;
@@ -261,11 +255,7 @@
     backdrop-filter: var(--glass-filter);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
     transform-origin: top left;
-    transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;}body.sidebar-collapsed .hero-sidebar{transform: translateY(calc(-100% - var(--panel-h) - 16px));
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: transform 0.26s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0.26s;}.sidebar-noanim .hero-sidebar{transition: none !important;}.hero-sidebar-inner{gap: 12px;}.sidebar-avatar{--avatar: clamp(116px, 19vh, 168px);
+    transition: transform 0.28s var(--lx-ease), opacity 0.2s ease, visibility 0s linear 0s;}.hero-sidebar-inner{gap: 12px;}.sidebar-avatar{--avatar: clamp(116px, 19vh, 168px);
     margin-bottom: 8px;}body.index-page .hero-sidebar~main,body.index-page .hero-sidebar~#footer{margin-left: 0;}body.index-page main.main{height: 0;
     padding: 0;
     margin: 0;
@@ -1455,15 +1445,13 @@ html.desk-reveal .desk-right .cky-bar>i {
 
 /* panel + dock appear after the boot, over the wallpaper */
 
-html.boot-ui-in #top-panel,
-html.boot-ui-in .linux-dock {
+html.boot-ui-in #top-panel {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  html.boot-ui-in #top-panel,
-  html.boot-ui-in .linux-dock {
+  html.boot-ui-in #top-panel {
     animation: none;
   }
 }
@@ -1760,13 +1748,13 @@ textarea {
   stop-color: color-mix(in srgb, var(--accent-highlight), #fff 70%);
 }
 
-.boot-mint .boot-logo {
+.boot-plasma .boot-logo {
   width: min(26vw, 120px);
 }
 
 /* Linux Mint: the logo just pulses, no progress bar. The bar is taken out of the layout and made
    invisible rather than display:none, so its animation still runs if app.js waits on it to finish. */
-.boot-mint .boot-bar {
+.boot-plasma .boot-bar {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2633,37 +2621,15 @@ body {
 }
 
 /* Sidebar + Resume: existing tint layer, now resting at the shared amount */
-html body .sidebar-avatar .profile-image::after,
-html body .resume .resume-side .profile-img a::after {
+html body .sidebar-avatar .profile-image::after {
   background-color: var(--photo-tint);
   opacity: var(--photo-tint-amount);
 }
 
-html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after,
-html body .resume .resume-side .profile-img a:is(:hover, :focus-visible)::after {
+html body .sidebar-avatar .profile-image:is(:hover, :focus-visible)::after {
   opacity: calc(var(--photo-tint-amount) + .2);
 }
 
 /* About: round photo (the wrapper clips to the circle) */
-html body .about .profile-header .profile-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-color: var(--photo-tint);
-  mix-blend-mode: color;
-  opacity: var(--photo-tint-amount);
-  pointer-events: none;
-}
 
 /* Hero: the photo is a bare <img>, so the tint sits on its container with the same radius */
-html body .hero .hero-visual .profile-container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 30px;
-  background-color: var(--photo-tint);
-  mix-blend-mode: color;
-  opacity: var(--photo-tint-amount);
-  pointer-events: none;}

@@ -58,12 +58,6 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  /* borderless: no outline on the popup and no divider lines between its parts; the search box becomes a filled pill instead of an outlined one */
-  const flat = document.createElement('style');
-  flat.textContent = '.um-pop,.um-top,.um-tabs,.um-list,.um-grp,.um-detail,.um-dhead{border:0!important}' +
-    '.um-find{border:0!important;background:color-mix(in srgb,currentColor 9%,transparent)!important}';
-  (document.head || document.documentElement).appendChild(flat);
-
   /* ───────── shared state + helpers ───────── */
   const state = {cat:'', q:'', sel:null};
 
@@ -179,10 +173,10 @@
     paintDetail(ui.detail);
   }
 
-  function place() {           // open upward from the bottom notch, flush with its left end and its top edge
+  function place() {           // open upward from the bottom notch, aligned with its left end
     const bar = document.getElementById('top-panel'), r = bar ? bar.getBoundingClientRect() : null, w = pop.offsetWidth;
     pop.style.left = Math.max(8, Math.min(r ? r.left : 8, innerWidth - w - 8)) + 'px';
-    pop.style.bottom = (r ? Math.max(0, innerHeight - r.top) : 46) + 'px';   // flush on the notch's top edge
+    pop.style.bottom = (r ? Math.max(0, innerHeight - r.top) : 46) + 'px';   // anchored to the notch; bot-notch.css adds the floating gap
   }
 
   function setExpanded(on) {

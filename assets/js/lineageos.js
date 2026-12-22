@@ -733,7 +733,7 @@
 
 /* ═════════════ app bubbles (Project / Certificate / Resume / Projects windows) ═════════════ */
 /*!
- * lineageos-bubble.js: phone layout (phones, phones in landscape, touch tablets in portrait). Android 16 style "app bubbles" for the Project, Certificate,
+ * App bubbles: phone layout (phones, phones in landscape, touch tablets in portrait). Android 16 style "app bubbles" for the Project, Certificate,
  * Resume and Projects windows. It does not touch app.js: it watches #wm-layer and decorates those windows.
  *
  *   window open     -> every project/certificate has a round bubble; they sit in a row at the top, centred, with the open
@@ -742,7 +742,6 @@
  *   tap other one   -> switch (only one sheet is open at a time)
  *   drag a bubble   -> the X target appears at the bottom; drop on it to close that window (floating stack: closes every head in it)
  *   swipe the title bar down -> same as tapping the open bubble
- * Load after app.js and lineageos.js:  <script src="assets/js/lineageos-bubble.js" defer></script>
  */
 (() => {
   'use strict';
