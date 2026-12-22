@@ -199,26 +199,6 @@
     }
   }
 
-  /* ---------- 7) Toolbox lives on the bottom taskbar only ----------
-     toolbox.js builds its own applet; if it (or anything with "toolbox" in its id / class) ends up inside the bar,
-     put the same node back in the taskbar's left group, after the theme slot's home. Moving keeps its listeners. */
-  var homing = false;
-  function homeToolbox() {
-    if (homing) return;
-    var left = document.querySelector('.top-panel.taskbar .panel-left');
-    if (!left) return;
-    var found = bar.querySelectorAll('[id*="toolbox" i], [class*="toolbox" i]');
-    if (!found.length) return;
-    homing = true;
-    Array.prototype.forEach.call(found, function (el) {
-      var node = el.closest('.panel-menu') || el;
-      if (node === bar || !bar.contains(node) || node.parentNode === left) return;
-      var m = moves.filter(function (x) { return x.marker.parentNode === left; })[0];
-      left.insertBefore(node, m ? m.marker.nextSibling : left.firstChild);
-    });
-    homing = false;
-  }
-
   /* ---------- init (after the other scripts' DOMContentLoaded handlers) ---------- */
   function init() {
     register(themeBtn && themeBtn.closest('.panel-menu'), 'theme');
@@ -228,9 +208,6 @@
     var hobbies = $('panel-hobbies-btn');
     register(hobbies && hobbies.closest('.panel-menu'), 'hobbies');
     place();
-    homeToolbox();
-    new MutationObserver(homeToolbox).observe(bar, { childList: true, subtree: true });
-    window.addEventListener('load', homeToolbox);
 
     if (themeBtn) {
       themeLabel = document.createElement('span');

@@ -3109,7 +3109,7 @@
     border: 0;
   }
 
-  /* bottom strip: Debian link, CAVA, Tools, grouped and centred; icons only, no background */
+  /* bottom strip: Debian link and CAVA, grouped and centred; icons only, no background */
   .adr-foot {
     flex: none;
     display: flex;
@@ -3120,12 +3120,15 @@
     margin-top: 4px;
     padding: 2px 2px 0;
   }
+  .adr-foot::after {
+    content: "";
+    width: 28px;   /* mirrors the Debian link, so CAVA stays centred */
+  }
   .adr-foot .adr-grab {
     flex: none;
     padding: 8px 4px;
   }
-  .adr-deb,
-  .adr-tools {
+  .adr-deb {
     flex: none;
     display: grid;
     place-items: center;
@@ -3143,15 +3146,10 @@
   .adr-deb {
     color: var(--pal-red, var(--a));
   }
-  .adr-tools {
-    color: var(--a);
-  }
-  .adr-deb:active,
-  .adr-tools:active {
+  .adr-deb:active {
     transform: scale(0.9);
   }
-  .adr-deb:focus-visible,
-  .adr-tools:focus-visible {
+  .adr-deb:focus-visible {
     outline: 2px solid var(--a);
     outline-offset: 2px;
   }

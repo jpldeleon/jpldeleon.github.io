@@ -1065,7 +1065,7 @@
   }
 
   /* ───────────────────────── UI ─────────────────────────
-   * The chat is a search bar on the taskbar (built below, #taskbar-ask) plus any form[data-ask] (the phone layout's bottom bar).
+   * The chat opens from a taskbar button (built below, #taskbar-ask) plus any form[data-ask] (the phone layout's bottom bar).
    * Focusing or submitting the taskbar bar opens this chat box right above it.
    * window.jptOpen() opens it from anywhere else. */
   const ICON = new URL(
@@ -1090,12 +1090,9 @@
 .jpt-win{position:relative;display:flex;flex-direction:column;width:min(560px,100%);height:min(560px,100%);max-height:none;padding:0!important;margin:0!important;background:var(--win);border:0;border-radius:16px;box-shadow:none;overflow:visible;animation:jpt-in .15s ease-out}
 @keyframes jpt-in{from{opacity:0}to{opacity:1}}
 
-/* taskbar mode (desktop): the taskbar search bar is the composer (its + button opens the topic menu), so the applet's own field is hidden */
+/* taskbar mode (desktop): the applet rises from the taskbar launcher */
 .jpt.jpt-tb{justify-content:flex-start;padding-left:var(--jpt-left,16px);pointer-events:none}
 .jpt.jpt-tb .jpt-win{pointer-events:auto;transform-origin:bottom left;animation-name:jpt-rise}
-.jpt.jpt-tb .jpt-comp{display:none}
-.jpt.jpt-tb .jpt-chips{padding-bottom:12px}
-.jpt.jpt-tb .jpt-win:has(.jpt-chips[hidden]) .jpt-out{margin-bottom:12px}
 @keyframes jpt-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* header: avatar, name, existing controls */
@@ -1258,7 +1255,7 @@
   const out = $('.jpt-out'), input = $('.jpt-in input'), chips = $('.jpt-chips');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hist = []; let hi = 0, booted = false;
-  let searchForm = null, tbInput = null, tbPlus = null;   // the taskbar search bar (set by mountSearch)
+  let launcher = null;   // the taskbar button (set by mountLauncher)
 
   /* conversation starters (shown only while the chat is empty): label = what the visitor "asks", q = the existing topic it opens */
   const STARTERS = [
@@ -1287,8 +1284,8 @@
     '<li role="none"><button type="button" role="menuitem" class="jpt-mi" data-q="' + m[1] + '" data-label="' + m[0] + '"><i class="' + (/\bfa-brands\b/.test(m[2]) ? m[2] : 'fa-solid ' + m[2]) + '" aria-hidden="true"></i><span>' + m[0] + '</span></button></li>').join('');
   const menuItems = () => [...menuEl.querySelectorAll('.jpt-mi')];
   const menuOpen = () => !menuEl.hidden;
-  let anchor = plusBtn;   // the + that opened the menu: the taskbar bar's on desktop, the applet's on phones
-  const plusBtns = () => [plusBtn, tbPlus].filter(Boolean);
+  let anchor = plusBtn;
+  const plusBtns = () => [plusBtn];
   const placeMenu = () => {
     const r = anchor.getBoundingClientRect();
     root.style.setProperty('--jpt-mx', Math.round(Math.max(8, Math.min(r.left, innerWidth - 248 - 8))) + 'px');
@@ -1330,7 +1327,7 @@
     else if (ev.key === 'Escape') { setMenu(false, true); ev.stopPropagation(); ev.preventDefault(); }
     else if (ev.key === 'Tab') setMenu(false);
   });
-  document.addEventListener('click', ev => { if (menuOpen() && !ev.target.closest('.jpt-menu,.jpt-plus,.taskbar-plus')) setMenu(false); });
+  document.addEventListener('click', ev => { if (menuOpen() && !ev.target.closest('.jpt-menu,.jpt-plus')) setMenu(false); });
 
   const print = (html, cls = '') => {
     const p = document.createElement('div');
@@ -1467,15 +1464,15 @@
     if (!tb || !isOpen()) return;
     const t = tb.getBoundingClientRect(), r = root.getBoundingClientRect();
     if (t.height && t.top > r.top) root.style.setProperty('--jpt-bot', Math.round(r.bottom - t.top) + 'px');   // flush on the notch's top edge
-    /* line the box's left edge up with the search bar, kept inside the screen */
-    if (searchForm && root.classList.contains('jpt-tb')) {
-      const s = searchForm.getBoundingClientRect(), w = Math.min(560, innerWidth - 32);
+    /* line the box's left edge up with the launcher, kept inside the screen */
+    if (launcher && root.classList.contains('jpt-tb')) {
+      const s = launcher.getBoundingClientRect(), w = Math.min(560, innerWidth - 32);
       root.style.setProperty('--jpt-left', Math.round(Math.max(16, Math.min(s.left, innerWidth - w - 16))) + 'px');
     }
   };
-  /* taskbar mode is on when the taskbar search bar exists and we are not on the phone layout */
-  const useTb = () => !!searchForm && searchForm.isConnected && !mqp.matches;
-  const focusIn = () => (root.classList.contains('jpt-tb') && tbInput ? tbInput : input).focus();
+  /* taskbar mode is on when the taskbar launcher exists and we are not on the phone layout */
+  const useTb = () => !!launcher && launcher.isConnected && !mqp.matches;
+  const focusIn = () => input.focus();
   let viewportFrame = 0;
   const scheduleViewportSync = () => {
     if (viewportFrame) return;
@@ -1497,7 +1494,6 @@
     const B = bub();
     if (!open && B && B.has('chat')) { closeHead(); return; }
     if (open && B && mqp.matches) { openHead(); return; }
-    if (!open && tbInput && document.activeElement === tbInput) tbInput.blur();
     if (open) root.classList.toggle('jpt-tb', useTb());
     clearTimeout(closeT);
     root.classList.remove('jpt-closing');
@@ -1583,61 +1579,33 @@
   document.addEventListener('desktop:booted', hookAllAsk);
   { let n = 0; const t = setInterval(() => { hookAllAsk(); if (++n > 20) clearInterval(t); }, 250); }
 
-  /* ───────────── taskbar search bar: the far left of the taskbar, before the social links ─────────────
-   * Click or focus it and the chat opens above it. Type a question and press Enter to ask it. The bar stays
-   * the input while the chat is open. Hidden on the phone layout (see bot-notch.min.css), which has its own bottom bar. */
-  const mountSearch = () => {
-    if (document.getElementById('taskbar-ask')) return;
-    const bar = document.getElementById('top-panel') || document.querySelector('.top-panel, .taskbar');
-    if (!bar) return;
-    const f = document.createElement('form');
-    f.id = 'taskbar-ask'; f.className = 'taskbar-search'; f.setAttribute('role', 'search'); f.setAttribute('autocomplete', 'off');
-    f.innerHTML = '<button type="button" class="taskbar-plus" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
-      '<input type="text" id="jpt-taskbar-input" name="jpt-taskbar-question" placeholder="Ask Jampol" aria-label="Ask Jampol a question" autocomplete="off" autocapitalize="off" spellcheck="false">' +
-      '<button type="submit" class="taskbar-send" aria-label="Send" title="Send" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>';
-    const social = bar.querySelector('.panel-connect');
-    const mb = bar.querySelector('.taskbar-menu, #taskbar-menu-btn');
-    const left = bar.querySelector('.panel-left');
-    /* left group: after the theme and toolbox buttons */
-    if (left) left.append(f);
-    else if (social) social.before(f);
-    else if (mb) mb.before(f);
-    else bar.insertBefore(f, bar.firstChild);
-    searchForm = f; tbInput = f.querySelector('input'); tbPlus = f.querySelector('.taskbar-plus');
-    tbPlus.addEventListener('click', () => { if (!mqp.matches) toggleMenuFrom(tbPlus); });
-    tbPlus.addEventListener('keydown', ev => { ev.stopPropagation(); plusKeys(ev); });
-    const sendB = f.querySelector('.taskbar-send');
-    const sync = () => { sendB.disabled = !tbInput.value.trim(); };
-    tbInput.addEventListener('input', sync);
-
-    const openIt = () => { if (!isOpen() && !mqp.matches) toggle(true); };
-    tbInput.addEventListener('focus', openIt);
-    tbInput.addEventListener('click', openIt);
-    f.addEventListener('submit', ev => {
-      ev.preventDefault();
-      const q = tbInput.value.trim();
-      tbInput.value = ''; sync();
-      openIt();
-      if (q) run(q);
-    });
-    tbInput.addEventListener('keydown', ev => {
-      ev.stopPropagation();   // typing here must not trigger desktop shortcuts
-      if (ev.key === 'Escape') { tbInput.value = ''; sync(); toggle(false); }
-      else if (ev.key === 'ArrowUp') { if (hi > 0) tbInput.value = hist[--hi]; sync(); ev.preventDefault(); }
-      else if (ev.key === 'ArrowDown') { tbInput.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); sync(); ev.preventDefault(); }
-      else if (ev.key === 'Tab') {
-        const v = norm(tbInput.value); if (!v) return;
-        const all = [...new Set(E.flatMap(e => e.cmd))].filter(c => c.startsWith(v));
-        if (all.length) { ev.preventDefault(); tbInput.value = all[0]; sync(); }
-      } else if (ev.key === 'l' && ev.ctrlKey) { ev.preventDefault(); clearChat(); }
-    });
-    new MutationObserver(() => f.classList.toggle('is-open', isOpen())).observe(root, { attributes: true, attributeFilter: ['class'] });
+  /* ───────────── taskbar launcher: the astronaut button ─────────────
+   * Opens and closes the chat above it. Hidden on the phone layout (see bot-notch.min.css), which has its own bar. */
+  const mountLauncher = () => {
+    if (launcher && launcher.isConnected) return;
+    const left = document.querySelector('.top-panel.taskbar .panel-left');
+    if (!left) return;
+    const ref = document.querySelector('#panel-theme-pop') && document.querySelector('#panel-theme-pop').closest('.panel-menu').querySelector('button');
+    const wrap = document.createElement('div');
+    wrap.className = 'panel-menu jpt-menu-slot';
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'taskbar-ask';
+    b.className = ((ref ? ref.className.replace(/\b(is-)?(active|open)\b/g, '') : '') + ' jpt-launch').trim();
+    b.setAttribute('aria-label', 'Ask Jampol'); b.title = 'Ask Jampol';
+    b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', String(isOpen()));
+    b.innerHTML = '<i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>';
+    b.addEventListener('click', () => toggle(!isOpen() || root.classList.contains('jpt-closing')));
+    wrap.append(b); left.append(wrap);
+    launcher = b;
   };
-  mountSearch();
-  { let n = 0; const t = setInterval(() => { mountSearch(); if (document.getElementById('taskbar-ask') || ++n > 20) clearInterval(t); }, 500); }   // the taskbar may be built a moment later
-  document.addEventListener('DOMContentLoaded', mountSearch);
-  document.addEventListener('desktop:booted', mountSearch);
-  addEventListener('load', mountSearch);
+  new MutationObserver(() => {
+    if (launcher) launcher.setAttribute('aria-expanded', String(isOpen() && !root.classList.contains('jpt-closing')));
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  mountLauncher();
+  { let n = 0; const t = setInterval(() => { mountLauncher(); if (launcher || ++n > 20) clearInterval(t); }, 500); }   // the taskbar may be built a moment later
+  document.addEventListener('DOMContentLoaded', mountLauncher);
+  document.addEventListener('desktop:booted', mountLauncher);
+  addEventListener('load', mountLauncher);
 
   /* optional hooks for other buttons */
   window.jptReset = () => {
@@ -1650,7 +1618,7 @@
 })();
 
 /* Desktop only: the Ask Jampol chat acts like a window.
-   Focus / click inside it (its window, topic menu or the taskbar search field) brings it to the front.
+   Focus / click inside it (its window, topic menu or the taskbar launcher) brings it to the front.
    A click or focus anywhere else (another window, the desktop, the taskbar) sends it behind the windows.
    CSS side: window-frame.min.css section 10 (.jpt-behind). Android uses its own bubble/sheet logic and is skipped. */
 (function () {

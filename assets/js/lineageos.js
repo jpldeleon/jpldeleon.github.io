@@ -61,7 +61,6 @@
       <div class="adr-foot">
         <a class="adr-deb" href="https://johnoffthewall.github.io/" target="_blank" rel="noopener noreferrer" aria-label="John Off the Wall (opens in a new tab)" title="John Off the Wall"><i class="fa-brands fa-debian" aria-hidden="true"></i></a>
         <div class="adr-grab" tabindex="0" role="button" aria-label="Close quick settings"><span class="adr-cava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <button class="adr-tools" data-toolbox-open type="button" aria-label="Tools" title="Tools"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></button>
       </div></div>
     </section>
     <div class="adr-status" id="adr-status" role="button" tabindex="0" aria-label="Open quick settings" aria-expanded="false"></div>`;

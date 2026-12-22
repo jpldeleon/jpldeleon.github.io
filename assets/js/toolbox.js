@@ -199,27 +199,91 @@
     if (refocus) { const a = $('.um-btn'); if (a) a.focus({preventScroll: true}); }
   }
 
-  /* the icon beside the theme button */
+  /* ───────── taskbar launcher: a looping strip of tool logos ─────────
+     Each SVG is used as a mask, so it takes the theme's text colour. A logo that fails to load falls back to the
+     Font Awesome icon from TOOLS. A third field: 'lum' masks by brightness, for tiles that would otherwise be a solid block. */
+  const CDN = 'https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.7/dist/svg/';
+  const STRIP = [
+    ['Google Search Console','google-search-console/mono'],['Google Analytics','google-analytics/mono'],
+    ['Google Tag Manager','google-tag-manager/mono'],['Ahrefs','ahrefs/default'],['SEMrush','semrush/mono'],
+    ['Looker Studio','looker/mono'],['PageSpeed Insights','pagespeed-insights/mono'],['Sitebulb',''],
+    ['WordPress','wordpress/mono'],['LocalWP','local/mono'],['Elementor','elementor/mono'],['Yoast SEO','yoast/mono'],
+    ['HTML, CSS & JavaScript','html5/mono'],['HTML, CSS & JavaScript','css/mono'],['HTML, CSS & JavaScript','javascript/mono'],
+    ['Git & GitHub','git/mono'],['Git & GitHub','github/default'],['Render','render/mono'],
+    ['ChatGPT','openai-chatgpt/mono'],['Gemini','gemini/default'],['Claude','claude/mono'],['Claude Code','claude-code/mono'],
+    ['Photoshop','photoshop/default','lum'],['DaVinci Resolve','davinci-resolve/mono'],['Canva','canva/default','lum'],
+    ['CapCut','capcut/mono'],['Lightroom','lightroom/default','lum']
+  ];
+
+  function fallback(slots, name) {
+    const t = TOOLS.find(x => x.name === name);
+    slots.forEach(n => {
+      n.className = 'um-mq-i fb';
+      const l = logo(t || {ic: ['fa-solid fa-toolbox']});
+      n.replaceChildren(l);
+      checkIcons(n);
+    });
+  }
+
+  function marquee() {
+    const view = el('span', 'um-mq-view'), track = el('span', 'um-mq-track');
+    view.setAttribute('aria-hidden', 'true');
+    const sets = [el('span', 'um-mq-set'), el('span', 'um-mq-set')];      // two identical halves: the -50% loop has no seam
+    track.append(...sets); view.append(track);
+    const jobs = STRIP.map(([name, file, mode]) => {
+      const slots = sets.map(set => { const n = el('span', 'um-mq-i' + (mode ? ' ' + mode : '')); set.append(n); return n; });
+      return {name, url: file && CDN + file + '.svg', slots};
+    });
+    return {view, load() {          // after the button is in the page, so icon widths can be measured
+      jobs.forEach(j => {
+        if (!j.url) return fallback(j.slots, j.name);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';                                      // same request mode as the mask: one download
+        img.onload = () => j.slots.forEach(n => { const u = 'url("' + j.url + '")';
+          ['-webkit-mask-image', 'mask-image'].forEach(p => n.style.setProperty(p, n.classList.contains('lum') ? u + ',' + u : u, 'important'));   // the Android theme strips masks   // doubled: lifts faint brightness masks
+          n.classList.add('ok'); });
+        img.onerror = () => fallback(j.slots, j.name);
+        img.src = j.url;
+      });
+    }};
+  }
+
+  /* Android: the same strip sits in the notification shade, above the Notifications heading */
+  function mountShade() {
+    if ($('.um-adr')) return true;
+    const head = $('#adr-shade .adr-nhead');
+    if (!head) return false;
+    const b = el('button', 'um-mq um-adr'), strip = marquee();
+    b.type = 'button';
+    b.setAttribute('data-toolbox-open', '');
+    b.setAttribute('aria-label', 'Tools');
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.append(strip.view);
+    head.before(b);
+    strip.load();
+    return true;
+  }
+
+  /* the logo strip at the left end of the bottom taskbar */
   function mountButton() {
     dropHeroEntry();
-    if (PHONE.matches || $('.um-btn')) return true;
-    const themePop = document.getElementById('panel-theme-pop');
-    const menu = themePop && themePop.closest('.panel-menu');
+    if (PHONE.matches) return mountShade();
+    if ($('.um-btn')) return true;
     const group = $('.top-panel.taskbar .panel-left');
-    if (!menu && !group) return false;
-    const ref = menu && menu.querySelector('button');      // borrow the theme button's classes so it looks identical
+    if (!group) return false;
     const wrap = el('div', 'panel-menu um-menu');
-    const b = el('button', null, '<i class="fa-solid fa-toolbox" aria-hidden="true"></i>');
+    const b = el('button', 'um-btn um-mq'), strip = marquee();
     b.type = 'button';
-    b.className = ((ref ? ref.className.replace(/\b(is-)?(active|open)\b/g, '') : '').replace(/\s+/g, ' ').trim() + ' um-btn' + (ref ? '' : ' um-plain')).trim();
     b.setAttribute('data-toolbox-open', '');
     b.setAttribute('aria-label', 'Update Manager');
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-controls', 'um-pop');
-    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-expanded', String(popOpen));
     b.title = 'Update Manager';
+    b.append(strip.view);
     wrap.append(b);
-    if (menu) menu.after(wrap); else group.append(wrap);
+    group.prepend(wrap);
+    strip.load();
     return true;
   }
 

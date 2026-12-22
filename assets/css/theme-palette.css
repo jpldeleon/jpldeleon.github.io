@@ -230,9 +230,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .adr-sheet .pj-tags span {
   background: color-mix(in srgb, var(--tg) 9%, transparent);
 }
-.taskbar-search input:focus-visible {
-  outline: 0;
-}
 .wm-window:has(.rv) {
   --wh: var(--series-2);
 }
@@ -422,16 +419,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .taskbar-item:focus-visible,
 .taskbar-item:hover {
   background: color-mix(in srgb, var(--tb, var(--default-color)), transparent 88%);
-}
-.taskbar-search > i {
-  color: var(--series-2);
-}
-.taskbar-send {
-  color: var(--series-1);
-}
-.taskbar-search.is-open {
-  border-color: var(--series-2);
-  background: color-mix(in srgb, var(--series-2), transparent 88%);
 }
 .taskbar-pill:nth-child(3n + 1) {
   --pk: var(--series-1);
