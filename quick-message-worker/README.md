@@ -51,12 +51,12 @@ A `200` plus an email arriving with the right Reply-To confirms delivery. This c
 
 ## Ask Jampol AI endpoint
 
-The same Worker also serves the portfolio chatbot at `POST /chat`. It uses the OpenAI Responses API; the API key stays in a Cloudflare Worker secret and is never sent to GitHub Pages.
+The same Worker also serves the portfolio chatbot at `POST /chat`. It uses the Gemini API; the API key stays in a Cloudflare Worker secret and is never sent to GitHub Pages.
 
-1. Create an OpenAI API key in the OpenAI platform.
+1. Create a Gemini API key in Google AI Studio and confirm your project has free-tier access for the selected model.
 2. From `quick-message-worker/`, save it as a Worker secret:
    ```sh
-   npx wrangler secret put OPENAI_API_KEY
+   npx wrangler secret put GEMINI_API_KEY
    ```
 3. Deploy the updated Worker:
    ```sh
@@ -66,7 +66,7 @@ The same Worker also serves the portfolio chatbot at `POST /chat`. It uses the O
 
 The chatbot is portfolio-only. Its verified profile instructions are maintained in `src/index.mjs` under `CHAT_INSTRUCTIONS`. Update that profile text when the portfolio facts change.
 
-The endpoint accepts a JSON body with `message` (up to 1,500 characters) and up to 10 previous `history` messages. It caps request size and model output, uses `store: false`, validates the allowed origin, and returns a concise error code for failed requests. The existing Quick Message email endpoint remains at the Worker root and is unchanged.
+The endpoint accepts a JSON body with `message` (up to 1,500 characters) and up to 10 previous `history` messages. It caps request size and model output, keeps the API key server-side, validates the allowed origin, and returns a concise error code for failed requests. The existing Quick Message email endpoint remains at the Worker root and is unchanged.
 
 For local testing, send a POST to `$WORKER_URL/chat` with an Origin header of `https://jpldeleon.github.io` and JSON such as:
 ```json
