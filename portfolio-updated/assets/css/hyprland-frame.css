@@ -1,0 +1,26 @@
+:root,body{/* The shell surface, defined once and shared by the frame, both notches, windows, applets and toasts.
+     Light themes: darker than the desktop (the theme's sunken tone pulled a little toward black).
+     Dark themes: lighter than the desktop (the theme's raised tone). Declared on body as well as :root
+     so it resolves against whichever element carries the active theme's variables. */
+  --shell-surface: color-mix(in srgb, var(--surface-sunken-color, var(--background-color)) 86%, #000);}
+:root:is(:not([data-theme]), [data-theme=everforest], [data-theme=aurora], [data-theme=gruvbox], [data-theme=draculapro], [data-theme=nordfrost], [data-theme=matte]),
+:root:is(:not([data-theme]), [data-theme=everforest], [data-theme=aurora], [data-theme=gruvbox], [data-theme=draculapro], [data-theme=nordfrost], [data-theme=matte]) body{
+  --shell-surface: var(--surface-raised-color, var(--surface-color));}:root{--frame-inset: 4px;
+  --frame-line: 1.5px;
+  --frame-radius: 16px;}body::after{content: "";
+  position: fixed;
+  inset: var(--frame-inset);
+  z-index: 1;
+  box-sizing: border-box;
+  border: var(--frame-line) solid var(--shell-surface);
+  border-radius: var(--frame-radius);
+  /* Everything outside the line (the strip between the line and the screen edge, corners included) is the
+     same surface: a flat, unblurred shadow with a huge spread paints outside the frame's outer edge and
+     follows its rounded corners. It adds no element and nothing inside the line. */
+  box-shadow: 0 0 0 100vmax var(--shell-surface);
+  pointer-events: none;
+  transition: border-color .2s ease, box-shadow .2s ease; /* same timing as the Notch's background-color */}html.desk-pre body::after{opacity: 0;}@keyframes frame-in{from {
+    opacity: 0;
+  }}html.desk-reveal body::after{animation: frame-in .7s var(--lx-ease, ease) .1s backwards;}@media (prefers-reduced-motion: reduce){body::after{transition: none;}html.desk-reveal body::after{animation: none;}}@media (max-width: 768px),
+(hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px),
+(hover: none) and (pointer: coarse) and (max-height: 500px){html body::after{display: none !important;}}

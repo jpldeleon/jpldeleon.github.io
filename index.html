@@ -923,7 +923,7 @@
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
   <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css?v=20261224) -->
-  <link href="assets/css/waybar.min.css?v=20261224" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=20261224d" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
   <link href="assets/css/window-frame.min.css?v=20261224" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -988,8 +988,8 @@
     </div>
     <div aria-hidden="true" class="wb-gap"></div>
     <div class="wb-side wb-right">
-      <div class="wb-slot" data-wb-slot="restart"></div>
-      <button aria-label="Minimize all windows" class="panel-btn panel-btn-icon" id="wb-minall" title="Minimize all" type="button"><i aria-hidden="true" class="fa-solid fa-window-minimize"></i></button>
+      <div class="wb-chip wb-power"><div class="wb-slot" data-wb-slot="restart"></div>
+      <button aria-label="Minimize all windows" class="wb-minall" id="wb-minall" title="Minimize all" type="button"><i aria-hidden="true" class="fa-solid fa-minimize"></i></button></div>
       <div class="wb-chip">
         <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
       </div>
@@ -1851,14 +1851,14 @@
   <!-- Projects window filters -->
   <script src="assets/js/min/portfolio.min.js" defer></script>
   <!-- Ambient space scene -->
-  <script src="assets/js/min/space-scene.min.js?v=20261224" defer></script>
+  <script src="assets/js/min/space-scene.min.js?v=20261224e" defer></script>
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
   <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
   <script src="assets/js/min/top-notch.min.js?v=10" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
-  <script src="assets/js/min/waybar.min.js?v=20261224" defer></script>
+  <script src="assets/js/min/waybar.min.js?v=20261224c" defer></script>
   <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>

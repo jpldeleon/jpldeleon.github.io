@@ -98,7 +98,7 @@
   var vw = 0, vh = 0, dpr = 1, aspect = 1,
     astW = 0, astH = 0, parX = 0, parY = 0,
     homeX = 0, homeY = 0, posX = 0, posY = 0, posInit = false,
-    mobile = false, ax = 0, ay = 0,
+    mobile = false, ax = 0, ay = 0, zoom = 1,
     clock = mqReduce.matches ? 20 : 0;
 
   function setupCanvas() {
@@ -412,12 +412,12 @@
   /* ---------- astronaut orbs (unchanged behaviour) ---------- */
   var orbs = [];
   !function () {
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 5; i++) {
       var side = Math.random() < .5 ? -1 : 1;
       orbs.push({
         a: rand(.5, .82), e: rand(.42, .75), phi: side * rand(.55, 1.25), chi: rand(-.55, .55),
-        psi: i / 10 * Math.PI + rand(-.2, .2), per: rand(40, 100), dir: Math.random() < .5 ? -1 : 1,
-        th0: rand(0, TAU), r: rand(2.6, 4.6), cper: rand(4, 8), coff: rand(0, THEME_VARS.length),
+        psi: i / 5 * Math.PI + rand(-.2, .2), per: rand(40, 100), dir: Math.random() < .5 ? -1 : 1,
+        th0: rand(0, TAU), r: rand(2.6, 4.6), cper: 6, coff: i,   /* evenly offset so no two orbs share a colour */
         gper: rand(3.5, 7), gph: rand(0, TAU)
       });
     }
@@ -466,11 +466,33 @@
     ctx.globalCompositeOperation = "source-over";
   }
 
+  /* where the drawn figure sits inside its image file, so the orbit hugs what is visible */
+  var art = null;
+  function figure() {
+    var img = astro.querySelector('img'), nw = img.naturalWidth, nh = img.naturalHeight, W = astro.offsetWidth, H = astro.offsetHeight;
+    if (!nw) return { x: 0, y: 0, size: H };
+    if (!art) {
+      art = { x: 0, y: 0, h: 1 };
+      try {
+        var c = document.createElement('canvas'), N = 120, x0 = N, y0 = N, x1 = -1, y1 = -1;
+        c.width = c.height = N;
+        var g = c.getContext('2d');
+        g.drawImage(img, 0, 0, N, N);
+        var d = g.getImageData(0, 0, N, N).data;
+        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++)
+          if (d[(y * N + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        if (x1 >= 0) art = { x: (x0 + x1 + 1) / (2 * N) - .5, y: (y0 + y1 + 1) / (2 * N) - .5, h: (y1 - y0 + 1) / N };
+      } catch (e) { }
+    }
+    var s = Math.min(W / nw, H / nh);
+    return { x: art.x * nw * s, y: art.y * nh * s, size: art.h * nh * s };
+  }
+
   function drawOrbs() {
     if (quickMessageOpen()) return;
-    var nc = cur.length, maxR = .46 * vw;
+    var nc = cur.length, maxR = .46 * vw, fig = figure(), cx = ax + fig.x * zoom, cy = ay + fig.y * zoom;
     for (var i = 0; i < orbs.length; i++) {
-      var o = orbs[i], n = Math.min(o.a * astH, maxR), m = n * o.e,
+      var o = orbs[i], n = Math.min((.42 + (o.a - .5) * .5) * fig.size * zoom, maxR), m = n * o.e,
         ang = o.th0 + o.dir * clock * TAU / o.per,
         c = n * Math.cos(ang), h = m * Math.sin(ang),
         u = h * Math.cos(o.phi), f = h * Math.sin(o.phi),
@@ -484,8 +506,8 @@
         cp = clock / o.cper + o.coff, ci = Math.floor(cp), cf = cp - ci,
         col = mix(cur[(ci % nc + nc) % nc], cur[((ci + 1) % nc + nc) % nc], smooth(cf)),
         tw = .8 + .2 * Math.sin(clock * TAU / o.gper + o.gph);
-      drawOrb(z > 0 ? front : back, ax + gx * persp, ay + gy * persp, rad, col, alpha, tw);
-      flash(z > 0 ? front : back, ax + gx * persp, ay + gy * persp, rad, mix(cur[1], cur[0], .4), o);
+      drawOrb(z > 0 ? front : back, cx + gx * persp, cy + gy * persp, rad, col, alpha, tw);
+      flash(z > 0 ? front : back, cx + gx * persp, cy + gy * persp, rad, mix(cur[(ci + 3) % nc], cur[(ci + 4) % nc], smooth(cf)), o);
     }
   }
 
@@ -525,6 +547,7 @@
       depth = 70 * wave(97, 5.1),
       bob = wave(11, 0) * astH * .008,
       rz = 4.5 * wave(71, .8), rx = 6.5 * wave(89, 2.2), ry = 6 * wave(127, 3.6);
+    zoom = 1100 / (1100 - depth);
     ax = posX + a * parX;
     ay = posY + b * parY + bob;
     astro.style.transform = "translate3d(" + (ax - astW / 2).toFixed(2) + "px," + (ay - astH / 2).toFixed(2) +

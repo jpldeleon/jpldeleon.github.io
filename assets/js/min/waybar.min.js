@@ -131,16 +131,17 @@
   var shown = null;
   function renderTitle() {
     var qm = document.querySelector('.qm-overlay:not(.is-minimized) .qm-window');
-    var w = qm || document.querySelector('.wm-window.is-focused:not(.is-minimized)');
+    var w = qm || document.querySelector(droid.matches ? '.wm-window.adr-sheet:not(.adr-bubbled):not(.is-minimized)' : '.wm-window.is-focused:not(.is-minimized)');
     var el = w && w.querySelector('.wm-title');
     var text = el ? el.textContent.trim() : 'No active windows';
-    if (text === shown && winBox.querySelector('.wb-title')) return;
-    shown = text; winSig = null;
+    var key = text + '|' + winBox.clientWidth;
+    if (key === shown && winBox.querySelector('.wb-title')) return;
+    shown = key; winSig = null;
     winBox.innerHTML = '<span class="wb-title"><span></span></span>';
     var box = winBox.firstChild, s = box.firstChild;
     s.textContent = winBox.title = text;
     winBox.setAttribute('aria-label', el ? 'Active window: ' + text : text);
-    var d = s.scrollWidth - box.clientWidth;
+    var d = box.scrollWidth - box.clientWidth;
     if (d <= 0 || !s.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     box.classList.add('is-scrolling');
     var move = d / 30 * 1000, total = move + 3000, end = 'translateX(' + -d + 'px)';
@@ -151,7 +152,7 @@
   function renderWindows() {
     winRaf = 0;
     if (!winBox) return;
-    if (!droid.matches) return renderTitle();
+    if (!droid.matches || tablet.matches) return renderTitle();
     var items = apps ? apps.querySelectorAll('.taskbar-item') : [];
     var keys = Array.prototype.map.call(items, function (it) { return keyOf(it) + '|' + (it.querySelector('i') ? it.querySelector('i').className : ''); });
     var MAX_ICONS = maxIcons();
@@ -212,13 +213,14 @@
      lineageos.js builds #adr-top (with .adr-wb-l) on every layout and only shows it on phones. The chip keeps its node, id and
      renderer, and goes back to its spot in the desktop bar (marker comment) when the layout changes. */
   var winHome = null;
+  /* tablets (Android shell, wide and tall enough) show the pill in the phone top bar; phones do not */
+  var tablet = window.matchMedia('(min-width:600px) and (min-height:600px)');
   function placeWindows() {
     if (!winBox || !winHome || !winHome.parentNode) return;
-    /* Active-window status belongs to desktop Waybar only. On phones, keep the same node
-       parked at its desktop home; the mobile header remains reserved for notifications/time. */
-    if (winBox.parentNode !== winHome.parentNode) {
-      winHome.parentNode.insertBefore(winBox, winHome.nextSibling);
-    }
+    var bar = droid.matches && tablet.matches && document.querySelector('#adr-top .adr-wb-l');
+    if (bar) { if (winBox.parentNode !== bar) bar.appendChild(winBox); }
+    else if (winBox.parentNode !== winHome.parentNode) winHome.parentNode.insertBefore(winBox, winHome.nextSibling);
+    winBox.classList.toggle('adr-pill', !!bar);
   }
 
   /* ---------- init (after the other scripts' DOMContentLoaded handlers) ---------- */
@@ -274,7 +276,10 @@
     placeWindows();
     renderWindows();
     if (apps) new MutationObserver(renderSoon).observe(apps, { childList: true, subtree: true });
-    onDroid(function () { placeWindows(); winSig = null; renderSoon(); });
+    var replace = function () { placeWindows(); winSig = shown = null; renderSoon(); };
+    onDroid(replace);
+    if (tablet.addEventListener) tablet.addEventListener('change', replace);
+    window.addEventListener('load', replace);
 
     measure();
     window.addEventListener('resize', function () { measureSoon(60); renderSoon(); });
