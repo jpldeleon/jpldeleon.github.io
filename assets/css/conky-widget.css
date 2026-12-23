@@ -62,7 +62,7 @@
    title and 14px outside the text. Position is pinned here, so whatever the open/close script writes inline
    (top, left, translate) cannot push the card against the top or left edge. The height is capped so the
    bottom also clears the taskbar by the same distance the Conky uses (--conky-bottom). */
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   /* Experience + Skills: pinned to the top corner anchors */
   .desk-right > .cky-widget.cx.is-expanded:not(.prj-widget) {
     top: var(--desk-top, 28px) !important;
@@ -181,7 +181,7 @@
 #   values / body ....... 11px / 400                              (months, counts, responsibilities)
 #   meta / description .. 10px / 400, muted                       (dates, places, descriptions)
 --------------------------------------------------------------*/
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   html .desk-right .cky-widget { font-style: normal; }
   html .desk-right .cky-host { font-size: 12px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
   html .desk-right .cky-sub,

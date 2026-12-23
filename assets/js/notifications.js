@@ -472,8 +472,6 @@
   const X = [
     ["github.com", "GitHub"],
     ["linkedin.com", "LinkedIn"],
-    ["upwork.com", "Upwork"],
-    ["golance.com", "GoLance"],
   ];
   function Y(t) {
     if ("auxclick" === t.type && 1 !== t.button) return;

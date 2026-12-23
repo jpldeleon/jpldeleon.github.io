@@ -474,7 +474,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;     /* the whole tray is centred under the Quick Connect pill */
-  gap: 6px;                    /* equal spacing between icons */
+  gap: 18px;                    /* equal spacing between icons */
   height: var(--di-nav-h);
   padding: 0;}.di .di-nav > .di-chip{position: relative;
   flex: 0 0 auto;
@@ -504,7 +504,7 @@
   pointer-events: none;
   transition: opacity .12s ease, transform .16s var(--di-out);}.di[data-state="expanded"] .di-nav > .di-chip:hover span,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{opacity: 1;
   transform: translate(-50%, 0);
-  transition-delay: .25s;}.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transition-delay: 0s;}.di .di-chip:focus-visible{outline: none;}.di .di-quick > *{--i: 1;}.di .di-quick .qm-notch-expanded{--i: 0;}.di .di-nav > :nth-child(1){--i: 3;}.di .di-nav > :nth-child(2){--i: 4;}.di .di-nav > :nth-child(3){--i: 5;}.di .di-nav > :nth-child(4){--i: 6;}.di .di-nav > :nth-child(5){--i: 7;}.di .di-nav > :nth-child(6){--i: 8;}@media (prefers-reduced-motion: reduce){.di-online,.di[data-state="expanded"] .di-online,.di .di-nav > .di-chip span,.di[data-state="expanded"] .di-nav > .di-chip:hover span,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transform: translate(-50%, 0);
+  transition-delay: .25s;}.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transition-delay: 0s;}.di .di-chip:focus-visible{outline: none;}.di .di-quick > *{--i: 1;}.di .di-quick .qm-notch-expanded{--i: 0;}.di .di-nav > :nth-child(1){--i: 3;}.di .di-nav > :nth-child(2){--i: 4;}.di .di-nav > :nth-child(3){--i: 5;}.di .di-nav > :nth-child(4){--i: 6;}@media (prefers-reduced-motion: reduce){.di-online,.di[data-state="expanded"] .di-online,.di .di-nav > .di-chip span,.di[data-state="expanded"] .di-nav > .di-chip:hover span,.di[data-state="expanded"] .di-nav > .di-chip:focus-visible span{transform: translate(-50%, 0);
     transition-duration: .01s;
     transition-delay: 0s;}}.di{--di-id-w: 188px;
   --di-group-w: calc(var(--di-av-open) + var(--di-gap) + var(--di-id-w));}.di[data-state="expanded"] .di-head{padding-left: max(var(--di-pad-x), calc((min(var(--di-w-open), 100vw - 24px) - var(--di-group-w)) / 2));}.di[data-state="expanded"] .di-id{align-items: flex-start;
@@ -675,7 +675,7 @@
     transition: opacity .15s ease;}}
 
 /* Expanded, the Notch sits above open windows (#wm-layer is 900). While closing it stays up until it has shrunk. */
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   html body .di[data-state="expanded"] { z-index: 5100; }
   html body .di[data-state="collapsed"] { animation: di-settle .4s step-end; }
 }

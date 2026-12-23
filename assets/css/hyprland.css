@@ -170,10 +170,7 @@
   border-color: color-mix(in srgb, var(--accent-highlight), transparent 45%);
   color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:hover i{color: var(--accent-highlight);}.hero-sidebar .sidebar-contact-item:active,.wm-project-card:active{background: var(--lx-active);}.hero-sidebar .sidebar-contact-item:focus-visible,.portfolio .portfolio-filters li:focus-visible{outline: 2px solid var(--accent-highlight);
   outline-offset: 2px;}.portfolio .portfolio-filters li:hover{background-color: var(--lx-hover);
-  color: var(--accent-highlight);}.portfolio .portfolio-filters li:active{background-color: var(--lx-active);}html body .lightbox-window-panel .win-btn:hover,html body .lightbox-window-panel .win-btn:focus-visible{transform: none !important;
-  box-shadow: none !important;
-  filter: brightness(1.15);}html body .lightbox-window-panel .win-btn:active{filter: brightness(0.92);}html body .lightbox-window-panel .win-btn:focus-visible{outline: 2px solid var(--accent-highlight) !important;
-  outline-offset: 2px;}.portfolio .portfolio-wrap:hover{transform: none;}.hero-sidebar .sidebar-cta{display: flex;
+  color: var(--accent-highlight);}.portfolio .portfolio-filters li:active{background-color: var(--lx-active);}.portfolio .portfolio-wrap:hover{transform: none;}.hero-sidebar .sidebar-cta{display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -233,7 +230,7 @@
     gap: 6px;}}@media ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px))) and (prefers-reduced-motion: reduce){.wm-window{transition: none;}}:root{--notif-w: 340px;
   --sidebar-w: 358px;
   /* room the open panel takes on the right: windows centre around it */
-  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}@media (max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px){#panel-notif-btn{display: none;}}@media (not ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px)))){html,body.index-page{height: 100%;
+  --lx-ease: cubic-bezier(.05, .7, .1, 1);   /* Material 3 emphasized decelerate */}@media (not ((max-width: 768px) or ((hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px)) or ((hover: none) and (pointer: coarse) and (max-height: 500px)))){html,body.index-page{height: 100%;
     overflow: hidden;}body.index-page #footer,body.index-page .scroll-top{display: none !important;}.hero-sidebar{top: calc(var(--panel-h) + 8px);
     left: 10px;
     right: auto;

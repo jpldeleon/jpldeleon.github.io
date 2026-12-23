@@ -114,7 +114,7 @@
 @keyframes jpt-d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
 /* phone (<=768px): same surfaces inside the Android bubble sheet. Flat, no borders, no shadows. */
-@media (max-width:768px){
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
 .jpt.adr-on{display:block;padding:0;pointer-events:none;z-index:2147480000}
 .jpt.adr-on .jpt-back{display:none}
 .jpt.adr-on .jpt-win{position:fixed;left:var(--adr-left,8px);right:auto;top:var(--adr-top,106px);bottom:auto;width:var(--adr-w,calc(100% - 16px));height:var(--adr-h,calc(100dvh - 232px));max-height:none;padding:0!important;pointer-events:auto;background:var(--win);border:0;border-radius:20px;box-shadow:none;animation:none;overflow:visible}
@@ -293,7 +293,7 @@
    * window.adrBubbles comes from lineageos.js (the app-bubbles block). On <=768px this chat registers there as a sheet:
    * it opens under the bubble row, folds into a round astronaut head that stacks with the project heads, shows a red dot when a
    * reply arrives while folded, and closes when its head is dragged to the X. */
-  const win = $('#jpt-win'), mqp = matchMedia('(max-width:768px)');
+  const win = $('#jpt-win'), mqp = matchMedia("(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)");
   const bub = () => window.adrBubbles || null;
   function openHead() {
     const B = bub();
@@ -570,7 +570,7 @@
    CSS side: window-frame.min.css section 10 (.jpt-behind). Android uses its own bubble/sheet logic and is skipped. */
 (function () {
   'use strict';
-  var mq = window.matchMedia('(min-width: 769px)');
+  var mq = window.matchMedia("(not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px))))");
   var root = null;
 
   function chat() { return root && root.isConnected ? root : (root = document.querySelector('.jpt')); }

@@ -184,7 +184,7 @@ html:root body .qm-window.qm-window .qm-content {
 }
 
 /* 4b. non-sheet windows on narrow screens (they keep their small min / close buttons) */
-@media (max-width: 768px) {
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
   html:root body .wm-window.wm-window.wm-window:not(.adr-sheet) {
     --wm-inset: 6px;
     --wm-ctrl-w: 84px;
@@ -248,7 +248,7 @@ html:root body .qm-window.qm-window .qm-content {
       The panel is a pseudo-element behind the applet's own content, so no markup or layout changes.
       The four bottom applets (toolbox, notifications, hero, chat) are notch extensions: see bot-notch.min.css.
    ========================================================================== */
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   html:root body .panel-popover.panel-popover:is(#panel-theme-pop, #clock-popover) {
     --applet-ring: 4px;
     box-sizing: border-box;
@@ -303,7 +303,7 @@ html:root body .taskbar-pills.taskbar-pills::after {
       While one of its popovers is open (theme, clock, hobbies) the bar is lifted back
       above the windows so the menu stays usable, then drops behind them again on close.
    ========================================================================== */
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   html:root body .waybar.waybar { z-index: 800 !important; }
   html:root body .waybar.waybar:has(.panel-popover:not([hidden])) { z-index: 5000 !important; }
 }
@@ -369,7 +369,7 @@ html:root body .jpt .jpt-win .jpt-in { border-radius: var(--wm-r-view); }
        sends it BEHIND the windows (window-layering.js toggles .jpt-behind). Windows live in a
        layer at z-index 900, so 850 is "behind every window, still above the desktop".
    ========================================================================== */
-@media (min-width: 769px) {
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
   html:root body .jpt.jpt-behind:not(.adr-on) { z-index: 850; }
 }
 /* ---- one shadow for every window and applet ---- */

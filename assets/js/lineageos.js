@@ -122,7 +122,6 @@
   let lastHomeHtml = '', homeShown = false;
   function renderHome() {
     const keep = homeShown ? scroller.scrollTop : 0;   // first render: nothing to preserve, and reading scrollTop here forces a layout
-    const photo = $('#hero .photo-original');
     const items = (($('#hero .typed') || {}).dataset || {}).typedItems;
     const aboutBody = $('#about-body');
     const about = aboutBody ? aboutBody.innerHTML.replace(/\sid="[^"]*"/g, '') : '';
@@ -318,7 +317,6 @@
     list.innerHTML = html || '<div class="adr-empty">No notifications</div>';
     if (keep) list.scrollTop = keep;
     if (shadeOpen) fitShade();
-    hydrateArt(list); hydrateArt($('.adr-foot', shade));
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
     $('.adr-nicons', top).innerHTML = events.map(e => `<i class="fa-solid ${e.icon}"></i>`).join('');
     $('[data-tile="theme"] small', shade).textContent = themeName();

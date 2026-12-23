@@ -31,8 +31,7 @@
     ],
     "sameAs": [
       "https://www.linkedin.com/in/jpldl/",
-      "https://github.com/jpldeleon",
-      "https://www.upwork.com/freelancers/~01562764cad5d47331"
+      "https://github.com/jpldeleon"
     ]
   }
 }
@@ -142,11 +141,11 @@
   <link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" /></noscript>
   <!-- Window manager CSS (must load after main.min.css) -->
-  <link href="assets/css/app.min.css" rel="stylesheet" />
+  <link href="assets/css/app.min.css?v=13" rel="stylesheet" />
   <link href="assets/css/quick-message.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/quick-message.min.css" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
-  <link href="assets/css/hyprland.min.css?v=10" rel="stylesheet" />
+  <link href="assets/css/hyprland.min.css?v=13" rel="stylesheet" />
   <link href="assets/css/notifications.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
 <noscript><link href="assets/css/notifications.min.css" rel="stylesheet" /></noscript>
   <link href="assets/css/wall.min.css?v=11" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
@@ -161,7 +160,7 @@
   <!-- Shared position for every top-panel applet (load last) -->
   <link href="assets/css/panel-applets.min.css" rel="stylesheet" />
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
-  <link href="assets/css/bot-notch.min.css" rel="stylesheet" />
+  <link href="assets/css/bot-notch.min.css?v=13" rel="stylesheet" />
   <link href="assets/css/hub.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/hub.min.css" rel="stylesheet" /></noscript>
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
@@ -914,28 +913,28 @@
     }
   </style>
   <!-- Extended theme palette: per-theme hues applied to tags, icons, status, links (must load LAST, after every inline <style>) -->
-  <link href="assets/css/theme-palette.min.css?v=12" rel="stylesheet" />
+  <link href="assets/css/theme-palette.min.css?v=13" rel="stylesheet" />
   <!-- Hero applet Mint redesign (must load after theme-palette.min.css) -->
   <link href="assets/css/hero.min.css?v=10" rel="stylesheet" />
   <!-- Expandable Conky widgets (desktop only; must load after theme-palette.min.css and hero.min.css) -->
-  <link href="assets/css/conky-widget.min.css" rel="stylesheet" />
+  <link href="assets/css/conky-widget.min.css?v=13" rel="stylesheet" />
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
-  <link href="assets/css/top-notch.min.css?v=10" rel="stylesheet" />
+  <link href="assets/css/top-notch.min.css?v=14" rel="stylesheet" />
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
   <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css) -->
-  <link href="assets/css/waybar.min.css?v=10" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=13" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
-  <link href="assets/css/window-frame.min.css?v=11" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="assets/css/window-frame.min.css?v=11" rel="stylesheet"></noscript>
+  <link href="assets/css/window-frame.min.css?v=13" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.min.css?v=13" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
        the rest of lineageos.min.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
        Keep these three rules before the link so the phone rules inside lineageos.min.css still override them. -->
   <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
-  <link href="assets/css/lineageos.min.css?v=11" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
+  <link href="assets/css/lineageos.min.css?v=13" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1121,7 +1120,7 @@
   <!-- Hyprland Notch (desktop only): attached to the top edge, expands downward in place.
        Holds every contact detail and URL of the former contact window.
        Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
-       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css?v=10,
+       (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css?v=14,
        behaviour: assets/js/min/top-notch.min.js?v=10 (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
@@ -1171,12 +1170,6 @@
               class="fa-brands fa-linkedin-in"></i><span aria-hidden="true">LinkedIn</span></a>
           <a aria-label="GitHub profile" class="di-chip di-act" href="https://github.com/jpldeleon" rel="noopener"
             target="_blank"><i aria-hidden="true" class="fa-brands fa-github"></i><span aria-hidden="true">GitHub</span></a>
-          <a aria-label="Upwork profile" class="di-chip di-act"
-            href="https://www.upwork.com/freelancers/~01562764cad5d47331" rel="noopener" target="_blank"><i
-              aria-hidden="true" class="fa-brands fa-upwork"></i><span aria-hidden="true">Upwork</span></a>
-          <a aria-label="GoLance profile" class="di-chip di-act"
-            href="https://golance.com/freelancer/john.paul.leonard.de.leon" rel="noopener" target="_blank"><i
-              aria-hidden="true" class="fa-solid fa-circle-nodes"></i><span aria-hidden="true">GoLance</span></a>
           <button aria-label="Open portfolio projects" class="di-chip di-act" data-app="portfolio"
             type="button"><i aria-hidden="true" class="fa-solid fa-flask"></i><span aria-hidden="true">Projects</span></button>
           <a aria-label="Download Resume" class="di-chip di-act" download="" href="assets/johnpauldeleon_resume.pdf"><i
@@ -1849,7 +1842,7 @@
   <script src="assets/js/min/main.min.js" defer></script>
   <!-- Window manager JS (must load after main.js) -->
   <script src="assets/js/min/app.min.js?v=3" defer></script>
-  <script src="assets/js/min/notifications.min.js" defer></script>
+  <script src="assets/js/min/notifications.min.js?v=14" defer></script>
   <script src="assets/js/min/wall.min.js?v=11" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
   <script src="assets/js/min/toolbox.min.js" defer></script>
@@ -1878,7 +1871,7 @@
       });
     })();
   </script>
-  <script src="assets/js/min/lineageos.min.js?v=10" defer></script>
+  <script src="assets/js/min/lineageos.min.js?v=13" defer></script>
   <script src="assets/js/min/quick-message.min.js?v=2" defer></script>
   <script>
     (() => {
@@ -1887,7 +1880,7 @@
         if (requested) return;
         requested = true;
         const script = document.createElement('script');
-        script.src = 'assets/js/min/chatbot.min.js';
+        script.src = 'assets/js/min/chatbot.min.js?v=13';
         script.async = true;
         document.body.appendChild(script);
       };
