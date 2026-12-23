@@ -218,3 +218,4 @@
 
 /* Contrast control: filter only while it is not at 100% (root filters leave fixed positioning alone) */
 html.wb-contrast-on { filter: contrast(var(--ui-contrast, 1)); }
+.waybar .wb-title{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}.waybar .wb-title.is-scrolling{text-overflow:clip;text-align:left}.waybar .wb-title.is-scrolling>span{display:inline-block}@media (max-width:768px),(hover:none) and (pointer:coarse){#wb-minall{display:none!important}}

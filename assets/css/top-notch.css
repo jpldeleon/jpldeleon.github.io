@@ -469,7 +469,7 @@
   color: var(--di-muted);
   font-size: 12px;}.di[data-state="expanded"] .di-quick > *:hover,.di[data-state="expanded"] .di-quick > *:focus-visible{background: var(--di-tone-2);
   color: var(--di-fg);
-  outline: none;}.di[data-state="expanded"] .di-quick > *:hover i,.di[data-state="expanded"] .di-quick > *:focus-visible i{color: var(--di-accent);}.di .di-quick .qm-notch-expanded{order: -1;
+  outline: none;}.di[data-state="expanded"] .di-quick > *:hover i,.di[data-state="expanded"] .di-quick > *:focus-visible i{color: var(--di-accent);}.di .di-quick .qm-notch-expanded{order: 0;
   font-weight: 700;}.di .di-quick .qm-notch-expanded i,.di[data-state="expanded"] .di-quick .qm-notch-expanded:hover i,.di[data-state="expanded"] .di-quick .qm-notch-expanded:focus-visible i{color: var(--di-cta);}.di-nav{display: flex;
   flex: 0 0 auto;
   align-items: center;

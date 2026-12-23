@@ -7,7 +7,7 @@
   root.dataset.dfReady = '1';
 
   var dialog = document.getElementById('hobbies-popover');
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('.df-file'));
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.df-pane'));
 
   /* one page per category, in the order of the old buttons; the name comes from the button */
   var track = document.createElement('div');
@@ -16,9 +16,7 @@
   track.setAttribute('aria-label', 'Hobbies, swipe or use the arrow keys');
   var pages = [];
   tabs.forEach(function (t) {
-    var p = document.getElementById(t.getAttribute('aria-controls'));
-    if (!p || pages.indexOf(p) > -1) return;
-    var name = (t.getAttribute('aria-label') || t.textContent).trim();
+    var p = t, name = p.getAttribute('data-name');
     if (!p.querySelector('.df-title')) {
       var h = document.createElement('h3');
       h.className = 'df-title';
@@ -51,16 +49,28 @@
     index = i;
     Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('is-on', n === i); });
   }
+  /* circular paging: a copy of the last page sits before the first, and of the first after the last */
+  var n = pages.length, settleT = 0;
+  function copy(p) { var c = p.cloneNode(true); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.inert = true; return c; }
+  function place(i) { track.style.scrollBehavior = 'auto'; track.scrollLeft = (i + 1) * track.clientWidth; track.style.scrollBehavior = ''; }
+  function raw() { return Math.round(track.scrollLeft / track.clientWidth) - 1; }
+  function settle() {
+    if (!track.clientWidth || startX !== null) return;
+    var i = raw();
+    if (i < 0 || i >= n) place((i + n) % n);
+  }
   function go(i) {
-    i = Math.max(0, Math.min(pages.length - 1, i));
-    track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    track.scrollTo({ left: (i + 1) * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
   track.addEventListener('scroll', function () {
-    if (track.clientWidth) mark(Math.round(track.scrollLeft / track.clientWidth));
+    if (!track.clientWidth) return;
+    mark((raw() + n) % n);
+    clearTimeout(settleT); settleT = setTimeout(settle, 120);
   }, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(function () { if (track.clientWidth) place(index); }).observe(track);
   track.addEventListener('keydown', function (e) {
     var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (step) { e.preventDefault(); go(index + step); }
+    if (step) { e.preventDefault(); settle(); go(raw() + step); }
   });
 
   /* mouse and pen drag; touch and trackpads scroll natively */
@@ -69,12 +79,13 @@
     if (e.pointerType === 'touch' || e.button) return;
     e.preventDefault();
     startX = e.clientX;
+    settle();
     startIndex = index;
     track.setPointerCapture(e.pointerId);
     track.classList.add('is-dragging');
   });
   track.addEventListener('pointermove', function (e) {
-    if (startX !== null) track.scrollLeft = startIndex * track.clientWidth + startX - e.clientX;
+    if (startX !== null) track.scrollLeft = (startIndex + 1) * track.clientWidth + startX - e.clientX;
   });
   function drop(e) {
     if (startX === null) return;
@@ -95,18 +106,20 @@
     return el;
   }
   pages.forEach(function (p) {
-    var tab = tabs.filter(function (t) { return t.getAttribute('aria-controls') === p.id; })[0];
-    var icon = tab && tab.querySelector('i');
+    var icon = p.getAttribute('data-icon');
     Array.prototype.forEach.call(p.querySelectorAll('.df-list li'), function (li) {
       var text = make('span');
       while (li.firstChild) text.appendChild(li.firstChild);
-      var i = make('i', icon ? icon.className : 'fa-solid fa-angle-right');
+      var i = make('i', icon ? icon : 'fa-solid fa-angle-right');
       var sep = make('b', '', '::');
       i.setAttribute('aria-hidden', 'true');
       sep.setAttribute('aria-hidden', 'true');
       li.appendChild(i); li.appendChild(sep); li.appendChild(text);
     });
   });
+
+  track.insertBefore(copy(pages[n - 1]), pages[0]);
+  track.appendChild(copy(pages[0]));
 
   /* no footer: the colourful dots are the only indicator */
   var old = dialog && dialog.querySelector('.hob-foot');
@@ -136,7 +149,7 @@
   if (dialog && !document.getElementById('hob-art-fx')) {
     document.body.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="0" height="0" style="position:absolute">' +
       '<filter id="hob-art-fx" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0" result="tone"/><feFlood style="flood-color:var(--accent-highlight)"/><feComposite in2="tone" operator="arithmetic" k1="1"/></filter>' +
-      '<filter id="hob-line-fx" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="8" intercept="-1"/></feComponentTransfer><feMorphology in="shape" operator="dilate" radius="2"/><feGaussianBlur stdDeviation="6" result="soft"/><feFlood class="hob-stroke" flood-opacity=".85"/><feComposite in2="soft" operator="in"/><feComposite in2="shape" operator="out"/></filter></svg>');
+      '<filter id="hob-line-fx" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="8" intercept="-1"/></feComponentTransfer><feMorphology in="shape" operator="dilate" radius="1"/><feGaussianBlur stdDeviation="4" result="soft"/><feFlood class="hob-stroke" flood-opacity=".4"/><feComposite in2="soft" operator="in"/><feComposite in2="shape" operator="out"/></filter></svg>');
   }
 
   /* the glow is traced from a filled copy of the art, so see-through areas inside never get their own glow */
@@ -230,6 +243,14 @@
   var pop = document.getElementById('hobbies-popover');
   if (!pop || !pop.show) return;
   var PHOTO = '.sidebar-avatar, .di-photo, .rv-photo';
+  /* the wallpaper sits behind the page and ignores pointer events, so hit-test its box */
+  var BUSY_UI = 'a,button,input,textarea,select,label,img,dialog,[role=dialog],[role=menu],.wm-window,.qm-window,.hero-sidebar,.cky-widget,.taskbar,.waybar,#app-menu';
+  function astroAt(e) {
+    var a = document.getElementById('space-astronaut');
+    if (!a || !e.detail || e.target.closest(BUSY_UI)) return null;
+    var r = a.getBoundingClientRect(), dx = r.width * .12, dy = r.height * .08;
+    return e.clientX > r.left + dx && e.clientX < r.right - dx && e.clientY > r.top + dy && e.clientY < r.bottom - dy ? a : null;
+  }
   var MSG = { 3: 'Wanna know more about me off the wall?', 4: "Oh, we're doing this? Alright, bro.", 5: 'ODD STUFF. GOOD STUFF.' };
   var mobile = matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');
   var still = matchMedia('(prefers-reduced-motion:reduce)');
@@ -261,7 +282,7 @@
     var menu = document.getElementById('app-menu'), btn = document.getElementById('taskbar-menu-btn');
     if (menu && btn && menu.classList.contains('open')) btn.click();
     pop.show();                                    /* non-modal: no backdrop, no focus trap */
-    track.scrollLeft = 0; mark(0);
+    place(0); mark(0);
     paintWindow();
     if (pop.contains(document.activeElement)) document.activeElement.blur();
     if (!still.matches) pop.classList.add('is-opening');
@@ -283,7 +304,9 @@
 
   /* "click" fires once per physical tap for mouse and touch alike */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest(PHOTO);
+    var astro = astroAt(e);
+    if (astro) document.dispatchEvent(new Event('astro:tap'));
+    var el = e.target.closest(PHOTO) || astro;
     /* outside: Android closes on tap; desktop keeps its click-outside dismissal */
     if (pop.open && !pop.contains(e.target)) closeHobbies();
     else if (el) { e.preventDefault(); tap(el); return; }

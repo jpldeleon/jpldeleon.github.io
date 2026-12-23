@@ -26,7 +26,6 @@
 .hob-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 12px 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--default-color),transparent 75%) transparent}
 .dotfiles{display:block;margin:0;padding:0;background:none;color:var(--default-color);font-family:inherit}
 .df-wrap{display:flex;flex-direction:column}
-.df-nav{display:flex;flex-direction:column;gap:8px}
 
 /* system gauges: three equal circular indicators, icon + value in the centre, thin solid arc, no labels */
 .hob-sys{flex:none;display:flex;justify-content:center;gap:14px}
@@ -43,24 +42,9 @@
 .hob-gauge.is-warn .hob-arc{stroke:var(--warning-color,var(--pal-yellow,var(--accent-highlight)))}
 .hob-gauge.is-high .hob-arc{stroke:var(--danger-color,var(--pal-red,var(--accent-highlight)))}
 
-/* controls */
-.df-file{appearance:none;box-sizing:border-box;margin:0;border:0;outline:0;box-shadow:none;font:inherit;font-size:var(--fs-sm,12px);cursor:pointer;
-  transition:background-color .16s ease,color .16s ease}
-.df-file:focus-visible{background:var(--hob-3);color:var(--default-color);outline:2px solid var(--accent-highlight);outline-offset:0}  /* keyboard focus must stay visible */
-
-.df-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.df-pill{height:30px;padding:0 10px;border-radius:999px;background:var(--hob-1);color:var(--default-color);text-align:center}
-.df-pill:hover{background:var(--hob-2)}
-
-.df-icons{display:flex;justify-content:center;gap:6px}
-.df-ico{position:relative;display:grid;place-items:center;flex:none;width:38px;height:34px;border-radius:12px;background:none;color:var(--hob-muted)}
-.df-ico i{font-size:15px;line-height:1;pointer-events:none}
-.df-ico:hover{background:var(--hob-1);color:var(--default-color)}
+/* controls */  /* keyboard focus must stay visible */
 
 /* selected: solid accent surface, contrasting foreground, plus bold / dot so colour is never the only cue */
-.df-file[aria-selected=true],.df-file[aria-selected=true]:hover{background:var(--accent-highlight);color:var(--hob-s)}
-.df-pill[aria-selected=true]{font-weight:700}
-.df-ico[aria-selected=true]::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
 
 /* expandable content: lives inside the applet, grows and shrinks in place */
 .df-view{display:grid;grid-template-rows:0fr;margin-top:0;visibility:hidden;
@@ -76,7 +60,6 @@
 .df-list{margin:0;padding:0;list-style:none}
 .df-list li{padding:3px 0;font-size:var(--fs-sm,12px);line-height:1.4;color:color-mix(in srgb,var(--default-color) 88%,var(--hob-s))}
 @media (prefers-reduced-motion:reduce){
-  .df-file{transition:none}
   .df-view,.df-view.is-open,.hob-arc{transition:none}
 }
 #hobbies-popover.hobbies-popover:focus,#hobbies-popover.hobbies-popover:focus-visible{outline:none}
@@ -95,20 +78,17 @@ html:root body dialog#hobbies-popover#hobbies-popover{
   box-shadow:0 2px 8px color-mix(in srgb,var(--accent-highlight) 40%,transparent),0 10px 32px color-mix(in srgb,var(--accent-highlight) 45%,transparent),0 24px 72px color-mix(in srgb,var(--accent-highlight) 30%,transparent)!important;   /* follows the theme */
   font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 html:root body dialog#hobbies-popover#hobbies-popover[open]{display:grid;grid-template-columns:220px minmax(0,1fr);align-content:start;column-gap:14px}
-.hob-art{grid-column:1;grid-row:1/span 2;align-self:center;margin:0;padding:18px}   /* room for the outline outside the art */
+.hob-art{grid-column:1;grid-row:1/span 2;align-self:center;margin:0;padding:4px}   /* room for the outline outside the art */
 .hob-art img{display:block;width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 0 3px var(--accent-highlight)) drop-shadow(0 0 10px color-mix(in srgb,var(--accent-highlight) 55%,transparent))}
 #hobbies-popover .hob-head{grid-column:2;padding:0 0 8px;gap:4px}
 #hobbies-popover .hob-title{display:flex;align-items:center;gap:8px;align-self:stretch;font-style:italic}
 .hob-title::before,.hob-title::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 #hobbies-popover .hob-body{grid-column:2;padding:0;overflow:visible}
-#hobbies-popover .df-pill{height:28px;border-radius:6px;text-align:left}
-.df-pill::before{content:":: ";color:var(--hob-ac)}
-#hobbies-popover .df-pill[aria-selected=true]::before{color:inherit}
 #hobbies-popover .df-title{color:var(--hob-ac)}
 @media (max-width:600px){
   html:root body dialog#hobbies-popover#hobbies-popover[open]{display:flex;flex-direction:column;width:min(360px,calc(100vw - 24px))}
   #hobbies-popover>*{flex:none}
-  .hob-art{align-self:center;width:182px;padding:16px}
+  .hob-art{align-self:center;width:182px;padding:4px}
 }
 
 /* tap tint: same wash as hover, a different theme colour each tap */
@@ -161,7 +141,7 @@ html body img.rv-photo{border:0!important}
 html:root body dialog#hobbies-popover#hobbies-popover{--hob-s:var(--hob-bg,#080808);--hob-fg:var(--hob-text,#f1eded)}
 /* art tint, outline and edge glow */
 #hobbies-popover .hob-art img{filter:url(#hob-art-fx)!important}
-.hob-stroke{flood-color:var(--pal-blue,#7aa2f7);flood-color:oklch(from var(--accent-highlight) .8 .13 calc(h + 160))}
+.hob-stroke{flood-color:var(--accent-highlight)}
 /* section headings with end dots */
 #hobbies-popover .df-title{display:flex;align-items:center;gap:8px;font-style:italic}
 #hobbies-popover .df-title::before,#hobbies-popover .df-title::after{content:"";flex:1;height:5px;background:radial-gradient(circle 2.5px at 2.5px 50%,currentColor 98%,transparent) left/100% 100% no-repeat,linear-gradient(currentColor,currentColor) right/calc(100% - 12px) 1px no-repeat}

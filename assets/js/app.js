@@ -190,6 +190,7 @@
     });
     syncTaskbarVar();
     if (focused && focused.taskbarBtn) revealTaskbarBtn(focused.taskbarBtn);
+    document.dispatchEvent(new Event('wm:change'));
     const anyVisible = Array.from(wins.values()).some(w => w.state !== 'min');
     document.body.classList.toggle('wm-has-window', anyVisible);
   }
@@ -1597,7 +1598,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     return pseudo.frame;
   }
 
-  window.WindowManager = { open: openWindow, close: id => wins.has(id) && closeWindow(wins.get(id)), windows: wins, embed: embedFrame };
+  window.WindowManager = { minimizeAll: () => wins.forEach(w => minimize(w)), open: openWindow, close: id => wins.has(id) && closeWindow(wins.get(id)), windows: wins, embed: embedFrame };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

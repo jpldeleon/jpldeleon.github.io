@@ -127,9 +127,31 @@
   function keyOf(it) {
     return it.getAttribute('data-app') || it.getAttribute('data-id') || it.getAttribute('data-window') || nameOf(it);
   }
+  /* desktop: the active window's title, scrolling only when it does not fit */
+  var shown = null;
+  function renderTitle() {
+    var qm = document.querySelector('.qm-overlay:not(.is-minimized) .qm-window');
+    var w = qm || document.querySelector('.wm-window.is-focused:not(.is-minimized)');
+    var el = w && w.querySelector('.wm-title');
+    var text = el ? el.textContent.trim() : 'No active windows';
+    if (text === shown && winBox.querySelector('.wb-title')) return;
+    shown = text; winSig = null;
+    winBox.innerHTML = '<span class="wb-title"><span></span></span>';
+    var box = winBox.firstChild, s = box.firstChild;
+    s.textContent = winBox.title = text;
+    winBox.setAttribute('aria-label', el ? 'Active window: ' + text : text);
+    var d = s.scrollWidth - box.clientWidth;
+    if (d <= 0 || !s.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    box.classList.add('is-scrolling');
+    var move = d / 30 * 1000, total = move + 3000, end = 'translateX(' + -d + 'px)';
+    s.animate([{ transform: 'none' }, { transform: 'none', offset: 1500 / total }, { transform: end, offset: (1500 + move) / total }, { transform: end }],
+      { duration: total, iterations: Infinity });
+  }
+
   function renderWindows() {
     winRaf = 0;
     if (!winBox) return;
+    if (!droid.matches) return renderTitle();
     var items = apps ? apps.querySelectorAll('.taskbar-item') : [];
     var keys = Array.prototype.map.call(items, function (it) { return keyOf(it) + '|' + (it.querySelector('i') ? it.querySelector('i').className : ''); });
     var MAX_ICONS = maxIcons();
@@ -216,6 +238,13 @@
       var pop = $('panel-theme-pop');
       if (pop) new MutationObserver(updateTheme).observe(pop, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
     }
+
+    var minAll = $('wb-minall');
+    if (minAll) minAll.addEventListener('click', function () {
+      if (window.WindowManager) window.WindowManager.minimizeAll();
+      Array.prototype.forEach.call(document.querySelectorAll('.qm-overlay:not(.is-minimized) .qm-min'), function (b) { b.click(); });
+    });
+    ['wm:change', 'click'].forEach(function (t) { document.addEventListener(t, function () { setTimeout(renderSoon, 60); }); });
 
     if (range) {
       applyContrast(readContrast(), false);

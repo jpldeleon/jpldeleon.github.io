@@ -156,15 +156,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 .df-list li:hover {
   background: color-mix(in srgb, var(--cat, var(--accent-highlight)) 12%, transparent);
 }
-.df-file {
-  color: var(--muted-color);
-}
-.df-file:hover {
-  color: var(--default-color);
-}
-.df-file[aria-selected="true"] {
-  color: var(--on-accent-color);
-}
 .rv {
   --rv-line: var(--border-color);
   --rv-line-strong: var(--border-strong-color);
@@ -831,30 +822,6 @@ html.dev .rv-h::before {
 }
 .wm-body > section.sc {
   --sc-accent: var(--series-3);
-}
-.df-file:nth-child(6n + 1) {
-  --dfc: var(--series-1);
-}
-.df-file:nth-child(6n + 2) {
-  --dfc: var(--series-2);
-}
-.df-file:nth-child(6n + 3) {
-  --dfc: var(--series-3);
-}
-.df-file:nth-child(6n + 4) {
-  --dfc: var(--series-4);
-}
-.df-file:nth-child(6n + 5) {
-  --dfc: var(--series-5);
-}
-.df-file:nth-child(6n) {
-  --dfc: var(--series-6);
-}
-.df-file:hover {
-  color: var(--dfc, var(--default-color));
-}
-.df-file[aria-selected="true"] {
-  background: var(--dfc, var(--accent-highlight));
 }
 .df-list li:hover {
   box-shadow: inset 2px 0 0 var(--cat, var(--accent-highlight));

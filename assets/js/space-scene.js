@@ -448,6 +448,24 @@
     return qmOpen;
   }
 
+  document.addEventListener('astro:tap', function () {
+    var now = performance.now();
+    orbs.forEach(function (o) { o.hit = now + rand(0, 160); o.fade = rand(700, 1400); });
+  });
+
+  function flash(ctx, x, y, r, col, o) {
+    var t = (performance.now() - o.hit) / o.fade;
+    if (!(t > 0 && t < 1)) return;
+    var k = t < .12 ? t / .12 : Math.pow(1 - (t - .12) / .88, 2), halo = 7 * r, g = ctx.createRadialGradient(x, y, 0, x, y, halo);
+    g.addColorStop(0, rgba(col, .9 * k));
+    g.addColorStop(.35, rgba(col, .4 * k));
+    g.addColorStop(1, rgba(col, 0));
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, halo, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+  }
+
   function drawOrbs() {
     if (quickMessageOpen()) return;
     var nc = cur.length, maxR = .46 * vw;
@@ -467,6 +485,7 @@
         col = mix(cur[(ci % nc + nc) % nc], cur[((ci + 1) % nc + nc) % nc], smooth(cf)),
         tw = .8 + .2 * Math.sin(clock * TAU / o.gper + o.gph);
       drawOrb(z > 0 ? front : back, ax + gx * persp, ay + gy * persp, rad, col, alpha, tw);
+      flash(z > 0 ? front : back, ax + gx * persp, ay + gy * persp, rad, mix(cur[1], cur[0], .4), o);
     }
   }
 
