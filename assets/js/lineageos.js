@@ -341,6 +341,11 @@
     push(d.type + '|' + d.key, N_ICONS[d.type] || 'fa-bell', d.text, '');
     leftFor = (d.type === 'link' || d.type === 'social') ? { icon: N_ICONS[d.type], title: d.text, ts: Date.now() } : null;
   });
+  /* toast only (window.NotifToast): the heads-up pill, without adding a row to the shade */
+  document.addEventListener('notif:toast', e => {
+    const d = e.detail || {};
+    if (!shadeOpen) showHeads(N_ICONS[d.type] || 'fa-bell', d.text, 2600);
+  });
   /* Restart: the phone shade starts clean too (events and any heads-up pill still showing). */
   document.addEventListener('desktop:restart', () => {
     events.length = 0; leftFor = null;

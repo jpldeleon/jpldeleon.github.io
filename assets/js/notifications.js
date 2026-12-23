@@ -269,6 +269,13 @@
       o.addEventListener("pointerleave", s),
       s());
   }
+  /* toast only: same pill as the bell's, but no history entry or sound */
+  window.NotifToast = (type, text) => {
+    if (c) c.textContent = text;
+    M.matches
+      ? document.dispatchEvent(new CustomEvent("notif:toast", { detail: { type, text } }))
+      : I(type, text);
+  };
   function P() {
     try {
       sessionStorage.setItem(n, JSON.stringify(R));

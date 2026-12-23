@@ -1,4 +1,4 @@
-/* "John Off the Wall" applet: category navigation (pills + icons), in-place expand / collapse,
+/* "John Off the Wall" applet: one swipeable page per category,
    system indicators, and open/close from the Waybar Debian button. */
 (function () {
   'use strict';
@@ -6,61 +6,186 @@
   if (!root || root.dataset.dfReady) return;
   root.dataset.dfReady = '1';
 
+  var dialog = document.getElementById('hobbies-popover');
   var tabs = Array.prototype.slice.call(root.querySelectorAll('.df-file'));
-  var panes = Array.prototype.slice.call(root.querySelectorAll('.df-pane'));
-  var view = root.querySelector('.df-view');
-  var rover = tabs[0] || null;   /* the tab that holds the tab stop */
-  var active = null;             /* nothing is pinned: the applet starts collapsed */
 
-  function nameOf(t) { return (t.getAttribute('aria-label') || t.textContent).trim(); }
-
-  /* every pane gets its category name as a centred title (the name comes from the tab, so nothing is duplicated) */
+  /* one page per category, in the order of the old buttons; the name comes from the button */
+  var track = document.createElement('div');
+  track.className = 'df-track';
+  track.tabIndex = 0;
+  track.setAttribute('aria-label', 'Hobbies, swipe or use the arrow keys');
+  var pages = [];
   tabs.forEach(function (t) {
     var p = document.getElementById(t.getAttribute('aria-controls'));
-    if (!p || p.querySelector('.df-title')) return;
-    var h = document.createElement('h3');
-    h.className = 'df-title';
-    h.textContent = nameOf(t);
-    p.insertBefore(h, p.firstChild);
+    if (!p || pages.indexOf(p) > -1) return;
+    var name = (t.getAttribute('aria-label') || t.textContent).trim();
+    if (!p.querySelector('.df-title')) {
+      var h = document.createElement('h3');
+      h.className = 'df-title';
+      h.textContent = name;
+      p.insertBefore(h, p.firstChild);
+    }
+    p.hidden = false;
+    p.removeAttribute('tabindex');
+    p.removeAttribute('aria-labelledby');
+    p.setAttribute('role', 'group');
+    p.setAttribute('aria-label', name);
+    pages.push(p);
+    track.appendChild(p);
   });
 
-  function paint() {
-    tabs.forEach(function (t) {
-      t.setAttribute('aria-selected', t === active ? 'true' : 'false');
-      t.tabIndex = t === rover ? 0 : -1;
-    });
-    if (active) {
-      var id = active.getAttribute('aria-controls');
-      panes.forEach(function (p) { p.hidden = p.id !== id; });   /* selecting another category replaces the content */
-    }                                                            /* collapsing keeps the last pane for the animation; the hidden view hides it */
-    if (view) view.classList.toggle('is-open', !!active);
-  }
+  /* page indicator (not clickable): one colourful dot per page, colours repeat after eight */
+  var dots = document.createElement('div');
+  dots.className = 'df-swatches';
+  dots.setAttribute('aria-hidden', 'true');
+  pages.forEach(function () { var d = document.createElement('i'); d.textContent = '◉'; dots.appendChild(d); });
 
-  function toggle(tab) {
-    rover = tab;
-    active = active === tab ? null : tab;   /* clicking the open category again collapses it */
-    paint();
-  }
+  /* drop the buttons, gauges, logo link and footer */
+  root.textContent = '';
+  root.appendChild(track);
+  root.appendChild(dots);
+  Array.prototype.forEach.call((dialog || root).querySelectorAll('.hob-sys, .hob-logo'), function (el) { el.remove(); });
 
-  root.addEventListener('click', function (e) {
-    var t = e.target.closest('.df-file');
-    if (t) toggle(t);
+  var index = 0;
+  function mark(i) {
+    index = i;
+    Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('is-on', n === i); });
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  track.addEventListener('scroll', function () {
+    if (track.clientWidth) mark(Math.round(track.scrollLeft / track.clientWidth));
+  }, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step) { e.preventDefault(); go(index + step); }
   });
-  root.addEventListener('keydown', function (e) {
-    var t = e.target.closest('.df-file');
-    if (!t) return;
-    var i = tabs.indexOf(t);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i = (i + 1) % tabs.length;
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i = (i - 1 + tabs.length) % tabs.length;
-    else if (e.key === 'Home') i = 0;
-    else if (e.key === 'End') i = tabs.length - 1;
-    else return;
+
+  /* mouse and pen drag; touch and trackpads scroll natively */
+  var startX = null, startIndex = 0;
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || e.button) return;
     e.preventDefault();
-    rover = tabs[i];
-    paint();
-    rover.focus({ preventScroll: true });   /* arrows move focus; Enter / Space opens or closes */
+    startX = e.clientX;
+    startIndex = index;
+    track.setPointerCapture(e.pointerId);
+    track.classList.add('is-dragging');
   });
-  paint();
+  track.addEventListener('pointermove', function (e) {
+    if (startX !== null) track.scrollLeft = startIndex * track.clientWidth + startX - e.clientX;
+  });
+  function drop(e) {
+    if (startX === null) return;
+    var dx = startX - e.clientX;
+    startX = null;
+    track.classList.remove('is-dragging');
+    go(startIndex + (Math.abs(dx) > 40 ? (dx > 0 ? 1 : -1) : 0));
+  }
+  track.addEventListener('pointerup', drop);
+  track.addEventListener('pointercancel', drop);
+  mark(0);
+
+  /* ---------- screenshot elements: "icon :: text" rows ---------- */
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+  pages.forEach(function (p) {
+    var tab = tabs.filter(function (t) { return t.getAttribute('aria-controls') === p.id; })[0];
+    var icon = tab && tab.querySelector('i');
+    Array.prototype.forEach.call(p.querySelectorAll('.df-list li'), function (li) {
+      var text = make('span');
+      while (li.firstChild) text.appendChild(li.firstChild);
+      var i = make('i', icon ? icon.className : 'fa-solid fa-angle-right');
+      var sep = make('b', '', '::');
+      i.setAttribute('aria-hidden', 'true');
+      sep.setAttribute('aria-hidden', 'true');
+      li.appendChild(i); li.appendChild(sep); li.appendChild(text);
+    });
+  });
+
+  /* no footer: the colourful dots are the only indicator */
+  var old = dialog && dialog.querySelector('.hob-foot');
+  if (old) old.remove();
+
+  /* ---------- window colour: darkest of the active theme's own colours ---------- */
+  function paintWindow() {
+    if (!dialog) return;
+    var probe = document.body.appendChild(make('i'));
+    var cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    var c = ['--surface-sunken-color', '--background-color', '--default-color'].map(function (v) {
+      probe.style.color = 'var(' + v + ')';
+      var col = getComputedStyle(probe).color;
+      cv.fillStyle = col; cv.fillRect(0, 0, 1, 1);
+      var d = cv.getImageData(0, 0, 1, 1).data;
+      return { col: col, l: 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2] };
+    });
+    probe.remove();
+    c.sort(function (x, y) { return x.l - y.l; });
+    dialog.style.setProperty('--hob-bg', c[0].col);
+    dialog.style.setProperty('--hob-text', c[2].col);
+  }
+  new MutationObserver(function () { if (dialog && dialog.open) paintWindow(); })
+    .observe(document.documentElement, { attributes: true, subtree: false });
+
+  /* art: solid accent recolour (brightness kept), plus a soft glow that stays outside the cutout */
+  if (dialog && !document.getElementById('hob-art-fx')) {
+    document.body.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="0" height="0" style="position:absolute">' +
+      '<filter id="hob-art-fx" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0" result="tone"/><feFlood style="flood-color:var(--accent-highlight)"/><feComposite in2="tone" operator="arithmetic" k1="1"/></filter>' +
+      '<filter id="hob-line-fx" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="8" intercept="-1"/></feComponentTransfer><feMorphology in="shape" operator="dilate" radius="2"/><feGaussianBlur stdDeviation="6" result="soft"/><feFlood class="hob-stroke" flood-opacity=".85"/><feComposite in2="soft" operator="in"/><feComposite in2="shape" operator="out"/></filter></svg>');
+  }
+
+  /* the glow is traced from a filled copy of the art, so see-through areas inside never get their own glow */
+  function silhouette(img) {
+    var S = 400, K = 12, W = S + 2 * K;   /* K closes breaks in the outer linework up to about 2K px */
+    var cv = document.createElement('canvas'); cv.width = cv.height = W;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, K, K, S, S);
+    var data = ctx.getImageData(0, 0, W, W), px = data.data, solid = new Uint8Array(W * W), i;
+    for (i = 0; i < solid.length; i++) solid[i] = px[i * 4 + 3] > 40 ? 1 : 0;
+    function grow(src) {   /* square dilation by K, one axis at a time */
+      [1, W].forEach(function (step) {
+        var out = new Uint8Array(W * W);
+        for (var line = 0; line < W; line++) {
+          var at = step === 1 ? line * W : line, last = -1e9, n;
+          for (n = 0; n < W; n++) { if (src[at + n * step]) last = n; if (n - last <= K) out[at + n * step] = 1; }
+          for (last = 1e9, n = W - 1; n >= 0; n--) { if (src[at + n * step]) last = n; if (last - n <= K) out[at + n * step] = 1; }
+        }
+        src = out;
+      });
+      return src;
+    }
+    var wall = grow(solid), outside = new Uint8Array(W * W), stack = [0];
+    outside[0] = 1;
+    while (stack.length) {   /* flood in from the corner: whatever it cannot reach is inside the character */
+      var p = stack.pop(), x = p % W;
+      [x ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W].forEach(function (q) {
+        if (q >= 0 && q < W * W && !outside[q] && !wall[q]) { outside[q] = 1; stack.push(q); }
+      });
+    }
+    var out = grow(outside);   /* shrink the filled shape back by K */
+    for (i = 0; i < solid.length; i++) px[i * 4 + 3] = solid[i] || !out[i] ? 255 : 0;
+    ctx.putImageData(data, 0, 0);
+    var crop = document.createElement('canvas'); crop.width = crop.height = S;
+    crop.getContext('2d').drawImage(cv, -K, -K);
+    return crop.toDataURL();
+  }
+  var art = dialog && dialog.querySelector('.hob-art img');
+  if (art) {
+    var fig = make('span', 'hob-fig'), line = make('img', 'hob-line');
+    line.alt = '';
+    art.parentNode.insertBefore(fig, art);
+    fig.appendChild(art);
+    var trace = function () {
+      try { line.src = silhouette(art); fig.appendChild(line); }
+      catch (e) { console.warn('Glow skipped: the art must be served from the same origin.', e); }
+    };
+    if (art.complete && art.naturalWidth) trace(); else art.addEventListener('load', trace, { once: true });
+  }
 
   /* ---------- system gauges (simulated) ----------
      Decorative desktop-widget readings: smooth, believable values that drift on their own. They are NOT measured
@@ -101,44 +226,68 @@
   refreshStats();
   setInterval(function () { if (!document.hidden) refreshStats(); }, 5000);   /* also drives the gauges in the phone shade */
 
-  /* ---------- open: triple click / triple tap on any profile photo; close: button or Escape ---------- */
+  /* ---------- open: five consecutive taps on a profile photo ---------- */
   var pop = document.getElementById('hobbies-popover');
-  if (!pop || !pop.showModal) return;
+  if (!pop || !pop.show) return;
   var PHOTO = '.sidebar-avatar, .di-photo, .rv-photo';
-  var taps = 0, last = 0, lastPhoto = null;
+  var MSG = { 3: 'Wanna know more about me off the wall?', 4: "Oh, we're doing this? Alright, bro.", 5: 'ODD STUFF. GOOD STUFF.' };
+  var mobile = matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');
+  var still = matchMedia('(prefers-reduced-motion:reduce)');
+  var taps = 0, photo = null, idle = 0, closeTimer = 0, busy = false;
 
-  document.addEventListener('click', function (e) {
-    var photo = e.target.closest(PHOTO);
-    if (!photo) { taps = 0; return; }
-    e.preventDefault();
-    var now = Date.now();
-    taps = photo === lastPhoto && now - last < 500 ? taps + 1 : 1;
-    last = now;
-    lastPhoto = photo;
-    if (taps === 3) { taps = 0; openHobbies(); }
-  }, true);
-  pop.querySelector('.hob-close').addEventListener('click', function () { pop.close(); });
+  function reset() {
+    clearTimeout(idle);
+    if (photo) photo.removeAttribute('data-tap');
+    taps = 0; photo = null; busy = false;
+  }
+  function say(text) {   /* same place and animation as every other notification */
+    if (window.NotifToast) window.NotifToast('hobbies', text);
+  }
+  function tap(el) {
+    if (busy || pop.open) return;
+    if (el !== photo) reset();
+    photo = el; taps += 1;
+    el.setAttribute('data-tap', taps);
+    if (MSG[taps]) say(MSG[taps]);
+    if (taps === 3) new Image().src = pop.querySelector('.hob-art img').getAttribute('src');   /* warm the cache */
+    clearTimeout(idle);
+    if (taps < 5) { idle = setTimeout(reset, 2500); return; }
+    busy = true;                                   /* let the fifth tint be seen, then open */
+    idle = setTimeout(function () { reset(); openHobbies(); }, 350);
+  }
 
   function openHobbies() {
     if (pop.open) return;
-    /* collapse the hero applet (it lives in the start menu), through the menu's own button */
     var menu = document.getElementById('app-menu'), btn = document.getElementById('taskbar-menu-btn');
     if (menu && btn && menu.classList.contains('open')) btn.click();
-    pop.showModal();
-    pop.focus();   /* showModal() focuses the close button; keep focus on the window itself (no ring) */
+    pop.show();                                    /* non-modal: no backdrop, no focus trap */
+    track.scrollLeft = 0; mark(0);
+    paintWindow();
+    if (pop.contains(document.activeElement)) document.activeElement.blur();
+    if (!still.matches) pop.classList.add('is-opening');
   }
-  pop.tabIndex = -1;
+  function done() {
+    clearTimeout(closeTimer);
+    if (pop.classList.contains('is-closing')) pop.close();
+    pop.classList.remove('is-opening', 'is-closing');
+  }
+  function closeHobbies() {
+    if (!pop.open || pop.classList.contains('is-closing')) return;
+    pop.classList.remove('is-opening');
+    pop.classList.add('is-closing');
+    if (still.matches) return done();
+    void pop.offsetWidth;
+    closeTimer = setTimeout(done, 450);
+  }
+  pop.addEventListener('animationend', function (e) { if (e.target === pop && !e.pseudoElement) done(); });
 
-  /* click / tap outside closes. A backdrop click targets the dialog itself, so compare with its box;
-     the press must start outside too, so a drag that ends outside does not close it. */
-  function outside(e) {
-    var r = pop.getBoundingClientRect();
-    return e.target === pop && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
-  }
-  var pressedOutside = false;
-  pop.addEventListener('pointerdown', function (e) { pressedOutside = outside(e); });
-  pop.addEventListener('click', function (e) {
-    if (pressedOutside && outside(e)) pop.close();
-    pressedOutside = false;
-  });
+  /* "click" fires once per physical tap for mouse and touch alike */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest(PHOTO);
+    /* outside: Android closes on tap; desktop keeps its click-outside dismissal */
+    if (pop.open && !pop.contains(e.target)) closeHobbies();
+    else if (el) { e.preventDefault(); tap(el); return; }
+    if (!busy) reset();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeHobbies(); reset(); } });
 })();
