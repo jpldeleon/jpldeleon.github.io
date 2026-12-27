@@ -448,3 +448,10 @@ html.ref-desk body .wm-window .rv.rv .rv-item[aria-selected=true]{background:var
 html.ref-desk body .wm-window .rv.rv .rv-item[aria-selected=true] i{color:inherit;opacity:1}
 html.ref-desk .wm-window .rv.rv .rv-tree::before{font-size:.85em;color:var(--default-color)}
 @container wm (min-width:761px){html.ref-desk .wm-window .rv.rv{--rv-side:15.5em}}
+
+/* Desktop only: accent outline around the whole active window, drawn above the title bar */
+@media (not ((max-width:768px) or ((hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px)) or ((hover:none) and (pointer:coarse) and (max-height:500px)))){
+html.ref-desk body .wm-window.wm-window.is-focused:is([data-wm-app=resume],[data-wm-app=portfolio],[data-wm-app^="project:"]):not(#_):not(#_)::after,
+html.ref-desk body .qm-window.qm-window:focus-within:not(#_):not(#_)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:20;border:1.5px solid var(--accent-color);border-radius:inherit;background:none;pointer-events:none}
+html.ref-desk body:has(.qm-window:focus-within) .wm-window.wm-window.is-focused:not(#_):not(#_):not(#_)::after{border-color:transparent}
+}

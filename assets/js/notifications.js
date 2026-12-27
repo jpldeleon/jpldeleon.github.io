@@ -462,7 +462,7 @@
               : e.label || "Link";
       F(
         n,
-        e.success ? o + " copied" : "Could not copy " + (e.custom ? o : o.toLowerCase()),
+        e.success ? o + " copied" + (n === "link" ? "" : ": " + (document.querySelector('.js-copy-trigger[data-copy-type="'+n+'"]')?.dataset.copyValue||"")) : "Could not copy " + (e.custom ? o : o.toLowerCase()),
         "copy-" + n + "-" + o,
       );
     }),

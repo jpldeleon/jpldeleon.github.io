@@ -301,7 +301,7 @@
     if (B.has('chat')) B.open('chat');
     else B.add({
       id: 'chat', kind: 'chat', el: win, bar: $('.jpt-bar'), title: 'Ask Jampol', close: closeHead,
-      iconHTML: '<img class="adr-bub-img" src="' + ICON + '" alt="" draggable="false">'
+      icon: 'fa-solid fa-user-astronaut'
     });
     boot();
   }

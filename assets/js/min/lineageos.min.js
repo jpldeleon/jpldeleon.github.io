@@ -925,3 +925,45 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+;/* Android: swipe left/right through Home > Resume > Projects */
+(() => {
+  const mq = matchMedia('(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)');
+  const PAGES = [null, 'resume', 'portfolio'];
+  const SKIP = 'input,textarea,select,video,audio,[contenteditable],.wm-titlebar,#adr-bubbles,.adr-shade,.adr-nav,.jpt,.qm-window,.qm-sheet,.um-sheet,.glightbox-container';
+  const sheet = () => document.querySelector('.wm-window.adr-sheet:not(.adr-bubbled):not(.is-minimized)');
+  const scrollsX = el => {
+    for (; el && el !== document.body; el = el.parentElement)
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    return false;
+  };
+  const slide = (el, dir) => {
+    if (el && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+      el.animate([{ transform: `translateX(${dir * 48}px)`, opacity: .4 }, { transform: 'none', opacity: 1 }],
+        { duration: 240, easing: 'cubic-bezier(.2,0,0,1)' });
+  };
+  const go = dir => {
+    const cur = sheet(), i = PAGES.indexOf(cur ? cur.dataset.wmApp : null), next = i + dir;
+    const nav = document.querySelector('.adr-nav');
+    if (i < 0 || next < 0 || next >= PAGES.length || !nav) return;
+    // a press on the nav folds the open sheet, same as tapping it
+    nav.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+    if (!PAGES[next]) return slide(document.getElementById('adr-home'), dir);
+    nav.querySelector(`[data-app="${PAGES[next]}"]`)?.click();
+    requestAnimationFrame(() => slide(sheet(), dir));
+  };
+  let s = null;
+  addEventListener('touchstart', e => {
+    const t = e.target;
+    s = mq.matches && e.touches.length === 1 && t.closest && t.closest('#adr,.wm-window') && !t.closest(SKIP) && !scrollsX(t)
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
+  }, { capture: true, passive: true });
+  addEventListener('touchmove', e => { if (e.touches.length > 1) s = null; }, { capture: true, passive: true });
+  addEventListener('touchcancel', () => { s = null; }, { capture: true, passive: true });
+  addEventListener('touchend', e => {
+    if (!s) return;
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y, quick = Date.now() - s.t < 600;
+    s = null;
+    // ignore mostly-vertical drags
+    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.7) go(dx < 0 ? 1 : -1);
+  }, { capture: true, passive: true });
+})();

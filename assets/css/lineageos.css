@@ -2906,3 +2906,61 @@
   #adr-top .adr-shade .adr-tile .ic { border-radius: 50%; }
 }
 @media (max-height: 500px) { #adr-top .adr-shade .adr-qs-head { display: none; } }
+
+/* Android: same surfaces, frame and notch colors as desktop (hyprland-frame) */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root{--ui:color-mix(in srgb,var(--background-color) 55%,#000);--shell-shade:rgba(0,0,0,.4)}
+html:root:is([data-theme=monokai],[data-theme=miasma],[data-theme=kanagawadragon],[data-theme=flexoki],[data-theme=colorpaper],[data-theme=inkpaper]){--ui:color-mix(in srgb,var(--background-color) 80%,var(--default-color));--shell-shade:rgba(0,0,0,.2)}
+html:root body :is(#adr,#adr-top,.wm-window.wm-window,.qm-sheet,.um-sheet,.jpt){--shell-surface:var(--ui);--applet-bg:var(--ui);--background-color:var(--ui);--surface-color:color-mix(in srgb,var(--default-color) 6%,var(--ui));--surface-raised-color:color-mix(in srgb,var(--default-color) 11%,var(--ui));--surface-sunken-color:color-mix(in srgb,var(--ui) 80%,#000);--wm-frame:var(--ui);--wm-frame-idle:var(--ui);--wm-view:var(--ui);--qm-tint:var(--ui);--qm-bar:var(--ui)}
+html:root body #adr-top .adr-frame{border-color:var(--ui)!important;border-radius:22px;box-shadow:0 0 0 100vmax var(--ui),inset 0 0 8px var(--shell-shade)!important}
+html:root body #adr .adr-nav,html:root body #adr .adr-nav::before,html:root body #adr .adr-nav::after{background-color:var(--ui)!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet,html:root body .wm-window.wm-window.adr-sheet :is(.wm-titlebar,.wm-body,.rv,.pj){background:var(--ui)!important}
+}
+/* Android: waybar pills use the desktop surface */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body #adr-top .adr-wb .adr-pill.adr-pill{background:var(--ui)!important;backdrop-filter:none!important;border-color:transparent!important}
+}
+/* Android: solid home cards, like the desktop surfaces */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body #adr #adr-home .adr-glass,html:root body #adr #adr-home .adr-conky>*{background:var(--ui)!important;backdrop-filter:none!important}
+}
+
+/* Android: Projects matches the desktop layout */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body .wm-window.wm-window.adr-sheet .pj.pj{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj :is(.pj-title,.pj-lead,.pj-chip,.pj-name,.pj-sub,.pj-tags span,.pj-open){font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj::before{background:transparent!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-title{display:block!important;color:var(--heading-color)!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-lead{color:var(--default-color)!important;opacity:1}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-chip:not([aria-pressed=true]){background:transparent!important;border:0!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-chip{border-radius:12px!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-card{background:var(--ui)!important;border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)!important;border-radius:18px!important;box-shadow:none!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-name{color:var(--heading-color)!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-sub{color:var(--default-color)!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-open{display:inline!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr))!important;gap:8px!important}
+}
+@media (min-width:700px) and (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px){html:root body .wm-window.wm-window.wm-window.adr-sheet .pj.pj.pj .pj-grid.pj-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start}}
+/* Android: chatbot chathead colors follow the other chatheads */
+html:root body #adr-bubbles .adr-bub[data-kind=chat]:not(.active){background:color-mix(in srgb,var(--a) 38%,var(--bg));color:var(--a)}
+html:root body #adr-bubbles .adr-bub[data-kind=chat].active{background:var(--a);color:var(--on-accent-color,var(--bg))}
+
+/* Android: Resume matches desktop */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-item:not([aria-selected=true]){background:transparent!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact :is(li,p,span,a,button,div){background:transparent!important;border-color:transparent!important;justify-content:flex-start!important;text-align:left!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact, html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact ul{align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important}
+}
+@media (min-width:700px) and (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px){
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv{grid-template-columns:15em minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-side{display:flex!important;flex-direction:column;grid-area:1/1!important;min-height:0}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-tree{flex:1;flex-direction:column!important;align-items:stretch!important;overflow-y:auto}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-item{justify-content:flex-start!important;flex:none}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-actions{flex-direction:column!important;align-items:stretch!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-scroll{grid-area:1/2!important;min-height:0;overflow-y:auto}
+}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-side{background:transparent!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-item[aria-selected=true]{background:var(--accent-color)!important;color:var(--ui)!important}
+html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact,html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact *{text-align:left!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;align-self:flex-start!important}
+}
