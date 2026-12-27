@@ -146,8 +146,8 @@
   <noscript><link href="assets/css/quick-message.min.css?v=20261228n" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
   <link href="assets/css/hyprland.min.css?v=13" rel="stylesheet" />
-  <link href="assets/css/notifications.min.css?v=2" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-<noscript><link href="assets/css/notifications.min.css?v=2" rel="stylesheet" /></noscript>
+  <link href="assets/css/notifications.min.css?v=3" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+<noscript><link href="assets/css/notifications.min.css?v=3" rel="stylesheet" /></noscript>
   <link href="assets/css/wall.min.css?v=20261224" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/wall.min.css?v=20261224" rel="stylesheet" /></noscript>
   <link href="assets/css/resume-viewer.min.css?v=10" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
@@ -923,7 +923,7 @@
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
   <link href="assets/css/hyprland-frame.min.css?v=20261228n" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css?v=20261224) -->
-  <link href="assets/css/waybar.min.css?v=20261228n" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=20261228p" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
   <link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -998,10 +998,10 @@
       <div class="wb-chip">
         <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
       </div>
-      <div class="wb-chip wb-status">
-        <span class="wb-net" id="wb-net" role="status"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
-        <span class="wb-bt" hidden id="wb-bt" role="status"></span>
-        <span class="wb-bat" id="wb-bat" role="status"><i aria-hidden="true" class="wb-bat-ico fa-solid fa-battery-three-quarters"></i></span>
+      <div class="wb-status">
+        <span class="wb-chip wb-net" id="wb-net" tabindex="0" role="status"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
+        <span class="wb-chip wb-bt" hidden id="wb-bt" tabindex="0" role="status"></span>
+        <span class="wb-chip wb-bat" id="wb-bat" tabindex="0" role="status"><i aria-hidden="true" class="wb-bat-ico fa-solid fa-battery-three-quarters"></i></span>
       </div>
       <div aria-label="Local time and Philippines time" class="wb-chip wb-zones" id="wb-zones" role="group">
         <i aria-hidden="true" class="fa-solid fa-globe"></i>
@@ -1858,7 +1858,7 @@
   <script src="assets/js/min/top-notch.min.js?v=20261228n" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
-  <script src="assets/js/min/waybar.min.js?v=20261228n" defer></script>
+  <script src="assets/js/min/waybar.min.js?v=20261228o" defer></script>
   <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>

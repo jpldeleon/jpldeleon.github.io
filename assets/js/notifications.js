@@ -438,3 +438,37 @@
     }).observe(document.body, { childList: !0, subtree: !0 }),
     H());
 })();
+
+;/* notification stack: newest first, kept for this tab session */
+(function () {
+  var pop = document.getElementById('notif-pop'), empty = pop && pop.querySelector('.notif-empty');
+  if (!empty || pop.querySelector('.notif-list')) return;
+  var KEY = 'notif-stack-v1', items = [];
+  var ICONS = { theme: 'palette', phone: 'phone', email: 'envelope', resume: 'download', link: 'arrow-up-right-from-square', social: 'share-nodes', project: 'window-maximize', message: 'paper-plane' };
+  try { items = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { }
+  var list = document.createElement('ul');
+  list.className = 'notif-list';
+  empty.before(list);
+  function render() {
+    list.textContent = '';
+    items.forEach(function (n) {
+      var li = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span'), t = document.createElement('time');
+      i.className = 'fa-solid fa-' + (ICONS[n.type] || 'bell');
+      i.setAttribute('aria-hidden', 'true');
+      s.textContent = n.text;
+      t.textContent = new Date(n.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      li.append(i, s, t);
+      list.appendChild(li);
+    });
+  }
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { } render(); }
+  function clear() { items = []; save(); }
+  document.addEventListener('notif:added', function (e) {
+    items.unshift({ type: e.detail.type, text: e.detail.text, at: Date.now() });
+    items = items.slice(0, 20);
+    save();
+  });
+  pop.querySelector('[data-act="clear-all"]').addEventListener('click', clear);
+  document.addEventListener('desktop:restart', clear);
+  render();
+})();

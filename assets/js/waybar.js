@@ -329,8 +329,8 @@
   function btn(a, i, label) { return '<button type="button" data-a="' + a + '" aria-label="' + label + '" title="' + label + '"><i class="fa-solid fa-' + i + '" aria-hidden="true"></i><span></span></button>'; }
   var still = matchMedia('(prefers-reduced-motion:reduce)');
 
-  /* squiggly progress arc: 240 degrees over the top of the artwork (never a full circle) */
-  var SWEEP = 240, phase = 0, raf = 0;
+  /* squiggly progress arc: 180 degrees, 9 to 3 o'clock, over the top of the artwork (never a full circle) */
+  var SWEEP = 180, phase = 0, raf = 0;
   function arcPath() {
     var d = '';
     for (var i = 0; i <= SWEEP; i += 3) {
@@ -373,17 +373,16 @@
     '<div class="hx-ctl">' + btn('shuf', 'shuffle', 'Shuffle') + '</div><small class="hx-next" hidden>Up next <img alt="Next song"></small></section>' +
     '<div class="hx-mid"><div class="hx-tiles">' + btn('net', 'wifi', 'Connection') + btn('bt', 'bluetooth-b', 'Bluetooth') + btn('theme', 'moon', 'Switch between dark and light') + btn('mute', 'bell', 'Notification sounds') + '</div>' +
     '<div class="hx-low"><label><i class="fa-solid fa-volume-low hx-vi"></i><input class="hx-vol" type="range" max="100" value="30" aria-label="Music volume"></label>' +
-    '<label><i class="fa-solid fa-circle-half-stroke"></i><input class="hx-con" type="range" min="70" max="130" aria-label="Contrast">' + btn('reset', 'rotate-left', 'Reset contrast') + '</label></div>' +
+    '<div class="hx-row"><label><i class="fa-solid fa-circle-half-stroke"></i><input class="hx-con" type="range" min="70" max="130" aria-label="Contrast"></label>' + btn('reset', 'rotate-left', 'Reset contrast') + '</div></div>' +
     '<div class="hx-clocks">' + clockMarkup() + clockMarkup() + '</div></div>' +
     '<div class="hx-qm" role="group" aria-label="Quick Message"></div></div>');
   document.body.append(p, el('<div class="hx-yt"><div id="hx-player"></div></div>'));
   var earL = el('<div class="hx-ear hx-ear-l" aria-hidden="true"></div>'), earR = el('<div class="hx-ear hx-ear-r" aria-hidden="true"></div>');
   document.body.append(earL, earR);
   p.querySelector('[data-a=bt] i').className = 'fa-brands fa-bluetooth-b';
-  var pill = el('<div class="wb-chip wb-music" hidden><span class="wb-title"><span></span></span></div>');
-  var mvol = el('<label class="wb-chip wb-mvol" hidden title="Music volume"><i class="fa-solid fa-music" aria-hidden="true"></i><input class="wb-range" type="range" max="100" value="30" aria-label="Music volume"></label>');
+  var pill = el('<div class="wb-chip wb-music" hidden><span class="wb-title"><span></span></span><label class="wb-mvol" title="Music volume"><i class="fa-solid fa-volume-low" aria-hidden="true"></i><input class="wb-range" type="range" max="100" value="30" aria-label="Music volume"></label></div>');
+  var mvol = pill.querySelector('.wb-mvol');
   chipC.after(pill);
-  mute.after(mvol);
   var q = function (s) { return p.querySelector(s); }, vol = q('.hx-vol'), con = q('.hx-con'), arc = q('.hx-fill'), svg = q('.hx-art svg');
   var player, ready = false, loading = false, playing = false, shuffle = false, song = '', timer = 0;
 
@@ -395,7 +394,7 @@
     raf = 0;
     if (!playing || still.matches || !p.classList.contains('is-open')) return;
     phase = (phase + .08) % (2 * Math.PI);
-    wave();
+    wave(); progress();
     raf = requestAnimationFrame(animate);
   }
   function setVol(v) {
@@ -488,16 +487,20 @@
     if (T) tile('theme', T.name(), true, 'fa-solid fa-' + (T.isLight() ? 'sun' : 'moon'));
     syncMute();
   }
-  function sync() {
-    var d = ready && player.getVideoData ? player.getVideoData() : {}, len = ready ? player.getDuration() || 0 : 0, now = ready ? player.getCurrentTime() || 0 : 0;
-    var pct = len ? now / len * 100 : 0;
+  function progress() {
+    var len = ready ? player.getDuration() || 0 : 0, pct = len ? (player.getCurrentTime() || 0) / len * 100 : 0;
     arc.style.strokeDasharray = pct + ' 100';
     arc.style.opacity = pct ? 1 : 0;
     svg.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  function sync() {
+    progress();
+    var d = ready && player.getVideoData ? player.getVideoData() : {}, len = ready ? player.getDuration() || 0 : 0, now = ready ? player.getCurrentTime() || 0 : 0;
+
     var times = q('.hx-time').children;
     times[0].textContent = len ? fmt(now) : '--:--';
     times[1].textContent = len ? '-' + fmt(len - now) : '--:--';
-    pill.hidden = mvol.hidden = !playing;
+    pill.hidden = !playing;
     if (d.video_id && d.video_id + playing !== song) {
       song = d.video_id + playing;
       q('.hx-title').textContent = d.title; q('.hx-artist').textContent = d.author;
@@ -508,18 +511,43 @@
     }
     syncTiles();
     con.value = wbc.value;
+    q('[data-a=reset]').disabled = +wbc.value === 100;
     vol.style.setProperty('--p', vol.value + '%');
     con.style.setProperty('--p', (con.value - 70) / 0.6 + '%');
-    if (p.classList.contains('is-open')) { place(); tickClocks(); }
+    if (p.classList.contains('is-open')) tickClocks();
   }
   function tick() { clearInterval(timer); if (playing || p.classList.contains('is-open')) timer = setInterval(sync, 500); sync(); if (!raf) animate(); }
   function open(v) {
     if (v) {
       var box = q('.hx-qm');
       if (!box.firstChild && window.QuickMessage) window.QuickMessage.mount(box);
-      place(); paintClocks();
+      clearTimeout(closing); document.body.classList.remove('hx-closing');
+      p.style.transition = earL.style.transition = earR.style.transition = 'none';
+      place(); paintClocks(); shape(); ears(false);
+      void p.offsetWidth;
+      p.style.transition = earL.style.transition = earR.style.transition = '';
+    } else if (p.classList.contains('is-open')) {
+      /* the Notch takes its final size at once, hidden, and the panel shrinks onto it */
+      document.body.classList.add('hx-closing');
+      shape();
+      clearTimeout(closing);
+      closing = setTimeout(closed, 400);   /* fallback if no transitionend */
     }
-    p.classList.toggle('is-open', v); tick();
+    p.classList.toggle('is-open', v); ears(v); tick();
+  }
+  var closing = 0;
+  function closed() { clearTimeout(closing); document.body.classList.remove('hx-closing'); }
+  p.addEventListener('transitionend', function (e) { if (e.target === p && e.propertyName === 'clip-path' && !p.classList.contains('is-open')) closed(); });
+  function shape() {
+    var w = island.offsetWidth;
+    p.style.setProperty('--hx-x', Math.max(0, (p.offsetWidth - w) / 2) + 'px');
+    p.style.setProperty('--hx-b', Math.max(0, p.getBoundingClientRect().bottom - island.getBoundingClientRect().bottom) + 'px');
+    p.style.setProperty('--hx-r', getComputedStyle(island).borderBottomLeftRadius);
+  }
+  function ears(open) {
+    var half = (open ? p.offsetWidth : island.offsetWidth) / 2;
+    earL.style.left = 'calc(50% - ' + (half + 27.5) + 'px)';
+    earR.style.left = 'calc(50% + ' + (half - .5) + 'px)';
   }
   /* hang from the top edge in the space between the Waybar pills; drop below the bar if that space is too narrow */
   function place() {
@@ -528,14 +556,13 @@
       var r = c.getBoundingClientRect();
       if (r.width) half = Math.min(half, (r.left < mid ? mid - r.right : r.left - mid) - 30);
     });
-    var top = half >= 370, width = top ? half * 2 : Math.min(840, innerWidth - 32);
-    var y = top ? 0 : document.getElementById('waybar').getBoundingClientRect().bottom + 8;
+    var top = true, width = Math.min(innerWidth - 32, Math.max(560, half * 2));
+    var y = 0;
     p.style.setProperty('--wb-surface', getComputedStyle(island).backgroundColor);   /* same colour as the Notch and frame */
     p.classList.toggle('hx-top', top);
     p.classList.toggle('hx-narrow', width < 700);
     p.style.width = width + 'px';
-    earL.style.left = 'calc(50% - ' + (width / 2 + 27.5) + 'px)';
-    earR.style.left = 'calc(50% + ' + (width / 2 - .5) + 'px)';
+    ears(p.classList.contains('is-open'));
     earL.style.setProperty('--wb-surface', p.style.getPropertyValue('--wb-surface'));
     earR.style.setProperty('--wb-surface', p.style.getPropertyValue('--wb-surface'));
     p.style.top = y + 'px';
@@ -546,7 +573,7 @@
     loading = true; q('.hx-title').textContent = 'Loading…';
     function make() {
       player = new YT.Player('hx-player', { width: 200, height: 200, playerVars: { listType: 'playlist', list: 'PLDWSIF30YIvpZVrN_9RMqWqdcVU0oXjro', playsinline: 1 },
-        events: { onReady: function () { ready = true; setVol(30); player.playVideo(); }, onStateChange: function (e) {
+        events: { onReady: function () { ready = true; setVol(vol.value); player.playVideo(); }, onStateChange: function (e) {
           playing = e.data === 1;
           var b = q('[data-a=play]'); b.title = playing ? 'Stop' : 'Play'; b.setAttribute('aria-label', b.title); b.firstChild.className = 'fa-solid fa-' + (playing ? 'stop' : 'play'); tick();
         }, onError: function () { q('.hx-title').textContent = 'Track unavailable'; } } });
@@ -558,7 +585,7 @@
   p.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var k = b.dataset.a;
-    if (k === 'play') { if (!ready) start(); else if (playing) player.stopVideo(); else { setVol(30); player.playVideo(); } }
+    if (k === 'play') { if (!ready) start(); else if (playing) player.stopVideo(); else { setVol(vol.value); player.playVideo(); } }
     else if (k === 'prev' && ready) player.previousVideo();
     else if (k === 'next' && ready) player.nextVideo();
     else if (k === 'shuf' && ready) { player.setShuffle(shuffle = !shuffle); b.setAttribute('aria-pressed', shuffle); song = ''; }
@@ -578,7 +605,7 @@
     if (ready) { player.seekTo(Math.min(1, Math.max(0, a / SWEEP + .5)) * player.getDuration(), true); sync(); }
   }
   p.addEventListener('input', sync);
-  addEventListener('resize', sync);
+  addEventListener('resize', function () { if (p.classList.contains('is-open')) place(); sync(); });
   svg.addEventListener('pointerdown', function (e) { svg.setPointerCapture(e.pointerId); seek(e); });
   svg.addEventListener('pointermove', function (e) { if (e.buttons) seek(e); });
   svg.addEventListener('keydown', function (e) { var d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d && ready) player.seekTo(player.getCurrentTime() + d, true); });

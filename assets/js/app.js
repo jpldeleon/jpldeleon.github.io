@@ -1155,17 +1155,26 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
      Returns a function that removes it again. */
   function adoptWindow(el_, bar, close) {
     const w = { id: 'quick-message', def: { id: 'quick-message' }, el: el_, state: 'normal', natural: true, close, rect: { x: 0, y: 0, w: 0, h: 0 } };
-    measureNatural(w);
-    const a = desktopArea();
-    w.rect.x = Math.round(a.right - w.rect.w - 16);
-    w.rect.y = Math.round(clamp(a.top + (a.bottom - a.top - w.rect.h) / 2, a.top, a.bottom - w.rect.h));
-    applyRect(w);
+    /* opens in the middle of the screen and stays there until it is dragged */
+    let auto = '';
+    const centre = () => {
+      measureNatural(w);
+      const a = desktopArea();
+      w.rect.x = Math.round(clamp((window.innerWidth - w.rect.w) / 2, a.left, a.right - w.rect.w));
+      w.rect.y = Math.round(clamp((window.innerHeight - w.rect.h) / 2, a.top, a.bottom - w.rect.h));
+      applyRect(w);
+      auto = w.rect.x + ',' + w.rect.y;
+    };
+    const centred = () => auto === w.rect.x + ',' + w.rect.y;
+    centre();
+    const onResize = () => { if (!w.tile && centred()) centre(); };
+    window.addEventListener('resize', onResize);
     enableDrag(w, bar);
     external.add(w);
-    const ro = window.ResizeObserver && new ResizeObserver(() => { if (!w.tile && !isMobile() && el_.offsetHeight && !document.documentElement.classList.contains('wm-tiling')) { fitToViewport(w); applyRect(w); } });
+    const ro = window.ResizeObserver && new ResizeObserver(() => { if (!w.tile && !isMobile() && el_.offsetHeight && !document.documentElement.classList.contains('wm-tiling')) { if (centred()) centre(); else { fitToViewport(w); applyRect(w); } } });
     if (ro) ro.observe(el_);
     retile();
-    return () => { if (ro) ro.disconnect(); external.delete(w); retile(); };
+    return () => { window.removeEventListener('resize', onResize); if (ro) ro.disconnect(); external.delete(w); retile(); };
   }
 
   /* Desktop layout (everything that is not android mode): widgets + notification panel.

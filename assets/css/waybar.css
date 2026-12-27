@@ -366,3 +366,57 @@ html.wm-tiling .wm-window,html.wm-tiling .qm-window{transition:left .3s cubic-be
 .hx-ear-r{background:radial-gradient(circle at 100% 100%,transparent 27.5px,var(--wb-surface) 28px)}
 #hyper.hx-top.is-open~.hx-ear{visibility:visible;transition:visibility 0s .2s}
 @media (max-width:768px),(hover:none) and (pointer:coarse){.hx-ear{display:none}}
+
+/* quick settings grows out of the Notch and returns into it */
+#hyper{clip-path:inset(0 var(--hx-x,30%) var(--hx-b,70%) var(--hx-x,30%) round 0 0 var(--hx-r,24px) var(--hx-r,24px));transition:clip-path .28s cubic-bezier(.3,.7,.2,1),visibility 0s .28s}
+#hyper.is-open{transition:clip-path .32s cubic-bezier(.3,.7,.2,1),visibility 0s}
+#hyper:not(.hx-top){clip-path:inset(0 round 24px);opacity:0;translate:-50% -10px;transition:opacity .18s,translate .18s,visibility 0s .18s}
+#hyper:not(.hx-top).is-open{opacity:1;translate:-50% 0;transition:opacity .18s,translate .18s,visibility 0s}
+body.hx-closing #dyn-island{opacity:0;pointer-events:none}
+body.hx-closing #dyn-island,body.hx-closing #dyn-island *,body.hx-closing #dyn-island::before,body.hx-closing #dyn-island::after{transition:none!important}
+.hx-ear{transition:left .28s cubic-bezier(.3,.7,.2,1),visibility 0s .28s}
+#hyper.hx-top.is-open~.hx-ear{transition:left .32s cubic-bezier(.3,.7,.2,1),visibility 0s}
+/* Quick Message sits in the vertical middle of its column */
+#hyper .hx-qm.qm-window.qm-window{display:flex!important;flex-direction:column;justify-content:center}
+#hyper .hx-qm .qm-content{flex:none}
+/* contrast reset */
+.hx-row{display:flex;gap:8px;align-items:center;min-width:0}
+.hx-row label{flex:1}
+#hyper button[data-a=reset]{flex:none;width:32px;height:28px;padding:0;gap:0}
+#hyper button[data-a=reset] span{display:none}
+#hyper button[data-a=reset]:disabled{opacity:.35;cursor:default}
+
+/* compact pills: icon only until hover / keyboard focus. Music, Active Window and Time keep fixed widths */
+.waybar .wb-status{display:contents}
+.waybar .wb-status .wb-chip{height:var(--wb-pill-h);pointer-events:auto}
+.waybar .wb-chip[hidden]{display:none!important}
+.waybar .wb-contrast,.waybar .wb-power,.waybar .wb-status .wb-chip,.waybar #panel-theme-btn{flex:0 0 auto;gap:0;min-width:30px;justify-content:center}
+.waybar #panel-theme-btn{width:auto!important}
+.waybar .wb-contrast>i{display:inline-block!important}
+.waybar .wb-status .wb-val,.waybar .wb-theme-name{display:inline-block!important;flex:none;max-width:0;overflow:hidden;opacity:0;transition:max-width .2s,opacity .15s,margin .2s}
+.waybar .wb-contrast .wb-range,.waybar .wb-contrast .wb-reset,.waybar .wb-power:not(.wb-tile)>.wb-minall,.waybar #wb-zones-edit{width:0;min-width:0;margin:0;padding:0;overflow:hidden;opacity:0;pointer-events:none;transition:width .2s,opacity .15s,margin .2s}
+.waybar .wb-status .wb-chip:is(:hover,:focus-visible) .wb-val,.waybar #panel-theme-btn:is(:hover,:focus-visible,[aria-expanded=true]) .wb-theme-name{max-width:130px;margin-left:6px;opacity:1}
+.waybar .wb-contrast:is(:hover,:has(:focus-visible),:has(:active)) .wb-range{width:64px;margin-left:6px;opacity:1;pointer-events:auto}
+.waybar .wb-contrast:is(:hover,:has(:focus-visible),:has(:active)) .wb-reset{width:20px;margin-left:4px;opacity:1;pointer-events:auto}
+.waybar .wb-power:is(:hover,:has(:focus-visible)):not(.wb-tile)>.wb-minall,.waybar .wb-tile:is(:hover,:has(:focus-visible)) #wb-zones-edit{width:26px;opacity:1;pointer-events:auto}
+.waybar .wb-music,.waybar .wb-windows,.waybar .wb-zones{flex-shrink:0}
+@media (1100px<=width<=1599px){.waybar .wb-side:has(.wb-music:not([hidden])) .wb-windows{display:flex}}
+/* music pill: volume replaces the title on hover */
+.waybar .wb-music{position:relative}
+.waybar .wb-music .wb-mvol{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;opacity:0;pointer-events:none}
+.waybar .wb-music .wb-mvol .wb-range{flex:1;width:auto;min-width:0}
+.waybar .wb-music:is(:hover,:has(:focus-visible),:has(:active)) .wb-mvol{opacity:1;pointer-events:auto}
+.waybar .wb-music:is(:hover,:has(:focus-visible),:has(:active)) .wb-title{visibility:hidden}
+/* progress arc centred on the artwork */
+.hx-art img{inset:auto;left:50%;top:50%;translate:-50% -50%}
+.hx-art svg{position:absolute;inset:0}
+/* close: fade the contents first, and stay painted until the notch has taken over */
+#hyper>*{transition:opacity .1s}
+#hyper:not(.is-open)>*{opacity:0}
+#hyper:not(.is-open){transition:clip-path .28s cubic-bezier(.3,.7,.2,1),visibility 0s .34s}
+@media (prefers-reduced-motion:reduce){.waybar .wb-chip *,.waybar #panel-theme-btn *{transition:none!important}}
+
+/* album art: theme tint. Colour blend keeps the cover's light and shade and takes the accent's hue */
+.hx-art{isolation:isolate}
+.hx-art img{filter:saturate(.75)}
+.hx-art:has(img:not([hidden]))::before{content:"";position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:108px;height:108px;border-radius:50%;background:var(--accent-color);mix-blend-mode:color;opacity:.6;pointer-events:none;transition:background-color .3s}
