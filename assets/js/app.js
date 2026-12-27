@@ -2036,3 +2036,52 @@ html.ink-switching::view-transition-new(root){animation:none;mix-blend-mode:norm
 
   window.__inkTheme = window.InkTheme = { run, queue, active, setSound, why, test, _plan: makePlan, _sprite: buildSprite, _audio: audio, _play: playInk };
 })();
+;/* Desktop app window refinement: drag feedback, project page theming */
+(() => {
+  const root = document.documentElement;
+  const mq = matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px), (hover: none) and (pointer: coarse) and (max-height: 500px)');
+
+  /* project iframes: parent theme colours (rules live in inspector.css) */
+  function skin(frame) {
+    try {
+      const d = frame.contentDocument, h = d.documentElement, cs = getComputedStyle(root);
+      ['--ui', '--default-color', '--accent-color'].forEach(v => h.style.setProperty(v, cs.getPropertyValue(v)));
+      h.classList.toggle('ref-desk', !mq.matches);
+    } catch (e) { /* cross-origin page */ }
+  }
+  const skinAll = () => document.querySelectorAll('.wm-window[data-wm-app^="project:"] iframe').forEach(skin);
+
+  const seen = new WeakSet();
+  function scan() {
+    document.querySelectorAll('.jpt-win, .qm-window').forEach(win => {
+      if (mq.matches) return;
+      if (win.classList.contains('qm-window') && !seen.has(win) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        win.animate([{ opacity: 0, scale: '.92' }, { opacity: 1, scale: '1' }], { duration: 400, easing: 'cubic-bezier(.05,.7,.1,1)' });
+      seen.add(win);
+    });
+    document.querySelectorAll('.wm-window[data-wm-app^="project:"] iframe').forEach(f => {
+      if (seen.has(f)) return;
+      seen.add(f); f.addEventListener('load', () => skin(f)); skin(f);
+    });
+  }
+
+  function mode() {
+    root.classList.toggle('ref-desk', !mq.matches);
+    skinAll(); scan();
+  }
+  mq.addEventListener('change', mode);
+  let queued = 0;
+  new MutationObserver(() => { queued ||= requestAnimationFrame(() => { queued = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(skinAll).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  addEventListener('pointerdown', e => {
+    const bar = e.target.closest?.('.wm-titlebar, .qm-titlebar');
+    if (!bar || mq.matches || e.target.closest('button')) return;
+    const win = bar.closest('.wm-window:not(.is-maximized), .qm-window');
+    if (!win) return;
+    win.classList.add('ref-drag');
+    const end = () => { win.classList.remove('ref-drag'); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  }, true);
+  mode();
+})();

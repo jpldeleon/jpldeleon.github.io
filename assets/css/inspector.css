@@ -1329,3 +1329,16 @@ a.pi-thumb:focus-visible .pi-thumb-img::after {
     transition: none;
   }
 }
+html.ref-desk.wm-embedded{--ref-mr:12px;--ref-win:var(--ui);--ref-mod:var(--ui);--ref-on:color-mix(in srgb,var(--accent-color) 20%,var(--ui))}
+/* Individual project pages (inside the iframe) */
+html.ref-desk.wm-embedded body,html.ref-desk.wm-embedded .pi.pi{background:var(--ref-win);--pi-bg:var(--ref-win);--pi-card:var(--ref-mod);--pi-line:transparent;--pi-r:var(--ref-mr)}
+html.ref-desk.wm-embedded .pi.pi :is(.pi-side,.pi-feature,.pi-props,.pi-film,.pi-bar){border:0;box-shadow:none;border-radius:var(--ref-mr)}
+html.ref-desk.wm-embedded .pi.pi :is(.pi-feature,.pi-props){background:var(--ref-mod)}
+html.ref-desk.wm-embedded .pi.pi .pi-side{background:var(--ref-win)}
+html.ref-desk.wm-embedded .pi.pi .pi-item{border:0;border-radius:var(--ref-mr);transition:background-color .18s}
+html.ref-desk.wm-embedded .pi.pi .pi-item[aria-selected=true]{background:var(--ref-on)}
+
+
+html.ref-desk.wm-embedded body .pi.pi :is(.pi-feature,.pi-props,.pi-film):not(#_){border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)!important}
+html.ref-desk.wm-embedded body .pi.pi .pi-item[aria-selected=true]{background:var(--accent-color);color:var(--ref-win)}
+html.ref-desk.wm-embedded body .pi.pi .pi-item[aria-selected=true] *{color:inherit}

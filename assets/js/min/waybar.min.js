@@ -298,3 +298,28 @@
   if (document.readyState === 'complete') init();
   else document.addEventListener('DOMContentLoaded', init);
 })();
+;/* Static wavy progress for the contrast slider; the native range input still does all the work */
+(() => {
+  const input = document.getElementById('wb-contrast');
+  if (!input) return;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  const rest = document.createElementNS(NS, 'path'), wave = document.createElementNS(NS, 'path');
+  svg.setAttribute('class', 'wb-wave'); svg.setAttribute('aria-hidden', 'true');
+  rest.style.stroke = 'color-mix(in srgb, var(--default-color) 30%, transparent)';
+  wave.style.stroke = 'var(--accent-color)';
+  svg.append(rest, wave); input.before(svg);
+  const draw = () => {
+    const w = input.offsetWidth, h = 12;
+    if (!w) return;
+    Object.assign(svg.style, { left: input.offsetLeft + 'px', top: input.offsetTop + (input.offsetHeight - h) / 2 + 'px', width: w + 'px', height: h + 'px' });
+    const end = 5 + (input.value - input.min) / (input.max - input.min) * (w - 10);
+    let d = '';
+    for (let x = 0; x <= end; x += 1.5) d += (x ? 'L' : 'M') + x + ' ' + (h / 2 + Math.sin(x / 2.6) * 2.4 * Math.min(1, x / 6, (end - x) / 6)).toFixed(2);
+    wave.setAttribute('d', d);
+    rest.setAttribute('d', `M${end} ${h / 2}H${w}`);
+  };
+  input.addEventListener('input', draw);
+  document.getElementById('wb-contrast-reset')?.addEventListener('click', () => setTimeout(draw));
+  new ResizeObserver(draw).observe(input);
+  addEventListener('load', draw);
+})();
