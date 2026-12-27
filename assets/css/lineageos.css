@@ -2923,6 +2923,8 @@ html:root body #adr-top .adr-wb .adr-pill.adr-pill{background:var(--ui)!importan
 /* Android: solid home cards, like the desktop surfaces */
 @media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
 html:root body #adr #adr-home .adr-glass,html:root body #adr #adr-home .adr-conky>*{background:var(--ui)!important;backdrop-filter:none!important}
+/* Android: the hero, About me and conky widgets are translucent, so the wallpaper shows through */
+html:root body #adr #adr-home :is(.adr-hero.adr-glass,.adr-about.adr-glass),html:root body #adr #adr-home .adr-conky.adr-conky>*{background:color-mix(in srgb,var(--ui) 62%,transparent)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
 }
 
 /* Android: Projects matches the desktop layout */
@@ -2971,4 +2973,25 @@ html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"]{--ref-win
 html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"] .wm-titlebar{background:var(--ui)!important}
 html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"] .wm-body{border:0!important;box-shadow:none!important;border-radius:var(--ref-mr)!important;background:var(--ui)}
 html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"]::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:20;border:1.5px solid var(--accent-color);border-radius:inherit;background:none;pointer-events:none}
+}
+/* Android: the Tools sheet matches the project sheets */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer{box-shadow:var(--ref-shadow)!important}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer::after{content:"";position:absolute;inset:0;z-index:20;border:1.5px solid var(--accent-color);border-radius:inherit;pointer-events:none}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-bar{gap:8px;font-size:14px}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-bar i{color:var(--accent-color)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-find{border-radius:var(--ref-mr);background:var(--ui);border:1px solid color-mix(in srgb,var(--default-color) 12%,transparent)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chips{justify-content:center;gap:2px;margin:0 0 8px;padding:0;overflow:visible}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip{display:grid;place-items:center;flex:0 1 42px;width:42px;min-width:0;height:42px;padding:0;border-radius:var(--ref-mr);background:transparent;color:var(--ih,var(--accent-color));font-size:16px;transition:background-color .25s cubic-bezier(.2,0,0,1),color .25s cubic-bezier(.2,0,0,1),box-shadow .25s cubic-bezier(.2,0,0,1)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip:nth-child(2){--ih:var(--series-2)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip:nth-child(3){--ih:var(--series-3)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip:nth-child(4){--ih:var(--series-4)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip:nth-child(5){--ih:var(--series-5)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip[aria-selected=true]{background:var(--accent-color);color:var(--ui);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-list{touch-action:pan-y pinch-zoom;overflow-x:hidden}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-row{background:var(--ui);border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-row:is(:active,[aria-current=true]){background:color-mix(in srgb,var(--accent-color) 20%,var(--ui))}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-detail:not(:empty){margin:0 0 8px;border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent);border-radius:var(--ref-mr);background:var(--ui)}
+html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-detail:empty{display:none}
+@media (prefers-reduced-motion:reduce){html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip{transition:none}}
 }

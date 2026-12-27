@@ -82,7 +82,7 @@
   const scrim = $('#adr-scrim', top), shade = $('#adr-shade'), list = $('.adr-list', shade), heads = $('#adr-heads'), scroller = $('#adr-home');
 
   /* ───────── home (read from the page, so it stays in sync with it) ───────── */
-  let aboutCollapsed = true;                                         // About me, Experience, Skills and Projects all start folded
+  let aboutCollapsed = false;                                        // About me starts open; Experience, Skills and Projects start folded
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function typer(el, items) {

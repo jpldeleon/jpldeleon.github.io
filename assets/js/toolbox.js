@@ -48,6 +48,7 @@
      (the old list left "Creative & Media" out) */
   const CATS = [...new Set(TOOLS.map(t => t.cat))];
   const SHORT = {'SEO & Analytics':'SEO','Web Development & CMS':'Web & CMS','AI & AI-assisted Workflow':'AI','Creative & Media':'Creative'};
+  const ICONS = {'':'fa-border-all','SEO & Analytics':'fa-magnifying-glass-chart','Web Development & CMS':'fa-code','AI & AI-assisted Workflow':'fa-robot','Creative & Media':'fa-palette'};   // phone category row
   const ORDER = new Map(TOOLS.map((t, i) => [t, i]));
 
   /* same query as lineageos.min.css / lineageos.js ("ANDROID MODE") */
@@ -295,7 +296,7 @@
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-label', 'Update Manager');
     sheet.innerHTML =
-      '<div class="um-m-bar"><b>Update Manager</b></div>' +
+      '<div class="um-m-bar"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><b>Update Manager</b></div>' +
       '<div class="um-m-body">' +
         '<label class="um-m-find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' +
           '<input type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off" spellcheck="false"></label>' +
@@ -306,13 +307,37 @@
 
     m = {bar: $('.um-m-bar', sheet), detail: $('.um-m-detail', sheet), list: $('.um-m-list', sheet), chips: $('.um-m-chips', sheet), find: $('input', sheet), rows: new Map()};
 
-    const chip = (cat, label) => { const c = el('button', 'um-m-chip'); c.type = 'button'; c.dataset.cat = cat; c.setAttribute('role', 'tab'); c.textContent = label; return c; };
+    const chip = (cat, label) => { const c = el('button', 'um-m-chip'); c.type = 'button'; c.dataset.cat = cat; c.setAttribute('role', 'tab'); c.setAttribute('aria-label', label); c.title = label;   /* icon only: the name stays for screen readers */
+      c.innerHTML = '<i class="fa-solid ' + (ICONS[cat] || 'fa-toolbox') + '" aria-hidden="true"></i>'; return c; };
     m.chips.append(chip('', 'All'));
     CATS.forEach(c => m.chips.append(chip(c, SHORT[c] || c)));
 
     m.chips.addEventListener('click', e => { const c = e.target.closest('.um-m-chip'); if (c) { state.cat = c.dataset.cat; paintPhone(); } });
     m.find.addEventListener('input', () => { state.q = m.find.value; paintPhone(); });
+    swipeCategories($('.um-m-body', sheet));
     m.list.addEventListener('click', e => { const r = e.target.closest('.um-m-row'); if (r) pick(r._tool, m.rows, m.detail); });
+  }
+
+  /* swipe left / right over the list: next / previous category, same order as the icons, no wrap-around */
+  function swipeCategories(area) {
+    let s = null;
+    const passive = {passive: true};
+    area.addEventListener('touchstart', e => {
+      s = e.touches.length === 1 && !e.target.closest('input,.um-m-chips') ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()} : null;
+    }, passive);
+    area.addEventListener('touchmove', e => { if (e.touches.length > 1) s = null; }, passive);
+    area.addEventListener('touchcancel', () => { s = null; }, passive);
+    area.addEventListener('touchend', e => {
+      if (!s) return;
+      const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y, quick = Date.now() - s.t < 600;
+      s = null;
+      if (!quick || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const dir = dx < 0 ? 1 : -1, cats = ['', ...CATS], next = cats[cats.indexOf(state.cat) + dir];
+      if (next === undefined) return;
+      state.cat = next; paintPhone();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        m.list.animate([{transform: 'translateX(' + dir * 48 + 'px)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 240, easing: 'cubic-bezier(.2,0,0,1)'});
+    }, passive);
   }
 
   function paintPhone() {
