@@ -43,8 +43,11 @@ html:root body :is(.waybar,#dyn-island,.top-panel.taskbar,#um-pop,.app-menu,.wm-
 html:root:is([data-theme=monokai],[data-theme=miasma],[data-theme=kanagawadragon],[data-theme=flexoki],[data-theme=colorpaper],[data-theme=inkpaper]) body .app-menu.app-menu.app-menu,html:root:is([data-theme=monokai],[data-theme=miasma],[data-theme=kanagawadragon],[data-theme=flexoki],[data-theme=colorpaper],[data-theme=inkpaper]) body .app-menu .hero-sidebar.hero-applet{--ink-2:var(--default-color);--ink-3:var(--default-color)}
 /* wavy contrast slider */
 .waybar .wb-contrast{position:relative}
-.wb-wave{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke-width:2.5;stroke-linecap:round}
-html:root body .waybar #wb-contrast::-webkit-slider-runnable-track{background:transparent;box-shadow:none}
-html:root body .waybar #wb-contrast::-moz-range-track,html:root body .waybar #wb-contrast::-moz-range-progress{background:transparent}
-html:root body .waybar #wb-contrast{background:transparent}
+
 }
+
+/* notch corners: the flare and the bottom corner share one radius, so they read as a single curve */
+html:root body #dyn-island.di{--di-ear:20px;--di-r:20px;--di-r-open:28px}
+html:root body #dyn-island.di[data-state=expanded]{--di-ear:28px}
+html:root body #dyn-island.di::before{margin-right:-.5px}
+html:root body #dyn-island.di::after{margin-left:-.5px}

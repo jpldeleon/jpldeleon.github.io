@@ -15,12 +15,10 @@
       monokai: "Monokai Pro",
       draculapro: "Dracula Pro",
     },
-    a = e.querySelector(".notif-list"),
-    r = e.querySelector(".notif-empty"),
+    r = e.querySelector(".notif-empty span"),
     s = t.querySelector(".notif-badge"),
     c = e.querySelector(".notif-announce"),
-    d = e.querySelector('[data-act="read-all"]'),
-    l = (e.querySelector('[data-act="clear-all"]'), e.querySelector(".notif-head-actions")),
+    d = e.querySelector('[data-act="clear-all"]'),
     u = document.getElementById("panel-clock");
   if (u) {
     const t = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
@@ -51,7 +49,7 @@
       e.addEventListener("animationend", () => e.classList.remove("is-ringing"), { once: !0 }));
   }
   ((g.textContent =
-    '@keyframes notif-ring{0%{transform:rotate(0)}12%{transform:rotate(18deg)}24%{transform:rotate(-16deg)}36%{transform:rotate(12deg)}48%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}72%{transform:rotate(-3deg)}100%{transform:rotate(0)}}#panel-bell-btn i.is-ringing{display:inline-block;transform-origin:50% 0;animation:notif-ring .9s ease-in-out}.notif-sound[aria-pressed="false"]{opacity:.6}'),
+    '@keyframes notif-ring{0%{transform:rotate(0)}12%{transform:rotate(18deg)}24%{transform:rotate(-16deg)}36%{transform:rotate(12deg)}48%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}72%{transform:rotate(-3deg)}100%{transform:rotate(0)}}#panel-bell-btn i.is-ringing{display:inline-block;transform-origin:50% 0;animation:notif-ring .9s ease-in-out}'),
     document.head.appendChild(g));
   let b = null,
     w = null;
@@ -160,31 +158,23 @@
   function A() {
     (y(), document.documentElement.classList.contains("ink-switching") || S("notify"));
   }
-  const q = e.querySelector(".notif-head");
-  if (q) {
-    const t = j("button", "notif-act notif-sound");
-    t.type = "button";
-    const e = j("i", "fa-solid");
-    (e.setAttribute("aria-hidden", "true"), t.appendChild(e));
-    const n = () => {
-      ((e.className = "fa-solid " + (h ? "fa-volume-high" : "fa-volume-xmark")),
-        t.setAttribute("aria-pressed", String(h)),
-        t.setAttribute("aria-label", h ? "Mute notification sounds" : "Unmute notification sounds"),
-        (t.title = h ? "Sound on" : "Sound off"));
-    };
-    (t.addEventListener("click", (t) => {
-      (t.stopPropagation(), (h = !h));
+  /* the Waybar bell and the Hyper Expand tile drive the sound setting through this */
+  window.NotifSound = {
+    get on() {
+      return h;
+    },
+    toggle() {
+      h = !h;
       try {
         localStorage.setItem(m, h ? "on" : "off");
       } catch (t) {}
-      (n(), h && S("notify"));
-    }),
-      n(),
-      q.insertBefore(t, q.querySelector(".notif-head-actions")));
-  }
+      (h && S("notify"), document.dispatchEvent(new Event("notif:sound")));
+    },
+  };
+  document.dispatchEvent(new Event("notif:sound"));
   (document.addEventListener("desktop:restart", () => S("exit")),
     document.addEventListener("desktop:restart", () => {
-      ((R = []), P(), H(), O && O.querySelectorAll(".taskbar-pill").forEach(B));
+      ((R = { total: 0, unread: 0 }), P(), H(), O && O.querySelectorAll(".taskbar-pill").forEach(B));
     }));
   let T = !1;
   document.addEventListener("desktop:restart", () => {
@@ -293,27 +283,14 @@
     document.addEventListener("keydown", (t) => {
       "Escape" === t.key && O && O.querySelectorAll(".taskbar-pill").forEach(B);
     }));
+  /* the applet keeps counts only: no history list */
   let R = (function () {
       try {
         const t = JSON.parse(sessionStorage.getItem(n));
-        return Array.isArray(t)
-          ? t
-              .filter(
-                (t) =>
-                  t &&
-                  "number" == typeof t.id &&
-                  "string" == typeof t.text &&
-                  "number" == typeof t.ts &&
-                  Object.prototype.hasOwnProperty.call(o, t.type),
-              )
-              .map((t) => ({ id: t.id, type: t.type, text: t.text, ts: t.ts, read: !!t.read }))
-              .slice(0, 50)
-          : [];
-      } catch (t) {
-        return [];
-      }
+        if (t && t.total > 0) return { total: t.total, unread: t.unread || 0 };
+      } catch (t) {}
+      return { total: 0, unread: 0 };
     })(),
-    _ = R.reduce((t, e) => Math.max(t, e.id), 0),
     V = "",
     W = 0;
   function F(t, e, n, o) {
@@ -322,8 +299,8 @@
     (a === V && i - W < 500) ||
       ((V = a),
       (W = i),
-      R.unshift({ id: ++_, type: t, text: e, ts: i, read: !1 }),
-      R.length > 50 && (R.length = 50),
+      R.total++,
+      R.unread++,
       P(),
       H(),
       (function (t) {
@@ -345,93 +322,25 @@
     const o = document.createElement(t);
     return (e && (o.className = e), null != n && (o.textContent = n), o);
   }
-  function U(t, e, n) {
-    const o = j("button", "notif-act");
-    ((o.type = "button"),
-      o.setAttribute("data-act", t),
-      o.setAttribute("aria-label", n),
-      (o.title = n));
-    const i = j("i", "fa-solid " + e);
-    return (i.setAttribute("aria-hidden", "true"), o.appendChild(i), o);
-  }
-  function z(t) {
-    const e = j("li", "notif-item" + (t.read ? "" : " is-unread"));
-    e.setAttribute("data-id", String(t.id));
-    const n = j("div", "notif-main");
-    n.appendChild(j("p", "notif-msg", t.text));
-    const o = j(
-      "time",
-      "notif-time",
-      (function (t) {
-        const e = new Date(t),
-          n = e.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-        return (
-          (o = e),
-          (i = new Date()),
-          o.toDateString() === i.toDateString()
-            ? n
-            : e.toLocaleDateString([], { month: "short", day: "numeric" }) + ", " + n
-        );
-        var o, i;
-      })(t.ts),
-    );
-    (o.setAttribute("datetime", new Date(t.ts).toISOString()),
-      (o.title = new Date(t.ts).toLocaleString()),
-      n.appendChild(o));
-    const i = j("div", "notif-actions");
-    return (
-      t.read || i.appendChild(U("read", "fa-check", "Mark as read")),
-      i.appendChild(U("dismiss", "fa-xmark", "Dismiss notification")),
-      e.append(n, i),
-      e
-    );
-  }
   function H() {
-    const e = R.reduce((t, e) => t + (e.read ? 0 : 1), 0);
+    const e = R.unread;
     (s &&
       ((s.hidden = 0 === e),
       s.classList.toggle("is-dot", 1 === e),
       (s.textContent = e > 1 ? (e > 9 ? "9+" : String(e)) : "")),
       t.setAttribute("aria-label", e ? "Notifications, " + e + " unread" : "Notifications"),
       (t.title = e ? e + " unread notification" + (e > 1 ? "s" : "") : "Notifications"),
-      (a.textContent = ""),
-      R.forEach((t) => a.appendChild(z(t))),
-      (a.hidden = !R.length),
-      (r.hidden = R.length > 0),
-      (l.hidden = !R.length),
-      (d.disabled = 0 === e));
+      (r.textContent = R.total ? R.total + " notification" + (R.total > 1 ? "s" : "") : "No notifications"),
+      (d.hidden = !R.total));
   }
-  function J(e, n) {
-    const o = a.children[Math.min(e, a.children.length - 1)];
-    (
-      (o && (o.querySelector('[data-act="' + n + '"]') || o.querySelector("[data-act]"))) ||
-      t
-    ).focus();
-  }
-  e.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const n = e.target.closest("[data-act]"),
-      o = e.target.closest(".notif-item"),
-      i = n && n.getAttribute("data-act");
-    if ("read-all" === i)
-      (R.forEach((t) => {
-        t.read = !0;
-      }),
-        P(),
-        H());
-    else if ("clear-all" === i) ((R = []), P(), H(), t.focus());
-    else if (o) {
-      const e = R.find((t) => t.id === Number(o.getAttribute("data-id")));
-      if (!e) return;
-      const n = (function (t) {
-        return Array.prototype.indexOf.call(a.children, t);
-      })(o);
-      "dismiss" === i
-        ? ((R = R.filter((t) => t !== e)), P(), H(), R.length ? J(n, "dismiss") : t.focus())
-        : ("read" !== i && (i || e.read)) ||
-          ((e.read = !0), P(), H(), "read" === i && J(n, "dismiss"));
-    }
+  /* opening the applet marks everything as seen */
+  new MutationObserver(() => {
+    !e.hidden && R.unread && ((R.unread = 0), P(), H());
+  }).observe(e, { attributes: !0, attributeFilter: ["hidden"] });
+  d.addEventListener("click", (e) => {
+    (e.stopPropagation(), (R = { total: 0, unread: 0 }), P(), H(), t.focus());
   });
+  e.addEventListener("click", (t) => t.stopPropagation());
   const Q = (t, e) => (t.target && t.target.closest ? t.target.closest(e) : null),
     $ = () => document.documentElement.getAttribute("data-theme") || "everforest";
   let K = null;

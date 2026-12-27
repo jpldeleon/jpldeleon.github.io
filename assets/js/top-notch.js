@@ -82,7 +82,7 @@
      The quick Message buttons (.qm-notch-mini collapsed, .qm-notch-expanded open) belong to the
      quick-message module and carry no .di-act, so they are listed here too; without this the click
      bubbled up and also expanded / collapsed the notch. */
-  const SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded, .di-photo';
+  const SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded, .di-photo, .di-eq';
   island.addEventListener('click', function (e) {
     if (e.target.closest(SHORTCUT)) return;
     setOpen(!open);
@@ -90,7 +90,9 @@
 
   /* Outside click collapses */
   document.addEventListener('pointerdown', function (e) {
-    if (open && !island.contains(e.target)) setOpen(false);
+    if (open && !island.contains(e.target) && !e.target.closest('#hyper')) setOpen(false);
+    /* the bottom (chat) notch collapses too; its own window, menu and launcher are excluded */
+    if (window.jptClose && document.querySelector('.jpt.open:not(.jpt-closing)') && !e.target.closest('.jpt-win, .jpt-menu, #taskbar-ask')) window.jptClose();
   }, true);
 
   /* Escape collapses; if focus was inside, hand it back to the chevron */

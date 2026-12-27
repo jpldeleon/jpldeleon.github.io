@@ -127,31 +127,13 @@
     background: transparent;
     cursor: pointer;
   }
-  /* Reset: compact, always visible so the pill never changes width; pointer-events come from .wb-contrast */
-  .waybar .wb-reset {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    margin: 0 -3px 0 0;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    outline: 0;
-    background: color-mix(in srgb, var(--default-color) 14%, var(--wb-surface));
-    color: var(--default-color);
-    font: inherit;
-    cursor: pointer;
-    pointer-events: auto;
-  }
-  .waybar .wb-reset i { font-size: 10px; color: inherit; }
-  .waybar .wb-reset:hover,
-  .waybar .wb-reset:focus-visible { background: var(--accent-highlight); color: var(--wb-surface); outline: 0; }
-  .wb-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--surface-sunken-color, var(--background-color)); }
-  .wb-range::-moz-range-track { height: 4px; border: 0; border-radius: 4px; background: var(--surface-sunken-color, var(--background-color)); }
-  .wb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 50%; background: var(--accent-highlight); }
-  .wb-range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent-highlight); }
+
+
+
+
+
+
+
 
   /* ----- passive active-windows indicator: fixed width so nothing shifts ----- */
   .waybar .wb-windows,
@@ -170,7 +152,7 @@
   .waybar .wb-bat { display: inline-flex; align-items: center; gap: 4px; height: 100%; }
   .waybar .wb-net i { color: var(--success-color, var(--accent-color)); }
   .waybar .wb-net.is-offline i { color: var(--danger-color, var(--accent-color)); }
-  .waybar .wb-bat i { color: var(--success-color, var(--accent-color)); }
+  
 
   /* ----- popovers open downward from the bar ----- */
   .waybar .panel-popover {
@@ -222,3 +204,165 @@ html.wb-contrast-on { filter: contrast(var(--ui-contrast, 1)); }
 #adr-top .wb-windows.adr-pill{display:flex;align-items:center;justify-content:flex-start;flex:0 1 180px;width:180px;min-width:0;overflow:hidden}#adr-top .wb-title{display:block;width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}#adr-top .wb-title.is-scrolling{text-overflow:clip}#adr-top .wb-title.is-scrolling>span{display:inline-block}
 @media (min-width:769px){.waybar .wb-power{gap:2px;padding:0 4px}.waybar .wb-power .panel-btn,.waybar .wb-minall{display:inline-grid;place-items:center;flex:none;width:26px;height:calc(var(--wb-pill-h) - 4px);margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--default-color);cursor:pointer}.waybar .wb-power .panel-btn:hover,.waybar .wb-minall:hover,.waybar .wb-minall:focus-visible{background:var(--wb-surface-hover)}}
 .waybar .wb-power,.waybar .wb-power .panel-btn,.waybar .wb-minall{pointer-events:auto}.waybar .wb-minall i{color:var(--pal-yellow,var(--accent-highlight))}
+.waybar [hidden]{display:none!important}
+.waybar .wb-range{--c:var(--default-color);--at:clamp(0px,calc(var(--p,50%) - 1px),calc(100% - 2px));height:14px;background:linear-gradient(90deg,transparent var(--at),var(--c) var(--at),var(--c) calc(var(--at) + 2px),transparent calc(var(--at) + 2px)) center/100% 10px no-repeat,linear-gradient(90deg,var(--accent-color) var(--p,50%),color-mix(in srgb,var(--c) 30%,transparent) var(--p,50%)) center/100% 2px no-repeat}
+.waybar .wb-range:focus-visible{outline:1px solid var(--accent-color);outline-offset:2px}
+.wb-range::-webkit-slider-runnable-track{background:0 0}
+.wb-range::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:14px;opacity:0}
+.wb-range::-moz-range-track{background:0 0}
+.wb-range::-moz-range-thumb{width:2px;height:14px;border:0;opacity:0}
+.waybar .wb-bt{display:inline-flex;align-items:center;gap:4px}
+.waybar .wb-bt i{color:var(--pal-blue,var(--accent-color))}
+.waybar .wb-bt.is-off i{color:var(--muted-color,var(--default-color))}
+.waybar .wb-bat{color:var(--success-color,var(--accent-color))}
+.waybar .wb-bat[data-level=mid]{color:var(--pal-yellow,#dbbc7f)}
+.waybar .wb-bat[data-level=low]{color:var(--danger-color,#e67e80)}
+.waybar .wb-bat[data-level=charging]{color:var(--pal-cyan,#7fbbb3)}
+.waybar .wb-bat i{color:inherit}
+@media (width<=1365px){.waybar .wb-status .wb-net .wb-val,.waybar .wb-bt .wb-val{display:none}}
+
+#hyper button{font:inherit;color:inherit;border:0;border-radius:12px;cursor:pointer;background:color-mix(in srgb,var(--default-color) 10%,transparent);padding:7px 9px;display:flex;gap:8px;align-items:center;justify-content:center}
+#hyper [data-on],#hyper [aria-pressed=true][data-a=shuf]{background:var(--accent-color);color:var(--background-color)}
+#hyper [hidden]{display:none}
+#hyper{--card:color-mix(in srgb,var(--default-color) 8%,transparent);position:fixed;left:50%;translate:-50% 0;z-index:5001;box-sizing:border-box;display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;overflow-y:auto;border-radius:24px;background:var(--wb-surface);color:var(--default-color);font:12px var(--nav-font);visibility:hidden;clip-path:inset(0 30% 70% 30% round 24px);transition:clip-path .35s cubic-bezier(.2,.9,.3,1),visibility .35s}
+#hyper.is-open{visibility:visible;clip-path:inset(0 round 24px)}
+#hyper.hx-top{border-radius:0 0 24px 24px}
+#hyper.hx-top.is-open{clip-path:inset(0 round 0 0 24px 24px)}
+#hyper.hx-narrow{grid-template-columns:176px minmax(0,1fr)}
+#hyper.hx-narrow .hx-qm{grid-column:1/-1}
+body:has(#hyper.is-open) #dyn-island{opacity:0;pointer-events:none}
+.hx-music,.hx-qm,.hx-clock{min-width:0}
+/* flat: no card fill, outline or shadow (!important beats the site's section and window-frame backgrounds) */
+#hyper .hx-music,#hyper .hx-clock,html:root body #hyper .hx-qm.qm-window.qm-window.qm-embed.qm-embed{background:transparent!important;border:0!important;box-shadow:none!important}
+.hx-music{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px 8px}
+.hx-music b,.hx-music .hx-artist{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hx-art{position:relative;width:148px;height:148px;flex:none}
+.hx-art img{position:absolute;inset:20px;width:108px;height:108px;object-fit:cover;border-radius:50%}
+.hx-art::after{content:"\266A";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;opacity:.35;pointer-events:none}
+.hx-art:has(img:not([hidden]))::after{content:none}
+.hx-art svg{position:relative;width:100%;height:100%;fill:none;stroke-width:4;stroke-linecap:round;touch-action:none;pointer-events:none}
+.hx-art svg:focus:not(:focus-visible){outline:0}
+.hx-art .hx-hit{stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.hx-art .hx-track{stroke:color-mix(in srgb,var(--default-color) 20%,transparent)}
+.hx-art .hx-fill{stroke:var(--accent-color);stroke-dasharray:0 100}
+.hx-time{display:flex;justify-content:space-between;align-self:stretch;font-variant-numeric:tabular-nums}
+.hx-ctl{display:flex;justify-content:center;gap:4px}
+#hyper .hx-ctl button{width:38px;padding:7px 0;gap:0}
+.hx-next img{width:40px;border-radius:6px;vertical-align:middle}
+.hx-yt{position:fixed;left:-9999px;top:0}
+.hx-mid{display:grid;gap:8px;align-content:start;min-width:0}
+.hx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hyper .hx-tiles button{min-height:44px;min-width:0;justify-content:flex-start;padding:7px 12px;border-radius:16px}
+#hyper .hx-tiles span{display:grid;gap:2px;text-align:left;line-height:1.2;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#hyper .hx-tiles span::before{font-size:10px;opacity:.7}
+#hyper [data-a=net] span::before{content:"Network"}
+#hyper [data-a=bt] span::before{content:"Bluetooth"}
+#hyper [data-a=theme] span::before{content:"Theme"}
+#hyper [data-a=mute] span::before{content:"Notifications"}
+.hx-low{display:grid;gap:6px}
+.hx-low label{display:flex;gap:8px;align-items:center;min-width:0}
+.hx-low label>i{width:14px;text-align:center}
+.hx-low input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:18px;margin:0;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,var(--accent-color) var(--p,50%),var(--card) var(--p,50%))}
+.hx-low input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:24px;border-radius:4px;background:var(--accent-color)}
+.hx-low input::-moz-range-thumb{width:4px;height:24px;border:0;border-radius:4px;background:var(--accent-color)}
+.hx-clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hx-clock{--c:var(--accent-color);display:grid;justify-items:center;gap:6px;margin:0;padding:10px 6px;text-align:center}
+.hx-clock svg{width:100%;max-width:104px}
+.hx-face{fill:color-mix(in srgb,var(--c) 30%,var(--wb-surface))}
+.hx-clock line{stroke:var(--default-color);stroke-linecap:round;stroke-width:6}
+.hx-clock .hx-m{stroke:var(--c);stroke-width:4}
+.hx-clock .hx-s{stroke:var(--c);stroke-width:1.4}
+.hx-clock circle{fill:var(--c)}
+.hx-clock figcaption{display:grid;gap:2px;line-height:1.25;min-width:0}
+.hx-clock figcaption b{color:var(--c)}
+.hx-clock time{font-size:17px;white-space:nowrap}
+#hyper .hx-clock small{opacity:.75;font-size:10px}
+/* the Quick Message form, fitted to the panel */
+#hyper .hx-qm.qm-window{display:block!important;width:auto;max-height:none;margin:0;padding:12px!important;overflow:visible;background:transparent;box-shadow:none;animation:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#hyper .hx-qm .qm-content{min-height:0;padding:0;overflow:visible;background:transparent}
+#hyper .hx-qm .qm-form{gap:8px}
+#hyper .hx-qm .qm-intro p,#hyper .hx-qm .qm-field-head .qm-lead,#hyper .hx-qm .qm-field[data-state=ready] .qm-note{display:none}
+#hyper .hx-qm .qm-intro h2{margin:2px 0 0;font-size:16px}
+#hyper .hx-qm textarea{min-height:56px;height:64px;resize:vertical}
+#hyper .hx-qm input,#hyper .hx-qm textarea{padding-block:6px}
+#hyper .hx-qm .qm-status:empty{display:none}
+#hyper .hx-qm button.qm-submit{padding:9px 14px}
+
+/* Waybar music pill (fixed width, marquee), music volume and notification sounds */
+.waybar .wb-music{flex:0 1 150px;width:150px;pointer-events:auto}
+.waybar .wb-windows{flex:0 1 172px}
+.waybar .wb-mvol{flex:none;pointer-events:auto}
+.waybar .wb-contrast{flex:none}
+@media (width<=1599px){.waybar .wb-side:has(.wb-music:not([hidden])) .wb-windows{display:none}}
+.waybar .wb-mvol .wb-range{width:44px}
+.waybar #wb-mute{flex:none}
+.waybar .wb-power{flex:none}
+.waybar #wb-mute[aria-pressed=true]{color:var(--muted-color,var(--default-color))}
+.waybar #wb-tiling[aria-pressed=true]{background:var(--accent-color);color:var(--background-color)}
+.waybar #wb-tiling[aria-pressed=true] i,.waybar #wb-tiling i{color:inherit}
+@media (width<=1599px){.waybar .wb-contrast .wb-range{width:56px}.waybar #panel-theme-btn{width:112px}.waybar .wb-music{flex-basis:128px;width:128px}}
+@media (width<=1365px){.waybar #panel-theme-btn{width:auto}.waybar .wb-theme-name{display:none}.waybar .wb-music{flex-basis:96px;width:96px}}
+
+/* narrow desktops: tighten the chips so both sides stay clear of the Notch */
+@media (width<=1279px){
+  .waybar .wb-side{gap:3px}
+  .waybar .wb-chip{padding:0 7px}
+  .waybar .wb-power{padding:0 2px;gap:0}
+  .waybar .wb-power .panel-btn,.waybar .wb-minall{width:22px}
+  .waybar .wb-egg{width:18px}
+  .waybar .wbz .wbc-abbr{display:none}
+  .waybar .wb-status{gap:5px}
+}
+@media (width<=1099px){
+  .waybar .wb-contrast i,.waybar .wb-mvol i{display:none}
+  .waybar .wb-range,.waybar .wb-mvol .wb-range{width:40px}
+  .waybar .wb-music{flex-basis:64px;width:64px}
+}
+@media (width<=949px){
+  .waybar .wb-music,.waybar .wb-mvol,.waybar #wb-zones-edit,.waybar .wb-status .wb-val{display:none}
+}
+
+@media (width<=849px){
+  .waybar .wb-side{gap:2px}
+  .waybar .wb-chip{padding:0 3px}
+  .waybar .wb-power .panel-btn,.waybar .wb-minall{width:20px}
+  .waybar .wb-zones{font-size:11px}
+  .waybar .wbz .wbc-time{font-size:11px}
+}
+
+/* Tiling: snap preview, animated re-layout and the zone editor */
+.wm-snap{position:fixed;z-index:4000;box-sizing:border-box;border:2px solid var(--accent-color);border-radius:12px;background:color-mix(in srgb,var(--accent-color) 18%,transparent);pointer-events:none}
+html.wm-tiling .wm-window,html.wm-tiling .qm-window{transition:left .3s cubic-bezier(.2,0,0,1),top .3s cubic-bezier(.2,0,0,1),width .3s cubic-bezier(.2,0,0,1),height .3s cubic-bezier(.2,0,0,1)!important}
+.qm-window.wm-tiled{grid-template-rows:auto minmax(0,1fr)}
+.qm-window.wm-tiled>.qm-content{align-self:stretch;justify-self:stretch;min-height:0;overflow:auto}
+.wm-zones{position:fixed;z-index:4500;background:color-mix(in srgb,var(--background-color) 70%,transparent);color:var(--default-color);font:12px var(--nav-font)}
+.wm-zone{position:absolute;box-sizing:border-box;display:grid;place-items:center;border:2px dashed var(--accent-color);border-radius:12px}
+.wm-zone span,.wm-zones-foot{display:flex;gap:6px;align-items:center}
+.wm-zones button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:999px;cursor:pointer;background:var(--shell-surface,var(--surface-color));color:var(--default-color)}
+.wm-divider{position:absolute;z-index:1;border-radius:4px;background:var(--accent-color);touch-action:none}
+.wm-divider-x{width:8px;margin-left:-4px;cursor:col-resize}
+.wm-divider-y{height:8px;margin-top:-4px;cursor:row-resize}
+.wm-zones-foot{position:absolute;left:50%;bottom:12px;translate:-50% 0;z-index:2;padding:6px 8px 6px 14px;border-radius:999px;background:var(--shell-surface,var(--surface-color));white-space:nowrap}
+@media (max-width:768px),(hover:none) and (pointer:coarse){#hyper{display:none!important}}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){.wm-zones,.wm-snap{display:none}}
+@media (min-width:769px){#dyn-island[data-state=expanded] .di-eq.hx-trig{cursor:pointer;pointer-events:auto;position:relative;align-self:center;width:max-content}.di-eq.hx-trig::before{content:"";position:absolute;inset:-6px -10px}}
+
+/* closed quick settings: the Quick Message form must not override the panel's hidden state */
+#hyper .qm-form.is-visible{visibility:inherit}
+/* flat Send button inside the panel */
+#hyper button.qm-submit{background:var(--accent-highlight);color:var(--background-color);box-shadow:none}
+/* contrast / volume: thicker bar, handle in the fill colour */
+.waybar .wb-range{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent-color) var(--p,50%),color-mix(in srgb,var(--default-color) 30%,transparent) var(--p,50%))}
+.waybar .wb-range::-webkit-slider-runnable-track{height:6px}
+.waybar .wb-range::-webkit-slider-thumb{opacity:1;width:3px;height:14px;margin-top:-4px;border-radius:2px;background:var(--accent-color)}
+.waybar .wb-range::-moz-range-thumb{opacity:1;width:3px;height:14px;border-radius:2px;background:var(--accent-color)}
+.waybar .wb-reset{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin:0 -4px 0 0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--default-color);cursor:pointer}
+.waybar .wb-contrast .wb-reset i{display:inline-block;color:inherit;font-size:11px}
+.waybar .wb-reset:hover:not(:disabled),.waybar .wb-reset:focus-visible{background:var(--wb-surface-hover)}
+.waybar .wb-reset:disabled{opacity:.35;cursor:default}
+/* flared corners for the quick settings panel when it hangs from the frame */
+.hx-ear{position:fixed;top:calc(var(--frame-inset,4px) + var(--frame-line,2px));width:28px;height:28px;z-index:5001;pointer-events:none;visibility:hidden}
+.hx-ear-l{background:radial-gradient(circle at 0 100%,transparent 27.5px,var(--wb-surface) 28px)}
+.hx-ear-r{background:radial-gradient(circle at 100% 100%,transparent 27.5px,var(--wb-surface) 28px)}
+#hyper.hx-top.is-open~.hx-ear{visibility:visible;transition:visibility 0s .2s}
+@media (max-width:768px),(hover:none) and (pointer:coarse){.hx-ear{display:none}}

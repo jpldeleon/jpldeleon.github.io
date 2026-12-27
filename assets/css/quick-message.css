@@ -565,3 +565,7 @@
   position: relative;
   z-index: 1;
 }
+
+/* flat Send button */
+.qm-submit,.qm-submit:active:not(:disabled){box-shadow:none;transform:none}
+.qm-submit[data-busy]{background-image:none;animation:none}

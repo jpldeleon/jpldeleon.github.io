@@ -17,11 +17,12 @@
     b.setAttribute('aria-pressed', String(on));
   }
   function setActive(root, on) { root._active = !!on; setTaskState(root); }
-  function minimizeWin(root) { root.classList.add('is-minimized'); setActive(root, false); }
+  function minimizeWin(root) { root.classList.add('is-minimized'); setActive(root, false); if (window.WindowManager) window.WindowManager.retile(); }
   function restoreWin(root) {
     root.classList.remove('is-minimized'); root.classList.add('is-open');
     if (root._front) root._front();
     setActive(root, true);
+    if (window.WindowManager) window.WindowManager.retile();
   }
   function addTaskbarBtn(root) {
     const host = document.getElementById('taskbar-apps');
@@ -299,7 +300,7 @@
       loader.classList.add('is-done');
       setTimeout(() => { loader.remove(); form.classList.add('is-visible'); }, 280);
     }, 520);
-    drag(win, root.querySelector('.qm-titlebar'));
+    if (window.WindowManager) root._release = window.WindowManager.adopt(win, root.querySelector('.qm-titlebar'), close);
     document.addEventListener('keydown', escClose);
     function escClose(e) { if (e.key === 'Escape' && active === root && !ignoreEsc) close(); }
     root._escClose = escClose;
@@ -358,6 +359,7 @@
     if (active._pd) document.removeEventListener('pointerdown', active._pd, true);
     if (active.classList.contains('qm-sheet') && window.adrBubbles) window.adrBubbles.remove('quick-message');
     removeTaskbarBtn(active);
+    if (active._release) active._release();
     active.remove();
     active = null;
   }
@@ -380,31 +382,6 @@
       if (w || (e.target.closest && e.target.closest('.taskbar-item, [data-app]'))) setActive(root, false);
     };
     document.addEventListener('pointerdown', root._pd, true);
-  }
-  function drag(win, bar) {
-    let sx = 0, sy = 0, tx = 0, ty = 0, rect = null, moving = false;
-    bar.addEventListener('pointerdown', e => {
-      if (e.button > 0 || e.target.closest('button')) return;
-      rect = win.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY; moving = true;
-      bar.setPointerCapture(e.pointerId);
-    });
-    bar.addEventListener('pointermove', e => {
-      if (!moving) return;
-      const a = window.desktopArea ? window.desktopArea() : { left: 8, top: 8, right: window.innerWidth - 8, bottom: window.innerHeight - 8 };
-      const dx = Math.max(a.left - rect.left, Math.min(a.right - rect.right, e.clientX - sx));
-      const dy = Math.max(a.top - rect.top, Math.min(a.bottom - rect.bottom, e.clientY - sy));
-      win.style.translate = (tx + dx) + 'px ' + (ty + dy) + 'px';
-    });
-    const end = e => {
-      if (!moving) return;
-      moving = false;
-      const m = (win.style.translate || '0px 0px').split(' ');
-      tx = parseFloat(m[0]) || 0; ty = parseFloat(m[1]) || 0;
-      try { bar.releasePointerCapture(e.pointerId); } catch (_) {}
-    };
-    bar.addEventListener('pointerup', end);
-    bar.addEventListener('pointercancel', end);
   }
   async function send(e) {
     e.preventDefault();
@@ -449,9 +426,19 @@
     document.dispatchEvent(new CustomEvent('quick-message:sent'));
     form.innerHTML = '<div class="qm-success"><div class="qm-success-head"><span class="qm-success-mark"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span><span class="qm-tag" data-state="sent" aria-hidden="true">SENT</span></div><h2>Message sent.</h2><p>Thanks for reaching out. I’ll get back to you as soon as I can.</p><p class="qm-note-line">Your paper plane landed safely.</p><button type="button" class="qm-submit qm-done">Done</button></div>';
     const done = form.querySelector('.qm-done');
-    done.addEventListener('click', close);
+    done.addEventListener('click', form._done || close);
     done.focus({ preventScroll: true });
   }
+  /* The same form, fields, validation and sending, inside another container (Hyper Expand) */
+  function mount(box) {
+    box.classList.add('qm-window', 'qm-embed');
+    box.innerHTML = '<div class="qm-content">' + formMarkup() + '</div>';
+    const form = box.querySelector('.qm-form');
+    bindForm(form);
+    form._done = () => mount(box);
+    form.classList.add('is-visible');
+  }
+  window.QuickMessage = { open, mount };
   document.addEventListener('desktop:restart', () => { if (active) close(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe, { once: true });
   else observe();

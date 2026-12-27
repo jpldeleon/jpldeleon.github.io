@@ -36,16 +36,8 @@ a:hover {
   background: var(--danger-color);
   color: var(--surface-sunken-color);
 }
-.notif-item.is-unread::before {
-  background: var(--info-color);
-}
-.notif-head,
-.notif-item {
+.notif-head {
   border-bottom-color: var(--border-color);
-}
-.notif-time {
-  color: var(--muted-color);
-  opacity: 1;
 }
 html body .role-code .role-string .brace,
 html body .role-code .role-string .quote {
@@ -425,24 +417,6 @@ html body .hero-sidebar.hero-applet .ab-tags li {
 }
 .taskbar-pill {
   border-color: color-mix(in srgb, var(--pk, var(--default-color)) 28%, transparent);
-}
-.notif-item:nth-child(4n + 1) {
-  --nk: var(--series-1);
-}
-.notif-item:nth-child(4n + 2) {
-  --nk: var(--series-2);
-}
-.notif-item:nth-child(4n + 3) {
-  --nk: var(--series-3);
-}
-.notif-item:nth-child(4n) {
-  --nk: var(--series-4);
-}
-.notif-item.is-unread::before {
-  background: var(--nk, var(--info-color));
-}
-.notif-item.is-unread {
-  background: color-mix(in srgb, var(--nk, var(--info-color)) 7%, transparent);
 }
 .notif-title {
   color: var(--heading-color);

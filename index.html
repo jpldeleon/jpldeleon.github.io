@@ -141,13 +141,13 @@
   <link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/lightbox.min.css?v=1" rel="stylesheet" /></noscript>
   <!-- Window manager CSS (must load after main.min.css) -->
-  <link href="assets/css/app.min.css?v=13" rel="stylesheet" />
-  <link href="assets/css/quick-message.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-  <noscript><link href="assets/css/quick-message.min.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/app.min.css?v=14" rel="stylesheet" />
+  <link href="assets/css/quick-message.min.css?v=20261228n" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+  <noscript><link href="assets/css/quick-message.min.css?v=20261228n" rel="stylesheet" /></noscript>
   <!-- Desktop shell: top panel, sidebar widget, locked home page (must load last) -->
   <link href="assets/css/hyprland.min.css?v=13" rel="stylesheet" />
-  <link href="assets/css/notifications.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
-<noscript><link href="assets/css/notifications.min.css" rel="stylesheet" /></noscript>
+  <link href="assets/css/notifications.min.css?v=2" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
+<noscript><link href="assets/css/notifications.min.css?v=2" rel="stylesheet" /></noscript>
   <link href="assets/css/wall.min.css?v=20261224" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/wall.min.css?v=20261224" rel="stylesheet" /></noscript>
   <link href="assets/css/resume-viewer.min.css?v=10" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
@@ -160,7 +160,7 @@
   <!-- Shared position for every top-panel applet (load last) -->
   <link href="assets/css/panel-applets.min.css" rel="stylesheet" />
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
-  <link href="assets/css/bot-notch.min.css?v=13" rel="stylesheet" />
+  <link href="assets/css/bot-notch.min.css?v=14" rel="stylesheet" />
   <link href="assets/css/hub.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/hub.min.css" rel="stylesheet" /></noscript>
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
@@ -913,7 +913,7 @@
     }
   </style>
   <!-- Extended theme palette: per-theme hues applied to tags, icons, status, links (must load LAST, after every inline <style>) -->
-  <link href="assets/css/theme-palette.min.css?v=13" rel="stylesheet" />
+  <link href="assets/css/theme-palette.min.css?v=14" rel="stylesheet" />
   <!-- Hero applet Mint redesign (must load after theme-palette.min.css) -->
   <link href="assets/css/hero.min.css?v=10" rel="stylesheet" />
   <!-- Expandable Conky widgets (desktop only; must load after theme-palette.min.css and hero.min.css) -->
@@ -921,9 +921,9 @@
   <!-- Dynamic Island: top-centre contact island (desktop only; hidden by the Android-mode query) -->
   <link href="assets/css/top-notch.min.css?v=20261224" rel="stylesheet" />
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
-  <link href="assets/css/hyprland-frame.min.css" rel="stylesheet" />
+  <link href="assets/css/hyprland-frame.min.css?v=20261228n" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css?v=20261224) -->
-  <link href="assets/css/waybar.min.css?v=20261224d" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=20261228n" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
   <link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -982,19 +982,25 @@
         <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
         <input aria-label="Contrast" class="wb-range" id="wb-contrast" max="130" min="70" step="1" type="range"
           value="100" />
-        <button aria-label="Reset contrast to 100%" class="wb-reset" id="wb-contrast-reset" title="Reset contrast" type="button"><i aria-hidden="true" class="fa-solid fa-rotate-left"></i></button>
+        <button aria-label="Reset contrast" class="wb-reset" id="wb-contrast-reset" title="Reset contrast" type="button"><i aria-hidden="true" class="fa-solid fa-rotate-left"></i></button>
       </div>
+      <button aria-label="Mute notification sounds" aria-pressed="false" class="wb-chip panel-btn panel-btn-icon" id="wb-mute" title="Mute notifications" type="button"><i aria-hidden="true" class="fa-solid fa-volume-high"></i></button>
       <div aria-label="No active windows" class="wb-chip wb-windows" id="wb-windows" role="group"></div>
     </div>
     <div aria-hidden="true" class="wb-gap"></div>
     <div class="wb-side wb-right">
       <div class="wb-chip wb-power"><div class="wb-slot" data-wb-slot="restart"></div>
-      <button aria-label="Minimize all windows" class="wb-minall" id="wb-minall" title="Minimize all" type="button"><i aria-hidden="true" class="fa-solid fa-minimize"></i></button></div>
+      <button aria-label="Minimize all windows" class="wb-minall" id="wb-minall" title="Minimize all" type="button"><i aria-hidden="true" class="fa-solid fa-minimize"></i></button>
+      <button aria-label="Close all windows" class="wb-minall" id="wb-closeall" title="Close all" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button></div>
+      <div class="wb-chip wb-power wb-tile">
+        <button aria-pressed="false" class="wb-minall" id="wb-tiling" type="button"><i aria-hidden="true" class="fa-solid fa-window-restore"></i></button>
+        <button aria-label="Edit screen zones" class="wb-minall" id="wb-zones-edit" title="Edit screen zones" type="button"><i aria-hidden="true" class="fa-solid fa-border-all"></i></button></div>
       <div class="wb-chip">
         <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
       </div>
       <div class="wb-chip wb-status">
         <span class="wb-net" id="wb-net" role="status"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
+        <span class="wb-bt" hidden id="wb-bt" role="status"></span>
         <span class="wb-bat" id="wb-bat" role="status"><i aria-hidden="true" class="wb-bat-ico fa-solid fa-battery-three-quarters"></i></span>
       </div>
       <div aria-label="Local time and Philippines time" class="wb-chip wb-zones" id="wb-zones" role="group">
@@ -1087,14 +1093,8 @@
         <div aria-label="Notifications" class="panel-popover notif-popover" hidden id="notif-pop" role="dialog">
           <div class="notif-head">
             <h3 class="notif-title">Notifications</h3>
-            <div class="notif-head-actions">
-              <button aria-label="Mark all as read" class="notif-act" data-act="read-all" title="Mark all as read"
-                type="button"><i aria-hidden="true" class="fa-solid fa-check-double"></i></button>
-              <button aria-label="Clear all" class="notif-act" data-act="clear-all" title="Clear all" type="button"><i
-                  aria-hidden="true" class="fa-solid fa-trash-can"></i></button>
-            </div>
+            <button aria-label="Clear all" class="notif-act" data-act="clear-all" hidden title="Clear all" type="button"><i aria-hidden="true" class="fa-solid fa-trash-can"></i></button>
           </div>
-          <ul class="notif-list" hidden></ul>
           <div class="notif-empty"><span>No notifications</span></div>
           <div aria-live="polite" class="visually-hidden notif-announce"></div>
         </div>
@@ -1122,7 +1122,7 @@
        Holds every contact detail and URL of the former contact window.
        Email / Phone copy through the shared .js-copy-trigger system (main.js), Projects opens the Projects window
        (data-app, app.js), Download CV is the existing resume file. Styles: assets/css/top-notch.min.css?v=20261224,
-       behaviour: assets/js/min/top-notch.min.js?v=10 (element id and .di-* hooks unchanged) -->
+       behaviour: assets/js/min/top-notch.min.js?v=20261228n (element id and .di-* hooks unchanged) -->
   <div aria-label="Profile and contact shortcuts" class="di" data-state="collapsed" id="dyn-island" role="group">
     <div class="di-head">
       <span class="di-photo">
@@ -1842,8 +1842,8 @@
   <!-- Main JS File -->
   <script src="assets/js/min/main.min.js" defer></script>
   <!-- Window manager JS (must load after main.js) -->
-  <script src="assets/js/min/app.min.js?v=20261227" defer></script>
-  <script src="assets/js/min/notifications.min.js?v=14" defer></script>
+  <script src="assets/js/min/app.min.js?v=20261228" defer></script>
+  <script src="assets/js/min/notifications.min.js?v=15" defer></script>
   <script src="assets/js/min/wall.min.js?v=20261224" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
   <script src="assets/js/min/toolbox.min.js" defer></script>
@@ -1855,10 +1855,10 @@
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
   <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
-  <script src="assets/js/min/top-notch.min.js?v=10" defer></script>
+  <script src="assets/js/min/top-notch.min.js?v=20261228n" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
-  <script src="assets/js/min/waybar.min.js?v=20261224c" defer></script>
+  <script src="assets/js/min/waybar.min.js?v=20261228n" defer></script>
   <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>
@@ -1872,8 +1872,8 @@
       });
     })();
   </script>
-  <script src="assets/js/min/lineageos.min.js?v=14" defer></script>
-  <script src="assets/js/min/quick-message.min.js?v=2" defer></script>
+  <script src="assets/js/min/lineageos.min.js?v=15" defer></script>
+  <script src="assets/js/min/quick-message.min.js?v=3" defer></script>
   <script>
     (() => {
       let requested = false;

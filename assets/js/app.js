@@ -18,11 +18,11 @@
   const APPS = {
     resume: {
       title: 'Resume', icon: 'fa-solid fa-timeline',
-      adopt: '#resume', size: [800, 600]
+      adopt: '#resume'
     },
     portfolio: {
       title: 'Projects', icon: 'fa-solid fa-flask',
-      adopt: '#portfolio', size: [1000, 640], center: true
+      adopt: '#portfolio'
     }
   };
 
@@ -96,6 +96,10 @@
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
   const MIN_W = 380, MIN_H = 260;      // smallest a desktop window can be resized to
+  /* Resume, Projects and every individual project share one default size. Each kind opens in its own spot:
+     the two numbers are the share of the free horizontal / vertical space left of / above the window. */
+  const STD_SIZE = [960, 680];
+  const SPOTS = { resume: [.08, .3], portfolio: [.92, .55], project: [.5, .9] };
   const HANDLES = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
 
   function el(tag, attrs, html) {
@@ -138,7 +142,7 @@
     size: [940, 680]
   })));
   PROJECTS.forEach(p => defs.set('project:' + p.id, Object.assign({}, p, {
-    id: 'project:' + p.id, size: [1000, 720]
+    id: 'project:' + p.id
   })));
 
   /* ---------- Taskbar (the bottom panel) ----------
@@ -269,8 +273,14 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   function applyRect(w) {
     const r = targetRect(w);
     const s = w.el.style;
+    const own = w.natural && !w.tile && w.state !== 'max';     // untiled Quick Message keeps its stylesheet size
+    if (w.natural) {
+      s.position = 'fixed'; s.margin = '0';
+      s.maxWidth = own ? '' : 'none'; s.maxHeight = own ? '' : 'none'; s.minHeight = own ? '' : '0';
+    }
+    w.el.classList.toggle('wm-tiled', !own && !!w.natural);
     s.left = r.x + 'px'; s.top = r.y + 'px';
-    s.width = r.w + 'px'; s.height = r.h + 'px';
+    s.width = own ? '' : r.w + 'px'; s.height = own ? '' : r.h + 'px';
   }
 
   /* Space taken by the notification panel on the right (0 when it is hidden or on small screens) */
@@ -345,6 +355,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     document.documentElement.classList.add('desk-pre', 'desk-restart');      // hide the desktop until it is revealed again
     await Promise.all(Array.from(wins.values()).map(w => closeWindow(w, true)));
     cascade = 0;
+    preferred.clear();
+    closeEditor();
+    setMode('focus');
     window.scrollTo(0, 0);
     flashAbout(false);
     await boot.done();                               // boot animation plays out, then fades to the wallpaper
@@ -354,17 +367,31 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   }
 
   function initialRect(def) {
+    if (!def.size) return standardRect(def);
     const vw = window.innerWidth, vh = window.innerHeight, ds = taskbarSpace(), ts = isMobile() ? TOP_INSET : topSpace();
     const left = iconsW(), right = sidebarW();   // centre in the free area between icons and panel
     const w = Math.min(def.size[0], vw - left - right - 24);
     const h = Math.min(def.size[1], vh - ds - ts - 20);
-    const still = def.lite || def.center;
+    const still = def.lite;
     const off = still ? 0 : (cascade++ % 6) * 28;
     const sh = still ? 0 : 56;                    // lite + centred windows sit dead centre
     return {
       w, h,
       x: clamp(left + (vw - left - right - w) / 2 + off - sh, 8, vw - w - 8),
       y: clamp(ts + (vh - ds - ts - h) / 2 + off - sh, ts + 8, vh - ds - h)
+    };
+  }
+
+  function standardRect(def) {
+    const a = desktopArea(), aw = a.right - a.left, ah = a.bottom - a.top;
+    const k = Math.min(1, (aw - 48) / STD_SIZE[0], (ah - 48) / STD_SIZE[1]);     // one scale: the aspect ratio never changes
+    const w = Math.round(STD_SIZE[0] * k), h = Math.round(STD_SIZE[1] * k);
+    const kind = def.id.split(':')[0], spot = SPOTS[kind] || SPOTS.project;
+    const off = kind === 'project' ? (cascade++ % 5) * 22 : 0;
+    return {
+      w, h,
+      x: Math.round(clamp(a.left + (aw - w) * spot[0] + off, a.left, a.right - w)),
+      y: Math.round(clamp(a.top + (ah - h) * spot[1] - off, a.top, a.bottom - h))
     };
   }
 
@@ -380,6 +407,8 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
      it fully back inside the frame so content is never cut off. */
   function fitToViewport(w) {
     if (isMobile() || w.state === 'max') return;
+    if (w.tile) { w.rect = tiledRect(w); return; }
+    if (w.natural) { measureNatural(w); keepInView(w); return; }
     const a = desktopArea(), aw = a.right - a.left, ah = a.bottom - a.top, r = w.rect;
     r.w = clamp(r.w, Math.min(MIN_W, aw), aw);
     r.h = clamp(r.h, Math.min(MIN_H, ah), ah);
@@ -665,42 +694,6 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     w.taskbarBtn = b;
   }
 
-  /* Portfolio: shrink the window to its longest line of text (title, category, description, filter chip),
-     instead of the fixed 760px. Capped below the 2-column breakpoint (600px) so cards stay in one column.
-     Runs on open only: once you drag/resize, your size wins. */
-  function fitPortfolioWidth(w, refit) {
-    if (isMobile() || w.state !== 'normal' || !w.adopted) return;
-    const MAX = 599, MIN = 440;
-    const nodes = Array.from(w.body.querySelectorAll(
-      '.portfolio-info .content h4, .portfolio-info .content p, .portfolio-info .content .category,' +
-      ' .portfolio-filters li, .portfolio-terminal-title'));
-    let longest = 0, ln = null, oneLine = 0;
-    nodes.forEach(n => {                                   // natural (unwrapped) width of each text
-      const st = n.style, prev = [st.whiteSpace, st.width, st.maxWidth];
-      st.whiteSpace = 'nowrap'; st.width = 'max-content'; st.maxWidth = 'none';
-      const r = n.getBoundingClientRect();
-      if (r.width > longest) { longest = r.width; ln = n; oneLine = r.height; }
-      [st.whiteSpace, st.width, st.maxWidth] = prev;
-    });
-    if (!ln) return;
-    const vwMax = Math.min(MAX, window.innerWidth - 24);
-    let W = Math.max(Math.min(MIN, vwMax), Math.min(vwMax, Math.round(longest + 90)));
-    for (let i = 0; i < 60; i++) {                          // grow in small steps until that text no longer wraps
-      w.el.style.width = W + 'px';
-      if (ln.getBoundingClientRect().height <= oneLine + 2 || W >= vwMax) break;
-      W = Math.min(vwMax, W + 8);
-    }
-    const cx = w.rect.x + w.rect.w / 2;
-    w.rect.w = W;
-    w.rect.x = clamp(Math.round(cx - W / 2), 8, window.innerWidth - W - 8);
-    applyRect(w);
-    if (!refit && document.fonts && document.fonts.ready) {   // web fonts change text widths: measure once more
-      document.fonts.ready.then(() => {
-        if (wins.get(w.id) === w && w.rect.w === W) fitPortfolioWidth(w, true);
-      });
-    }
-  }
-
   function openWindow(def, rect, origin) {
     if (typeof def === 'string') def = defs.get(def);
     if (!def) return null;
@@ -712,14 +705,15 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     defs.set(def.id, def);
     w = createWindow(def);
     if (rect) w.rect = rect;
+    else if (preferred.has(def.id)) { w.rect = Object.assign({}, preferred.get(def.id)); w.userPlaced = true; }
+    if (!def.lite) fitToViewport(w);
     wins.set(def.id, w);
     layer.appendChild(w.el);
     if (!def.lite) ensureTaskbarBtn(w);         // lite windows have no taskbar button
     applyRect(w);
-    if (def.id === 'portfolio' && !rect) fitPortfolioWidth(w);
     focusWindow(w);
     if (def.adopt) { refreshLayout(w); watchLayout(w); }
-    if (def.lite) { fitLite(w); popIn(w, origin); } else flyIn(w);
+    if (def.lite) { fitLite(w); popIn(w, origin); } else { flyIn(w); retile(); }
     return w;
   }
 
@@ -755,6 +749,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     w.busy = false;
     if (focused === w) focusNext(); else refreshTaskbar();
     pulse(w.taskbarBtn);
+    retile();
   }
 
   function restore(w) {
@@ -762,8 +757,11 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     w.state = w.wasMax ? 'max' : 'normal';
     w.el.classList.remove('is-minimized');
     applyRect(w);
+    fitToViewport(w);
+    applyRect(w);
     focusWindow(w);
     flyIn(w);
+    retile();
   }
 
   /* Taskbar button leaving after its window closed: a quick press, then it shrinks and fades
@@ -795,6 +793,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
   async function closeWindow(w, instant) {
     if (w.busy) return;
     w.busy = true;
+    if (!w.def.lite && w.userPlaced) preferred.set(w.id, Object.assign({}, w.pref || w.rect));
     let anim = null;
     let leaving = false;
     if (!instant) {
@@ -810,6 +809,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     taskbarBtns.delete(w.id);                      // the taskbar button goes away with the window
     if (w.taskbarBtn && !leaving) w.taskbarBtn.remove();
     if (focused === w) { focused = null; focusNext(); } else refreshTaskbar();
+    retile();
   }
 
   /* Small press pulse on the taskbar button (after a minimize) */
@@ -845,10 +845,10 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
    * ===================================================================== */
   function enableDrag(w, bar) {
     bar.addEventListener('pointerdown', e => {
-      if (isMobile() || e.button !== 0 || e.target.closest('.wm-btn')) return;
+      if (isMobile() || e.button !== 0 || e.target.closest('button')) return;
       if (w.state === 'max') return;      // a maximized window stays maximized: restore it with the button or a double-click
       const sx = e.clientX, sy = e.clientY;
-      let started = false, offX = 0, offY = 0;
+      let started = false, offX = 0, offY = 0, drop = null, before = null;
       try { bar.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
 
       const move = ev => {
@@ -856,19 +856,51 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
           if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
           started = true;
           layer.classList.add('wm-dragging');
+          if (w.natural) measureNatural(w);
+          before = Object.assign({}, w.pref || w.rect);
           offX = sx - w.rect.x;
           offY = sy - w.rect.y;
         }
-        w.rect.x = ev.clientX - offX;
-        w.rect.y = ev.clientY - offY;
+        const x = ev.clientX, y = ev.clientY;
+        /* Focus Mode: a snapped window moves inside its zone; leaving the zone floats it again at its old size */
+        if (w.tile && mode === 'focus') {
+          const z = zonePx(w.tile);
+          if (!ev.shiftKey && inside(z, x, y) && (w.rect.w < z.w - 1 || w.rect.h < z.h - 1)) {
+            w.rect.x = clamp(x - offX, z.x, z.x + z.w - w.rect.w);
+            w.rect.y = clamp(y - offY, z.y, z.y + z.h - w.rect.h);
+            w.inner = innerOf(w.rect, z);
+            applyRect(w);
+            return;
+          }
+          offX = Math.min(offX * before.w / w.rect.w, before.w - 40);
+          w.tile = w.inner = w.pref = null;
+          w.rect = Object.assign({}, before);
+        }
+        w.rect.x = x - offX;
+        w.rect.y = y - offY;
         keepInView(w);
         applyRect(w);
+        drop = dropTarget(w, x, y, ev.shiftKey);
+        showPreview(drop && zonePx(drop.tile));
       };
-      const up = () => {
+      const up = ev => {
         bar.removeEventListener('pointermove', move);
         bar.removeEventListener('pointerup', up);
         bar.removeEventListener('pointercancel', up);
         layer.classList.remove('wm-dragging');
+        showPreview(null);
+        if (!started) return;
+        if (ev.type === 'pointercancel') drop = null;
+        if (mode === 'auto') {                     // drop onto another tile to swap, onto an edge / zone to snap, else go back
+          if (drop && drop.other) { drop.other.tile = w.tile; drop.other.inner = null; drop.other.rect = tiledRect(drop.other); applyRect(drop.other); }
+          if (drop) { w.tile = drop.tile; w.inner = null; }
+          if (w.tile) { w.rect = tiledRect(w); animateLayout(); applyRect(w); }
+        } else if (drop) {
+          w.pref = before; w.tile = drop.tile; w.inner = null;
+          w.rect = tiledRect(w);
+          animateLayout(); applyRect(w);
+          if (w.def.adopt) setTimeout(() => relayout(w), 320);
+        } else if (!w.tile) w.userPlaced = true;
       };
       bar.addEventListener('pointermove', move);
       bar.addEventListener('pointerup', up);
@@ -876,7 +908,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     });
   }
 
-  /* Resize from any edge or corner (desktop, normal state only) */
+  /* Resize from any edge or corner (desktop, normal state only). A tiled window stays within its zone. */
   function enableResize(w) {
     w.el.querySelectorAll('.wm-resize').forEach(h => {
       h.addEventListener('pointerdown', e => {
@@ -887,8 +919,9 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         layer.classList.add('wm-dragging');
 
         const move = ev => {
-          const a = desktopArea();
-          const minW = Math.min(MIN_W, a.right - a.left), minH = Math.min(MIN_H, a.bottom - a.top);
+          const z = w.tile && zonePx(w.tile);
+          const a = z ? { left: z.x, top: z.y, right: z.x + z.w, bottom: z.y + z.h } : desktopArea();
+          const minW = Math.min(MIN_W, a.right - a.left, s.w), minH = Math.min(MIN_H, a.bottom - a.top, s.h);
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
           const r = Object.assign({}, s);
           if (dir.includes('e')) r.w = clamp(s.w + dx, minW, a.right - s.x);
@@ -904,6 +937,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
             r.h = bottom - r.y;
           }
           w.rect = r;
+          if (z) w.inner = innerOf(r, z); else w.userPlaced = true;
           applyRect(w);
         };
         const up = () => {
@@ -917,6 +951,221 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
         h.addEventListener('pointercancel', up);
       });
     });
+  }
+
+  /* =====================================================================
+   * 7a. TILING (desktop): Focus Mode (floating, the default) and Auto Arrange.
+   *     A "tile" is a box in fractions of the desktop area. Custom zones are a split tree:
+   *     {} is a zone, {d:'x'|'y', r, a, b} is a split. Saved in this browser.
+   * ===================================================================== */
+  const GAP = 6, ZONES_KEY = 'wm-zones';
+  const ZONES_DEFAULT = '{"d":"x","r":0.5,"a":{},"b":{"d":"y","r":0.5,"a":{},"b":{}}}';
+  const preferred = new Map();        // id -> the rect the visitor gave a window (kept while it is closed)
+  const external = new Set();         // windows drawn outside this manager (Quick Message)
+  let mode = 'focus', zones, preview = null, editor = null, retileQueued = false, animTimer = 0;
+  const validZone = n => !!n && (!n.d || (n.r > 0 && n.r < 1 && validZone(n.a) && validZone(n.b)));
+  try { zones = JSON.parse(localStorage.getItem(ZONES_KEY)); } catch (e) { /* storage blocked */ }
+  if (!validZone(zones)) zones = JSON.parse(ZONES_DEFAULT);
+  const saveZones = () => { try { localStorage.setItem(ZONES_KEY, JSON.stringify(zones)); } catch (e) { /* ignore */ } };
+
+  const inside = (z, x, y) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
+  const innerOf = (r, z) => ({ x: (r.x - z.x) / z.w, y: (r.y - z.y) / z.h, w: r.w / z.w, h: r.h / z.h });
+  function zonePx(t) {
+    const a = desktopArea(), W = a.right - a.left - GAP, H = a.bottom - a.top - GAP;
+    return { x: Math.round(a.left + GAP + t.x * W), y: Math.round(a.top + GAP + t.y * H), w: Math.round(t.w * W - GAP), h: Math.round(t.h * H - GAP) };
+  }
+  function tiledRect(w) {
+    const z = zonePx(w.tile), i = w.inner;
+    return i ? { x: Math.round(z.x + i.x * z.w), y: Math.round(z.y + i.y * z.h), w: Math.round(i.w * z.w), h: Math.round(i.h * z.h) } : z;
+  }
+  function measureNatural(w) {
+    const r = w.el.getBoundingClientRect();
+    w.rect.w = w.el.offsetWidth || r.width; w.rect.h = w.el.offsetHeight || r.height;
+  }
+  function leaves(node, box, out) {
+    if (!node.d) { out.push({ node, x: box.x, y: box.y, w: box.w, h: box.h }); return out; }
+    const x = node.d === 'x', first = Object.assign({}, box), second = Object.assign({}, box);
+    if (x) { first.w = box.w * node.r; second.x = box.x + first.w; second.w = box.w - first.w; }
+    else { first.h = box.h * node.r; second.y = box.y + first.h; second.h = box.h - first.h; }
+    leaves(node.a, first, out);
+    return leaves(node.b, second, out);
+  }
+  const zoneList = () => leaves(zones, { x: 0, y: 0, w: 1, h: 1 }, []);
+  const tileables = () => Array.from(wins.values()).concat(Array.from(external)).filter(w => !w.def.lite && w.state !== 'min' && !w.el.closest('.is-minimized'));
+
+  /* where a dragged window would land */
+  function dropTarget(w, x, y, shift) {
+    const a = desktopArea(), W = a.right - a.left, H = a.bottom - a.top;
+    const fx = (x - a.left) / W, fy = (y - a.top) / H;
+    if (shift) {                                   // Shift-drag: your custom zones
+      const z = zoneList().find(q => fx >= q.x && fx <= q.x + q.w && fy >= q.y && fy <= q.y + q.h);
+      return z ? { tile: { x: z.x, y: z.y, w: z.w, h: z.h } } : null;
+    }
+    const E = 18, l = x - a.left < E, r = a.right - x < E, t = y - a.top < E, b = a.bottom - y < E;
+    if (l || r) return { tile: { x: r ? .5 : 0, y: fy > .72 ? .5 : 0, w: .5, h: fy < .28 || fy > .72 ? .5 : 1 } };
+    if (t || b) return { tile: { x: 0, y: b ? .5 : 0, w: 1, h: b ? .5 : 1 } };
+    if (mode === 'auto') {
+      const other = tileables().find(o => o !== w && o.tile && inside(zonePx(o.tile), x, y));
+      if (other) return { tile: other.tile, other };
+    }
+    return null;
+  }
+  function showPreview(z) {
+    if (!z) { if (preview) preview.remove(); preview = null; return; }
+    if (!preview) { preview = el('div', { class: 'wm-snap', 'aria-hidden': 'true' }); document.body.appendChild(preview); }
+    Object.assign(preview.style, { left: z.x + 'px', top: z.y + 'px', width: z.w + 'px', height: z.h + 'px' });
+  }
+  function animateLayout() {
+    if (reduceMotion()) return;
+    clearTimeout(animTimer);
+    document.documentElement.classList.add('wm-tiling');
+    animTimer = setTimeout(() => document.documentElement.classList.remove('wm-tiling'), 340);
+  }
+
+  /* 1: full, 2: side by side, 3: one tall + two stacked, more: an even grid whose last row fills the width */
+  function autoTiles(n) {
+    if (n === 3) return [{ x: 0, y: 0, w: .5, h: 1 }, { x: .5, y: 0, w: .5, h: .5 }, { x: .5, y: .5, w: .5, h: .5 }];
+    const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), out = [];
+    for (let i = 0; i < n; i++) {
+      const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols);
+      out.push({ x: (i % cols) / inRow, y: row / rows, w: 1 / inRow, h: 1 / rows });
+    }
+    return out;
+  }
+  function arrange() {
+    if (isMobile()) return;
+    const list = tileables();
+    const key = w => w.tile ? [w.tile.x, w.tile.y] : [2, 0];          // already tiled windows keep their order, new ones go last
+    list.sort((p, q) => key(p)[0] - key(q)[0] || key(p)[1] - key(q)[1]);
+    const tiles = autoTiles(list.length);
+    animateLayout();
+    list.forEach((w, i) => {
+      if (w.natural && !w.tile) measureNatural(w);
+      if (!w.pref) w.pref = Object.assign({}, w.rect);
+      if (w.state === 'max') { w.state = 'normal'; syncMaxUI(w); }
+      w.tile = tiles[i]; w.inner = null;
+      w.rect = tiledRect(w);
+      applyRect(w);
+      if (w.def.adopt) setTimeout(() => relayout(w), 320);
+    });
+  }
+  function retile() {
+    if (mode !== 'auto' || retileQueued) return;
+    retileQueued = true;
+    queueMicrotask(() => { retileQueued = false; if (mode === 'auto') arrange(); });
+  }
+  function float(w) {
+    if (!w.pref && !w.tile) return;
+    if (w.pref) w.rect = Object.assign({}, w.pref);
+    w.pref = w.tile = w.inner = null;
+    if (w.natural) keepInView(w); else fitToViewport(w);   // Quick Message: its saved size, not one measured mid-animation
+    applyRect(w);
+    if (w.def.adopt) setTimeout(() => relayout(w), 320);
+  }
+  function setMode(next) {
+    mode = next === 'auto' ? 'auto' : 'focus';
+    if (mode === 'auto') arrange();
+    else { animateLayout(); Array.from(wins.values()).concat(Array.from(external)).forEach(float); }
+    syncTilingUI();
+  }
+  function syncTilingUI() {
+    const b = document.getElementById('wb-tiling');
+    if (!b) return;
+    const auto = mode === 'auto';
+    const text = auto ? 'Auto Arrange is on. Switch to Focus Mode' : 'Focus Mode is on. Auto arrange the desktop';
+    b.setAttribute('aria-pressed', String(auto));
+    b.setAttribute('aria-label', text);
+    b.title = text;
+    b.querySelector('i').className = 'fa-solid ' + (auto ? 'fa-table-cells-large' : 'fa-window-restore');
+  }
+
+  /* Zone editor: split, merge and drag the dividers of your own snap zones */
+  function closeEditor() { if (editor) editor.remove(); editor = null; }
+  function renderEditor() {
+    const a = desktopArea();
+    Object.assign(editor.style, { left: a.left + 'px', top: a.top + 'px', width: (a.right - a.left) + 'px', height: (a.bottom - a.top) + 'px' });
+    editor.textContent = '';
+    const pct = v => (v * 100) + '%';
+    const button = (parent, icon, label, fn) => {
+      const b = el('button', { type: 'button', title: label, 'aria-label': label }, '<i aria-hidden="true" class="fa-solid ' + icon + '"></i>');
+      b.addEventListener('click', fn);
+      parent.appendChild(b);
+      return b;
+    };
+    const swap = (node, next) => { Object.keys(node).forEach(k => delete node[k]); Object.assign(node, next); saveZones(); renderEditor(); };
+    const walk = (node, box, parent) => {
+      if (!node.d) {
+        const cell = el('div', { class: 'wm-zone' }), tools = el('span');
+        Object.assign(cell.style, { left: pct(box.x), top: pct(box.y), width: pct(box.w), height: pct(box.h) });
+        button(tools, 'fa-grip-lines-vertical', 'Split into columns', () => swap(node, { d: 'x', r: .5, a: {}, b: {} }));
+        button(tools, 'fa-grip-lines', 'Split into rows', () => swap(node, { d: 'y', r: .5, a: {}, b: {} }));
+        if (parent) button(tools, 'fa-xmark', 'Remove zone', () => swap(parent, JSON.parse(JSON.stringify(parent.a === node ? parent.b : parent.a))));
+        cell.appendChild(tools);
+        editor.appendChild(cell);
+        return;
+      }
+      const x = node.d === 'x', first = Object.assign({}, box), second = Object.assign({}, box);
+      if (x) { first.w = box.w * node.r; second.x = box.x + first.w; second.w = box.w - first.w; }
+      else { first.h = box.h * node.r; second.y = box.y + first.h; second.h = box.h - first.h; }
+      walk(node.a, first, node);
+      walk(node.b, second, node);
+      const bar = el('div', { class: 'wm-divider wm-divider-' + node.d, role: 'separator', 'aria-label': 'Resize zones' });
+      Object.assign(bar.style, x ? { left: pct(second.x), top: pct(box.y), height: pct(box.h) } : { top: pct(second.y), left: pct(box.x), width: pct(box.w) });
+      bar.addEventListener('pointerdown', ev => {
+        ev.preventDefault();
+        const move = m => {
+          const r = editor.getBoundingClientRect();
+          const f = x ? (m.clientX - r.left) / r.width : (m.clientY - r.top) / r.height;
+          node.r = clamp((f - (x ? box.x : box.y)) / (x ? box.w : box.h), .15, .85);
+          renderEditor();
+        };
+        const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); saveZones(); };
+        addEventListener('pointermove', move);
+        addEventListener('pointerup', up);
+      });
+      editor.appendChild(bar);
+    };
+    walk(zones, { x: 0, y: 0, w: 1, h: 1 }, null);
+    const foot = el('div', { class: 'wm-zones-foot' }, '<span>Shift-drag a window to drop it into a zone</span>');
+    button(foot, 'fa-rotate-left', 'Reset zones', () => swap(zones, JSON.parse(ZONES_DEFAULT)));
+    button(foot, 'fa-check', 'Done', closeEditor);
+    editor.appendChild(foot);
+  }
+  function toggleEditor() {
+    if (editor) { closeEditor(); return; }
+    if (isMobile()) return;
+    editor = el('div', { class: 'wm-zones', role: 'dialog', 'aria-label': 'Screen zones' });
+    document.body.appendChild(editor);
+    renderEditor();
+  }
+  function closeAllWindows() {
+    Array.from(wins.values()).forEach(w => closeWindow(w));
+    external.forEach(w => w.close());
+  }
+  function initTiling() {
+    const on = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
+    on('wb-tiling', () => setMode(mode === 'auto' ? 'focus' : 'auto'));
+    on('wb-zones-edit', toggleEditor);
+    on('wb-closeall', closeAllWindows);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEditor(); });
+    syncTilingUI();
+  }
+
+  /* A window built elsewhere joins the same drag, snap, tiling and resize rules; it keeps its own dimensions.
+     Returns a function that removes it again. */
+  function adoptWindow(el_, bar, close) {
+    const w = { id: 'quick-message', def: { id: 'quick-message' }, el: el_, state: 'normal', natural: true, close, rect: { x: 0, y: 0, w: 0, h: 0 } };
+    measureNatural(w);
+    const a = desktopArea();
+    w.rect.x = Math.round(a.right - w.rect.w - 16);
+    w.rect.y = Math.round(clamp(a.top + (a.bottom - a.top - w.rect.h) / 2, a.top, a.bottom - w.rect.h));
+    applyRect(w);
+    enableDrag(w, bar);
+    external.add(w);
+    const ro = window.ResizeObserver && new ResizeObserver(() => { if (!w.tile && !isMobile() && el_.offsetHeight && !document.documentElement.classList.contains('wm-tiling')) { fitToViewport(w); applyRect(w); } });
+    if (ro) ro.observe(el_);
+    retile();
+    return () => { if (ro) ro.disconnect(); external.delete(w); retile(); };
   }
 
   /* Desktop layout (everything that is not android mode): widgets + notification panel.
@@ -944,6 +1193,8 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     syncMode();
     syncTaskbarVar();
     wins.forEach(w => { fitToViewport(w); applyRect(w); });
+    if (!isMobile()) external.forEach(w => { fitToViewport(w); applyRect(w); });
+    if (editor) renderEditor();
   });
 
   /* Restart (panel + Mint menu) */
@@ -1562,6 +1813,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     document.body.append(layer, store);
     buildTaskbar();
     initPanel();
+    initTiling();
 
     /* Park Resume/Portfolio off-page; nothing opens on first load.
        (They stay in the DOM, so content is still there for crawlers.) */
@@ -1599,7 +1851,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     return pseudo.frame;
   }
 
-  window.WindowManager = { minimizeAll: () => wins.forEach(w => minimize(w)), open: openWindow, close: id => wins.has(id) && closeWindow(wins.get(id)), windows: wins, embed: embedFrame };
+  window.WindowManager = { adopt: adoptWindow, retile, minimizeAll: () => wins.forEach(w => minimize(w)), open: openWindow, close: id => wins.has(id) && closeWindow(wins.get(id)), windows: wins, embed: embedFrame };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

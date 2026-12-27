@@ -12,6 +12,14 @@
   const THEMES = [['everforest', 'Everforest'], ['monokai', 'Monokai Pro Sun'], ['aurora', 'Nord Aurora'], ['miasma', 'Miasma'], ['nordfrost', 'Nord Frost'], ['kanagawadragon', 'Kanagawa Dragon'], ['draculapro', 'Dracula Pro Nosferatu'], ['flexoki', 'Flexoki'], ['gruvbox', 'Gruvbox'], ['colorpaper', 'Color Paper'], ['matte', 'Matte'], ['inkpaper', 'Ink Paper']];
   const theme = () => document.documentElement.getAttribute('data-theme') || 'everforest';
   const themeName = () => (THEMES.find(t => t[0] === theme()) || THEMES[0])[1];
+  /* THEMES alternates dark, light, dark, ...: each step flips the mode. Also used by the desktop Hyper Expand tile. */
+  const nextTheme = () => {
+    const i = THEMES.findIndex(x => x[0] === theme());
+    const n = document.querySelector(`[data-theme-choice="${THEMES[(i + 1) % THEMES.length][0]}"]`);
+    if (n) n.click();
+    return !!n;
+  };
+  window.SiteTheme = { next: nextTheme, name: themeName, isLight: () => THEMES.findIndex(x => x[0] === theme()) % 2 === 1 };
 
   /* ───────── markup ───────── */
   const home = document.createElement('div');
@@ -450,9 +458,7 @@
     if (t) {
       const k = t.dataset.tile;
       if (k === 'theme') {
-        const i = THEMES.findIndex(x => x[0] === theme()); const n = $(`[data-theme-choice="${THEMES[(i + 1) % THEMES.length][0]}"]`);
-        if (n) {
-          n.click();
+        if (nextTheme()) {
           closeWindows(); resetContrast();
           /* the shade closes with the theme change: inside the ink transition when one is playing (it vanishes behind the
              spreading ink), straight away otherwise */
