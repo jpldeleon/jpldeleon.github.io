@@ -330,14 +330,15 @@
   var still = matchMedia('(prefers-reduced-motion:reduce)');
 
   /* squiggly progress arc: 180 degrees, 9 to 3 o'clock, over the top of the artwork (never a full circle) */
-  var SWEEP = 180, phase = 0, raf = 0;
-  function arcPath() {
+  var SWEEP = 180, raf = 0;
+  function arcPath(from, to, amp) {
     var d = '';
-    for (var i = 0; i <= SWEEP; i += 3) {
-      var a = (i - SWEEP / 2) * Math.PI / 180, r = 62 + 2.8 * Math.sin(i * Math.PI / 12 - phase);
-      d += (i ? 'L' : 'M') + (70 + r * Math.sin(a)).toFixed(1) + ' ' + (70 - r * Math.cos(a)).toFixed(1);
+    for (var i = from; ; i = Math.min(to, i + 3)) {
+      /* the wave eases out over its last 12 degrees so it meets the plain line cleanly */
+      var a = (i - SWEEP / 2) * Math.PI / 180, r = 62 + amp * Math.min(1, (to - i) / 12) * Math.sin(i * Math.PI / 12);
+      d += (d ? 'L' : 'M') + (70 + r * Math.sin(a)).toFixed(1) + ' ' + (70 - r * Math.cos(a)).toFixed(1);
+      if (i >= to) return d;
     }
-    return d;
   }
   /* Scallop clock face, as in the Google Clock widget */
   var scallop = '';
@@ -364,7 +365,7 @@
   island.addEventListener('click', function (e) { if (wasOpen && !e.target.closest('a,button,.di-eq')) e.stopPropagation(); wasOpen = false; }, true);
   trig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trig.click(); } });
 
-  var d0 = arcPath();
+  var d0 = arcPath(0, SWEEP, 0);
   var p = el('<div id="hyper" role="dialog" aria-label="Quick settings">' +
     '<section class="hx-music"><div class="hx-art"><img alt="" hidden><svg viewBox="0 0 140 140" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path class="hx-hit" d="' + d0 + '"/><path class="hx-track" d="' + d0 + '"/><path class="hx-fill" d="' + d0 + '" pathLength="100"/></svg></div>' +
     '<b class="hx-title">Nothing playing</b><small class="hx-artist"></small>' +
@@ -380,21 +381,17 @@
   var earL = el('<div class="hx-ear hx-ear-l" aria-hidden="true"></div>'), earR = el('<div class="hx-ear hx-ear-r" aria-hidden="true"></div>');
   document.body.append(earL, earR);
   p.querySelector('[data-a=bt] i').className = 'fa-brands fa-bluetooth-b';
-  var pill = el('<div class="wb-chip wb-music" hidden><span class="wb-title"><span></span></span><label class="wb-mvol" title="Music volume"><i class="fa-solid fa-volume-low" aria-hidden="true"></i><input class="wb-range" type="range" max="100" value="30" aria-label="Music volume"></label></div>');
+  var pill = el('<div class="wb-chip wb-music" hidden><span class="wb-title"><span></span></span><div class="wb-mvol"><i class="fa-solid fa-volume-low" aria-hidden="true"></i><input class="wb-range" type="range" max="100" value="30" aria-label="Music volume"><button type="button" class="wb-reset wb-stop" aria-label="Stop music" title="Stop music"><i class="fa-solid fa-stop" aria-hidden="true"></i></button></div></div>');
   var mvol = pill.querySelector('.wb-mvol');
+  mvol.querySelector('.wb-stop').addEventListener('click', function () { if (ready) player.stopVideo(); });
   chipC.after(pill);
   var q = function (s) { return p.querySelector(s); }, vol = q('.hx-vol'), con = q('.hx-con'), arc = q('.hx-fill'), svg = q('.hx-art svg');
   var player, ready = false, loading = false, playing = false, shuffle = false, song = '', timer = 0;
 
-  function wave() {
-    var d = arcPath();
-    svg.querySelectorAll('path').forEach(function (x) { x.setAttribute('d', d); });
-  }
   function animate() {
     raf = 0;
     if (!playing || still.matches || !p.classList.contains('is-open')) return;
-    phase = (phase + .08) % (2 * Math.PI);
-    wave(); progress();
+    progress();
     raf = requestAnimationFrame(animate);
   }
   function setVol(v) {
@@ -489,7 +486,10 @@
   }
   function progress() {
     var len = ready ? player.getDuration() || 0 : 0, pct = len ? (player.getCurrentTime() || 0) / len * 100 : 0;
-    arc.style.strokeDasharray = pct + ' 100';
+    var end = Math.min(1, pct / 100) * SWEEP;
+    arc.setAttribute('d', arcPath(0, end, 2.4));
+    svg.querySelector('.hx-track').setAttribute('d', arcPath(end, SWEEP, 0));
+    arc.style.strokeDasharray = 'none';
     arc.style.opacity = pct ? 1 : 0;
     svg.setAttribute('aria-valuenow', Math.round(pct));
   }

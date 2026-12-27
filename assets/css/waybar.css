@@ -420,3 +420,5 @@ body.hx-closing #dyn-island,body.hx-closing #dyn-island *,body.hx-closing #dyn-i
 .hx-art{isolation:isolate}
 .hx-art img{filter:saturate(.75)}
 .hx-art:has(img:not([hidden]))::before{content:"";position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:108px;height:108px;border-radius:50%;background:var(--accent-color);mix-blend-mode:color;opacity:.6;pointer-events:none;transition:background-color .3s}
+
+.waybar .wb-music .wb-mvol .wb-stop i{display:inline-block!important;font-size:11px}
