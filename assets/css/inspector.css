@@ -1342,3 +1342,27 @@ html.ref-desk.wm-embedded .pi.pi .pi-item[aria-selected=true]{background:var(--r
 html.ref-desk.wm-embedded body .pi.pi :is(.pi-feature,.pi-props,.pi-film):not(#_){border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)!important}
 html.ref-desk.wm-embedded body .pi.pi .pi-item[aria-selected=true]{background:var(--accent-color);color:var(--ref-win)}
 html.ref-desk.wm-embedded body .pi.pi .pi-item[aria-selected=true] *{color:inherit}
+/* Android project windows: centred icon-only category row, desktop active state (set by app.js) */
+html.ref-droid.wm-embedded .pi.pi{--pi-s:14px;--pi-main-scale:1.05;--pi-btn-r:.45em;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+html.ref-droid.wm-embedded .pi.pi .pi-side{display:contents}
+html.ref-droid.wm-embedded .pi.pi .pi-head{display:none}
+html.ref-droid.wm-embedded .pi.pi .pi-tree{grid-area:1/1;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:2px;padding:2px 8px 8px;overflow:hidden;background:transparent;-webkit-mask-image:none;mask-image:none}
+html.ref-droid.wm-embedded .pi.pi .pi-tree::before{content:none}
+html.ref-droid.wm-embedded .pi.pi .pi-item{flex:0 1 42px;min-width:0;width:42px;height:42px;padding:0;gap:0;justify-content:center;background:transparent;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background-color .25s cubic-bezier(.2,0,0,1),box-shadow .25s cubic-bezier(.2,0,0,1)}
+html.ref-droid.wm-embedded .pi.pi .pi-item i{display:inline-block;width:auto;font-size:1.15em;color:var(--ih,var(--pi-accent));transition:color .25s cubic-bezier(.2,0,0,1)}
+html.ref-droid.wm-embedded .pi.pi .pi-item::after,html.ref-droid.wm-embedded .pi.pi .pi-count{display:none}
+html.ref-droid.wm-embedded body .pi.pi .pi-item[aria-selected=true]{background:var(--accent-color);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+html.ref-droid.wm-embedded body .pi.pi .pi-item[aria-selected=true] i{color:var(--ref-win)}
+html.ref-droid.wm-embedded .pi.pi .pi-content{grid-area:2/1;width:100%;min-width:0}
+html.ref-droid.wm-embedded .pi.pi .pi-scroll{padding:1.1em 1em 1.8em;overflow-x:hidden;touch-action:pan-y pinch-zoom}
+html.ref-droid.wm-embedded .pi.pi .pi-actions{grid-area:3/1;display:flex;flex-direction:row;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:transparent;border:0}
+html.ref-droid.wm-embedded .pi.pi .pi-actions :is(.btn-live,.btn-github){flex:1 1 0;width:auto;max-width:12em;border-radius:var(--pi-btn-r);box-shadow:none}
+html.ref-droid.wm-embedded body .pi.pi .pi-actions .btn-github{border-color:transparent}
+/* short screens (phone in landscape): icons stay centred, the two buttons share their row */
+@media (max-height:420px) and (min-width:600px){
+html.ref-droid.wm-embedded .pi.pi{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html.ref-droid.wm-embedded .pi.pi .pi-tree{grid-area:1/2}
+html.ref-droid.wm-embedded .pi.pi .pi-content{grid-area:2/1/3/-1}
+html.ref-droid.wm-embedded .pi.pi .pi-actions{grid-area:1/3;align-self:start;justify-content:flex-end;padding:4px 8px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html.ref-droid.wm-embedded .pi.pi .pi-item,html.ref-droid.wm-embedded .pi.pi .pi-item i{transition:none}}

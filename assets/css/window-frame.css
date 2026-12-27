@@ -392,7 +392,7 @@ html:root body #adr :is(.adr-hero,.adr-about,.adr-conky>*){box-shadow:var(--elev
 
 html:root body .wm-window .wm-titlebar .wm-btn,html:root body .qm-window .qm-titlebar .wm-btn{height:24px;min-height:0;align-self:center}html:root body .wm-window .wm-title,html:root body .qm-window .wm-title{font-size:13px;line-height:1.2}
 /* Desktop app window refinement (html.ref-desk is set in app.js) */
-html.ref-desk{--ref-r:18px;--ref-mr:12px;--ref-gap:8px;--ref-shadow:0 12px 32px rgba(0,0,0,.28)}
+html{--ref-r:18px;--ref-mr:12px;--ref-gap:8px;--ref-shadow:0 12px 32px rgba(0,0,0,.28)}
 
 /* window, titlebar, shadow, clipping */
 html.ref-desk body :is(.wm-window:is([data-wm-app=resume],[data-wm-app=portfolio],[data-wm-app^="project:"]),.qm-window,.jpt .jpt-win):not(#_):not(.is-maximized){

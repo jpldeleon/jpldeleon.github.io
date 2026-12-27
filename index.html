@@ -926,15 +926,15 @@
   <link href="assets/css/waybar.min.css?v=20261224d" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
-  <link href="assets/css/window-frame.min.css?v=20261228" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="assets/css/window-frame.min.css?v=20261228" rel="stylesheet"></noscript>
+  <link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
        the rest of lineageos.min.css only matters in phone mode (same query as PHONE_Q in lineageos.js), so it no longer blocks desktop first paint.
        Keep these three rules before the link so the phone rules inside lineageos.min.css still override them. -->
   <style id="adr-default-hidden">.adr-layer{display:none}#adr-bubbles{display:none}.adr-rv-name{display:none}</style>
-  <link href="assets/css/lineageos.min.css?v=20" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
+  <link href="assets/css/lineageos.min.css?v=21" rel="stylesheet" media="(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)" />
   <!-- SEO expansion: emerging-area pill and "soon" project filters -->
   <style id="seo-expansion-css">
     .hero-sidebar.hero-applet .ab-tags li.is-emerging {
@@ -1842,7 +1842,7 @@
   <!-- Main JS File -->
   <script src="assets/js/min/main.min.js" defer></script>
   <!-- Window manager JS (must load after main.js) -->
-  <script src="assets/js/min/app.min.js?v=20261224" defer></script>
+  <script src="assets/js/min/app.min.js?v=20261227" defer></script>
   <script src="assets/js/min/notifications.min.js?v=14" defer></script>
   <script src="assets/js/min/wall.min.js?v=20261224" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->

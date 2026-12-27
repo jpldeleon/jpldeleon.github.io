@@ -632,6 +632,7 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
             d.documentElement.classList.add('wm-embedded');
             if (w.el && w.el.classList && w.el.classList.contains('wm-window')) d.documentElement.classList.add('wm-titled');   // the window's title bar shows the project title
             syncTheme(d);
+            if (window.refSkin && /^project:/.test(w.id)) window.refSkin(f);
             bindShots(d, w);
           }
           if (d.readyState !== 'loading') { clearInterval(poll); reveal(); }
@@ -2046,11 +2047,13 @@ html.ink-switching::view-transition-new(root){animation:none;mix-blend-mode:norm
     try {
       const d = frame.contentDocument, h = d.documentElement, cs = getComputedStyle(root);
       ['--ui', '--default-color', '--accent-color'].forEach(v => h.style.setProperty(v, cs.getPropertyValue(v)));
-      h.classList.toggle('ref-desk', !mq.matches);
+      h.classList.add('ref-desk');                    // same surfaces, cards and active state on desktop and Android
+      h.classList.toggle('ref-droid', mq.matches);    // Android: icon-only category row + swipe (inspector.css / inspector.js)
     } catch (e) { /* cross-origin page */ }
   }
   const skinAll = () => document.querySelectorAll('.wm-window[data-wm-app^="project:"] iframe').forEach(skin);
 
+  window.refSkin = skin;                             // mountFrame calls it early, so a page never flashes the old layout
   const seen = new WeakSet();
   function scan() {
     document.querySelectorAll('.jpt-win, .qm-window').forEach(win => {

@@ -779,7 +779,7 @@
     height: var(--adr-h, calc(100dvh - 232px)) !important;
     border: 0 !important;
     outline: 0 !important;
-    border-radius: 28px;
+    border-radius: var(--ref-r);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5) !important;
   }
   .wm-window.adr-sheet:not(.is-focused)::after {
@@ -1044,7 +1044,7 @@
     margin: 0 0 8px;
     padding: 16px;
     border: 0;
-    border-radius: 22px;
+    border-radius: var(--ref-mr);
     background: var(--rv-card-bg);
   }
   .adr-sheet .rv-job::before,
@@ -1067,7 +1067,7 @@
   }
   .adr-sheet .rv-card {
     padding: 16px;
-    border-radius: 22px;
+    border-radius: var(--ref-mr);
   }
   .adr-sheet .rv-card h3 i {
     border-radius: 50%;
@@ -1140,7 +1140,7 @@
     padding: 14px 16px;
     border: 0;
     outline: 0;
-    border-radius: 24px;
+    border-radius: var(--ref-mr);
     box-shadow: none;
     text-decoration: none;
     color: inherit;
@@ -1433,7 +1433,7 @@
     padding: 0;
     z-index: 2147480000;
     overflow: hidden;
-    border-radius: 28px;
+    border-radius: var(--ref-r);
     color: var(--f);
     background: var(--background-color, var(--bg));
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
@@ -1537,7 +1537,7 @@
     min-width: 0;
     padding: var(--adr-pj-pad, 14px 16px);
     border: 0;
-    border-radius: 24px;
+    border-radius: var(--ref-mr);
     font: inherit;
     text-align: left;
     color: inherit;
@@ -1927,7 +1927,7 @@
   overflow: hidden;
   box-sizing: border-box;
   border: 0;
-  border-radius: 28px;
+  border-radius: var(--ref-r);
   background: var(--qm-tint);
   color: var(--default-color);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
@@ -2934,7 +2934,7 @@ html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-title{display:block!imp
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-lead{color:var(--default-color)!important;opacity:1}
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-chip:not([aria-pressed=true]){background:transparent!important;border:0!important}
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-chip{border-radius:12px!important}
-html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-card{background:var(--ui)!important;border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)!important;border-radius:18px!important;box-shadow:none!important}
+html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-card{background:var(--ui)!important;border:1px solid color-mix(in srgb,var(--default-color) 6%,transparent)!important;border-radius:var(--ref-mr)!important;box-shadow:none!important}
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-name{color:var(--heading-color)!important}
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-sub{color:var(--default-color)!important}
 html:root body .wm-window.wm-window.adr-sheet .pj.pj .pj-open{display:inline!important}
@@ -2963,4 +2963,12 @@ html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-scroll{gri
 html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-side{background:transparent!important}
 html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-item[aria-selected=true]{background:var(--accent-color)!important;color:var(--ui)!important}
 html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact,html:root body .wm-window.wm-window.wm-window.adr-sheet .rv.rv.rv .rv-contact *{text-align:left!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;align-self:flex-start!important}
+}
+/* Android: all sheets share the desktop corner radius; project sheets also take the desktop window treatment (window-frame.css, html.ref-desk) */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body .adr-sheet.adr-sheet{--wm-r-top:var(--ref-r);--wm-r-bottom:var(--ref-r);border-radius:var(--ref-r)!important}
+html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"]{--ref-win:var(--ui);--wm-view:var(--ui);background:var(--ui)!important;box-shadow:var(--ref-shadow)!important;overflow:hidden!important;isolation:isolate}
+html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"] .wm-titlebar{background:var(--ui)!important}
+html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"] .wm-body{border:0!important;box-shadow:none!important;border-radius:var(--ref-mr)!important;background:var(--ui)}
+html:root body .wm-window.wm-window.adr-sheet[data-wm-app^="project:"]::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:20;border:1.5px solid var(--accent-color);border-radius:inherit;background:none;pointer-events:none}
 }
