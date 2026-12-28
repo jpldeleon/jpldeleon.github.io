@@ -634,3 +634,76 @@
   document.addEventListener('pointerdown', function (e) { if (p.classList.contains('is-open') && !p.contains(e.target)) open(false); }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
 })();
+
+;/* HyperExpand frame shadow (styles: waybar.css, .hx-shade). Traces the inner edge of the desktop frame,
+   around the open panel and the bottom notch, and clips to inside that outline so only the shadow shows. */
+(function () {
+  var p = document.getElementById('hyper');
+  if (!p) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var box = document.createElement('div'), svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  box.className = 'hx-shade';
+  box.setAttribute('aria-hidden', 'true');
+  path.setAttribute('fill-rule', 'evenodd');
+  svg.appendChild(path); box.appendChild(svg); document.body.appendChild(box);
+  var raf = 0, until = 0, last = '';
+  var px = function (v) { return parseFloat(v) || 0; };
+
+  /* visible part of the panel, following its clip-path while it grows or shrinks */
+  function panel() {
+    var w = p.offsetWidth, h = p.offsetHeight, left = (document.documentElement.clientWidth - w) / 2, top = p.offsetTop;
+    var m = /inset\(([^)]*?)(?:\s+round\b|\))/.exec(getComputedStyle(p).clipPath), v = m ? m[1].trim().split(/\s+/) : ['0'];
+    var t = v[0], r = v[1] || t, b = v[2] || t, l = v[3] || r;
+    var n = function (s, of) { return s.slice(-1) === '%' ? px(s) / 100 * of : px(s); };
+    return { x0: left + n(l, w), x1: left + w - n(r, w), y: top + h - n(b, h), r: px(getComputedStyle(p).borderBottomLeftRadius), e: 28 };
+  }
+  /* bottom notch, if it is on screen */
+  function dock() {
+    var bar = document.querySelector('.top-panel.taskbar');
+    if (!bar) return null;
+    var b = bar.getBoundingClientRect(), cs = getComputedStyle(bar);
+    if (!b.height || cs.display === 'none' || cs.visibility === 'hidden') return null;
+    return { x0: b.left, x1: b.right, y: b.top, r: px(cs.borderTopLeftRadius), e: px(getComputedStyle(bar, '::before').width) };
+  }
+  function draw() {
+    var W = document.documentElement.clientWidth, H = innerHeight, f = getComputedStyle(document.body, '::after');
+    var i = px(f.top) + px(f.borderTopWidth), R = Math.max(0, px(f.borderTopLeftRadius) - px(f.borderTopWidth));
+    var L = i, T = i, X = W - i, B = H - i, d = ['M', L + R, T];
+    var arc = function (r, sweep, x, y) { d.push('A', r, r, 0, 0, sweep, x, y); };
+    var a = panel(), c = dock(), e, r;
+    if (a.y > T + 1 && a.x1 > a.x0) {
+      e = Math.min(a.e, (a.y - T) / 2); r = Math.min(a.r, a.y - T - e);
+      d.push('L', a.x0 - e, T); arc(e, 1, a.x0, T + e);
+      d.push('L', a.x0, a.y - r); arc(r, 0, a.x0 + r, a.y);
+      d.push('L', a.x1 - r, a.y); arc(r, 0, a.x1, a.y - r);
+      d.push('L', a.x1, T + e); arc(e, 1, a.x1 + e, T);
+    }
+    d.push('L', X - R, T); arc(R, 1, X, T + R);
+    d.push('L', X, B - R); arc(R, 1, X - R, B);
+    if (c && c.y < B) {
+      e = Math.min(c.e, (B - c.y) / 2); r = Math.min(c.r, B - c.y - e);
+      d.push('L', c.x1 + e, B); arc(e, 1, c.x1, B - e);
+      d.push('L', c.x1, c.y + r); arc(r, 0, c.x1 - r, c.y);
+      d.push('L', c.x0 + r, c.y); arc(r, 0, c.x0, c.y + r);
+      d.push('L', c.x0, B - e); arc(e, 1, c.x0 - e, B);
+    }
+    d.push('L', L + R, B); arc(R, 1, L, B - R);
+    d.push('L', L, T + R); arc(R, 1, L + R, T);
+    var hole = d.join(' ') + ' Z';
+    if (hole === last) return;
+    last = hole;
+    path.setAttribute('d', 'M-80 -80H' + (W + 80) + 'V' + (H + 80) + 'H-80Z ' + hole);
+    box.style.clipPath = 'path("' + hole + '")';
+  }
+  /* redraw every frame for the length of the open / close animation, then stop */
+  function frame() { draw(); raf = performance.now() < until ? requestAnimationFrame(frame) : 0; }
+  function follow() { until = performance.now() + 450; if (!raf) frame(); }
+  function sync() { box.classList.toggle('is-on', p.classList.contains('is-open')); follow(); }
+  var live = function () { if (p.classList.contains('is-open')) follow(); };
+  new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', live);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(live), bar = document.querySelector('.top-panel.taskbar');
+    ro.observe(p); if (bar) ro.observe(bar);
+  }
+})();

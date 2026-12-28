@@ -434,3 +434,11 @@ html.fx-off *,html.fx-off *::before,html.fx-off *::after{animation-duration:.001
 #hyper .hx-tiles button:last-child:nth-child(odd){grid-column:1/-1}
 
 #hyper [data-a=wall] span::before{content:"Wallpaper"}
+
+/* HyperExpand frame shadow: one soft shadow along the whole frame + notch outline, only while #hyper is open */
+.hx-shade{position:fixed;inset:0;z-index:4999;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s .28s;--hx-ink:color-mix(in srgb,var(--accent-color) 18%,#000);--hx-a1:40%;--hx-a2:38%;--hx-b1:6px;--hx-b2:18px}
+html:root:is([data-theme=monokai],[data-theme=miasma],[data-theme=kanagawadragon],[data-theme=flexoki],[data-theme=colorpaper],[data-theme=inkpaper]) .hx-shade{--hx-ink:color-mix(in srgb,var(--accent-color) 45%,#000);--hx-a1:16%;--hx-a2:18%;--hx-b1:5px;--hx-b2:16px}
+.hx-shade.is-on{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
+.hx-shade svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 var(--hx-b1) color-mix(in srgb,var(--hx-ink) var(--hx-a1),transparent)) drop-shadow(0 0 var(--hx-b2) color-mix(in srgb,var(--hx-ink) var(--hx-a2),transparent))}
+@media (prefers-reduced-motion:reduce){.hx-shade,.hx-shade.is-on{transition:none}}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){.hx-shade{display:none}}
