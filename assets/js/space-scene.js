@@ -264,14 +264,19 @@
     step();
   }
 
+  /* ---------- daybreak (light theme) variant: 0 = night, 1 = day, eases with the palette ---------- */
+  var day = 0, INK = [52, 62, 112],
+    DAWN = [[92, 112, 196], [204, 108, 142], [58, 146, 168]];   // periwinkle, rose, lagoon
+  function sky(c, i) { return mix(c, DAWN[i], .65 * day); }
+
   /* Colourise the cached masks from the current (eased) palette. */
   var GAIN = [.15, .11, .10];
   function tintNebula() {
     if (!nebula.img) return;
     var c0 = cur[0], c1 = cur[3], c2 = mix(textCur, cur[1], .35),   // two accents + a text-toned dust lane
-      cs = [c0, c1, c2], data = nebula.img.data,
+      cs = [sky(c0, 0), sky(c1, 1), sky(c2, 2)], data = nebula.img.data,
       A = nebula.layers[0], B = nebula.layers[1], C = nebula.layers[2],
-      g0 = GAIN[0] * lift, g1 = GAIN[1] * lift, g2 = GAIN[2] * lift,
+      g0 = GAIN[0] * lift * (1 + .55 * day), g1 = GAIN[1] * lift * (1 + .55 * day), g2 = GAIN[2] * lift * (1 + .55 * day),
       n = nebula.w * nebula.h;
     for (var i = 0, o = 0; i < n; i++, o += 4) {
       var a0 = A[i] * g0, a1 = B[i] * g1, a2 = C[i] * g2, s = a0 + a1 + a2;
@@ -353,7 +358,7 @@
         px += Math.cos(s.sa) * sway;
         py += Math.sin(s.sa) * sway;
       }
-      back.fillStyle = rgba(mix(textCur, cur[s.ci], s.cm), Math.min(a * lift, .9));
+      back.fillStyle = rgba(mix(mix(textCur, cur[s.ci], s.cm), INK, .7 * day), Math.min(a * lift, .9) * (1 - (s.kind ? .5 : .3) * day));
       back.beginPath();
       back.arc(px, py, s.r, 0, TAU);
       back.fill();
@@ -389,7 +394,7 @@
   }
 
   function drawMeteors() {
-    var SEG = 12, col = mix(textCur, cur[1], .3);
+    var SEG = 12, col = mix(mix(textCur, cur[1], .3), INK, .7 * day);
     back.lineCap = "round";
     for (var i = 0; i < meteors.length; i++) {
       var m = meteors[i], e = m.t / m.dur, p = e * (2 - e),
@@ -428,7 +433,7 @@
     g.addColorStop(0, rgba(col, .45 * alpha * tw));
     g.addColorStop(.45, rgba(col, .16 * alpha * tw));
     g.addColorStop(1, rgba(col, 0));
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = day > .5 ? "source-over" : "lighter";
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, halo, 0, TAU); ctx.fill();
     ctx.globalCompositeOperation = "source-over";
@@ -460,7 +465,7 @@
     g.addColorStop(0, rgba(col, .9 * k));
     g.addColorStop(.35, rgba(col, .4 * k));
     g.addColorStop(1, rgba(col, 0));
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = day > .5 ? "source-over" : "lighter";
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, halo, 0, TAU); ctx.fill();
     ctx.globalCompositeOperation = "source-over";
@@ -534,6 +539,11 @@
     astro.style.setProperty("--astro-glow-soft", rgba(glow, .3));
     // opacity follows the text colour's lightness: slightly lower on bright-on-dark palettes, higher on dark-on-light ones
     lift = .8 + .6 * (1 - (.299 * textCur[0] + .587 * textCur[1] + .114 * textCur[2]) / 255);
+    day = smooth((1 - (.299 * textCur[0] + .587 * textCur[1] + .114 * textCur[2]) / 255 - .4) / .2);
+    /* the suit keeps more of its own colours in daylight, with a soft shadow in place of the glow */
+    if (tintMix) { tintMix.setAttribute("k2", (.6 - .35 * day).toFixed(2)); tintMix.setAttribute("k3", (.4 + .35 * day).toFixed(2)); }
+    astro.style.setProperty("--astro-glow", rgba(mix(glow, INK, day), .55 - .25 * day));
+    astro.style.setProperty("--astro-glow-soft", rgba(mix(glow, INK, day), .3 - .1 * day));
     nebula.dirty = true;
     maxDiff < .3 && (recolor = false);
   }
@@ -619,3 +629,53 @@
   });
   resumeScene();
 }();
+;/* Soft shading behind interface elements only. Sits above the wallpaper, below all UI. */
+(function () {
+  var scene = document.getElementById('space-scene'), root = document.documentElement;
+  if (!scene) return;
+  /* what needs a zone: add selectors here */
+  var UI = '.hero-sidebar-inner,.cky-widget,.waybar>*,.top-panel';
+  var layer = document.createElement('div'), zones = [], timer = 0;
+  layer.className = 'contrast-zones';
+  scene.appendChild(layer);
+  var px = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+
+  /* light or dark, judged from the active theme's background */
+  function tone() {
+    var bg = getComputedStyle(document.body).backgroundColor;
+    px.clearRect(0, 0, 1, 1); px.fillStyle = bg; px.fillRect(0, 0, 1, 1);
+    var d = px.getImageData(0, 0, 1, 1).data;
+    root.classList.toggle('wp-light', d[0] * .3 + d[1] * .6 + d[2] * .1 >= 128);
+  }
+
+  /* Measure only when a shaded element itself changes, never while the rest of the page animates. */
+  var seen = new WeakSet(), ro = window.ResizeObserver && new ResizeObserver(queue);
+  function place() {
+    var boxes = [];
+    document.querySelectorAll(UI).forEach(function (el) {
+      if (ro && !seen.has(el)) { seen.add(el); ro.observe(el); }
+      if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 16 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
+      if (r.width > innerWidth * .95 && r.height > innerHeight * .9) return; /* never shade the whole screen */
+      boxes.push('left:' + Math.round(r.left) + 'px;top:' + Math.round(r.top) + 'px;width:' + Math.round(r.width) + 'px;height:' + Math.round(r.height) + 'px');
+    });
+    boxes.forEach(function (css, i) {
+      var z = zones[i] || (zones[i] = layer.appendChild(document.createElement('i')));
+      if (z.__css !== css) z.style.cssText = z.__css = css; /* repaint only what moved */
+    });
+    while (zones.length > boxes.length) zones.pop().remove();
+  }
+  function queue() { clearTimeout(timer); timer = setTimeout(place, 200); }
+  function moved(e) {
+    var t = e.target;
+    if (t === document || (t.closest && t.closest(UI))) queue();
+  }
+
+  new MutationObserver(function () { tone(); queue(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  addEventListener('resize', queue);
+  ['scroll', 'transitionend', 'animationend'].forEach(function (e) { addEventListener(e, moved, { capture: true, passive: true }); });
+  addEventListener('load', queue);
+  tone(); queue();
+  setTimeout(function () { tone(); queue(); }, 1200); /* after entrance animations and late theme CSS */
+})();

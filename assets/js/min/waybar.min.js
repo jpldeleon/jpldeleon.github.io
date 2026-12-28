@@ -455,8 +455,8 @@
   freeze();
   addEventListener('resize', freeze);
   /* wallpaper selector; the artwork script is fetched only when needed */
-  var WALLS = [['original', 'user-astronaut', 'Original'], ['matrix', 'terminal', 'Matrix'], ['aurora', 'wind', 'Aurora'], ['topography', 'mountain', 'Topography'], ['fireflies', 'sun', 'Fireflies'],
-    ['clouds', 'cloud-moon', 'Moonlit Clouds'], ['jellyfish', 'water', 'Jellyfish'], ['seaweed', 'seedling', 'Seaweed'], ['forest', 'tree', 'Misty Forest'], ['kelp', 'leaf', 'Kelp Forest'], ['arctic', 'snowflake', 'Arctic Night'], ['storm', 'cloud-bolt', 'Distant Storm'], ['fungal', 'spa', 'Fungal Forest']];
+  var WALLS = [['original', 'user-astronaut', 'Original'], ['matrix', 'terminal', 'Matrix'], ['aurora', 'wind', 'Aurora'], ['fireflies', 'sun', 'Fireflies'],
+    ['clouds', 'cloud-moon', 'Moonlit Clouds'], ['jellyfish', 'water', 'Jellyfish'], ['seaweed', 'seedling', 'Seaweed'], ['forest', 'tree', 'Misty Forest'], ['kelp', 'leaf', 'Kelp Forest'], ['fungal', 'spa', 'Fungal Forest'], ['bliss', 'image', 'Windows XP Bliss'], ['sunrise', 'mountain-sun', 'Mountain Sunrise'], ['rancho', 'mountain', 'Rancho Cucamonga']];
   function wallNow() { for (var i = 0; i < WALLS.length; i++) if (WALLS[i][0] === wp) return i; return 0; }
   var wp = 'original', wpLoading = false;
   try { wp = localStorage.getItem('wallpaper') || wp; } catch (e) { }
@@ -465,7 +465,7 @@
     if (wp === 'original' || wpLoading) return;
     wpLoading = true;
     var js = document.createElement('script');
-    js.src = 'assets/js/min/wallpapers.min.js?v=4';
+    js.src = 'assets/js/min/wallpapers.min.js?v=12';
     js.onload = applyWp;
     js.onerror = function () { wpLoading = false; js.remove(); };
     document.head.appendChild(js);

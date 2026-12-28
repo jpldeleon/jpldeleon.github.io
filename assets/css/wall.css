@@ -106,7 +106,7 @@ html body img.rv-photo{border:0!important}
 /* glitch: RGB split + flicker on the window, scanlines on an overlay; closing is the same in reverse */
 #hobbies-popover.is-opening{animation:hob-glitch .42s steps(2,end)}
 #hobbies-popover.is-closing{animation:hob-glitch .36s steps(2,end) reverse forwards;pointer-events:none}
-#hobbies-popover:is(.is-opening,.is-closing)::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,color-mix(in srgb,var(--accent-highlight) 28%,transparent) 3px 4px);animation:hob-scan .36s steps(6) both}
+#hobbies-popover:is(.is-opening,.is-closing)::after{content:"";position:fixed;inset:0;pointer-events:none;background:none;animation:hob-scan .36s steps(6) both}
 @keyframes hob-glitch{
   0%{opacity:0;transform:scale(.96,.04)}
   18%{opacity:1;transform:translateX(-9px) skewX(6deg);filter:drop-shadow(-8px 0 var(--pal-red,var(--accent-highlight))) drop-shadow(8px 0 var(--pal-blue,var(--accent-highlight)))}
