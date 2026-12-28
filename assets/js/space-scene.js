@@ -584,7 +584,7 @@
   var MIN_FRAME_MS = 1000 / 30 - 2;   // ambient motion is very slow: 30fps looks identical and halves the per-second work
   function frame(now) {
     animationFrame = requestAnimationFrame(frame);
-    if (now - last < MIN_FRAME_MS) return;
+    if (now - last < MIN_FRAME_MS || window.__wpOn || window.__fxStill && now > window.__fxStill) return;
     var dt = Math.min((now - last) / 1e3, .1);
     last = now;
     mqReduce.matches || (clock += dt);

@@ -923,7 +923,7 @@
   <!-- Desktop perimeter frame (desktop only): thin accent line around the viewport, behind everything -->
   <link href="assets/css/hyprland-frame.min.css?v=20261228n" rel="stylesheet" />
   <!-- Waybar (desktop only, >= 769px): top bar beside the Notch (must load after theme-palette.min.css and top-notch.min.css?v=20261224) -->
-  <link href="assets/css/waybar.min.css?v=20261228p" rel="stylesheet" />
+  <link href="assets/css/waybar.min.css?v=20261228t" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
   <link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -999,8 +999,8 @@
         <button aria-haspopup="dialog" aria-label="System Information" class="wb-egg" data-sysinfo-open title="System Information" type="button"><i aria-hidden="true" class="fa-solid fa-desktop"></i></button>
       </div>
       <div class="wb-status">
-        <span class="wb-chip wb-net" id="wb-net" tabindex="0" role="status"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
-        <span class="wb-chip wb-bt" hidden id="wb-bt" tabindex="0" role="status"></span>
+        <span aria-label="Wi-Fi" class="wb-chip wb-net" id="wb-net" role="img"><i aria-hidden="true" class="fa-solid fa-wifi"></i></span>
+        <span aria-label="Bluetooth" class="wb-chip wb-bt" id="wb-bt" role="img"><i aria-hidden="true" class="fa-brands fa-bluetooth-b"></i></span>
         <span class="wb-chip wb-bat" id="wb-bat" tabindex="0" role="status"><i aria-hidden="true" class="wb-bat-ico fa-solid fa-battery-three-quarters"></i></span>
       </div>
       <div aria-label="Local time and Philippines time" class="wb-chip wb-zones" id="wb-zones" role="group">
@@ -1851,14 +1851,14 @@
   <!-- Projects window filters -->
   <script src="assets/js/min/portfolio.min.js" defer></script>
   <!-- Ambient space scene -->
-  <script src="assets/js/min/space-scene.min.js?v=20261224e" defer></script>
+  <script src="assets/js/min/space-scene.min.js?v=20261228t" defer></script>
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
   <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
   <script src="assets/js/min/top-notch.min.js?v=20261228n" defer></script>
   <!-- Waybar (desktop only): moves the theme / restart / clock applets into the top bar -->
   <script src="assets/js/min/clock.min.js" defer></script>
-  <script src="assets/js/min/waybar.min.js?v=20261228o" defer></script>
+  <script src="assets/js/min/waybar.min.js?v=20261228t" defer></script>
   <script src="assets/js/min/sysinfo.min.js" defer></script>
   <!-- Notification panel (bell) + Restart -->
   <script>

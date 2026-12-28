@@ -120,3 +120,30 @@
 
   setOpen(false);
 })();
+/* Hover expands the Notch (mouse only) and leaving collapses it. Hyper Expand still opens only from its button. */
+;(function () {
+  var i = document.getElementById('dyn-island');
+  if (!i) return;
+  var t = 0, byHover = false, SHORTCUT = '.di-act, .di-mini-btn, .di-chip, .qm-notch-mini, .qm-notch-expanded, .di-photo, .di-eq';
+  function isOpen() { return i.getAttribute('data-state') === 'expanded'; }
+  i.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(t);
+    /* resting on a collapsed shortcut must not expand, or the shortcut would move before it is clicked */
+    if (isOpen() || e.target.closest(SHORTCUT) || document.querySelector('#hyper.is-open, body.hx-closing')) return;
+    t = setTimeout(function () { if (!isOpen()) { i.click(); byHover = true; } }, 140);
+  });
+  i.addEventListener('pointerleave', function () {
+    clearTimeout(t);
+    if (byHover) t = setTimeout(function () {
+      if (isOpen() && !i.querySelector(':focus-visible')) i.click();
+      byHover = false;
+    }, 250);
+  });
+  /* a real click while hover-opened keeps the Notch open instead of closing it */
+  i.addEventListener('click', function (e) {
+    if (!e.isTrusted || !byHover) return;
+    byHover = false;
+    if (!e.target.closest(SHORTCUT)) e.stopImmediatePropagation();
+  }, true);
+})();

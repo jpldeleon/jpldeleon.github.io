@@ -97,23 +97,6 @@
     el.title = label;
     el.setAttribute('aria-label', label);
   }
-  var net = $('wb-net'), conn = navigator.connection;
-  function updateNet() {
-    if (!net) return;
-    var type = navigator.onLine === false ? 'none' : (conn && conn.type) || '';
-    var k = { none: ['circle-exclamation', 'Offline'], wifi: ['wifi', 'Wi-Fi'], ethernet: ['ethernet', 'Ethernet'], cellular: ['signal', 'Mobile'] }[type] || ['globe', 'Online'];
-    net.classList.toggle('is-offline', type === 'none');
-    chip(net, 'fa-solid fa-' + k[0], k[1], k[1] + ' (browsers do not expose the network name)');
-  }
-  var bt = $('wb-bt');
-  function updateBt() {
-    if (!bt || !navigator.bluetooth || !navigator.bluetooth.getAvailability) return;   /* unsupported: stays hidden */
-    navigator.bluetooth.getAvailability().then(function (on) {
-      bt.hidden = false;
-      bt.classList.toggle('is-off', !on);
-      chip(bt, 'fa-brands fa-bluetooth-b', on ? 'On' : 'Off', 'Bluetooth ' + (on ? 'on' : 'off'));
-    }).catch(function () { });
-  }
   var bat = $('wb-bat');
   function updateBat(b) {
     if (!bat) return;
@@ -274,12 +257,6 @@
       if (reset) reset.addEventListener('click', function () { range.value = 100; range.dispatchEvent(new Event('input')); });
     }
 
-    updateNet();
-    window.addEventListener('online', updateNet);
-    window.addEventListener('offline', updateNet);
-    if (conn && conn.addEventListener) conn.addEventListener('change', updateNet);
-    updateBt();
-    if (navigator.bluetooth && navigator.bluetooth.addEventListener) navigator.bluetooth.addEventListener('availabilitychanged', updateBt);
 
     updateBat(null);
     if (navigator.getBattery) {
@@ -372,7 +349,7 @@
     '<small class="hx-time"><span>--:--</span><span>--:--</span></small>' +
     '<div class="hx-ctl">' + btn('prev', 'backward-step', 'Previous') + btn('play', 'play', 'Play') + btn('next', 'forward-step', 'Next') + '</div>' +
     '<div class="hx-ctl">' + btn('shuf', 'shuffle', 'Shuffle') + '</div><small class="hx-next" hidden>Up next <img alt="Next song"></small></section>' +
-    '<div class="hx-mid"><div class="hx-tiles">' + btn('net', 'wifi', 'Connection') + btn('bt', 'bluetooth-b', 'Bluetooth') + btn('theme', 'moon', 'Switch between dark and light') + btn('mute', 'bell', 'Notification sounds') + '</div>' +
+    '<div class="hx-mid"><div class="hx-tiles">' + btn('anim', 'play', 'Animations') + btn('wall', 'user-astronaut', 'Wallpaper') + btn('theme', 'moon', 'Switch between dark and light') + btn('mute', 'bell', 'Notification sounds') + '</div>' +
     '<div class="hx-low"><label><i class="fa-solid fa-volume-low hx-vi"></i><input class="hx-vol" type="range" max="100" value="30" aria-label="Music volume"></label>' +
     '<div class="hx-row"><label><i class="fa-solid fa-circle-half-stroke"></i><input class="hx-con" type="range" min="70" max="130" aria-label="Contrast"></label>' + btn('reset', 'rotate-left', 'Reset contrast') + '</div></div>' +
     '<div class="hx-clocks">' + clockMarkup() + clockMarkup() + '</div></div>' +
@@ -380,7 +357,6 @@
   document.body.append(p, el('<div class="hx-yt"><div id="hx-player"></div></div>'));
   var earL = el('<div class="hx-ear hx-ear-l" aria-hidden="true"></div>'), earR = el('<div class="hx-ear hx-ear-r" aria-hidden="true"></div>');
   document.body.append(earL, earR);
-  p.querySelector('[data-a=bt] i').className = 'fa-brands fa-bluetooth-b';
   var pill = el('<div class="wb-chip wb-music" hidden><span class="wb-title"><span></span></span><div class="wb-mvol"><i class="fa-solid fa-volume-low" aria-hidden="true"></i><input class="wb-range" type="range" max="100" value="30" aria-label="Music volume"><button type="button" class="wb-reset wb-stop" aria-label="Stop music" title="Stop music"><i class="fa-solid fa-stop" aria-hidden="true"></i></button></div></div>');
   var mvol = pill.querySelector('.wb-mvol');
   mvol.querySelector('.wb-stop').addEventListener('click', function () { if (ready) player.stopVideo(); });
@@ -407,7 +383,7 @@
     s.textContent = pill.title = text;
     var d = box.scrollWidth - box.clientWidth;
     box.classList.toggle('is-scrolling', d > 0);
-    if (d > 0 && !still.matches) s.animate([{ transform: 'none' }, { transform: 'translateX(' + -d + 'px)' }], { duration: d * 40 + 2000, delay: 1500, iterations: Infinity, direction: 'alternate' });
+    if (d > 0 && !still.matches && !root.classList.contains('fx-off')) s.animate([{ transform: 'none' }, { transform: 'translateX(' + -d + 'px)' }], { duration: d * 40 + 2000, delay: 1500, iterations: Infinity, direction: 'alternate' });
   }
 
   /* ----- clocks ----- */
@@ -467,6 +443,39 @@
     b.toggleAttribute('data-on', on);
     if (icon) b.querySelector('i').className = icon;
   }
+  /* animation and style switches, remembered per visitor */
+  var root = document.documentElement;
+  function freeze() { window.__fxStill = root.classList.contains('fx-off') ? performance.now() + 1000 : 0; }
+  function setFx(c) {
+    var on = root.classList.toggle(c);
+    try { localStorage.setItem(c, on ? '1' : '0'); } catch (e) { }
+    freeze(); song = '';
+  }
+  ['fx-off'].forEach(function (c) { try { if (localStorage.getItem(c) === '1') root.classList.add(c); } catch (e) { } });
+  freeze();
+  addEventListener('resize', freeze);
+  /* wallpaper selector; the artwork script is fetched only when needed */
+  var WALLS = [['original', 'user-astronaut', 'Original'], ['matrix', 'terminal', 'Matrix'], ['aurora', 'wind', 'Aurora'], ['topography', 'mountain', 'Topography'], ['fireflies', 'sun', 'Fireflies'],
+    ['clouds', 'cloud-moon', 'Moonlit Clouds'], ['jellyfish', 'water', 'Jellyfish'], ['seaweed', 'seedling', 'Seaweed'], ['forest', 'tree', 'Misty Forest'], ['kelp', 'leaf', 'Kelp Forest'], ['arctic', 'snowflake', 'Arctic Night'], ['storm', 'cloud-bolt', 'Distant Storm'], ['fungal', 'spa', 'Fungal Forest']];
+  function wallNow() { for (var i = 0; i < WALLS.length; i++) if (WALLS[i][0] === wp) return i; return 0; }
+  var wp = 'original', wpLoading = false;
+  try { wp = localStorage.getItem('wallpaper') || wp; } catch (e) { }
+  function applyWp() {
+    if (window.Wallpapers) return window.Wallpapers.set(wp);
+    if (wp === 'original' || wpLoading) return;
+    wpLoading = true;
+    var js = document.createElement('script');
+    js.src = 'assets/js/min/wallpapers.min.js?v=4';
+    js.onload = applyWp;
+    js.onerror = function () { wpLoading = false; js.remove(); };
+    document.head.appendChild(js);
+  }
+  function nextWall() {
+    wp = WALLS[(wallNow() + 1) % WALLS.length][0];
+    try { localStorage.setItem('wallpaper', wp); } catch (e) { }
+    applyWp();
+  }
+  if (document.readyState === 'complete') applyWp(); else addEventListener('load', applyWp);
   function syncMute() {
     var on = !window.NotifSound || window.NotifSound.on, icon = 'fa-solid fa-' + (on ? 'bell' : 'bell-slash'), pillIcon = 'fa-solid fa-' + (on ? 'volume-high' : 'volume-xmark');
     tile('mute', on ? 'Sounds on' : 'Muted', on, icon);
@@ -477,9 +486,11 @@
     mute.setAttribute('aria-label', mute.title);
   }
   function syncTiles() {
-    var net = $('#wb-net'), bt = $('#wb-bt'), n = net.textContent, ico = net.querySelector('i');
-    tile('net', n === 'Offline' || n === 'Online' ? n : n + ' on', !net.classList.contains('is-offline') && navigator.onLine !== false, ico && ico.className);
-    tile('bt', bt.hidden ? 'Unavailable' : bt.textContent, !bt.hidden && !bt.classList.contains('is-off'));
+    var off = root.classList.contains('fx-off');
+    tile('anim', off ? 'Off' : 'On', !off, 'fa-solid fa-' + (off ? 'pause' : 'play'));
+    q('[data-a=anim]').setAttribute('aria-pressed', String(!off));
+    var w = wallNow();
+    tile('wall', WALLS[w][2], w > 0, 'fa-solid fa-' + WALLS[w][1]);
     var T = window.SiteTheme;
     if (T) tile('theme', T.name(), true, 'fa-solid fa-' + (T.isLight() ? 'sun' : 'moon'));
     syncMute();
@@ -514,7 +525,7 @@
     q('[data-a=reset]').disabled = +wbc.value === 100;
     vol.style.setProperty('--p', vol.value + '%');
     con.style.setProperty('--p', (con.value - 70) / 0.6 + '%');
-    if (p.classList.contains('is-open')) tickClocks();
+    if (p.classList.contains('is-open')) { paintSurface(); tickClocks(); }
   }
   function tick() { clearInterval(timer); if (playing || p.classList.contains('is-open')) timer = setInterval(sync, 500); sync(); if (!raf) animate(); }
   function open(v) {
@@ -549,6 +560,11 @@
     earL.style.left = 'calc(50% - ' + (half + 27.5) + 'px)';
     earR.style.left = 'calc(50% + ' + (half - .5) + 'px)';
   }
+  /* same colour as the Notch and frame */
+  function paintSurface() {
+    var c = getComputedStyle(island).backgroundColor;
+    [p, earL, earR].forEach(function (x) { x.style.setProperty('--wb-surface', c); });
+  }
   /* hang from the top edge in the space between the Waybar pills; drop below the bar if that space is too narrow */
   function place() {
     var mid = innerWidth / 2, half = 430;
@@ -558,13 +574,11 @@
     });
     var top = true, width = Math.min(innerWidth - 32, Math.max(560, half * 2));
     var y = 0;
-    p.style.setProperty('--wb-surface', getComputedStyle(island).backgroundColor);   /* same colour as the Notch and frame */
+    paintSurface();
     p.classList.toggle('hx-top', top);
     p.classList.toggle('hx-narrow', width < 700);
     p.style.width = width + 'px';
     ears(p.classList.contains('is-open'));
-    earL.style.setProperty('--wb-surface', p.style.getPropertyValue('--wb-surface'));
-    earR.style.setProperty('--wb-surface', p.style.getPropertyValue('--wb-surface'));
     p.style.top = y + 'px';
     p.style.maxHeight = (innerHeight - y - 64) + 'px';
   }
@@ -589,6 +603,8 @@
     else if (k === 'prev' && ready) player.previousVideo();
     else if (k === 'next' && ready) player.nextVideo();
     else if (k === 'shuf' && ready) { player.setShuffle(shuffle = !shuffle); b.setAttribute('aria-pressed', shuffle); song = ''; }
+    else if (k === 'anim') setFx('fx-off');
+    else if (k === 'wall') nextWall();
     else if (k === 'theme' && window.SiteTheme) window.SiteTheme.next();
     else if (k === 'mute' && window.NotifSound) window.NotifSound.toggle();
     else if (k === 'reset') { wbc.value = 100; wbc.dispatchEvent(new Event('input')); }
@@ -597,7 +613,7 @@
   mute.addEventListener('click', function () { if (window.NotifSound) window.NotifSound.toggle(); });
   document.addEventListener('notif:sound', syncMute);
   /* theme and system status reach the tiles as they change, not only on the next tick */
-  new MutationObserver(function () { syncTiles(); paintClocks(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(function () { syncTiles(); paintClocks(); freeze(); setTimeout(paintSurface, 260); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   var status = new MutationObserver(syncTiles);
   status.observe($('.wb-status'), { subtree: true, childList: true, attributes: true });
   function seek(e) {
