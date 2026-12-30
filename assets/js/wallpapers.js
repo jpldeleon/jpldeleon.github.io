@@ -30,8 +30,6 @@
     fireflies: { deep: [[150,142,196], .42], B: [[250,214,180], .38], A: [[190,126,20], .6], H: [[160,92,8], .65] },
     clouds:    { deep: [[118,170,222], .6], B: [[196,222,242], .55], A: [[244,208,188], .5], H: [[255,255,255], .5] },
     jellyfish: { deep: [[88,150,188], .5], B: [[180,222,226], .5], A: [[150,96,170], .5], H: [[40,120,150], .55] },
-    seaweed:   { B: [[212,240,234], .55], H: [[84,186,176], .65], A: [[30,112,134], .65], sat: .95, lift: .2, haze: .06 },
-    kelp:      { B: [[228,240,218], .55], H: [[132,190,150], .65], A: [[44,116,112], .65], sat: 1, lift: .24, haze: .05 },
     forest:    { B: [[232,238,228], .5], A: [[88,134,104], .55], H: [[214,184,112], .5], sat: .85, lift: .3, haze: .12 },
     bliss:     { sat: 1.05, lift: .1, haze: 0 },
     sunrise:   { sat: .95, lift: .3, haze: .06 },
@@ -142,9 +140,18 @@
   }
   function water() {
     var m = Array.from({ length: 150 }, function () { return [rnd(0, W), rnd(0, H), rnd(.5, 1.8)]; });
+    var mc = nat([196,240,214]), fleck = col(nat([200,230,210]), .35), motes = null;
     return function (g, t) {
-      for (var r = 0; r < 26; r++) glow(g, hash(r, 1) * W + Math.sin(t * .3 + r) * 60, hash(r, 2) * H * .09 + Math.sin(t * .7 + r * 2) * 5, 30 + hash(r, 3) * 60, nat([196,240,214]), .11);
-      g.fillStyle = col(nat([200,230,210]), .35);
+      if (!motes) motes = Array.from({ length: 26 }, function (_, r) {
+        var rad = 30 + hash(r, 3) * 60, q = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+        q.addColorStop(0, col(mc, .11)); q.addColorStop(.35, col(mc, .11 * .35)); q.addColorStop(1, col(mc, 0));
+        return { x: hash(r, 1) * W, y: hash(r, 2) * H * .09, r: rad, q: q };
+      });
+      for (var r = 0; r < 26; r++) {
+        var o = motes[r], mx = o.x + Math.sin(t * .3 + r) * 60, my = o.y + Math.sin(t * .7 + r * 2) * 5;
+        g.translate(mx, my); g.fillStyle = o.q; g.fillRect(-o.r, -o.r, o.r * 2, o.r * 2); g.translate(-mx, -my);
+      }
+      g.fillStyle = fleck;
       m.forEach(function (p) { var x = wrap(p[0] + Math.sin(t * .25 + p[1]) * 14, W), y = (p[1] + t * p[2] * 3) % H; g.globalAlpha = Math.min(1, .25 + noise(x / 70 - y / 190, t * .4) * (1 - y / H) * 1.6); g.fillRect(x, y, p[2], p[2]); });
       g.globalAlpha = 1;
     };
@@ -152,12 +159,17 @@
   /* sunlight through a moving surface: drawn small and scaled up so it stays soft and diffuse */
   function shafts() {
     var c = canvas(Math.ceil(W / 8), Math.ceil(H / 8)), q = c.getContext('2d'), w = c.width, h = c.height;
+    var top = col(nat([206,246,226])), middle = col(nat([130,214,200]), .45), end = col(nat([60,150,160]), 0);
+    var rays = Array.from({ length: 26 }, function (_, i) {
+      var len = h * (.45 + hash(i, 13) * .55);
+      return { x: w * (hash(i, 31) * 1.3 - .15), v: .15 + hash(i, 5) * .2, wd: .6 + Math.pow(hash(i, 9), 3) * w * .07, len: len, q: grad(q, 0, 0, 0, len, [top, middle, end]) };
+    });
     return function (g, t, strength) {
       q.clearRect(0, 0, w, h);
       for (var i = 0; i < 26; i++) {
-        var x = w * (hash(i, 31) * 1.3 - .15) + Math.sin(t * (.15 + hash(i, 5) * .2) + i) * 4, wd = .6 + Math.pow(hash(i, 9), 3) * w * .07,
-          lean = (x - w * .38) * .42, len = h * (.45 + hash(i, 13) * .55), a = (.05 + .3 * Math.pow(noise(t * .45 + i * 7, i), 2)) * strength;
-        q.fillStyle = grad(q, 0, 0, 0, len, [col(nat([206,246,226]), a), col(nat([130,214,200]), a * .45), col(nat([60,150,160]), 0)]);
+        var o = rays[i], x = o.x + Math.sin(t * o.v + i) * 4, wd = o.wd, len = o.len, lean = (x - w * .38) * .42;
+        q.globalAlpha = (.05 + .3 * Math.pow(noise(t * .45 + i * 7, i), 2)) * strength;
+        q.fillStyle = o.q;
         q.beginPath(); q.moveTo(x, -2); q.lineTo(x + wd, -2); q.lineTo(x + lean + wd * 2.6, len); q.lineTo(x + lean - wd * .6, len); q.fill();
       }
       g.globalCompositeOperation = C.dark ? 'screen' : 'source-over'; g.drawImage(c, 0, 0, w * 8, h * 8); g.globalCompositeOperation = 'source-over';
@@ -310,41 +322,6 @@
         light(g, t + 40, .2);
       };
     },
-    seaweed: function () {
-      var back = layer(), g = back.g, i;
-      var light = shafts(), dust = water();
-      sky(g, C.dark ? [nat([70,148,150]), nat([20,78,94]), nat([6,34,52]), nat([3,16,28])] : [C.B, mix(C.B, C.H, .22), mix(C.B, C.A, .34)]);
-      ridge(g, H * .97, H * .09, 190, 2, col(leaf(mix(C.deep, C.H, .12))));
-      var plants = Array.from({ length: W / 16 | 0 }, function (_, i) {
-        var x = rnd(0, W), side = Math.abs(x / W - .5) * 2;   /* taller toward the edges, open water in the middle */
-        return { x: x, z: i % 3, h: H * rnd(.12, .3) * (.6 + side * 1.3), kind: rnd(0, 1) < .45, w: rnd(5, 12), p: rnd(0, 9), c: rnd(0, 1) };
-      }).sort(function (a, b) { return a.z - b.z; });
-      var bubbles = Array.from({ length: 28 }, function () { return [rnd(0, W), rnd(0, H), rnd(1, 3.5)]; });
-      return function (g, t) {
-        g.drawImage(back, 0, 0); light(g, t, 1);
-        plants.forEach(function (p, n) {
-          if (n && p.z !== plants[n - 1].z) light(g, t + p.z * 9, .28);   /* light between layers: nearer fronds block it */
-          var N = 22, pts = [], k, depth = .3 + p.z * .35, c = C.dark ? mix(C.B, mix(C.A, C.H, p.c), depth * .55) : mix(C.B, mix(mix(C.A, C.H, p.c), C.F, .35), .4 + depth * .6);
-          for (k = 0; k <= N; k++) { var u = k / N; pts.push([p.x + (Math.sin(t * .7 + p.p - u * 3.2) * 26 + Math.sin(t * .31 + p.x / 200) * 22) * u * u * (.5 + depth), H - u * p.h, u]); }
-          g.fillStyle = col(c);
-          if (p.kind) {   /* kelp: stem with paired, curling blades */
-            g.strokeStyle = col(c); g.lineWidth = 3 * depth + 1; g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.stroke();
-            for (k = 3; k < N; k += 2) {
-              var q = pts[k], d = k % 4 === 1 ? 1 : -1, len = p.w * 5 * depth * (1 - q[2] * .5), sw = Math.sin(t * .9 + k + p.p) * 6;
-              g.beginPath(); g.moveTo(q[0], q[1]); g.bezierCurveTo(q[0] + d * len * .3, q[1] - len * .5, q[0] + d * len, q[1] - len * .5, q[0] + d * len * 1.15 + sw, q[1] - len);
-              g.bezierCurveTo(q[0] + d * len * .55, q[1] - len * .35, q[0] + d * len * .4, q[1], q[0], q[1] + 4); g.fill();
-            }
-          } else {   /* ribbon grass: tapered, twisting blade with a midrib */
-            function half(q) { return p.w * depth * (1 - q[2]) * (.75 + .35 * Math.sin(q[2] * 14 + p.p)) + .4; }
-            g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0] - half(q), q[1]); }); pts.slice().reverse().forEach(function (q) { g.lineTo(q[0] + half(q), q[1]); }); g.fill();
-            g.strokeStyle = col(C.F, .12 * depth); g.lineWidth = 1; g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.stroke();
-          }
-        });
-        dust(g, t);
-        g.strokeStyle = col(C.F, .3); g.lineWidth = 1;
-        bubbles.forEach(function (b) { g.beginPath(); g.arc(b[0] + Math.sin(t + b[1]) * 5, H - (b[1] + t * b[2] * 9) % H, b[2], 0, 7); g.stroke(); });
-      };
-    },
     forest: function () {
       var back = layer(), g = back.g, far = mix(C.B, mix(C.A, C.F, .4), .3);
       sky(g, [C.B, mix(C.B, far, .8), far]); glow(g, W * .7, H * .22, H * .5, C.lit, .22);
@@ -384,35 +361,6 @@
         layers.forEach(function (c, i) { g.drawImage(c, 0, 0); if (i === 1) fly(g, t, 0, .25); if (i === 2) fly(g, t, .25, .6); if (i < 4) drift(g, fog, H * (.45 + i * .11), H * .34, 5 + i * 4, t + i * 190, .75 - i * .1); });
         drift(g, fog, H * .82, H * .3, 11, t + 60, .3);
         fly(g, t, .6, 2);
-      };
-    },
-    kelp: function () {
-      var back = layer(), g = back.g, i;
-      sky(g, C.dark ? [nat([92,168,160]), nat([18,82,94]), nat([3,20,30])] : [C.B, mix(C.B, C.H, .22), mix(C.B, C.A, .34)]);
-      var light = shafts(), dust = water();
-      ridge(g, H * .96, H * .16, 150, 5, col(leaf(nat([22,42,34]))));
-      var plants = [], n = Math.max(9, W / 85 | 0);
-      for (i = 0; i < n; i++) { var u = (i + rnd(.1, .9)) / n; plants.push({ x: u * W, z: i % 3, h: H * rnd(.6, 1.05) * (.55 + Math.abs(u - .5)), p: rnd(0, 9) }); }
-      plants.sort(function (a, b) { return a.z - b.z; });
-      return function (g, t) {
-        g.drawImage(back, 0, 0); light(g, t, 1);
-        plants.forEach(function (p, n) {
-          if (n && p.z !== plants[n - 1].z) light(g, t + p.z * 9, .28);
-          var d = .45 + p.z * .28, c = leaf(mix(nat([20,74,80]), nat([106,110,34]), d * d)), hi = mix(c, nat([206,184,82]), .5 * d), k, pts = [];
-          for (k = 0; k <= 26; k++) { var u = k / 26; pts.push([p.x + Math.sin(t * .45 + p.p - u * 4) * 38 * u * d + Math.sin(u * 7 + p.p) * 10, H - u * p.h]); }
-          g.strokeStyle = col(mix(c, C.deep, .3)); g.lineWidth = 5 * d; g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.stroke();
-          for (k = 2; k < 26; k++) {
-            var q = pts[k], side = k % 2 ? 1 : -1, len = (50 + 45 * hash(k, p.p)) * d, a = Math.sin(t * .6 + k * .7 + p.p) * .18 + .5 + hash(p.p, k) * .5,
-              ex = q[0] + side * len * Math.cos(a), ey = q[1] - len * Math.sin(a), w = len * .15;
-            g.fillStyle = grad(g, q[0], q[1], ex, ey, [col(mix(c, C.deep, .3)), col(c), col(hi, .85)]);
-            g.beginPath(); g.moveTo(q[0], q[1]);
-            g.bezierCurveTo(q[0] + side * len * .15, q[1] - w * 2.2, ex - side * len * .35, ey - w, ex, ey);
-            g.bezierCurveTo(ex - side * len * .2, ey + w * 1.7, q[0] + side * len * .35, q[1] + w * .7, q[0], q[1]); g.fill();
-            g.strokeStyle = col(hi, .45); g.lineWidth = .8; g.beginPath(); g.moveTo(q[0], q[1]); g.quadraticCurveTo(q[0] + side * len * .35, q[1] - w, ex, ey); g.stroke();
-            g.fillStyle = col(hi, .8); g.beginPath(); g.ellipse(q[0] + side * 5 * d, q[1] - 3, 5 * d, 3.5 * d, side * -.6, 0, 7); g.fill();
-          }
-        });
-        dust(g, t);
       };
     },
     bliss: function () {
@@ -606,7 +554,7 @@
     var s = cur; if (!s) return;
     if (now - s.last < 32) return;
     var dt = Math.min(.05, (now - s.last) / 1000); s.last = now;
-    if (document.hidden || still.matches || root.classList.contains('fx-off')) return;
+    if (document.hidden || still.matches || root.dataset.reader || root.classList.contains('fx-off')) return;
     s.t += dt; s.draw(s.g, s.t, dt);
   }
   var reT = 0;
@@ -629,7 +577,8 @@
     }, 150);
   }
   new MutationObserver(function () { rebuild('theme'); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  addEventListener('resize', function () { rebuild('resize'); });
+  /* phone toolbars fire resize while scrolling: only rebuild when the screen really changes */
+  addEventListener('resize', function () { if (innerWidth !== W || Math.abs(innerHeight - H) > 160) rebuild('resize'); });
 
   /* the finish uses fine grain only: soft mottling would show as a repeating tile over open sky */
   var fine = canvas(256, 256), fq = fine.getContext('2d'), fim = fq.createImageData(256, 256);
@@ -643,8 +592,10 @@
     if (!SCENES[next]) next = 'original';
     if (next === mode) return;
     mode = next; cancelAnimationFrame(raf); clearTimeout(hideT);
+    root.toggleAttribute('data-wp', next !== 'original');
     var old = cur; cur = null;
-    if (old) { old.el.style.opacity = 0; setTimeout(function () { old.el.remove(); }, 950); }
+    var inked = root.classList.contains('ink-switching');   // the ink does the reveal, so swap at once
+    if (old) { old.el.style.opacity = 0; if (inked) old.el.remove(); else setTimeout(function () { old.el.remove(); }, 950); }
     finish.style.opacity = next === 'original' ? 0 : .5;
     function originals(v) { ['space-back', 'space-astronaut', 'space-front'].forEach(function (id) { var n = document.getElementById(id); if (n) n.style.visibility = v; }); }
     if (next === 'original') { window.__wpOn = false; originals(''); return; }
@@ -655,7 +606,8 @@
     cur = { name: next, el: el, g: el.getContext('2d'), keep: {}, seed: 7919, t: 20, last: performance.now() };
     build(cur);
     void el.offsetWidth; el.style.opacity = 1;
-    hideT = setTimeout(function () { originals('hidden'); window.__wpOn = true; }, 950);
+    var hide = function () { originals('hidden'); window.__wpOn = true; };
+    if (inked) hide(); else hideT = setTimeout(hide, 950);
     raf = requestAnimationFrame(loop);
   }
   window.Wallpapers = { set: set };

@@ -1,0 +1,86 @@
+/* Android: Normal Expand extras, LineageOS HyprExpand (#hyper), compact player, solid Conky / Hero / About. */
+.hx-line,#hyper .hx-am{display:none}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+/* Normal Expand (width, shape and position untouched) */
+.adr-sh-pane{overflow-y:auto}
+.adr-mslot{flex:none;margin-bottom:6px}
+.adr-mslot[hidden]{display:none}
+.adr-foot{position:relative}
+.adr-restart{position:absolute;right:2px;top:50%;translate:0 -50%;width:36px;height:36px;border:0;border-radius:50%;color:inherit;background:color-mix(in srgb,currentColor 10%,transparent)}
+
+/* Normal Expand: notifications and the CAVA trigger. Its controls stay in the DOM (state and handlers) but live in HyprExpand */
+#adr-top .adr-shade :is(.adr-cs,.adr-tiles,.um-adr,.adr-mslot,.adr-restart){display:none!important}
+body.hx-swap #adr-top .adr-shade{transition:none!important}
+
+/* HyprExpand: full width; clip-path (waybar.css) grows it from the Normal Expand rectangle */
+html body #hyper#hyper{display:flex!important;flex-direction:column;gap:10px;top:0!important;z-index:2147483000;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;width:calc(100vw - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;max-height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px))!important;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 10px;border-radius:0 0 26px 26px}
+#hyper~.hx-ear{display:none}
+#hyper>*{flex:none;transition:opacity .22s .08s,translate .32s cubic-bezier(.3,.7,.2,1)}
+#hyper:not(.is-open)>*{translate:0 10px;transition:opacity .1s,translate .28s}
+#hyper .hx-clocks,#hyper .hx-qm{display:none!important}
+#hyper .hx-mid{display:flex;flex-direction:column;gap:10px}
+#hyper .hx-low{order:-1;display:flex;flex-direction:column-reverse;gap:8px}
+#hyper .hx-low>label,#hyper .hx-row,#hyper .hx-row>label{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin:0}
+#hyper .hx-low>label{padding-right:38px;box-sizing:border-box}
+#hyper .hx-row>label{width:auto;flex:1}
+#hyper .hx-low i[class*=fa-]{flex:none;width:18px;text-align:center}
+#hyper .hx-row button i{width:auto}
+#hyper .hx-low input{flex:1;min-width:0;height:22px;border-radius:11px;touch-action:none;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,var(--accent-color) var(--p,50%),color-mix(in srgb,var(--default-color) 22%,transparent) 0)}
+#hyper .hx-low input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--background-color) 70%,transparent)}
+#hyper .hx-row button[data-a=reset]{flex:none;width:28px;height:28px;border-radius:50%}
+#hyper .hx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hyper .hx-tiles button,#hyper .um-adr{height:48px;min-height:48px;min-width:0;border-radius:999px;background:color-mix(in srgb,var(--default-color) 12%,transparent);color:var(--default-color)}
+#hyper .hx-tiles button{justify-content:flex-start;text-align:left;gap:8px;padding:0 10px 0 9px}
+#hyper .hx-tiles button>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--default-color) 12%,transparent);font-size:14px}
+#hyper .hx-tiles button[data-on]{background:var(--accent-color);color:var(--background-color)}
+#hyper .hx-tiles button[data-on]>i{background:color-mix(in srgb,var(--background-color) 18%,transparent)}
+#hyper .hx-tiles button span{font-size:10px;line-height:1.2;opacity:.8}
+#hyper .hx-tiles button span::before{display:block;font-size:12.5px;font-weight:700;line-height:1.2;opacity:1}
+#hyper [data-a=mute] span::before{content:"Notification sound";font-size:11.5px;white-space:normal}
+#hyper [data-a=chat] span::before{content:"Chatbot"}
+#hyper [data-a=qm] span::before{content:"Quick Message"}
+#hyper [data-a=sysinfo] span::before{content:"System"}
+#hyper [data-a=mute]{order:1}#hyper [data-a=theme]{order:2}#hyper [data-a=wall]{order:3}#hyper [data-a=chat]{order:4}#hyper [data-a=qm]{order:5}#hyper [data-a=sysinfo]{order:6}
+#hyper .um-adr{display:flex;align-items:center;width:100%;overflow:hidden;margin:0;padding:0 12px;border:0}
+#hyper .hx-music{order:1}
+#hyper .hx-foot{order:2;display:flex;align-items:center;justify-content:center;min-height:32px;position:relative}
+#hyper .hx-foot.hx-am{display:flex}#hyper .hx-tiles .hx-am,#hyper [data-a=restart].hx-am{display:flex}
+#hyper .hx-back{display:flex;align-items:center;justify-content:center;gap:2px;width:120px;height:32px;padding:0;background:none}
+#hyper .hx-back i{width:3px;height:8px;border-radius:2px;background:var(--accent-color)}
+#hyper .hx-back i:nth-child(3n+2){height:16px}#hyper .hx-back i:nth-child(3n){height:12px}
+#hyper [data-a=restart]{position:absolute;right:0;height:28px;gap:5px;padding:0 10px;border-radius:999px;background:none;font-size:11px;opacity:.75}
+#hyper [data-a=restart] span{display:inline}
+
+/* compact player: Play is the one circle */
+#hyper .hx-music.hx-music{display:grid;grid-template-columns:72px repeat(4,minmax(0,1fr));grid-template-areas:"art title title title title" "art line line line line" "art shuf prev play next";align-items:center;gap:4px 6px;margin:0;padding:10px!important;border-radius:22px;background:color-mix(in srgb,var(--default-color) 8%,transparent)!important;color:var(--default-color)}
+#hyper .hx-music .hx-art{grid-area:art;width:72px;height:72px;overflow:hidden;border-radius:14px}
+#hyper .hx-music .hx-art svg,#hyper .hx-music .hx-art::before,#hyper .hx-music .hx-artist,#hyper .hx-music .hx-time,#hyper .hx-music .hx-next,#hyper .hx-music button span{display:none!important}
+#hyper .hx-music .hx-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+#hyper .hx-music .hx-title{grid-area:title;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hyper .hx-music .hx-ctl{display:contents}
+html body #hyper .hx-music button{justify-self:center;border:0;padding:0;width:36px;height:36px;background:none;color:inherit;font-size:13px}
+html body #hyper .hx-music [data-a=prev]{grid-area:prev}
+html body #hyper .hx-music [data-a=next]{grid-area:next}
+html body #hyper .hx-music [data-a=shuf]{grid-area:shuf}
+html body #hyper .hx-music [data-a=shuf][aria-pressed=true]{color:var(--accent-color)}
+html body #hyper .hx-music [data-a=play]{grid-area:play;width:52px;height:52px;border-radius:50%;font-size:19px;background:var(--accent-color);color:var(--background-color)}
+.hx-line{display:block;grid-area:line;position:relative;height:24px}
+.hx-line::before,.hx-line i{content:"";position:absolute;left:0;top:7px;height:10px}
+.hx-line::before{right:0;top:11px;height:2px;left:var(--prog,0%);background:color-mix(in srgb,var(--default-color) 30%,transparent)}
+.hx-line i{width:var(--prog,0%);background:var(--accent-color);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5Q5 0 10 5T20 5' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5Q5 0 10 5T20 5' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;animation:hx-wave 1s linear infinite}
+.hx-line input{position:absolute;inset:0;width:100%;margin:0;opacity:0}
+html.fx-off body #hyper#hyper,html.fx-off #hyper#hyper>*{transition:none!important}
+@media (prefers-reduced-motion:reduce){html body #hyper#hyper,#hyper#hyper>*{transition:none!important}}
+
+/* theme scrim from both side edges; animated wallpapers also get a flat 30% dim */
+html:root #adr{isolation:isolate}
+html:root #adr::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--background-color) 75%,transparent),transparent 24%,transparent 76%,color-mix(in srgb,var(--background-color) 75%,transparent))}
+html[data-wall]:not([data-wall=original]) #adr::before{background-color:color-mix(in srgb,var(--background-color) 30%,transparent)}
+
+/* solid, theme-aware surfaces replace the glass */
+html:root body #adr #adr-home :is(.adr-hero.adr-glass,.adr-about.adr-glass),html:root body #adr #adr-home .adr-conky.adr-conky>*{background:color-mix(in srgb,var(--accent-color) 6%,var(--background-color))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid color-mix(in srgb,var(--accent-color) 28%,transparent)!important;box-shadow:none!important}
+
+}
+@keyframes hx-wave{to{-webkit-mask-position:20px 0;mask-position:20px 0}}
+html.fx-off .hx-line i{animation:none}
+@media (prefers-reduced-motion:reduce){.hx-line i{animation:none}}

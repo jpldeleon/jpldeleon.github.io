@@ -2995,3 +2995,110 @@ html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-detail:not(:empty){m
 html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-detail:empty{display:none}
 @media (prefers-reduced-motion:reduce){html:root body .um-sheet.um-sheet.adr-layer.adr-layer .um-m-chip{transition:none}}
 }
+
+/* Android HyprXpand page */
+.ax-pane{display:none}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+.adr-sh-in{touch-action:pan-y}
+#adr-top .adr-sh-in>.adr-sh-pane{translate:var(--ax-a,0) 0}
+.ax-pane{--accent-color:var(--a);--wb-surface:var(--shell-surface);position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:10px 14px 44px;overflow:hidden;touch-action:none;translate:var(--ax-b,100%) 0;visibility:hidden}
+.adr-shade.open .ax-pane{visibility:visible}
+#adr-top .adr-shade.open .adr-sh-in>.adr-sh-pane,.adr-shade.open .ax-pane{transition:translate .35s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .55s var(--adr-spring)}
+#adr-top .adr-shade.open .adr-sh-in.ax-drag>.adr-sh-pane,.adr-shade.open .ax-drag>.ax-pane{transition:none}
+.adr-shade:not(.open) .ax-pane{opacity:0}
+.ax-pane>*{flex:none}
+.ax-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ax-pane button{border:0;color:inherit;font:inherit;background:color-mix(in srgb,currentColor 10%,transparent);cursor:pointer}
+.ax-pill{display:flex;align-items:center;gap:6px;min-width:0;height:36px;padding:0 10px;border-radius:999px;font-size:12px!important;text-align:left}
+.ax-pill span{min-width:0;line-height:1.15}
+.ax-pane [aria-pressed=true]{background:var(--a);color:var(--on-accent-color,var(--bg))}
+.ax-pane .ax-clocks{flex:1;min-height:0;align-content:center}
+.ax-clocks .hx-clock{padding:0;gap:3px}
+.ax-clocks .hx-clock svg{width:var(--ax-face);height:var(--ax-face)}
+.ax-clocks figcaption{font-size:11px;white-space:nowrap}
+.ax-clocks figcaption *{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ax-short figcaption b{white-space:normal;line-height:1.1}
+.ax-pane .hx-clock time{font-size:14px}
+.ax-pane .hx-clock small{opacity:.75;font-size:10px}
+.ax-short .hx-clock{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left;gap:6px}
+.ax-media{display:grid;gap:4px;padding:8px 10px 4px;border-radius:20px;background:color-mix(in srgb,var(--a) 14%,transparent)}
+.ax-row{display:flex;align-items:center;gap:8px;min-width:0}
+.ax-art{position:relative;isolation:isolate;flex:none;width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--a) 25%,transparent)}
+.ax-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ax-art::after{content:"";position:absolute;inset:0;background:var(--a);mix-blend-mode:color;opacity:.55}
+.ax-meta{flex:1;min-width:0;display:grid;line-height:1.3}
+.ax-meta *{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.ax-meta small{font-size:11px;opacity:.75}
+.ax-row button{flex:none;width:36px;height:36px;border-radius:50%;padding:0}
+.ax-pane .ax-row [data-x=play]{width:44px;height:44px;border-radius:16px;background:var(--a);color:var(--on-accent-color,var(--bg))}
+.ax-seek{flex:1;min-width:0;height:32px;display:flex;align-items:center;touch-action:none}
+.ax-seek svg{width:100%;height:24px;overflow:visible;fill:none;stroke-width:3;stroke-linecap:round}
+.ax-done{stroke:var(--a)}.ax-rest{stroke:currentColor;opacity:.3}.ax-seek circle{fill:var(--a)}
+@media (prefers-reduced-motion:reduce){.adr-shade .adr-sh-pane,.adr-shade .ax-pane{transition-duration:10ms!important}}
+@media (max-width:340px){#adr-top .ax-short .hx-clock svg{width:42px;height:42px}#adr-top .ax-short .hx-clock time{font-size:12px}#adr-top .ax-short .hx-clock{gap:4px}}
+/* sliders: desktop HyprXpand rules (.hx-low, .hx-row in waybar.css) with the Normal Expand palette */
+.ax-pane,#adr-top .adr-cs{--accent-color:var(--a);--card:color-mix(in srgb,var(--f) 8%,transparent)}
+#adr-top .adr-shade .adr-cs{display:block;height:auto}
+#adr-top .adr-sh-in .hx-low input{touch-action:none;background-image:linear-gradient(90deg,var(--accent-color) var(--p,50%),var(--card) var(--p,50%))!important}
+.adr-sh-in .hx-reset{flex:none;width:32px;height:28px;padding:0;border:0;border-radius:12px;color:inherit;font:inherit;background:color-mix(in srgb,var(--f) 10%,transparent);cursor:pointer}
+.adr-sh-in .hx-reset:disabled{opacity:.35;cursor:default}
+}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+#adr-top .adr-sh-in>.adr-sh-pane .adr-foot{visibility:hidden}
+#adr-top .adr-sh-in>.ax-foot{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:2;visibility:hidden}
+#adr-top .adr-shade.open .adr-sh-in>.ax-foot{visibility:visible}
+#adr-top .adr-shade{--adr-tile-h:40px}
+.adr-rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;flex:none;padding-bottom:8px}
+#adr-top .adr-round{width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:inherit;font-size:15px;background:color-mix(in srgb,var(--f) 12%,transparent);cursor:pointer;transition:background .3s,color .3s,scale .15s}
+#adr-top .adr-round:active{scale:.92}
+#adr-top .adr-round[aria-pressed=true]{background:var(--a);color:var(--on-accent-color,var(--bg))}
+.ax-pill{transition:background-color .45s,color .45s}
+.ax-pill.ax-flip{animation:ax-power .6s ease}
+.ax-pill.ax-flip i{animation:ax-spin .6s ease}
+@keyframes ax-power{0%{scale:1;box-shadow:0 0 0 0 var(--a)}30%{scale:.93;filter:brightness(.6)}65%{scale:1.04;filter:brightness(1.25);box-shadow:0 0 12px 1px var(--a)}100%{scale:1;box-shadow:0 0 0 0 transparent}}
+@keyframes ax-spin{from{rotate:0deg}to{rotate:360deg}}
+}
+@media (prefers-reduced-motion:reduce){.ax-pill.ax-flip,.ax-pill.ax-flip i{animation:none}}
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+#adr-top .adr-shade:not(.open) .adr-sh-in>.ax-foot{pointer-events:none}
+#adr-top .adr-shade.open .adr-sh-in>.ax-foot{transition:visibility 0s .16s}
+.adr-events{display:contents}
+.adr-shade.has-jn .adr-empty{display:none}
+.jn{flex:none;margin-bottom:6px;padding:8px 10px;border-radius:18px;background:color-mix(in srgb,var(--f) 12%,transparent)}
+.jn[hidden],.jn-form[hidden]{display:none}
+.jn-top,.jn-form{display:flex;align-items:center;gap:8px}
+.jn button{border:0;padding:0;color:inherit;font:inherit;background:transparent;cursor:pointer}
+.jn .jn-open{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left}
+.jn-open>i{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:var(--on-accent-color,var(--bg))}
+.jn-open>span{min-width:0;display:grid;line-height:1.3}
+.jn b,.jn small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+.jn em{font-style:normal;font-weight:400;font-size:10px;color:var(--a);margin-left:4px}
+.jn small{font-size:11px;color:var(--dim)}
+.jn .jn-reply{flex:none;padding:6px 4px;font-size:12px;font-weight:700;color:var(--a)}
+.jn-form{margin-top:8px}
+.jn-form input{flex:1;min-width:0;height:36px;box-sizing:border-box;padding:0 14px;border:1px solid var(--a);border-radius:999px;color:inherit;font:inherit;font-size:16px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.jn .jn-form button{width:36px;height:36px;border-radius:50%;color:var(--a)}
+.jn .jn-form button:disabled{opacity:.4}
+.adr-shade.replying .adr-sh-pane :is(.adr-tiles,.adr-rounds){display:none}
+.adr-bub.unread::before{background:var(--a,var(--accent-color))}
+}
+/* hero + Conky on Android: like the desktop Conky widgets, text sits straight on the wallpaper (no card, glass, border or shadow) */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body #adr #adr-home .adr-hero.adr-hero.adr-glass,html:root body #adr #adr-home .adr-conky.adr-conky.adr-conky>*{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+html:root body #adr #adr-home .adr-hero.adr-hero .role-code{background:transparent!important;box-shadow:none!important;border:0!important}
+html:root body #adr #adr-home .adr-conky.adr-conky.adr-conky>*{padding-left:8px!important;padding-right:8px!important}
+}
+/* About me: same treatment as the hero and Conky widgets */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root body #adr #adr-home .adr-about.adr-about.adr-glass,html:root body #adr #adr-home .adr-about.adr-about .adr-about-bar,html:root body #adr #adr-home .adr-about.adr-about .adr-about-body{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+}
+/* astronaut: a faint backdrop on Android, so the text over it stays readable */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html body .space-astronaut .space-astronaut-img{opacity:.14!important;filter:url(#space-tint)!important}
+}
+
+/* Android: on animated wallpapers, fade the artwork toward the theme background and outline the home text. No cards, no blur. */
+@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){
+html:root[data-wp] body #space-scene{opacity:.38!important}
+html:root[data-wp] body #adr #adr-home :is(.adr-hero,.adr-about,.adr-conky){text-shadow:0 0 2px var(--background-color),0 1px 4px var(--background-color)}
+}

@@ -277,6 +277,7 @@
     idle = setTimeout(function () { reset(); openHobbies(); }, 350);
   }
 
+  window.openHobbies = openHobbies;
   function openHobbies() {
     if (pop.open) return;
     var menu = document.getElementById('app-menu'), btn = document.getElementById('taskbar-menu-btn');

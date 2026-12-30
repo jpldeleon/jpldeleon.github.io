@@ -350,7 +350,7 @@
     '<div class="hx-ctl">' + btn('prev', 'backward-step', 'Previous') + btn('play', 'play', 'Play') + btn('next', 'forward-step', 'Next') + '</div>' +
     '<div class="hx-ctl">' + btn('shuf', 'shuffle', 'Shuffle') + '</div><small class="hx-next" hidden>Up next <img alt="Next song"></small></section>' +
     '<div class="hx-mid"><div class="hx-tiles">' + btn('anim', 'play', 'Animations') + btn('wall', 'user-astronaut', 'Wallpaper') + btn('theme', 'moon', 'Switch between dark and light') + btn('mute', 'bell', 'Notification sounds') + '</div>' +
-    '<div class="hx-low"><label><i class="fa-solid fa-volume-low hx-vi"></i><input class="hx-vol" type="range" max="100" value="30" aria-label="Music volume"></label>' +
+    '<div class="hx-low"><div class="hx-row"><label><i class="fa-solid fa-volume-low hx-vi"></i><input class="hx-vol" type="range" max="100" value="30" aria-label="Music volume"></label>' + btn('vreset', 'rotate-left', 'Reset volume') + '</div>' +
     '<div class="hx-row"><label><i class="fa-solid fa-circle-half-stroke"></i><input class="hx-con" type="range" min="70" max="130" aria-label="Contrast"></label>' + btn('reset', 'rotate-left', 'Reset contrast') + '</div></div>' +
     '<div class="hx-clocks">' + clockMarkup() + clockMarkup() + '</div></div>' +
     '<div class="hx-qm" role="group" aria-label="Quick Message"></div></div>');
@@ -399,10 +399,13 @@
       offset: new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' })
     };
   });
+  var sets = [clocks];
   function tickClocks() {
     var now = new Date();
     zones.forEach(function (z, i) {
-      var c = clocks[i], v = {};
+      var v = {};
+      sets.forEach(function (set) {
+      var c = set[i];
       z.parts.formatToParts(now).forEach(function (x) { v[x.type] = +x.value; });
       var turn = function (sel, deg) { c.querySelector(sel).setAttribute('transform', 'rotate(' + deg + ' 50 50)'); };
       turn('.hx-h', (v.hour % 12) * 30 + v.minute / 2);
@@ -415,6 +418,7 @@
       c.querySelector('time').textContent = z.time.format(now);
       c.querySelector('.hx-date').textContent = z.date.format(now);
       c.querySelector('svg').setAttribute('aria-label', z.city + ', ' + z.time.format(now));
+      });
     });
   }
   /* second clock takes the palette colour whose hue is furthest from the theme accent */
@@ -433,8 +437,7 @@
       var d = Math.abs(hue(v) - base); d = Math.min(d, 360 - d);
       if (d > far) { far = d; best = 'var(--pal-' + n + ')'; }
     });
-    clocks[0].style.setProperty('--c', 'var(--accent-color)');
-    clocks[1].style.setProperty('--c', best);
+    sets.forEach(function (set) { set[0].style.setProperty('--c', 'var(--accent-color)'); set[1].style.setProperty('--c', best); });
   }
 
   function tile(a, text, on, icon) {
@@ -456,24 +459,34 @@
   addEventListener('resize', freeze);
   /* wallpaper selector; the artwork script is fetched only when needed */
   var WALLS = [['original', 'user-astronaut', 'Original'], ['matrix', 'terminal', 'Matrix'], ['aurora', 'wind', 'Aurora'], ['fireflies', 'sun', 'Fireflies'],
-    ['clouds', 'cloud-moon', 'Moonlit Clouds'], ['jellyfish', 'water', 'Jellyfish'], ['seaweed', 'seedling', 'Seaweed'], ['forest', 'tree', 'Misty Forest'], ['kelp', 'leaf', 'Kelp Forest'], ['fungal', 'spa', 'Fungal Forest'], ['bliss', 'image', 'Windows XP Bliss'], ['sunrise', 'mountain-sun', 'Mountain Sunrise'], ['rancho', 'mountain', 'Rancho Cucamonga']];
+    ['clouds', 'cloud-moon', 'Moonlit Clouds'], ['jellyfish', 'water', 'Jellyfish'], ['forest', 'tree', 'Misty Forest'], ['fungal', 'spa', 'Fungal Forest'], ['bliss', 'image', 'Windows XP Bliss'], ['sunrise', 'mountain-sun', 'Mountain Sunrise'], ['rancho', 'mountain', 'Rancho Cucamonga']];
   function wallNow() { for (var i = 0; i < WALLS.length; i++) if (WALLS[i][0] === wp) return i; return 0; }
   var wp = 'original', wpLoading = false;
   try { wp = localStorage.getItem('wallpaper') || wp; } catch (e) { }
-  function applyWp() {
-    if (window.Wallpapers) return window.Wallpapers.set(wp);
-    if (wp === 'original' || wpLoading) return;
+  if (!WALLS[wallNow()] || WALLS[wallNow()][0] !== wp) wp = 'original';   /* a saved wallpaper that no longer exists */
+  function loadWp(done) {
+    if (wpLoading) return;
     wpLoading = true;
     var js = document.createElement('script');
-    js.src = 'assets/js/min/wallpapers.min.js?v=12';
-    js.onload = applyWp;
+    js.src = 'assets/js/min/wallpapers.min.js?v=19';
+    js.onload = done;
     js.onerror = function () { wpLoading = false; js.remove(); };
     document.head.appendChild(js);
+  }
+  function applyWp() {
+    if (window.Wallpapers) return window.Wallpapers.set(wp);
+    if (wp !== 'original') loadWp(applyWp);
+  }
+  /* toggling the wallpaper plays the same ink spread as the theme switch, from the tap point */
+  var tap = null;
+  addEventListener('pointerdown', function (e) { tap = { x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
+  function inkWp() {
+    if (window.InkTheme && !window.InkTheme.active()) window.InkTheme.run(applyWp, tap); else applyWp();
   }
   function nextWall() {
     wp = WALLS[(wallNow() + 1) % WALLS.length][0];
     try { localStorage.setItem('wallpaper', wp); } catch (e) { }
-    applyWp();
+    if (window.Wallpapers || wp === 'original') inkWp(); else loadWp(inkWp);
   }
   if (document.readyState === 'complete') applyWp(); else addEventListener('load', applyWp);
   function syncMute() {
@@ -523,9 +536,11 @@
     syncTiles();
     con.value = wbc.value;
     q('[data-a=reset]').disabled = +wbc.value === 100;
+    q('[data-a=vreset]').disabled = +vol.value === 30;
     vol.style.setProperty('--p', vol.value + '%');
     con.style.setProperty('--p', (con.value - 70) / 0.6 + '%');
     if (p.classList.contains('is-open')) { paintSurface(); tickClocks(); }
+    document.dispatchEvent(new Event('hx:sync'));
   }
   function tick() { clearInterval(timer); if (playing || p.classList.contains('is-open')) timer = setInterval(sync, 500); sync(); if (!raf) animate(); }
   function open(v) {
@@ -590,12 +605,30 @@
         events: { onReady: function () { ready = true; setVol(vol.value); player.playVideo(); }, onStateChange: function (e) {
           playing = e.data === 1;
           var b = q('[data-a=play]'); b.title = playing ? 'Stop' : 'Play'; b.setAttribute('aria-label', b.title); b.firstChild.className = 'fa-solid fa-' + (playing ? 'stop' : 'play'); tick();
-        }, onError: function () { q('.hx-title').textContent = 'Track unavailable'; } } });
+        }, onError: function () { q('.hx-title').textContent = 'Track unavailable'; sync(); } } });
     }
     var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
     s.onerror = function () { loading = false; s.remove(); q('.hx-title').textContent = 'Player blocked'; };
     window.onYouTubeIframeAPIReady = make; document.head.appendChild(s);
   }
+  /* shared with the Android HyprXpand page (lineageos.js): one player, one set of clocks */
+  window.HyperX = {
+    addClocks: function (box) { box.innerHTML = clockMarkup() + clockMarkup(); sets.push(box.querySelectorAll('.hx-clock')); paintClocks(); tickClocks(); },
+    tickClocks: tickClocks, paintClocks: paintClocks,
+    toggle: function () { if (!ready) start(); else if (playing) player.pauseVideo(); else { setVol(vol.value); player.playVideo(); } sync(); },
+    prev: function () { if (ready) player.previousVideo(); },
+    next: function () { if (ready) player.nextVideo(); },
+    shuffle: function () { if (ready) { player.setShuffle(shuffle = !shuffle); song = ''; sync(); } },
+    seek: function (r) { if (ready) { player.seekTo(r * player.getDuration(), true); sync(); } },
+    setVol: function (v) { setVol(v); sync(); },
+    anim: function () { setFx('fx-off'); sync(); },
+    wall: function () { nextWall(); sync(); },
+    state: function () {
+      return { title: q('.hx-title').textContent, artist: q('.hx-artist').textContent, art: q('.hx-art img').getAttribute('src'),
+        playing: playing, shuffle: shuffle, vol: +vol.value, wall: WALLS[wallNow()][2],
+        pos: ready ? player.getCurrentTime() || 0 : 0, len: ready ? player.getDuration() || 0 : 0 };
+    }
+  };
   p.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var k = b.dataset.a;
@@ -607,6 +640,7 @@
     else if (k === 'wall') nextWall();
     else if (k === 'theme' && window.SiteTheme) window.SiteTheme.next();
     else if (k === 'mute' && window.NotifSound) window.NotifSound.toggle();
+    else if (k === 'vreset') setVol(30);
     else if (k === 'reset') { wbc.value = 100; wbc.dispatchEvent(new Event('input')); }
     sync();
   });

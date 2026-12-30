@@ -634,7 +634,7 @@
   var scene = document.getElementById('space-scene'), root = document.documentElement;
   if (!scene) return;
   /* what needs a zone: add selectors here */
-  var UI = '.hero-sidebar-inner,.cky-widget,.waybar>*,.top-panel';
+  var UI = '.cky-widget,.top-panel';
   var layer = document.createElement('div'), zones = [], timer = 0;
   layer.className = 'contrast-zones';
   scene.appendChild(layer);

@@ -48,17 +48,17 @@
       <div class="adr-tiles">
         <button class="adr-tile" data-tile="theme" type="button"><span class="ic"><i class="fa-solid fa-palette"></i></span><span class="tx"><b>Theme</b><small></small></span></button>
         <button class="adr-tile" data-tile="chat" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><span class="tx"><b>Chat</b></span></button>
-        <button class="adr-tile" data-tile="restart" type="button"><span class="ic"><i class="fa-solid fa-rotate-right"></i></span><span class="tx"><b>Restart</b></span></button>
         <button class="adr-tile" data-tile="sysinfo" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-desktop"></i></span><span class="tx"><b>System</b><small>Information</small></span></button>
+        <button class="adr-tile" data-tile="qm" type="button" aria-haspopup="dialog"><span class="ic"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span><span class="tx"><b>Quick</b><small>Message</small></span></button>
       </div>
-      <div class="adr-cs" role="group" aria-label="Contrast">
-        <i class="adr-cs-ic fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
-        <div class="adr-cs-rail">
-          <span class="adr-cs-bar"><span class="adr-cs-fill"></span></span>
-          <span class="adr-cs-thumb" aria-hidden="true"></span>
-          <input type="range" min="50" max="150" step="1" value="100" aria-label="Contrast">
-          <button class="adr-cs-reset" type="button" aria-label="Reset contrast" title="Reset contrast" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-        </div>
+      <div class="adr-rounds">
+        <button class="adr-round" type="button" data-round="restart" aria-label="Restart" title="Restart"><i class="fa-solid fa-power-off" aria-hidden="true"></i></button>
+        <button class="adr-round" type="button" data-round="closeall" aria-label="Close all chat bubbles" title="Close all chat bubbles"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="adr-round" type="button" data-round="resume" aria-label="Download resume" title="Download resume"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+        <button class="adr-round" type="button" data-round="mute" aria-pressed="false" aria-label="Mute notifications" title="Mute notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i></button>
+      </div>
+      <div class="adr-cs hx-low" role="group" aria-label="Contrast">
+        <div class="hx-row"><label><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><input type="range" min="70" max="130" value="100" aria-label="Contrast"></label><button class="hx-reset" type="button" aria-label="Reset contrast" title="Reset contrast" disabled><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button></div>
       </div>
       <div class="adr-nhead"><span class="adr-lab">Notifications</span><button class="adr-clear" type="button">CLEAR ALL</button></div>
       <div class="adr-list" role="log" aria-live="polite"></div>
@@ -322,7 +322,7 @@
     const html = events.map(e => row(e.icon, e.title, e.ts, e.text)).join('');
     const keep = render.done ? list.scrollTop : 0;      // first render: nothing to preserve, and the read would force a layout
     render.done = true;
-    list.innerHTML = html || '<div class="adr-empty">No notifications</div>';
+    (list.querySelector('.adr-events') || list.appendChild(Object.assign(document.createElement('div'), { className: 'adr-events' }))).innerHTML = html || '<div class="adr-empty">No notifications</div>';
     if (keep) list.scrollTop = keep;
     if (shadeOpen) fitShade();
     $('.adr-clear', shade).style.display = events.length ? '' : 'none';
@@ -375,8 +375,11 @@
     pane.style.height = 'auto'; list.style.display = 'none';
     const controls = pane.offsetHeight;                      // everything except the list (tiles, contrast, header, footer)
     list.style.display = prev; pane.style.height = '';
-    const h = Math.max(Math.round(innerHeight / 2), controls + 72);   // on very short screens keep the controls plus a couple of rows
-    shade.style.setProperty('--adr-open-h', Math.min(h, Math.round(innerHeight * .92)) + 'px');
+    const h = Math.max(Math.round(innerHeight / 2), controls + 60);   // on very short screens keep the controls plus a couple of rows
+    const key = innerWidth + 'x' + innerHeight;
+    const next = Math.max(Math.min(h, Math.round(innerHeight * .92)), fitShade.key === key ? fitShade.h : 0);
+    fitShade.key = key; fitShade.h = next;
+    shade.style.setProperty('--adr-open-h', next + 'px');
   };
   let shadeFitFrame = 0;
   window.addEventListener('resize', () => {
@@ -466,6 +469,7 @@
         }
       }
       else if (k === 'chat') { setShade(false); if (window.jptOpen) jptOpen(); }
+      else if (k === 'qm') { setShade(false); if (window.QuickMessage) QuickMessage.open(); }
       else if (k === 'sysinfo') { setShade(false); if (window.SysInfo) SysInfo.open(); }
       else if (k === 'restart') { setShade(false); closeWindows(); resetContrast(); const r = $('#panel-restart-btn'); if (r) r.click(); else location.reload(); }
       return;
@@ -473,18 +477,36 @@
     if (ev.target.closest('.adr-clear')) { events.length = 0; render(); return; }
     if (ev.target.closest('[data-app],[data-toolbox-open]')) setShade(false);       // Resume / Projects buttons: the window opens, the shade closes
   });
+  /* circular tiles: each reuses the page's existing action */
+  const muteBtn = $('[data-round="mute"]', shade);
+  const paintMute = () => {
+    const off = !!window.NotifSound && !NotifSound.on, label = off ? 'Unmute notifications' : 'Mute notifications';
+    muteBtn.setAttribute('aria-pressed', String(off)); muteBtn.setAttribute('aria-label', label); muteBtn.title = label;
+    muteBtn.firstElementChild.className = 'fa-solid fa-' + (off ? 'bell-slash' : 'bell');
+  };
+  $('.adr-rounds', shade).addEventListener('click', ev => {
+    const b = ev.target.closest('[data-round]');
+    if (!b) return;
+    const k = b.dataset.round;
+    if (k === 'restart') { setShade(false); closeWindows(); resetContrast(); const r = $('#panel-restart-btn'); if (r) r.click(); else location.reload(); }
+    else if (k === 'closeall') closeWindows();
+    else if (k === 'resume') { const a = $('a[download][href$=".pdf"]'); if (a) a.click(); }
+    else if (window.NotifSound) { NotifSound.toggle(); paintMute(); }
+  });
+  document.addEventListener('notif:sound', paintMute);
+  window.addEventListener('load', paintMute); paintMute();
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && shadeOpen) setShade(false); });
 
   /* ───────── contrast slider (replaces the Tools tile): thin bar 50%-150%, reset button sits on the end of the bar, remembered ───────── */
   const PHONE_Q = '(max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px)';
   const phoneMQ = window.matchMedia(PHONE_Q);
   const CS_KEY = 'jp-contrast';
-  const csBox = $('.adr-cs', shade), csRail = $('.adr-cs-rail', shade), csIn = $('input', csRail), csReset = $('.adr-cs-reset', shade);
+  const csBox = $('.adr-cs', shade), csIn = $('input', csBox), csReset = $('.hx-reset', csBox);
   let contrast = 100;
-  try { const v = parseInt(localStorage.getItem(CS_KEY), 10); if (v >= 50 && v <= 150) contrast = v; } catch (e) { /* storage blocked: start at 100% */ }
+  try { const v = parseInt(localStorage.getItem(CS_KEY), 10); if (v) contrast = Math.min(130, Math.max(70, v)); } catch (e) { /* storage blocked: start at 100% */ }
   const applyContrast = () => { document.documentElement.style.filter = phoneMQ.matches && contrast !== 100 ? 'contrast(' + (contrast / 100) + ')' : ''; };
   const paintContrast = () => {
-    csRail.style.setProperty('--p', String(contrast - 50));   // 50% -> 0, 100% -> 50, 150% -> 100
+    csIn.style.setProperty('--p', (contrast - 70) / 0.6 + '%');
     csIn.value = String(contrast);
     csIn.setAttribute('aria-valuetext', contrast + ' percent');
     csReset.disabled = contrast === 100;
@@ -949,6 +971,7 @@
   };
   const go = dir => {
     const cur = sheet(), i = PAGES.indexOf(cur ? cur.dataset.wmApp : null), next = i + dir;
+    if (!cur) return;                                     // on the home screen: swipes open nothing
     const nav = document.querySelector('.adr-nav');
     if (i < 0 || next < 0 || next >= PAGES.length || !nav) return;
     // a press on the nav folds the open sheet, same as tapping it
@@ -972,4 +995,224 @@
     // ignore mostly-vertical drags
     if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.7) go(dx < 0 ? 1 : -1);
   }, { capture: true, passive: true });
+})();
+
+/* ═════════════ Android HyprXpand: second page of the Quick Settings panel (swipe left / right) ═════════════ */
+(() => {
+  'use strict';
+  const shade = document.getElementById('adr-shade'), H = window.HyperX;
+  if (!shade || !H) return;
+  const host = shade.querySelector('.adr-sh-in'), main = host.querySelector('.adr-sh-pane'), cs = main.querySelector('.adr-cs input');
+  const root = document.documentElement;
+  const ic = n => `<i class="fa-solid fa-${n}" aria-hidden="true"></i>`;
+  const btn = (a, i, t) => `<button type="button" data-x="${a}" aria-label="${t}">${ic(i)}</button>`;
+  const pill = (a, i, t) => `<button type="button" class="ax-pill" data-x="${a}">${ic(i)}<span>${t}</span></button>`;
+  const range = (a, i, min, max, t, r, rt) => `<div class="hx-row"><label>${ic(i)}<input type="range" data-x="${a}" min="${min}" max="${max}" aria-label="${t}"></label><button type="button" class="hx-reset" data-x="${r}" aria-label="${rt}" title="${rt}">${ic('rotate-left')}</button></div>`;
+  const x = document.createElement('div');
+  x.className = 'ax-pane'; x.inert = true;
+  x.innerHTML = `<div class="ax-clocks hx-clocks"></div>
+    <div class="ax-pills">${pill('anim', 'play', 'Animations')}${pill('wall', 'user-astronaut', 'Wallpaper')}${pill('theme', 'palette', 'Theme')}${pill('john', 'gamepad', 'John off the wall')}</div>
+    <div class="hx-low">${range('vol', 'volume-low', 0, 100, 'Music volume', 'vreset', 'Reset volume')}${range('con', 'circle-half-stroke', 70, 130, 'Contrast', 'creset', 'Reset contrast')}</div>
+    <section class="ax-media" aria-label="Media player">
+      <div class="ax-row"><span class="ax-art"><img alt="" hidden>${ic('music')}</span><span class="ax-meta"><b></b><small></small></span>${btn('shuf', 'shuffle', 'Shuffle')}${btn('play', 'play', 'Play')}</div>
+      <div class="ax-row">${btn('prev', 'backward-step', 'Previous')}<div class="ax-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100"><svg aria-hidden="true"><path class="ax-rest"/><path class="ax-done"/><circle r="6" cy="12"/></svg></div>${btn('next', 'forward-step', 'Next')}</div>
+    </section>`;
+  const foot = main.querySelector('.adr-foot').cloneNode(true);          // same CAVA bars, same tap-to-close
+  foot.classList.add('ax-foot');
+  host.append(x, foot);
+  const q = s => x.querySelector(s);
+  H.addClocks(q('.ax-clocks'));
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  let page = 0, drag = null, scrub = null, raf = 0, phase = 0;
+  const live = () => page === 1 && shade.classList.contains('open');
+
+  function wave() {
+    const s = H.state(), w = q('.ax-seek').clientWidth - 12;
+    if (w <= 0) return;
+    const r = scrub !== null ? scrub : s.len ? Math.min(1, s.pos / s.len) : 0, end = 6 + w * r;
+    let d = 'M6 12';
+    for (let i = 6; i <= end; i += 3) d += 'L' + i + ' ' + (12 + (s.playing ? 3 : 0) * Math.sin(i / 5 - phase)).toFixed(1);
+    q('.ax-done').setAttribute('d', d);
+    q('.ax-rest').setAttribute('d', 'M' + end + ' 12H' + (w + 6));
+    q('circle').setAttribute('cx', end);
+    q('.ax-seek').setAttribute('aria-valuenow', Math.round(r * 100));
+  }
+  function loop() {
+    raf = 0;
+    if (!live() || !H.state().playing || still.matches || root.classList.contains('fx-off') || document.hidden) return;
+    phase += .12; wave(); raf = requestAnimationFrame(loop);
+  }
+  function paint() {
+    if (!shade.classList.contains('open')) return;
+    const s = H.state(), off = root.classList.contains('fx-off'), img = q('.ax-art img');
+    q('.ax-meta b').textContent = s.title; q('.ax-meta small').textContent = s.artist;
+    if (s.art && img.getAttribute('src') !== s.art) { img.src = s.art; img.hidden = false; }
+    const icon = (a, n) => { q(`[data-x=${a}] i`).className = 'fa-solid fa-' + n; };
+    icon('play', s.playing ? 'pause' : 'play'); q('[data-x=play]').setAttribute('aria-label', s.playing ? 'Pause' : 'Play');
+    icon('anim', off ? 'pause' : 'play');
+    q('[data-x=anim]').setAttribute('aria-pressed', !off);
+    q('[data-x=shuf]').setAttribute('aria-pressed', s.shuffle);
+    q('[data-x=wall] span').textContent = s.wall;
+    q('[data-x=wall]').setAttribute('aria-pressed', s.wall !== 'Original');
+    q('[data-x=theme]').setAttribute('aria-pressed', !!(window.SiteTheme && SiteTheme.isLight()));
+    q('[data-x=theme] span').textContent = window.SiteTheme ? SiteTheme.name() : 'Theme';
+    [['vol', s.vol, 0, 100], ['con', +cs.value, 70, 130]].forEach(([a, v, lo, hi]) => { const e = q(`input[data-x=${a}]`); e.value = v; e.style.setProperty('--p', (v - lo) / (hi - lo) * 100 + '%'); });
+    q('[data-x=vreset]').disabled = s.vol === 30;
+    q('[data-x=creset]').disabled = +cs.value === 100;
+    wave(); if (!raf) loop();
+  }
+  /* The panel keeps Normal Expand's size. Clocks take the height that is left; very short screens scale the page. */
+  function fit() {
+    if (!shade.classList.contains('open')) return;
+    const box = q('.ax-clocks'), h = parseFloat(getComputedStyle(shade).getPropertyValue('--adr-open-h')) || innerHeight / 2;
+    x.style.zoom = ''; x.classList.remove('ax-short');
+    const other = [...x.children].reduce((n, c) => n + (c === box ? 0 : c.offsetHeight), 0) + 74;
+    const room = h - other;
+    x.classList.toggle('ax-short', room < 140);
+    x.style.setProperty('--ax-face', Math.max(40, room < 140 ? Math.min(72, room - 6) : Math.min(104, room - 66)) + 'px');
+    const need = other + box.offsetHeight;
+    if (need > h) x.style.zoom = h / need;
+    wave();
+  }
+  /* a = Normal Expand, b = HyprXpand, in % of the panel width */
+  const put = (a, b) => { host.style.setProperty('--ax-a', a + '%'); host.style.setProperty('--ax-b', b + '%'); };
+  function go(n, off = n ? -1 : 1) {                       // off: the side the hidden page rests on
+    page = n; host.classList.remove('ax-drag');
+    put(n ? off * 100 : 0, n ? 0 : off * 100);
+    const open = shade.classList.contains('open');
+    main.inert = !open || n === 1; x.inert = !open || n === 0;
+    if (n === 1) { H.tickClocks(); H.paintClocks(); paint(); }
+  }
+
+  host.addEventListener('touchstart', e => {
+    drag = null;
+    if (!shade.classList.contains('open') || e.touches.length !== 1 || e.target.closest('input, .adr-cs, .hx-row, .ax-seek')) return;
+    const t = e.touches[0];
+    drag = { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, on: false };
+  }, { passive: true });
+  host.addEventListener('touchmove', e => {
+    if (!drag) return;
+    const dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; }
+      drag.on = true; host.classList.add('ax-drag'); fit(); paint();
+    }
+    drag.dx = dx;
+    if (e.cancelable) e.preventDefault();
+    const d = Math.max(-1, Math.min(1, dx / host.clientWidth)) * 100, other = d < 0 ? d + 100 : d - 100;
+    if (page) put(other, d); else put(d, other);
+  }, { passive: false });
+  let swiped = 0;
+  const end = e => {
+    const d = drag; drag = null;
+    if (!d || !d.on) return;
+    e.stopPropagation(); swiped = Date.now();                          // not also a swipe-up-to-close or a tap
+    const far = Math.abs(d.dx) > host.clientWidth * .28 || (Math.abs(d.dx) > 40 && Math.abs(d.dx) / (e.timeStamp - d.t) > .5);
+    const dir = d.dx < 0 ? -1 : 1;
+    if (e.type === 'touchend' && far) go(1 - page, dir); else go(page, -dir);
+  };
+  host.addEventListener('touchend', end);
+  host.addEventListener('touchcancel', end);
+  host.addEventListener('click', e => { if (Date.now() - swiped < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  const close = () => shade.querySelector('.adr-grab').click();
+  let openedAt = 0;
+  foot.addEventListener('click', () => { if (Date.now() - openedAt > 450) close(); });
+  foot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } });
+  x.addEventListener('click', e => {
+    const b = e.target.closest('button[data-x]');
+    if (!b) return;
+    const k = b.dataset.x;
+    if (k === 'theme' || k === 'wall') { b.classList.remove('ax-flip'); void b.offsetWidth; b.classList.add('ax-flip'); }
+    if (k === 'anim') H.anim(); else if (k === 'wall') H.wall();
+    else if (k === 'theme') { if (window.SiteTheme) setTimeout(() => { SiteTheme.next(); paint(); }, 320); }      // let the switch play first
+    else if (k === 'john') { close(); setTimeout(() => window.openHobbies && openHobbies(), 0); }
+    else if (k === 'vreset') H.setVol(30);
+    else if (k === 'creset') { cs.value = 100; cs.dispatchEvent(new Event('input')); cs.dispatchEvent(new Event('change')); }
+    else if (k === 'play') H.toggle(); else if (k === 'prev') H.prev(); else if (k === 'next') H.next(); else if (k === 'shuf') H.shuffle();
+    paint();
+  });
+  x.addEventListener('input', e => {
+    const k = e.target.dataset.x, v = e.target.value;
+    if (k === 'vol') H.setVol(v);
+    else { cs.value = v; cs.dispatchEvent(new Event('input')); cs.dispatchEvent(new Event('change')); }
+    paint();
+  });
+  const seek = q('.ax-seek');
+  const at = e => { const r = seek.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  seek.addEventListener('pointerdown', e => { seek.setPointerCapture(e.pointerId); scrub = at(e); wave(); });
+  seek.addEventListener('pointermove', e => { if (scrub !== null) { scrub = at(e); wave(); } });
+  seek.addEventListener('pointerup', e => { const r = at(e); scrub = null; H.seek(r); wave(); });
+  seek.addEventListener('pointercancel', () => { scrub = null; wave(); });
+  seek.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key], s = H.state(); if (d && s.len) { e.preventDefault(); H.seek(Math.max(0, s.pos + d) / s.len); } });
+  ['touchstart', 'touchmove', 'touchend'].forEach(t => x.querySelectorAll('input, .ax-seek').forEach(el => el.addEventListener(t, e => e.stopPropagation(), { passive: true })));
+
+  document.addEventListener('hx:sync', () => { if (live()) paint(); });
+  setInterval(() => { if (live() && !document.hidden) H.tickClocks(); }, 1000);
+  new MutationObserver(() => { if (live()) { H.paintClocks(); paint(); fit(); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  let was = false;
+  new MutationObserver(() => {
+    const open = shade.classList.contains('open');
+    if (open === was) { if (open) fit(); return; }   // panel height changed: refit
+    was = open;
+    if (open) { openedAt = Date.now(); go(0); requestAnimationFrame(fit); } else { x.inert = true; setTimeout(() => { if (!was) go(0); }, 600); }
+  }).observe(shade, { attributes: true, attributeFilter: ['class', 'style'] });
+  addEventListener('resize', () => requestAnimationFrame(fit));
+})();
+
+/* ═════════════ Jampol "1 New Message" notification (Normal Expand). The chatbot keeps the only conversation:
+   this reads its messages and replies through its own input and Send button. ═════════════ */
+(() => {
+  'use strict';
+  const shade = document.getElementById('adr-shade'), list = shade && shade.querySelector('.adr-list');
+  if (!list) return;
+  const card = document.createElement('div');
+  card.className = 'jn';
+  card.innerHTML = `<div class="jn-top"><button type="button" class="jn-open"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i><span><b>Jampol <em>1 New Message</em></b><small>Hi there! 👋 I'm Jampol. Ask me anything about my work.</small></span></button><button type="button" class="jn-reply" aria-expanded="false">Reply</button></div>
+    <form class="jn-form" hidden><input type="text" maxlength="200" placeholder="Reply to Jampol" aria-label="Reply to Jampol" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Send" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form>`;
+  list.prepend(card);
+  const form = card.querySelector('form'), input = form.querySelector('input'), sendBtn = form.querySelector('button'), reply = card.querySelector('.jn-reply');
+  let unread = true, seen = 0, root = null;
+  const bubbles = () => window.adrBubbles;
+  const viewing = () => !!root && root.classList.contains('open') && !(bubbles() && bubbles().has('chat') && bubbles().isCollapsed('chat'));
+  const collapseReply = () => { form.hidden = true; input.value = ''; sendBtn.disabled = true; reply.setAttribute('aria-expanded', 'false'); shade.classList.remove('replying'); };
+  function paint() {
+    card.hidden = false;                                  // stays as the way into Jampol
+    card.querySelector('em').hidden = !unread;
+    shade.classList.add('has-jn');
+    if (!unread) collapseReply();
+    if (bubbles() && bubbles().has('chat')) bubbles().badge('chat', unread);
+  }
+  function read() {
+    const lines = [...root.querySelectorAll('.jpt-out .jpt-ln:not(.u)')].filter(l => !l.querySelector('.jpt-wait'));
+    const last = lines[lines.length - 1];
+    if (viewing()) unread = false; else if (lines.length > seen) unread = true;
+    seen = lines.length;
+    if (last && last.textContent.trim()) card.querySelector('small').textContent = last.textContent.trim();
+    paint();
+  }
+  const wait = setInterval(() => {                       // chatbot.js loads after the page does
+    const out = document.querySelector('.jpt-out');
+    if (!out) return;
+    clearInterval(wait);
+    root = out.closest('.jpt');
+    new MutationObserver(read).observe(out, { childList: true, subtree: true, characterData: true });
+    const state = new MutationObserver(() => { if (viewing()) { unread = false; paint(); } });
+    [root, root.querySelector('#jpt-win')].forEach(el => el && state.observe(el, { attributes: true, attributeFilter: ['class'] }));
+    read();
+  }, 500);
+  function openChat(text) {
+    if (!window.jptOpen) return;
+    shade.querySelector('.adr-grab').click();             // close the panel
+    jptOpen();
+    const box = document.querySelector('.jpt-in input'), go = document.querySelector('.jpt-send');
+    if (text && box && go) { box.value = text; box.dispatchEvent(new Event('input')); go.click(); }
+  }
+  card.querySelector('.jn-open').addEventListener('click', () => openChat());
+  reply.addEventListener('click', () => { form.hidden = false; reply.setAttribute('aria-expanded', 'true'); shade.classList.add('replying'); input.focus(); list.scrollTop = 0; });
+  input.addEventListener('input', () => { sendBtn.disabled = !input.value.trim(); });
+  form.addEventListener('submit', e => { e.preventDefault(); const text = input.value.trim(); if (text) openChat(text); });
+  new MutationObserver(() => { if (!shade.classList.contains('open') && !form.hidden) collapseReply(); }).observe(shade, { attributes: true, attributeFilter: ['class'] });
+  paint();
 })();
