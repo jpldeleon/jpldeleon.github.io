@@ -481,7 +481,9 @@
   var tap = null;
   addEventListener('pointerdown', function (e) { tap = { x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
   function inkWp() {
-    if (window.InkTheme && !window.InkTheme.active()) window.InkTheme.run(applyWp, tap); else applyWp();
+    var name = WALLS[wallNow()][2];
+    function toast() { if (window.NotifToast) window.NotifToast('theme', 'Wallpaper: ' + name); }
+    if (window.InkTheme && !window.InkTheme.active()) window.InkTheme.run(applyWp, tap).then(toast); else { applyWp(); toast(); }
   }
   function nextWall() {
     wp = WALLS[(wallNow() + 1) % WALLS.length][0];
