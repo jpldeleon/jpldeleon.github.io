@@ -82,10 +82,8 @@
   html:root body .app-menu.app-menu.app-menu { --fill-hover: var(--pop-hover); }
   html:root body #um-pop :is(.um-row, .um-tab:not([aria-selected="true"])):hover,
   html:root body #notif-pop .notif-act:hover:not(:disabled),
-  html:root body .jpt:not(.adr-on) .jpt-win .jpt-bar button:hover,
-  html:root body .jpt:not(.adr-on) .jpt-win .jpt-chips button:hover { background: var(--pop-hover); }
-  html:root body #um-pop .um-row,
-  html:root body .jpt:not(.adr-on) .jpt-win .jpt-chips button { border-radius: 10px; }
+  html:root body .jpt:not(.adr-on) .jpt-win .jpt-bar button:hover { background: var(--pop-hover); }
+  html:root body #um-pop .um-row { border-radius: 10px; }
 
   /* CLOSED: a sliver resting on the notch */
   html:root body #um-pop:not(.open),

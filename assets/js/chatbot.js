@@ -69,12 +69,13 @@
 .jpt .jpt-ln .jpt-cmd:hover{color:var(--ac)}
 .jpt .jpt-ln .jpt-cmd:focus-visible{outline:0;color:var(--on);background:var(--ac)}
 
-/* suggestions: small conversation starters, only while the conversation is empty */
-.jpt-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;flex:none}
-.jpt-chips[hidden]{display:none}
-.jpt .jpt-chips .jpt-cmd{font:inherit;font-size:12.5px;line-height:1.3;color:var(--dim);background:var(--raise);border:0;border-radius:8px;padding:5px 11px;margin:0;cursor:pointer;text-decoration:none;transition:background-color .15s ease,color .15s ease}
-.jpt .jpt-chips .jpt-cmd:hover{color:var(--fg);background:var(--hov)}
-.jpt .jpt-chips .jpt-cmd:focus-visible{outline:0;color:var(--on);background:var(--ac)}
+
+/* flat, solid surface shared with the notch; tonal bubbles; conversation rests above the input */
+html:root body .jpt .jpt-win.jpt-win:not(#_){--jpt-base:var(--ui,var(--shell-surface,var(--surface-color)));background:var(--jpt-base)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root body .jpt .jpt-win .jpt-out:not(#_){background:transparent!important}
+html:root body .jpt .jpt-win .jpt-out .jpt-ln:not(#_){background:color-mix(in srgb,var(--default-color) 9%,var(--jpt-base))!important;color:var(--default-color);border:0;box-shadow:none}
+html:root body .jpt .jpt-win .jpt-out .jpt-ln.u:not(#_){background:color-mix(in srgb,var(--accent-color) 22%,var(--jpt-base))!important}
+.jpt-out>:first-child{margin-top:auto}
 
 /* composer: + on the left, the field in the middle, send on the right */
 .jpt-comp{position:relative;flex:none;padding:10px 12px 12px}
@@ -175,7 +176,6 @@
         <button class="jpt-ib jpt-x" type="button" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="jpt-out" role="log" aria-live="polite"></div>
-      <div class="jpt-chips" role="group" aria-label="Suggested questions"></div>
       <div class="jpt-comp">
         <div class="jpt-in">
           <button class="jpt-ib jpt-plus" type="button" aria-label="Choose a topic" title="Topics" aria-haspopup="menu" aria-expanded="false" aria-controls="jpt-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -200,26 +200,10 @@
     if (ev.target.closest('[data-theme-choice]')) { requestAnimationFrame(tint); setTimeout(tint, 150); }
   });
   const $ = s => root.querySelector(s);
-  const out = $('.jpt-out'), input = $('.jpt-in input'), chips = $('.jpt-chips');
+  const out = $('.jpt-out'), input = $('.jpt-in input');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hist = []; let hi = 0, booted = false;
   let launcher = null;   // the taskbar button (set by mountLauncher)
-
-  /* conversation starters (shown only while the chat is empty): label = what the visitor "asks", q = the existing topic it opens */
-  const STARTERS = [
-    { label: 'Who are you?', q: 'about' },
-    { label: 'Where have you worked?', q: 'experience' },
-    { label: 'What are your skills?', q: 'skills' },
-    { label: 'What have you built?', q: 'projects' },
-    { label: 'What do you do for fun?', q: 'hobbies' },
-    { label: 'How can I contact you?', q: 'contact' }
-  ];
-  STARTERS.forEach(s => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'jpt-cmd'; b.dataset.q = s.q; b.dataset.label = s.label; b.textContent = s.label;
-    chips.appendChild(b);
-  });
-  const syncChips = () => { chips.hidden = !!out.querySelector('.jpt-ln.u'); };
 
   /* + menu: the existing sections, each opening its existing answer */
   const MENU = [
@@ -283,7 +267,6 @@
     p.innerHTML = html;
     out.appendChild(p);
     out.scrollTop = out.scrollHeight;
-    if (cls === 'u') syncChips();
     return p;
   };
 
@@ -315,10 +298,28 @@
     root.classList.remove('open', 'adr-on');
   }
 
+  /* one greeting per page load, never the same as the previous load */
+  const GREETINGS = [
+    "Hi there! 👋 I'm **Jampol**. It's lovely to have you here. What would you like to know?",
+    "Hello, friend! 😊 Thank you for stopping by. I'm **Jampol**, happy to help.",
+    "You found me! 🚀 I'm **Jampol**. Ask away, no spacesuit required.",
+    "Welcome aboard! 🪐 I'm **Jampol**, your humble guide around this little corner of space.",
+    "Hey! Thanks for visiting, it really means a lot. 💚 I'm **Jampol**. What are you curious about?",
+    "Beep boop... just kidding, hi! 😄 I'm **Jampol**. Ask me about my work or what I'm into.",
+    "Hi, stargazer! ✨ I'm **Jampol**. I'm so glad you orbited by.",
+    "Good to see you! I'm **Jampol**. I'll do my best to answer, so ask me anything. 🙂"
+  ];
+  let last = -1;
+  try { last = Number(localStorage.getItem('jpt-greeting') ?? -1); } catch (e) { /* storage blocked */ }
+  let pick = Math.floor(Math.random() * GREETINGS.length);
+  if (pick === last) pick = (pick + 1) % GREETINGS.length;
+  try { localStorage.setItem('jpt-greeting', pick); } catch (e) { /* storage blocked */ }
+  const GREETING = GREETINGS[pick];
+
   function boot() {
     if (booted) return;
     booted = true;
-    print(fmt(`Hi there! 👋 I'm **Jampol**. Ask me anything about my work or what I'm into, or pick a question below.`), 's');
+    print(fmt(GREETING), 's');
   }
 
   /* typewriter for bot replies: reveals text node by node so links, bold and
@@ -383,8 +384,7 @@
     if (typer) typer.skip();
     out.innerHTML = '';
     convo.length = 0;
-    print(fmt('Fresh start! Pick a question below or type {{help}} to begin again.'), 's');
-    syncChips();
+    print(fmt('Fresh start! Ask me anything, or type {{help}} to begin again.'), 's');
     setMenu(false);
   }
 
@@ -557,7 +557,7 @@
   /* optional hooks for other buttons */
   window.jptReset = () => {
     if (typer) typer.skip();
-    out.innerHTML = ''; booted = false; hist.length = 0; hi = 0; syncChips(); setMenu(false);
+    out.innerHTML = ''; booted = false; hist.length = 0; hi = 0; setMenu(false);
     input.value = ''; syncSend(); toggle(false);
   };
   window.jptOpen = () => toggle(true);

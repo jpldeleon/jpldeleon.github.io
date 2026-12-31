@@ -348,7 +348,6 @@ html:root body .jpt .jpt-win .jpt-out {
   border-radius: var(--wm-r-view);
   background: var(--background-color);
 }
-html:root body .jpt .jpt-win .jpt-chips { padding-left: var(--wm-inset); padding-right: var(--wm-inset); }
 html:root body .jpt .jpt-win .jpt-comp { padding: 8px var(--wm-inset) var(--wm-inset); }
 html:root body .jpt .jpt-win .jpt-in { border-radius: var(--wm-r-view); }
 
@@ -418,7 +417,7 @@ html.ref-desk .wm-project-card:focus-visible{outline:2px solid var(--accent-colo
 
 /* Chat and Quick Message modules */
 html.ref-desk .jpt{--bn-open:cubic-bezier(.05,.7,.1,1);--bn-close:cubic-bezier(.3,0,.8,.15);--bn-t-o:.4s;--bn-t-c:.18s}
-html.ref-desk body .jpt .jpt-win :is(.jpt-chips button,.jpt-comp):not(#_){background:var(--ref-mod)!important;border:0!important;box-shadow:none!important;border-radius:var(--ref-mr)!important}
+html.ref-desk body .jpt .jpt-win .jpt-comp:not(#_){background:var(--ref-mod)!important;border:0!important;box-shadow:none!important;border-radius:var(--ref-mr)!important}
 html.ref-desk body .jpt .jpt-win .jpt-out:not(#_){min-height:0;flex:1 1 auto;border:0}
 html.ref-desk body .qm-window :is(input,textarea):not(#_){background:var(--ref-mod);border-color:transparent;box-shadow:none;border-radius:var(--ref-mr)}
 html.ref-desk .qm-window input:focus,html.ref-desk .qm-window textarea:focus{outline:2px solid var(--accent-color);outline-offset:-2px}

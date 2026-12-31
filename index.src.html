@@ -156,11 +156,11 @@
   <link href="assets/css/portfolio.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/portfolio.min.css" rel="stylesheet" /></noscript>
   <!-- Ambient space scene (astronaut, orbs, stars) -->
-  <link href="assets/css/space-scene.min.css?v=5" rel="stylesheet" />
+  <link href="assets/css/space-scene.min.css?v=20261231" rel="stylesheet" />
   <!-- Shared position for every top-panel applet (load last) -->
   <link href="assets/css/panel-applets.min.css" rel="stylesheet" />
   <!-- Bottom taskbar: anchors the panel to the bottom and styles the open-app buttons (load last) -->
-  <link href="assets/css/bot-notch.min.css?v=14" rel="stylesheet" />
+  <link href="assets/css/bot-notch.min.css?v=15" rel="stylesheet" />
   <link href="assets/css/hub.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
   <noscript><link href="assets/css/hub.min.css" rel="stylesheet" /></noscript>
   <!-- Hero + About: one translucent card, anchored above the bottom taskbar (inline so it always loads last) -->
@@ -642,7 +642,7 @@
 # 1) Menu button sits in the middle, right before the open apps.
 # 2) Open apps are icons only (the name stays for screen readers).
 # 3) Theme (and volume) popovers open UPWARD again. panel-applets.min.css placed
-#    them with an ID selector, which beat bot-notch.min.css, so they opened below
+#    them with an ID selector, which beat bot-notch.min.css?v=15, so they opened below
 #    the bar, off the screen.
 --------------------------------------------------------------*/
     .top-panel.taskbar .panel-center {
@@ -926,8 +926,8 @@
   <link href="assets/css/waybar.min.css?v=20261230hx7" rel="stylesheet" />
   <link href="assets/css/sysinfo.min.css" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="assets/css/sysinfo.min.css" rel="stylesheet"></noscript>
-  <link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="assets/css/window-frame.min.css?v=20261229" rel="stylesheet"></noscript>
+  <link href="assets/css/window-frame.min.css?v=15" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="assets/css/window-frame.min.css?v=15" rel="stylesheet"></noscript>
   <!-- Android-style phone layout (<= 768px): status bar, notification shade, widgets, bottom search. Loaded after every other
        stylesheet (top-notch, hyprland-frame, waybar, window-frame) so none of them can override the phone notch. Bump ?v= to bust the cache. -->
   <!-- lineageos.js builds the Android layers on every device, so the three "hidden by default" rules stay inline;
@@ -951,14 +951,14 @@
 <script>try{var r=localStorage.getItem('reader-mode');if(r==='dark'||r==='light')document.documentElement.dataset.reader=r}catch(e){}</script>
 </head>
 
-<body class="index-page">
+<body class="index-page"><style>#first-logo{position:fixed;left:50%;bottom:16%;translate:-50% 0;z-index:99999;pointer-events:none;color:var(--accent-color,#83c092);animation:first-logo 1.4s ease forwards}#first-logo svg{display:block;width:56px;height:56px;fill:currentColor}#first-logo .fl-l{display:none}@media (max-width:768px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(hover:none) and (pointer:coarse) and (max-height:500px){#first-logo .fl-p{display:none}#first-logo .fl-l{display:block}}@keyframes first-logo{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}</style><div id="first-logo" aria-hidden="true"><svg class="fl-p" viewBox="0 0 24 24"><path d="M6 0c-.831 0-1.5.669-1.5 1.5S5.169 3 6 3s1.5-.669 1.5-1.5S6.831 0 6 0m10.5 0-3 3L18 7.5 13.5 12l3 3 4.5-4.5 3-3zM2.25 9A2.245 2.245 0 0 0 0 11.25a2.245 2.245 0 0 0 2.25 2.25 2.245 2.245 0 0 0 2.25-2.25A2.245 2.245 0 0 0 2.25 9M9 18c-1.662 0-3 1.338-3 3s1.338 3 3 3 3-1.338 3-3-1.338-3-3-3"/></svg><svg class="fl-l" viewBox="0 0 24 24"><path d="M21.64526 12.05735a2.40391 2.40391 0 0 0-1.80293.7993l-.13823-.0541a17.80096 17.80096 0 0 0-2.86666-.8594 4.80782 4.80782 0 0 0-9.61565 0h-.13221a17.74687 17.74687 0 0 0-2.7645.83537l-.13822.05409a2.40391 2.40391 0 1 0 .5589 1.06974 16.599 16.599 0 0 1 2.5782-.77526 4.80782 4.80782 0 0 0 9.35722 0 16.55693 16.55693 0 0 1 2.5782.76925 2.40391 2.40391 0 1 0 2.38588-1.839zM2.41397 15.6632a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm9.61565 0a3.60587 3.60587 0 1 1 3.60586-3.60586 3.60587 3.60587 0 0 1-3.60586 3.60586zm9.61564 0a1.20196 1.20196 0 1 1 1.20196-1.20195 1.20196 1.20196 0 0 1-1.20196 1.20195zm-7.81271-3.60586a1.80293 1.80293 0 1 1-1.80293-1.80294 1.80293 1.80293 0 0 1 1.80293 1.80294z"/></svg></div><script>try{if(sessionStorage.getItem('skip-logo')){sessionStorage.removeItem('skip-logo');document.getElementById('first-logo').remove()}}catch(e){}</script>
   <!-- Flat desktop-style background -->
   <div aria-hidden="true" class="desktop-background"></div>
   <!-- Ambient space scene: sits directly above the background, below all UI -->
   <div aria-hidden="true" class="space-scene" id="space-scene">
     <canvas class="space-layer" id="space-back"></canvas>
     <div class="space-astronaut" id="space-astronaut">
-      <img alt="Illustrated astronaut floating in space" class="space-astronaut-img" decoding="async" draggable="false" src="assets/img/astronaut.webp" srcset="assets/img/astronaut-300.webp 300w, assets/img/astronaut.webp 600w" sizes="(max-width: 991px) 18.5vh, 27vh" />
+      <img alt="Illustrated astronaut floating in space" class="space-astronaut-img" decoding="sync" draggable="false" src="assets/img/astronaut.webp" srcset="assets/img/astronaut-300.webp 300w, assets/img/astronaut.webp 600w" sizes="(max-width: 991px) 18.5vh, 27vh" />
     </div>
     <!-- Theme tint filter (colour is set by space-scene.js) -->
     <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
@@ -1844,16 +1844,16 @@
   <!-- Main JS File -->
   <script src="assets/js/min/main.min.js" defer></script>
   <!-- Window manager JS (must load after main.js) -->
-  <script src="assets/js/min/app.min.js?v=20261228" defer></script>
+  <script src="assets/js/min/app.min.js?v=20261231b" defer></script>
   <script src="assets/js/min/notifications.min.js?v=15" defer></script>
-  <script src="assets/js/min/wall.min.js?v=20261230hx7" defer></script>
+  <script src="assets/js/min/wall.min.js?v=20261231" defer></script>
   <!-- toolbox.js must load before resume-viewer.js (the Resume window's Tools section reads ToolboxManager.tools) -->
   <script src="assets/js/min/toolbox.min.js" defer></script>
   <script src="assets/js/min/resume-viewer.min.js" defer></script>
   <!-- Projects window filters -->
   <script src="assets/js/min/portfolio.min.js" defer></script>
   <!-- Ambient space scene -->
-  <script src="assets/js/min/space-scene.min.js?v=20261230hz1" defer></script>
+  <script src="assets/js/min/space-scene.min.js?v=20261231" defer></script>
   <!-- Expandable Conky widgets (desktop only; reads the Resume DOM lazily on first expand) -->
   <script src="assets/js/min/conky-widget.min.js" defer></script>
   <!-- Dynamic Island (desktop only) -->
@@ -1884,7 +1884,7 @@
         if (requested) return;
         requested = true;
         const script = document.createElement('script');
-        script.src = 'assets/js/min/chatbot.min.js?v=14';
+        script.src = 'assets/js/min/chatbot.min.js?v=15';
         script.async = true;
         document.body.appendChild(script);
       };
