@@ -97,9 +97,10 @@
   /* ---------- layout state ---------- */
   var vw = 0, vh = 0, dpr = 1, aspect = 1,
     astW = 0, astH = 0, parX = 0, parY = 0,
-    homeX = 0, homeY = 0, posX = 0, posY = 0, posInit = false,
+    
     mobile = false, ax = 0, ay = 0, zoom = 1,
     clock = mqReduce.matches ? 20 : 0;
+  var clockStart = clock;
 
   function setupCanvas() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -113,31 +114,14 @@
     front.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  var lastAstW = "", lastAstH = "";
+  /* Size and centring come from space-scene.css; these values only drive the orbs and hit areas. */
   function layout() {
     mobile = mqMobile.matches;
     astH = vh * (mobile ? .26 : .38);
     astW = astH * aspect;
     if (astW > .7 * vw) { astW = .7 * vw; astH = astW / aspect; }
-    var wpx = astW.toFixed(1) + "px", hpx = astH.toFixed(1) + "px";
-    /* layout() also runs from a 1s interval: skip unchanged writes so the dock read below does not force a reflow every second. */
-    if (wpx !== lastAstW) { astro.style.width = wpx; lastAstW = wpx; }
-    if (hpx !== lastAstH) { astro.style.height = hpx; lastAstH = hpx; }
-    if (mobile) {
-      parX = .05 * vw;
-      parY = Math.max(8, .014 * vh);
-      var dock = document.querySelector(".linux-dock"),
-        rect = dock ? dock.getBoundingClientRect() : null,
-        top = rect && rect.height > 0 ? rect.top : vh - 90;
-      homeX = vw / 2;
-      homeY = top - 26 - parY - astH / 2 * 1.14;
-    } else {
-      parX = Math.min(.06 * vw, 110);
-      parY = .045 * vh;
-      homeX = vw / 2;
-      homeY = vh / 2 + 14;
-    }
-    posInit || (posX = homeX, posY = homeY, posInit = true);
+    parX = mobile ? .05 * vw : Math.min(.06 * vw, 110);
+    parY = mobile ? Math.max(8, .014 * vh) : .045 * vh;
   }
 
   var nebulaIdle = 0, initialNebulaPending = true;
@@ -160,7 +144,6 @@
 
   function astroReady(w, h) {
     w > 0 && h > 0 && (aspect = w / h, layout());
-    astro.classList.add("is-ready");
   }
 
   function measureAstro() {
@@ -549,18 +532,17 @@
   }
 
   function moveAstronaut(dt) {
-    var k = 1 - Math.exp(-dt / .5);
-    posX += (homeX - posX) * k;
-    posY += (homeY - posY) * k;
+    var t = Math.min(1, (clock - clockStart) / 8), drift = t * t * (3 - 2 * t);   // 0 at load: starts exactly centred
     var a = .6 * wave(83, 1.1) + .4 * wave(131, 4.2),
       b = .6 * wave(67, .3) + .4 * wave(109, 2.7),
       depth = 70 * wave(97, 5.1),
       bob = wave(11, 0) * astH * .008,
       rz = 4.5 * wave(71, .8), rx = 6.5 * wave(89, 2.2), ry = 6 * wave(127, 3.6);
+    a *= drift; b *= drift; depth *= drift; bob *= drift; rz *= drift; rx *= drift; ry *= drift;
     zoom = 1100 / (1100 - depth);
-    ax = posX + a * parX;
-    ay = posY + b * parY + bob;
-    astro.style.transform = "translate3d(" + (ax - astW / 2).toFixed(2) + "px," + (ay - astH / 2).toFixed(2) +
+    ax = vw / 2 + a * parX;
+    ay = vh / 2 + b * parY + bob;
+    astro.style.transform = "translate3d(" + (ax - vw / 2).toFixed(2) + "px," + (ay - vh / 2).toFixed(2) +
       "px,0) perspective(1100px) translateZ(" + depth.toFixed(1) + "px) rotateX(" + rx.toFixed(2) +
       "deg) rotateY(" + ry.toFixed(2) + "deg) rotateZ(" + rz.toFixed(2) + "deg) scale(1.000)";
   }
@@ -568,10 +550,9 @@
   /* ---------- boot ---------- */
   window.addEventListener("resize", onResize);
   window.addEventListener("orientationchange", function () { setTimeout(onResize, 200); });
-  mqMobile.addEventListener && mqMobile.addEventListener("change", layout);
-  var layoutTimer = 0, animationFrame = 0;
+  mqMobile.addEventListener && mqMobile.addEventListener("change", onResize);
+  var animationFrame = 0;
   img.complete ? measureAstro() : img.addEventListener("load", measureAstro);
-  img.addEventListener("error", function () { astro.classList.remove("is-ready"); });
 
   setupCanvas();
   layout();
@@ -615,15 +596,12 @@
   function pauseScene() {
     if (animationFrame) cancelAnimationFrame(animationFrame);
     animationFrame = 0;
-    if (layoutTimer) clearInterval(layoutTimer);
-    layoutTimer = 0;
   }
 
   function resumeScene() {
     if (document.hidden) return;
     last = performance.now();
     if (!animationFrame) animationFrame = requestAnimationFrame(frame);
-    if (!layoutTimer) layoutTimer = setInterval(layout, 1e3);
   }
 
   document.addEventListener("visibilitychange", function () {

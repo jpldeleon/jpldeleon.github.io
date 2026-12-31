@@ -248,7 +248,7 @@
   function astroAt(e) {
     var a = document.getElementById('space-astronaut');
     if (!a || !e.detail || e.target.closest(BUSY_UI)) return null;
-    var r = a.getBoundingClientRect(), dx = r.width * .12, dy = r.height * .08;
+    var r = a.getBoundingClientRect(), i = a.querySelector('img'), w = i.naturalWidth ? Math.min(r.width, r.height * i.naturalWidth / i.naturalHeight) : r.height, dx = (r.width - w) / 2 + w * .12, dy = r.height * .08;
     return e.clientX > r.left + dx && e.clientX < r.right - dx && e.clientY > r.top + dy && e.clientY < r.bottom - dy ? a : null;
   }
   var MSG = { 3: 'Wanna know more about me off the wall?', 4: "Oh, we're doing this? Alright, bro.", 5: 'ODD STUFF. GOOD STUFF.' };

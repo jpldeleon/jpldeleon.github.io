@@ -347,23 +347,22 @@ return { x: L, y: Math.round(top + (availH - h) / 2), w: availW, h };
     };
   }
 
+  /* Session state that Restart returns to default. Sound and motion-consent choices are kept. */
+  const SESSION_LOCAL = ['site-theme', 'wallpaper', 'site-contrast', 'jp-contrast', 'wm-zones', 'reader-mode', 'fx-off'];
+  const SESSION_TEMP = ['notif-center-v1', 'notif-stack-v1'];
   async function restartDesktop() {
     if (restarting) return;
     restarting = true;
     const boot = bootSequence();
     await boot.covered;
-    document.documentElement.classList.add('desk-pre', 'desk-restart');      // hide the desktop until it is revealed again
-    await Promise.all(Array.from(wins.values()).map(w => closeWindow(w, true)));
-    cascade = 0;
-    preferred.clear();
-    closeEditor();
-    setMode('focus');
+    await new Promise(r => setTimeout(r, reduceMotion() ? 600 : 2200));
+    try { SESSION_LOCAL.forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+    try { SESSION_TEMP.forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
-    flashAbout(false);
-    await boot.done();                               // boot animation plays out, then fades to the wallpaper
-    await revealDesktop();
-    document.dispatchEvent(new CustomEvent('desktop:booted'));   // every widget is up: the chatbot may load now
-    restarting = false;                              // all windows stay closed after a restart
+    history.replaceState(null, '', location.pathname);   // a #resume style deep link must not reopen its window
+    try { sessionStorage.setItem('skip-logo', '1'); } catch (e) { /* storage blocked */ }   // Restart already showed the logo
+    location.reload();                                   // fresh document: no leftover windows, timers or listeners
   }
 
   function initialRect(def) {
